@@ -1,5 +1,7 @@
 # 公网部署手册 — cc.ygxpro.online
 
+> 📦 **已归档（2026-12-03）**：本手册记录的 **cc-manager（NAS:3344）早已下线**，隧道 3344 已删除；域名 `cc.ygxpro.online` 亦已于 2026-12-03 **硬切退役**，现役入口为 **`dc.ygxpro.online` → 个人数字中心（NAS:3346）**。本文件仅作变更史留存，正文保留 `cc` 旧域名与 3344 链路原貌，**请勿据此配置现役系统**；现役部署见 `DEPLOYMENT.md` 顶部状态横幅与 ECS `/etc/nginx/conf.d/dc.conf`。
+
 > [REQ-public_exposure] - 2026-09-20
 > 目标：将 NAS 上的 cc-manager 通过自有 FRP 隧道暴露为 `https://cc.ygxpro.online`，
 > 并在 console 个人数据中心加入口菜单。

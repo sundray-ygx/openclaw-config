@@ -1,8 +1,10 @@
 # hermes-bridge + hermes-mobile 部署手册
 
+> ⚠️ **现役状态（2026-12-03 更新）**：公网入口域名已由 `cc.ygxpro.online` **硬切为 `dc.ygxpro.online`**（ECS 配置 `/etc/nginx/conf.d/dc.conf`，旧 cc.conf 已退役）。3346 后端已由 hermes-mobile 转为**个人数字中心**；同日 `/api/` 上游已由 8648 **切换到 3346**（SSE：`proxy_buffering off` + `read_timeout 1900s` + `client_max_body_size 200m`）。`/socket.io/` 仍保留指向 8648（Studio 体系原状，502 为良性噪音）。下文架构图/示例保留 2026-09-20 历史形态，**现役配置以 dc.conf 为准**。
+
 > [REQ-hermes_bridge / REQ-hermes_mobile] - 2026-09-20
 > 零侵入扩展：hermes-web-ui (Studio) 官方镜像不改动，通过其 Webhook 与 HTTP/Socket.IO API 补齐
-> ① 会话事件 → 飞书通知 ② 手机网页访问（替代收费 APP，复用 cc.ygxpro.online）。
+> ① 会话事件 → 飞书通知 ② 手机网页访问（替代收费 APP，复用 dc.ygxpro.online）。
 
 ## 架构总览
 
@@ -18,7 +20,7 @@ claude 会话事件 ──→ hermes-studio :8648 ── webhook POST ──→ 
                                                   ▼
                                    ECS frps remote_port: 8648 / 3345 / 3346
                                                   │
-手机浏览器 ── https://cc.ygxpro.online ──→ ECS nginx 443
+手机浏览器 ── https://dc.ygxpro.online ──→ ECS nginx 443
     location /           → proxy 127.0.0.1:3346   (移动页)
     location /api/       → proxy 127.0.0.1:8648   (Studio API，同域无 CORS)
     location /socket.io/ → proxy 127.0.0.1:8648   (WebSocket upgrade)
@@ -52,7 +54,7 @@ claude 会话事件 ──→ hermes-studio :8648 ── webhook POST ──→ 
 - `chat.run.completed` → 绿色卡片 ✅ 会话任务完成（Agent/会话ID/内容摘要/深链）
 - `chat.run.failed` → 红色卡片 ❌（含 error_kind）
 - `chat.approval.requested` → 橙色卡片 ⏸️ 等待审批
-- 深链格式：`https://cc.ygxpro.online/?id=<session_id>` → 手机点开直达会话
+- 深链格式：`https://dc.ygxpro.online/?id=<session_id>` → 手机点开直达会话
 - 其余事件默认关闭（config.json → events 节点可开）
 
 ## 组件二：hermes-mobile（移动网页端）
@@ -100,11 +102,11 @@ remote_port = 3346
 ```
 （8648 段已存在，无需动；3345 是 Studio→bridge 的内网直连，不经 FRP）
 
-### 2. ECS nginx：改 cc.ygxpro.online 的 server 块
+### 2. ECS nginx：改 dc.ygxpro.online 的 server 块
 ```nginx
 server {
     listen 443 ssl http2;
-    server_name cc.ygxpro.online;
+    server_name dc.ygxpro.online;
     ssl_certificate     /path/to/ygxpro.online.cert;   # 与现有一致
     ssl_certificate_key /path/to/ygxpro.online.key;
 
@@ -140,7 +142,7 @@ server {
 }
 server {
     listen 80;
-    server_name cc.ygxpro.online;
+    server_name dc.ygxpro.online;
     return 301 https://$host$request_uri;
 }
 ```
