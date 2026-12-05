@@ -1,0 +1,253 @@
+#!/bin/bash
+# =============================================================================
+# nas-docker-redo-5containers.sh — Docker 恢复重定版：只拷 5 容器相关数据
+# 背景（2026-12-05 Boss 决策）：P1P2 全量 @docker 已拷 100G+，Boss 要求止损重拷，
+# 只保 5 个业务容器：newapi / newapi-bridge / vaultwarden / firecrawl-build / sing-box
+#
+# 本脚本职责（P1P2-REDO 版）：
+#   步骤 0（交互确认+强制）：杀掉正在跑的 P2.2 rsync（若在跑）
+#   步骤 1：删掉 /volume2/@docker 残留（释放 100G+）+ /volume2/docker 里 16 个非目标 bind 目录
+#           （保留 5 容器对应的 bind；P1 的 bind 已拷 3.58G 全量，删非目标目录瘦身）
+#   步骤 2：从旧容器 config 反查 5 容器镜像层链 → 圈定 btrfs 子卷集合
+#   步骤 3：只拷这 5 容器的层 + /volume2/@docker 必需骨架（btrfs 元数据目录）
+#   步骤 4：核验 + 报告体积对比
+# 用法：
+#   bash nas-docker-redo-5containers.sh            # DRY-RUN（全流程预演，不杀不删不拷）
+#   bash nas-docker-redo-5containers.sh --execute  # 真执行
+# =============================================================================
+set -u
+[ "$(uname -n)" = "enjoysynology" ] || { echo "[ABORT] 非 NAS 主机"; exit 1; }
+[ "$(id -u)" -eq 0 ] || { echo "[ABORT] 需 root"; exit 1; }
+
+EXEC=0
+case "${1:-}" in --execute) EXEC=1 ;; "") ;; *) echo "[WARN] 忽略参数 $1" ;; esac
+
+KEEP="newapi newapi-bridge vaultwarden firecrawl-build sing-box"
+OLD_SRC=/volume1/@docker
+DST=/volume2/@docker
+BIND_SRC=/volume1/docker
+BIND_DST=/volume2/docker
+LOGDIR=/volume2/RESCUE_FROM_VOL1/logs
+TS=$(date +%Y%m%d-%H%M%S)
+LOG="$LOGDIR/docker-redo5-$TS.log"
+mkdir -p "$LOGDIR" 2>/dev/null
+exec > >(tee "$LOG") 2>&1
+
+avail_gi(){ awk -v k="$(df -k /volume2 | awk 'NR==2{print $4}')" 'BEGIN{printf "%.2f", k/1048576}'; }
+unc_count(){ dmesg 2>/dev/null | grep -cE 'UNC|critical medium error|blk_update_request: I/O error' || true; }
+UNC_BASE=$(unc_count)
+
+echo "=============================================================="
+echo "Docker 重定版：只拷 5 容器数据  $(date)"
+echo "模式: $( [ $EXEC -eq 1 ] && echo '*** 真执行（杀rsync+删除+重拷） ***' || echo 'DRY-RUN' )"
+echo "保留容器: $KEEP"
+echo "基线: UNC=$UNC_BASE 可用 $(avail_gi) GiB"
+echo "=============================================================="
+
+# ---- 步骤 0：停掉在跑的 rsync ----
+echo "== 步骤 0：检查并终止在跑的 @docker rsync =="
+RPIDS=$(pgrep -f "rsync.*@docker" 2>/dev/null || true)
+if [ -n "$RPIDS" ]; then
+    echo "  在跑的 rsync PID: $RPIDS"
+    if [ $EXEC -eq 1 ]; then
+        pkill -f "rsync.*@docker" && sleep 2
+        pgrep -f "rsync.*@docker" >/dev/null && { echo "  [FAIL] rsync 未死，abort"; exit 1; }
+        echo "  [OK] 已终止"
+    else
+        echo "  (dry-run 将终止它们)"
+    fi
+else
+    echo "  无在跑 rsync ✔"
+fi
+# P1P2 母脚本可能还挂着（tee 管道）——提示 Boss 手动 Ctrl+C 前台那个
+PG=$(pgrep -f "nas-docker-p1-p2-migrate" 2>/dev/null || true)
+[ -n "$PG" ] && echo "  [提示] p1p2 母脚本 PID=$PG 还在（前台终端的话直接 Ctrl+C 它）"
+
+# ---- 步骤 1：删残留 ----
+echo
+echo "== 步骤 1：删除残留（先盘账再删）=="
+if [ -d "$DST" ]; then
+    SZ=$(timeout 120 du -s --apparent-size "$DST" 2>/dev/null | awk '{printf "%.1f", $1/1048576}')
+    SZ_REAL=$(timeout 120 du -s "$DST" 2>/dev/null | awk '{printf "%.1f", $1/1048576}')
+    echo "  $DST 逻辑 $SZ GiB / 实占 $SZ_REAL GiB"
+    if [ $EXEC -eq 1 ]; then
+        rm -rf "$DST" && echo "  [OK] 已删 @docker 残留" || { echo "  [FAIL] 删除失败"; exit 1; }
+    else
+        echo "  (dry-run 将 rm -rf 它)"
+    fi
+else
+    echo "  $DST 不存在（无需删）✔"
+fi
+
+# bind 数据：全量已拷 3.58G。按 5 容器圈定保留清单，其余删。
+echo "  -- bind 目录瘦身（保留 5 容器相关，其余删）--"
+ls -d "$BIND_DST"/*/ 2>/dev/null | while read -r d; do
+    name=$(basename "$d")
+    keep_flag=0
+    for k in $KEEP; do
+        case "$name" in
+            *"$k"*) keep_flag=1 ;;
+        esac
+    done
+    # 公共基础设施永远保留
+    case "$name" in
+        *frp*|*webdav*|*nginx*) keep_flag=1 ;;
+    esac
+    if [ $keep_flag -eq 1 ]; then
+        echo "  [KEEP] $name"
+    else
+        if [ $EXEC -eq 1 ]; then
+            rm -rf "$d" && echo "  [DEL] $name"
+        else
+            echo "  [DEL-dryrun] $name"
+        fi
+    fi
+done
+
+if [ $EXEC -eq 1 ]; then
+    echo "  [df] 删除后可用 $(avail_gi) GiB"
+fi
+
+# ---- 步骤 2：从容器 config 反查镜像层链 ----
+echo
+echo "== 步骤 2：反查 5 容器的镜像层链（只读读旧 @docker 的容器 config）=="
+CFG_BASE="$OLD_SRC/containers"
+declare -A KEEP_IMAGES
+for k in $KEEP; do
+    found=""
+    for cd in "$CFG_BASE"/*/; do
+        [ -f "$cd/config.v2.json" ] || continue
+        if grep -q "\"$k\"" "$cd/config.v2.json" 2>/dev/null; then
+            found=$(basename "$cd")
+            img=$(python3 -c "
+import json,sys
+try:
+    d=json.load(open('$cd/config.v2.json'))
+    print(d.get('Config',{}).get('Image') or d.get('Image','') or '')
+except Exception as e:
+    print('')
+" 2>/dev/null)
+            KEEP_IMAGES[$k]="$img"
+            echo "  [$k] 容器ID=$found 镜像=$img"
+            break
+        fi
+    done
+    [ -z "$found" ] && echo "  [$k] [WARN] 旧 config 未找到（可能容器从未有过 config 或名字不完全匹配）"
+done
+
+echo "  -- 逐容器解析镜像 → 层链（含父链）--"
+mkdir -p /tmp/redo5-layers
+: > /tmp/redo5-layers/all_layers.txt
+MANIFEST_BASE="$OLD_SRC/image/btrfs/imagedb/meta/sha256"
+for k in "${!KEEP_IMAGES[@]}"; do
+    img="${KEEP_IMAGES[$k]}"
+    [ -z "$img" ] && continue
+    # imagedb 里找该镜像的 config json → rootfs.diff_ids → layer 链
+    mf="$MANIFEST_BASE/$img/json"
+    if [ -f "$mf" ]; then
+        python3 -c "
+import json
+d=json.load(open('$mf'))
+chain=[x[:12] for x in d.get('rootfs',{}).get('diff_ids',[])]
+print('\n'.join(chain))
+" 2>/dev/null >> /tmp/redo5-layers/all_layers.txt
+        echo "  [$k] 镜像 $img → 层链 $(wc -l < /tmp/redo5-layers/all_layers.txt) 累计条"
+    else
+        echo "  [$k] [WARN] imagedb 无 $img 的 manifest（$mf）"
+    fi
+done
+sort -u /tmp/redo5-layers/all_layers.txt -o /tmp/redo5-layers/all_layers.txt
+NL=$(wc -l < /tmp/redo5-layers/all_layers.txt)
+echo "  [汇总] 去重后层链共 $NL 层（diff_id 前 12 位）"
+
+# ---- 步骤 3：拷贝（骨架+5容器层）----
+echo
+echo "== 步骤 3：拷贝 @docker 骨架 + 5 容器数据 =="
+if [ $EXEC -eq 0 ]; then
+    echo "  (dry-run 以下为将执行动作)"
+    echo "  a) 骨架: image/ containers/ network/ volumes/ buildkit/ 目录树（不含 btrfs 子卷全量）"
+    echo "  b) btrfs/subvolumes: 只拷层链匹配的 $NL 层 + 容器可写层（diff 目录）"
+    echo "  c) btrfs/metadata: 元数据"
+    echo "  (dry-run 结束)"
+    echo
+    echo ">>> 确认后: bash $0 --execute"
+    exit 0
+fi
+
+mkdir -p "$DST"
+
+# a) 骨架（不含 btrfs 大目录）
+echo "  a) 骨架目录..."
+for d in image network volumes buildkit swarm; do
+    [ -d "$OLD_SRC/$d" ] && rsync -a --exclude='@eaDir' "$OLD_SRC/$d" "$DST/" 2>/dev/null && echo "     [OK] $d"
+done
+
+# containers：只拷 5 容器的 config/microoverlay（宿主配置，小文件）
+echo "  a2) 5 容器的 containers/<id> 元数据..."
+for k in $KEEP; do
+    for cd in "$CFG_BASE"/*/; do
+        [ -f "$cd/config.v2.json" ] || continue
+        grep -q "\"$k\"" "$cd/config.v2.json" 2>/dev/null || continue
+        cid=$(basename "$cd")
+        mkdir -p "$DST/containers/$cid"
+        rsync -a "$cd" "$DST/containers/" 2>/dev/null && echo "     [OK] $k → $cid"
+        break
+    done
+done
+
+# b) btrfs 子卷：只拷层链匹配的
+echo "  b) btrfs/subvolumes 按层链拷贝..."
+SV="$OLD_SRC/btrfs/subvolumes"
+LOOSE=0
+for layer in $(cat /tmp/redo5-layers/all_layers.txt); do
+    match=$(ls -d "$SV"/${layer}* 2>/dev/null | head -1)
+    if [ -z "$match" ]; then
+        echo "     [SKIP] $layer（无匹配子卷目录）"
+        LOOSE=$((LOOSE+1))
+        continue
+    fi
+    rsync -aHAX --sparse --numeric-ids --info=progress2 --bwlimit=120M "$match" "$DST/btrfs/subvolumes/" 2>/dev/null
+    rc=$?
+    [ $rc -gt 0 ] && echo "     [WARN] $layer rc=$rc"
+done
+echo "     [OK] 层链拷贝完成（$LOOSE 层无匹配属正常——可能是已 prune 的 dangling 层）"
+
+# 容器可写层（btrfs/subvolumes 下 diff 目录形如 <id>-init / <id>）——5 容器的
+echo "  b2) 5 容器可写层..."
+for k in $KEEP; do
+    for cd in "$CFG_BASE"/*/; do
+        [ -f "$cd/config.v2.json" ] || continue
+        grep -q "\"$k\"" "$cd/config.v2.json" 2>/dev/null || continue
+        cid=$(basename "$cd")
+        for wdir in "$SV/${cid}" "$SV/${cid}-init"; do
+            [ -d "$wdir" ] || continue
+            rsync -aHAX --sparse --numeric-ids --bwlimit=120M "$wdir" "$DST/btrfs/subvolumes/" 2>/dev/null && echo "     [OK] $k 可写层 $(basename "$wdir")"
+        done
+        break
+    done
+done
+
+# c) btrfs metadata
+echo "  c) btrfs 元数据..."
+[ -d "$OLD_SRC/btrfs/metadata" ] && rsync -a "$OLD_SRC/btrfs/metadata" "$DST/btrfs/" && echo "     [OK] metadata"
+
+A=$(unc_count)
+echo
+echo "[健康] UNC 增量 $((A-UNC_BASE))  [df] $(avail_gi) GiB"
+
+# ---- 步骤 4：核验 ----
+echo
+echo "== 步骤 4：核验 =="
+DSZ=$(timeout 120 du -s --apparent-size "$DST" 2>/dev/null | awk '{printf "%.1f", $1/1048576}')
+DRZ=$(timeout 120 du -s "$DST" 2>/dev/null | awk '{printf "%.1f", $1/1048576}')
+echo "  $DST 逻辑 $DSZ GiB / 实占 $DRZ GiB（对比全量 100G+，应显著缩小）"
+for k in $KEEP; do
+    CNT=$(ls "$DST/containers" 2>/dev/null | wc -l)
+done
+echo "  containers 目录: $(ls "$DST/containers" 2>/dev/null | wc -l) 个容器元数据"
+echo "  subvolumes 目录: $(ls "$DST/btrfs/subvolumes" 2>/dev/null | wc -l) 个子卷"
+
+echo
+echo "== 完成 $(date) =="
+echo "下一步: bash nas-docker-p3-p4-up.sh --execute  （只起 5 容器版——先确认新版 P3P4 已上传）"
+exit 0

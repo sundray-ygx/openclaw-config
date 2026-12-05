@@ -1,0 +1,424 @@
+##### NAS RESCUE 规划取证(plan3)  Sat Dec  5 10:56:29 AM CST 2026  host=enjoysynology EUID=0 #####
+
+==================== volume2 顶层清单 ====================
+total 13M
+drwxr-xr-x   1 root       root       1.2K Dec  5 10:56 .
+drwxr-xr-x  26 root       root       4.0K Nov  5 08:17 ..
+drwxr-xr-x   1 root       root          0 Jun 16  2025 @ActiveInsight
+-rw-------   1 root       root       108K Dec  4 22:30 @avahi-daemon.synology_geminilake_220+.72806.core.gz
+-rw-------   1 root       root       3.6M May 27  2026 @cloud-workerd.synology_geminilake_220+.69057.core.gz
+drwxr-xr-x   1 root       root        220 Dec  5 07:33 @config_backup
+drwxr-xr-x   1 root       root         14 Dec  5 02:26 @database
+drwxrwxrwx+  1 root       root        184 Dec  5 09:37 @eaDir
+d---------+  1 root       root         98 Dec  5 07:03 media
+-rw-------   1 root       root       159K Sep 24 12:04 @mount_share_hel.synology_geminilake_220+.69057.core.gz
+-rw-------   1 root       root       6.5M Sep 22 20:44 @node.synology_geminilake_220+.69057.core.gz
+-rw-------   1 root       root       2.0M Apr 30  2026 @openclaw.synology_geminilake_220+.69057.core.gz
+-rw-------   1 root       root       176K Dec  5 10:26 rescue-diag-20261205-101631.txt
+d---------+  1 root       root         70 Dec  5 10:14 RESCUE_FROM_VOL1
+-rw-------   1 root       root        167 Dec  5 10:56 rescue-plan3-20261205-105629.txt
+-rw-------   1 root       root        37K Dec  5 10:45 rescue-smart2-20261205-104118.txt
+drwxr-xr-x   1 root       root         88 Dec  5 02:26 @S2S
+drwxr-xr-x   1 root       root        176 Oct 30 19:59 @sharesnap
+drwxrwxrwx   1 root       root         86 Apr 30  2026 surveillance
+drwxr-xr-x   1 root       root          0 Oct 30 21:40 @synoconfd
+drwxr-xr-x   1 SynoFinder SynoFinder   50 May 26  2025 @SynoFinder-etc-volume
+drwxr-xr-x   1 SynoFinder SynoFinder  404 Nov 15 01:13 @SynoFinder-log
+-rw-------   1 root       root       466K Dec  5 02:26 @synofoto-bin-no.synology_geminilake_220+.72806.core.gz
+drwxrwxrwt   1 root       root        942 Dec  5 09:37 @tmp
+drwxr-xr-x   1 root       root         12 Dec  5 02:26 @USBCopy
+drwxr-xr-x   1 root       root        344 Dec  5 02:27 @userpreference
+d---------+  1 root       root        256 Nov 11 11:48 个人资料
+d---------+  1 root       root         46 Dec  5 07:12 百度云
+d---------+  1 root       root         62 Oct 12  2024 迅雷
+
+==================== volume2 顶层各条目体量（逐项120s超时） ====================
+0	/volume2/@ActiveInsight
+108K	/volume2/@avahi-daemon.synology_geminilake_220+.72806.core.gz
+3.6M	/volume2/@cloud-workerd.synology_geminilake_220+.69057.core.gz
+52K	/volume2/@config_backup
+28K	/volume2/@database
+116K	/volume2/@eaDir
+867G	/volume2/media
+160K	/volume2/@mount_share_hel.synology_geminilake_220+.69057.core.gz
+6.5M	/volume2/@node.synology_geminilake_220+.69057.core.gz
+2.0M	/volume2/@openclaw.synology_geminilake_220+.69057.core.gz
+176K	/volume2/rescue-diag-20261205-101631.txt
+40K	/volume2/RESCUE_FROM_VOL1
+4.0K	/volume2/rescue-plan3-20261205-105629.txt
+40K	/volume2/rescue-smart2-20261205-104118.txt
+108K	/volume2/@S2S
+999G	/volume2/@sharesnap
+213G	/volume2/surveillance
+0	/volume2/@synoconfd
+32K	/volume2/@SynoFinder-etc-volume
+5.1M	/volume2/@SynoFinder-log
+468K	/volume2/@synofoto-bin-no.synology_geminilake_220+.72806.core.gz
+263M	/volume2/@tmp
+156K	/volume2/@USBCopy
+280K	/volume2/@userpreference
+212G	/volume2/个人资料
+70G	/volume2/百度云
+6.5M	/volume2/迅雷
+
+==================== volume2 btrfs 子卷与快照列表 ====================
+ID 256 gen 2148355 top level 5 path @syno
+ID 257 gen 2148342 top level 256 path media
+ID 259 gen 2148310 top level 256 path 百度云
+ID 260 gen 2147956 top level 256 path 迅雷
+ID 261 gen 2148352 top level 256 path surveillance
+ID 262 gen 2147956 top level 256 path @sharesnap
+ID 263 gen 2147956 top level 262 path @sharesnap/media
+ID 264 gen 2085893 top level 263 path @sharesnap/media/GMT+08-2026.10.30-19.59.14
+ID 265 gen 2147956 top level 262 path @sharesnap/百度云
+ID 266 gen 2085896 top level 265 path @sharesnap/百度云/GMT+08-2026.10.30-19.59.15
+ID 267 gen 2147956 top level 262 path @sharesnap/迅雷
+ID 268 gen 2085899 top level 267 path @sharesnap/迅雷/GMT+08-2026.10.30-19.59.17
+ID 269 gen 2147956 top level 262 path @sharesnap/surveillance
+ID 270 gen 2085902 top level 269 path @sharesnap/surveillance/GMT+08-2026.10.30-19.59.18
+ID 271 gen 2148352 top level 256 path 个人资料
+ID 272 gen 2148355 top level 256 path RESCUE_FROM_VOL1
+--- 子卷数量统计 ---
+16
+--- qgroup 占用（若开了 quota，可看各子卷/快照占用）---
+btrfs qgroup show: invalid option -- 'h'
+usage: btrfs qgroup show -pcreFf [--sort=qgroupid,rfer,excl,max_rfer,max_excl] <path>
+
+    Show subvolume quota groups.
+
+    -p             print parent qgroup id
+    -c             print child qgroup id
+    -r             print limit of referenced size of qgroup
+    -e             print limit of exclusive size of qgroup
+    -F             list all qgroups which impact the given path
+                   (including ancestral qgroups)
+    -f             list all qgroups which impact the given path
+                   (excluding ancestral qgroups)
+    --raw              raw numbers in bytes
+    --human-readable   human friendly numbers, base 1024 (default)
+    --iec              use 1024 as a base (KiB, MiB, GiB, TiB)
+    --si               use 1000 as a base (kB, MB, GB, TB)
+    --kbytes           show sizes in KiB, or kB with --si
+    --mbytes           show sizes in MiB, or MB with --si
+    --gbytes           show sizes in GiB, or GB with --si
+    --tbytes           show sizes in TiB, or TB with --si
+    --sort=qgroupid,rfer,excl,max_rfer,max_excl
+                   list qgroups sorted by specified items
+                   you can use '+' or '-' in front of each item.
+                   (+:ascending, -:descending, ascending default)
+
+--- volume2 文件占用与释放预估 ---
+Overall:
+    Device size:		   1.81TiB
+    Device allocated:		   1.60TiB
+    Device unallocated:		 217.93GiB
+    Device missing:		     0.00B
+    Used:			   1.54TiB
+    Free (estimated):		 268.73GiB	(min: 159.77GiB)
+    Data ratio:			      1.00
+    Metadata ratio:		      2.00
+    Global reserve:		 256.00MiB	(used: 0.00B)
+
+Data,single: Size:1.59TiB, Used:1.54TiB
+   /dev/vg2/volume_2	   1.59TiB
+
+Metadata,DUP: Size:2.00GiB, Used:356.03MiB
+   /dev/vg2/volume_2	   4.00GiB
+
+System,DUP: Size:32.00MiB, Used:48.00KiB
+   /dev/vg2/volume_2	  64.00MiB
+
+Unallocated:
+   /dev/vg2/volume_2	 217.93GiB
+--- 查找 DSM 快照目录痕迹 ---
+ls: cannot access '/volume2/#snapshot': No such file or directory
+ls: cannot access '/volume2/@snapshot': No such file or directory
+/volume2/@sharesnap:
+total 16K
+drwxr-xr-x 1 root root  176 Oct 30 19:59 .
+drwxr-xr-x 1 root root 1.2K Dec  5 10:56 ..
+drwxr-xr-x 1 root root   74 Oct 30 19:59 media
+-rw-r--r-- 1 root root  311 Oct 30 19:59 @media.meta
+drwxr-xr-x 1 root root   74 Oct 30 19:59 surveillance
+-rw-r--r-- 1 root root  311 Oct 30 19:59 @surveillance.meta
+drwxr-xr-x 1 root root   74 Oct 30 19:59 百度云
+-rw-r--r-- 1 root root  310 Oct 30 19:59 @百度云.meta
+drwxr-xr-x 1 root root   74 Oct 30 19:59 迅雷
+-rw-r--r-- 1 root root  306 Oct 30 19:59 @迅雷.meta
+ls: cannot access '/volume2/@appdata': No such file or directory
+
+==================== volume2/media 二级体量（逐项90s） ====================
+total 12K
+d---------+ 1 root root    98 Dec  5 07:03 .
+drwxr-xr-x  1 root root  1.2K Dec  5 10:56 ..
+drwx------+ 1 ygx  users    0 Nov  6  2023 Downloads
+-rwx------+ 1 ygx  users  11K Dec  4 20:49 .DS_Store
+drwxrwxrwx+ 1 root root   126 Nov  5 22:47 @eaDir
+drwx------+ 1 ygx  users  918 Nov 11 23:29 Movie
+d---------+ 1 root root   178 Dec  5 07:03 #recycle
+drwx------+ 1 ygx  users  102 Mar 20  2025 知识充电
+0	/volume2/media/Downloads
+12K	/volume2/media/.DS_Store
+28K	/volume2/media/@eaDir
+164G	/volume2/media/Movie
+34G	/volume2/media/#recycle
+670G	/volume2/media/知识充电
+
+==================== volume2/surveillance 二级体量（逐项90s） ====================
+total 0
+drwxrwxrwx  1 root                root                  86 Apr 30  2026 .
+drwxr-xr-x  1 root                root                1.2K Dec  5 10:56 ..
+drwxrwxrwx+ 1 root                root                  66 Oct 30 21:44 @eaDir
+drwxr-xr-x  1 SurveillanceStation SurveillanceStation   20 Apr 30  2026 @Face
+drwxr-xr-x  1 SurveillanceStation SurveillanceStation 1.3K Dec  5 00:04 Generic_ONVIF-001
+drwxr-xr-x  1 SurveillanceStation SurveillanceStation   54 Feb  7  2025 iPhone
+drwxr-xr-x  1 SurveillanceStation SurveillanceStation   92 Oct 14  2024 @Snapshot
+24K	/volume2/surveillance/@eaDir
+0	/volume2/surveillance/@Face
+213G	/volume2/surveillance/Generic_ONVIF-001
+12K	/volume2/surveillance/iPhone
+728K	/volume2/surveillance/@Snapshot
+
+==================== volume2/迅雷 二级体量（逐项90s） ====================
+total 8.0K
+d---------+ 1 root           root             62 Oct 12  2024 .
+drwxr-xr-x  1 root           root           1.2K Dec  5 10:56 ..
+drwxrwxrw-  1 pan-xunlei-com pan-xunlei-com 2.3K Oct 12  2024 .drive.bak
+-rwx------+ 1 ygx            users          6.1K Nov 25  2023 .DS_Store
+drwxrwxrwx+ 1 root           root            110 Oct 30 21:44 @eaDir
+drwx------+ 1 pan-xunlei-com pan-xunlei-com   84 Aug  8  2024 下载
+5.5M	/volume2/迅雷/.drive.bak
+8.0K	/volume2/迅雷/.DS_Store
+28K	/volume2/迅雷/@eaDir
+968K	/volume2/迅雷/下载
+
+==================== volume2/百度云 二级体量（逐项90s） ====================
+total 8.0K
+d---------+ 1 root root    46 Dec  5 07:12 .
+drwxr-xr-x  1 root root  1.2K Dec  5 10:56 ..
+-rwx------+ 1 ygx  users 6.1K Mar 21  2025 .DS_Store
+drwxrwxrwx+ 1 root root   126 Oct 30 21:44 @eaDir
+d---------+ 1 root root   242 Dec  5 07:12 #recycle
+8.0K	/volume2/百度云/.DS_Store
+28K	/volume2/百度云/@eaDir
+70G	/volume2/百度云/#recycle
+
+==================== volume2/个人资料 二级体量（逐项90s） ====================
+total 49M
+d---------+ 1 root  root   256 Nov 11 11:48 .
+drwxr-xr-x  1 root  root  1.2K Dec  5 10:56 ..
+drwxrwxrwx+ 1 root  root    24 Nov  6 10:48 @eaDir
+----------+ 1 admin users 309K Mar 11  2013 EA-Key3.1.rar
+d---------+ 1 admin users 1.5K Dec  5 00:21 music
+d---------+ 1 root  root    22 Nov  6 10:48 #recycle
+d---------+ 1 admin users   66 Nov 28 23:04 Vedio
+----------+ 1 admin users  49M Apr 19  2015 xx.rar
+d---------+ 1 admin users  710 Nov  6 17:34 个人简历
+d---------+ 1 admin users  462 Dec  5 00:15 乱七八糟
+d---------+ 1 admin users  398 Nov  6 17:21 技术--学习
+d---------+ 1 root  root  1010 Nov  6 17:39 技术--源码学习
+d---------+ 1 root  root   884 Nov  6 17:36 深信服
+d---------+ 1 admin users  572 Nov  6 17:17 游戏
+d---------+ 1 root  root   192 Nov  6 17:43 西北大学
+0	/volume2/个人资料/@eaDir
+312K	/volume2/个人资料/EA-Key3.1.rar
+3.7G	/volume2/个人资料/music
+4.0K	/volume2/个人资料/#recycle
+127G	/volume2/个人资料/Vedio
+49M	/volume2/个人资料/xx.rar
+1.8M	/volume2/个人资料/个人简历
+1.2M	/volume2/个人资料/乱七八糟
+62G	/volume2/个人资料/技术--学习
+575M	/volume2/个人资料/技术--源码学习
+646M	/volume2/个人资料/深信服
+18G	/volume2/个人资料/游戏
+853M	/volume2/个人资料/西北大学
+
+==================== ContainerManager all_shares 下的卷归属与体量 ====================
+
+==================== volume1/images 顶层结构（判断是图片库还是镜像，前60项） ====================
+total 204M
+d---------+ 1 root root   156 Dec  5 01:59 .
+drwxr-xr-x  1 root root   878 Nov 17 17:11 ..
+-rwx------+ 1 ygx  users 6.1K Dec  3 23:28 .DS_Store
+drwxrwxrwx+ 1 root root   212 Dec  4 20:55 @eaDir
+d---------+ 1 root root  3.2K Dec  5 01:59 #recycle
+-rwx------+ 1 ygx  users 204M Oct 22  2024 vaultwarden.tar
+drwx------+ 1 ygx  users   60 Dec  3 23:26 vm-archive
+drwx------+ 1 ygx  users  384 Dec  5 01:01 ygx的MacBook Pro.sparsebundle
+
+==================== volume1/homes/ygx/highlights 结构（判断是否 AI 生成可重建） ====================
+total 15G
+drwx--x--x+ 1 root root  5.8K Dec  5 00:18 .
+drwx--x--x+ 1 ygx  users  194 Nov 25 22:35 ..
+drwx--x--x+ 1 root root    76 Sep 24 10:07 2026-08-25
+-rwx--x--x+ 1 root root   62M Sep 24 10:07 2026-08-25.mp4
+drwx--x--x+ 1 root root    76 Sep 23 23:47 2026-08-26
+-rwx--x--x+ 1 root root  165M Sep 23 23:47 2026-08-26.mp4
+drwx--x--x+ 1 root root    46 Sep 24 00:11 2026-08-27
+-rwx--x--x+ 1 root root  167M Sep 24 00:11 2026-08-27.mp4
+drwx--x--x+ 1 root root    46 Sep 24 00:42 2026-08-28
+-rwx--x--x+ 1 root root  167M Sep 24 00:42 2026-08-28.mp4
+drwx--x--x+ 1 root root    46 Sep 24 01:18 2026-08-29
+-rwx--x--x+ 1 root root  165M Sep 24 01:18 2026-08-29.mp4
+drwx--x--x+ 1 root root    46 Sep 24 01:50 2026-08-30
+-rwx--x--x+ 1 root root  172M Sep 24 01:50 2026-08-30.mp4
+drwx--x--x+ 1 root root    46 Sep 24 02:18 2026-08-31
+-rwx--x--x+ 1 root root  160M Sep 24 02:18 2026-08-31.mp4
+drwx--x--x+ 1 root root    46 Sep 24 02:45 2026-09-01
+-rwx--x--x+ 1 root root  158M Sep 24 02:45 2026-09-01.mp4
+drwx--x--x+ 1 root root    46 Sep 24 03:17 2026-09-02
+-rwx--x--x+ 1 root root  153M Sep 24 03:17 2026-09-02.mp4
+drwx--x--x+ 1 root root    46 Sep 24 09:55 2026-09-03
+-rwx--x--x+ 1 root root  168M Sep 24 09:55 2026-09-03.mp4
+drwx--x--x+ 1 root root    46 Sep 24 03:42 2026-09-04
+-rwx--x--x+ 1 root root  164M Sep 24 03:42 2026-09-04.mp4
+drwx--x--x+ 1 root root    46 Sep 24 04:07 2026-09-05
+-rwx--x--x+ 1 root root  152M Sep 24 04:07 2026-09-05.mp4
+drwx--x--x+ 1 root root    46 Sep 24 04:36 2026-09-06
+-rwx--x--x+ 1 root root  161M Sep 24 04:36 2026-09-06.mp4
+drwx--x--x+ 1 root root    46 Sep 24 05:07 2026-09-07
+-rwx--x--x+ 1 root root  161M Sep 24 05:07 2026-09-07.mp4
+drwx--x--x+ 1 root root    46 Sep 24 05:42 2026-09-08
+-rwx--x--x+ 1 root root  163M Sep 24 05:42 2026-09-08.mp4
+drwx--x--x+ 1 root root    46 Sep 24 06:28 2026-09-09
+-rwx--x--x+ 1 root root  164M Sep 24 06:28 2026-09-09.mp4
+drwx--x--x+ 1 root root    46 Sep 24 07:15 2026-09-10
+-rwx--x--x+ 1 root root  160M Sep 24 07:15 2026-09-10.mp4
+drwx--x--x+ 1 root root    46 Sep 24 08:36 2026-09-11
+-rwx--x--x+ 1 root root  174M Sep 24 08:36 2026-09-11.mp4
+drwx--x--x+ 1 root root    46 Sep 24 08:51 2026-09-12
+
+==================== volume1/@iSCSI 内容（LUN 文件） ====================
+total 0
+drwxr-xr-x 1 root root  12 Nov  6  2023 .
+drwxr-xr-x 1 root root 878 Nov 17 17:11 ..
+drwx------ 1 root root  84 Nov  6  2023 LUN
+drwx------ 1 root root   0 Nov  6  2023 tmp
+
+==================== volume1/hermes-data 一级体量（长超时240s） ====================
+0	/volume1/hermes-data/audio_cache
+3.7G	/volume1/hermes-data/backups
+23M	/volume1/hermes-data/bin
+2.9M	/volume1/hermes-data/cron-live
+100K	/volume1/hermes-data/docker-config-export
+40K	/volume1/hermes-data/dotfiles
+950M	/volume1/hermes-data/hermes-agent-v0.19.0
+1.9G	/volume1/hermes-data/hermes-agent-v0.21.0
+1.2G	/volume1/hermes-data/hermes-agent-v0.21.6
+1.3G	/volume1/hermes-data/hermes-agent-v0.22.4
+1.4G	/volume1/hermes-data/hermes-agent-v0.23.0
+2.5G	/volume1/hermes-data/hermes-config-git.git
+107M	/volume1/hermes-data/hermes-lsp
+223M	/volume1/hermes-data/hermes-node
+1.2G	/volume1/hermes-data/hermes-tools
+229M	/volume1/hermes-data/hermes-upgrade-backup
+0	/volume1/hermes-data/image_cache
+683M	/volume1/hermes-data/knowledge
+4.0K	/volume1/hermes-data/kuma-sp.js
+0	/volume1/hermes-data/lib
+27M	/volume1/hermes-data/memory
+31M	/volume1/hermes-data/node_modules
+1020M	/volume1/hermes-data/node-runtime
+4.3G	/volume1/hermes-data/notion-mirror
+4.0K	/volume1/hermes-data/package.json
+20K	/volume1/hermes-data/package-lock.json
+862M	/volume1/hermes-data/projects
+101M	/volume1/hermes-data/python-runtime
+130M	/volume1/hermes-data/rea-src
+2.0G	/volume1/hermes-data/rea-tools
+2.4M	/volume1/hermes-data/scripts
+4.0K	/volume1/hermes-data/secrets
+18M	/volume1/hermes-data/skills-backup-20260910
+4.0K	/volume1/hermes-data/.skills_prompt_snapshot.json
+4.0K	/volume1/hermes-data/SOUL.md
+0	/volume1/hermes-data/state.db
+2.7G	/volume1/hermes-data/state-db-backups
+1.1G	/volume1/hermes-data/state.db.snapshot-2026-11-07
+750M	/volume1/hermes-data/state.db.stale-111825.snapshot-2026-10-09
+21M	/volume1/hermes-data/studio-data
+1.4G	/volume1/hermes-data/tools
+0	/volume1/hermes-data/trash
+369M	/volume1/hermes-data/uv-local-share
+
+==================== 两卷回收站（#recycle 占用，可清空腾空间，属删除候选） ====================
+>>> /volume1/#recycle
+  无回收站目录
+>>> /volume2/#recycle
+  无回收站目录
+
+==================== DSM 共享文件夹清单与所在卷 ====================
+No Enumerate agrument is specified.
+Assumeing AUTH_ALL.
+Share Enum Arguments: [0x3FF0F]  ALL ENC DEC C2 COLD-STORAGE MISSING-VOL OFFLINE-VOL CEPH WORM
+19 Listed:
+Alist_Transfer_station
+aliyun_backup
+books
+docker
+Download
+drive
+Frp
+homes
+images
+Logs
+media
+music
+photo
+RESCUE_FROM_VOL1
+surveillance
+个人资料
+百度云
+迅雷
+阿里云
+--- smb 共享配置卷路径（备份视角）---
+	path=/volume1/Alist_Transfer_station
+	comment=""
+	path=/volume1/aliyun_backup
+	comment="备份阿里云ECS服务器的数据"
+	path=/volume1/books
+	comment=""
+	path=/volume1/docker
+	comment=""
+	path=/volume1/Download
+	comment=""
+	path=/volume1/drive
+	comment=""
+	path=/volume1/Frp
+	comment=""
+	path=/volume1/homes
+	comment="homes contains all users' home"
+	path=/volume1/images
+	comment=""
+	path=/volume1/Logs
+	comment=""
+	path=/volume2/media
+	comment=""
+	path=/volume1/music
+	comment="System default shared folder"
+	path=/volume1/photo
+	comment="System default shared folder"
+	path=/volume2/RESCUE_FROM_VOL1
+	comment=""
+	path=/volume2/surveillance
+	comment="System default shared folder"
+	path=/volume2/个人资料
+	comment=""
+	path=/volume2/百度云
+	comment=""
+	path=/volume2/迅雷
+	comment=""
+	path=/volume1/阿里云
+	comment=""
+
+==================== 空间与内核错误基线 ====================
+Filesystem              1K-blocks       Used Available Use% Mounted on
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1
+/dev/vg2/volume_2      1864284244 1655980560 208303684  89% /volume2
+I/O error 行数 : 2  （10:41 基线=2）
+ata UNC       : 2
+--- 若有新增 UNC 扇区（去重）---
+read unc at 2417066336
+1.72 0.90 0.72 1/501 7944
+
+##### plan3 取证结束，回传：/volume2/rescue-plan3-20261205-105629.txt #####

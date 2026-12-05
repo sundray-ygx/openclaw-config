@@ -1,0 +1,3393 @@
+############################################################
+# NAS RESCUE 只读诊断报告
+# 时间     : Sat Dec  5 10:16:31 AM CST 2026
+# 主机     : enjoysynology
+# 执行者   : root (EUID=0)
+# 报告文件 : /volume2/rescue-diag-20261205-101631.txt
+############################################################
+
+==================== 1. 系统 / 型号 ====================
+majorversion="7"
+minorversion="2"
+major="7"
+minor="2"
+micro="2"
+buildphase="GM"
+buildnumber="72806"
+smallfixnumber="10"
+nano="10"
+base="72806"
+productversion="7.2.2"
+os_name="DSM"
+builddate="2026/09/30"
+buildtime="23:01:57"
+Linux enjoysynology 4.4.302+ #72806 SMP Mon Jul 21 23:14:27 CST 2025 x86_64 GNU/Linux synology_geminilake_220+
+ 10:16:31 up 35 days, 12:35,  1 user,  load average: 0.40, 0.41, 0.43 [IO: 0.13, 0.09, 0.02 CPU: 0.26, 0.31, 0.35]
+--- loadavg / 内存 ---
+0.40 0.41 0.43 1/499 24580
+              total        used        free      shared  buff/cache   available
+Mem:           5776        1175         675          18        3925        4293
+Swap:          5513         424        5089
+--- 处于 D 状态（不可中断睡眠，多为卡IO）的进程 ---
+USER       PID %CPU %MEM    VSZ   RSS TTY      STAT START   TIME COMMAND
+
+==================== 2. 磁盘 / 分区拓扑 ====================
+--- /proc/partitions ---
+major minor  #blocks  name
+
+   1        0     655360 ram0
+   1        1     655360 ram1
+   1        2     655360 ram2
+   1        3     655360 ram3
+   1        4     655360 ram4
+   1        5     655360 ram5
+   1        6     655360 ram6
+   1        7     655360 ram7
+   1        8     655360 ram8
+   1        9     655360 ram9
+   1       10     655360 ram10
+   1       11     655360 ram11
+   1       12     655360 ram12
+   1       13     655360 ram13
+   1       14     655360 ram14
+   1       15     655360 ram15
+   8        0 1953514584 sata1
+   8        1    8388608 sata1p1
+   8        2    2097152 sata1p2
+   8        3 1942791248 sata1p3
+   8       16 1953514584 sata2
+   8       17    8388608 sata2p1
+   8       18    2097152 sata2p2
+   8       19 1942791248 sata2p3
+   9        0    8388544 md0
+ 249        0    1774592 zram0
+ 249        1    1774592 zram1
+   9        1    2097088 md1
+   7        0      32768 loop0
+ 135      240     122880 synoboot
+ 135      241      32768 synoboot1
+ 135      242      86016 synoboot2
+   9        3 1942790208 md3
+   9        2 1942790208 md2
+ 248        0      12288 dm-0
+ 248        1 1941962752 dm-1
+ 248        2      12288 dm-2
+ 248        3 1941962752 dm-3
+ 248        4 1941946368 dm-4
+--- lsblk（若有）---
+--- fdisk -l ---
+Disk /dev/ram0: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram1: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram2: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram3: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram4: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram5: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram6: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram7: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram8: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram9: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram10: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram11: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram12: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram13: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram14: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/ram15: 640 MiB, 671088640 bytes, 1310720 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/sata1: 1.8 TiB, 2000398934016 bytes, 3907029168 sectors
+Disk model: ST2000VN004-2E4164      
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+Disklabel type: dos
+Disk identifier: 0x7b2a32b3
+
+Device       Boot    Start        End    Sectors  Size Id Type
+/dev/sata1p1          8192   16785407   16777216    8G fd Linux raid autodetect
+/dev/sata1p2      16785408   20979711    4194304    2G fd Linux raid autodetect
+/dev/sata1p3      21241856 3906824351 3885582496  1.8T fd Linux raid autodetect
+
+
+Disk /dev/sata2: 1.8 TiB, 2000398934016 bytes, 3907029168 sectors
+Disk model: ST2000VN004-2E4164      
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+Disklabel type: dos
+Disk identifier: 0x58f0e5c4
+
+Device       Boot    Start        End    Sectors  Size Id Type
+/dev/sata2p1          8192   16785407   16777216    8G fd Linux raid autodetect
+/dev/sata2p2      16785408   20979711    4194304    2G fd Linux raid autodetect
+/dev/sata2p3      21241856 3906824351 3885582496  1.8T fd Linux raid autodetect
+
+
+Disk /dev/md0: 8 GiB, 8589869056 bytes, 16777088 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/zram0: 1.7 GiB, 1817182208 bytes, 443648 sectors
+Units: sectors of 1 * 4096 = 4096 bytes
+Sector size (logical/physical): 4096 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/zram1: 1.7 GiB, 1817182208 bytes, 443648 sectors
+Units: sectors of 1 * 4096 = 4096 bytes
+Sector size (logical/physical): 4096 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/md1: 2 GiB, 2147418112 bytes, 4194176 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/loop0: 32 MiB, 33554432 bytes, 65536 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+
+
+GPT PMBR size mismatch (239649 != 245759) will be corrected by write.
+The backup GPT table is not on the end of the device. This problem will be corrected by write.
+Disk /dev/synoboot: 120 MiB, 125829120 bytes, 245760 sectors
+Disk model: DiskStation             
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 512 bytes
+I/O size (minimum/optimal): 512 bytes / 512 bytes
+Disklabel type: gpt
+Disk identifier: A18FB3F2-05D1-479B-95DB-DCEA50707F7A
+
+Device         Start    End Sectors Size Type
+/dev/synoboot1  2048  67583   65536  32M EFI System
+/dev/synoboot2 67584 239615  172032  84M Linux filesystem
+
+
+Disk /dev/md3: 1.8 TiB, 1989417172992 bytes, 3885580416 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/md2: 1.8 TiB, 1989417172992 bytes, 3885580416 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/mapper/vg2-syno_vg_reserved_area: 12 MiB, 12582912 bytes, 24576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/mapper/vg2-volume_2: 1.8 TiB, 1988569858048 bytes, 3883925504 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/mapper/vg1-syno_vg_reserved_area: 12 MiB, 12582912 bytes, 24576 sectors
+Units: sectors of 1 * 512 = 512 bytes
+Sector size (logical/physical): 512 bytes / 4096 bytes
+I/O size (minimum/optimal): 4096 bytes / 4096 bytes
+
+
+Disk /dev/mapper/vg1-volume_1: 1.8 TiB, 1988569858048 bytes, 3883925504 sectors
+--- /sys/block 中的物理盘 ---
+
+==================== 3. RAID(md) / LVM / 文件系统 / 挂载 ====================
+--- /proc/mdstat ---
+Personalities : [raid1] 
+md2 : active raid1 sata2p3[0](E)
+      1942790208 blocks super 1.2 [1/1] [E]
+      
+md3 : active raid1 sata1p3[0]
+      1942790208 blocks super 1.2 [1/1] [U]
+      
+md1 : active raid1 sata2p2[0] sata1p2[1]
+      2097088 blocks [2/2] [UU]
+      
+md0 : active raid1 sata2p1[0] sata1p1[1]
+      8388544 blocks [2/2] [UU]
+      
+unused devices: <none>
+--- mdadm 详情（若有）---
+ARRAY /dev/md0 metadata=0.90 UUID=e2988d57:a3085832:05d949f7:b0bbaec7
+ARRAY /dev/md1 metadata=0.90 UUID=0da0b3d2:bf22ae97:05d949f7:b0bbaec7
+ARRAY /dev/md3 metadata=1.2 name=enjoysynology:3 UUID=f54ddaad:a010c17f:34fc9c4b:e5ff171a
+ARRAY /dev/md2 metadata=1.2 name=DS220plus:2 UUID=eb7ee31d:83a9173c:93a2318a:47bce7db
+>>> /dev/md0
+/dev/md0:
+        Version : 0.90
+  Creation Time : Fri Nov  3 00:14:16 2023
+     Raid Level : raid1
+     Array Size : 8388544 (8.00 GiB 8.59 GB)
+  Used Dev Size : 8388544 (8.00 GiB 8.59 GB)
+   Raid Devices : 2
+  Total Devices : 2
+Preferred Minor : 0
+    Persistence : Superblock is persistent
+
+    Update Time : Sat Dec  5 10:16:29 2026
+          State : clean 
+ Active Devices : 2
+Working Devices : 2
+ Failed Devices : 0
+  Spare Devices : 0
+
+           UUID : e2988d57:a3085832:05d949f7:b0bbaec7
+         Events : 0.584
+
+    Number   Major   Minor   RaidDevice State
+       0       8       17        0      active sync   /dev/sata2p1
+       1       8        1        1      active sync   /dev/sata1p1
+>>> /dev/md1
+/dev/md1:
+        Version : 0.90
+  Creation Time : Fri Nov  3 00:14:19 2023
+     Raid Level : raid1
+     Array Size : 2097088 (2047.94 MiB 2147.42 MB)
+  Used Dev Size : 2097088 (2047.94 MiB 2147.42 MB)
+   Raid Devices : 2
+  Total Devices : 2
+Preferred Minor : 1
+    Persistence : Superblock is persistent
+
+    Update Time : Sat Dec  5 01:00:49 2026
+          State : clean 
+ Active Devices : 2
+Working Devices : 2
+ Failed Devices : 0
+  Spare Devices : 0
+
+           UUID : 0da0b3d2:bf22ae97:05d949f7:b0bbaec7
+         Events : 0.64
+
+    Number   Major   Minor   RaidDevice State
+       0       8       18        0      active sync   /dev/sata2p2
+       1       8        2        1      active sync   /dev/sata1p2
+>>> /dev/md2
+/dev/md2:
+        Version : 1.2
+  Creation Time : Fri Nov  3 00:26:14 2023
+     Raid Level : raid1
+     Array Size : 1942790208 (1852.79 GiB 1989.42 GB)
+  Used Dev Size : 1942790208 (1852.79 GiB 1989.42 GB)
+   Raid Devices : 1
+  Total Devices : 1
+    Persistence : Superblock is persistent
+
+    Update Time : Sat Dec  5 02:26:46 2026
+          State : clean 
+ Active Devices : 1
+Working Devices : 1
+ Failed Devices : 0
+  Spare Devices : 0
+
+           Name : DS220plus:2
+           UUID : eb7ee31d:83a9173c:93a2318a:47bce7db
+         Events : 514
+
+    Number   Major   Minor   RaidDevice State
+       0       8       19        0      faulty active sync   /dev/sata2p3
+>>> /dev/md3
+/dev/md3:
+        Version : 1.2
+  Creation Time : Fri Nov 24 23:22:04 2023
+     Raid Level : raid1
+     Array Size : 1942790208 (1852.79 GiB 1989.42 GB)
+  Used Dev Size : 1942790208 (1852.79 GiB 1989.42 GB)
+   Raid Devices : 1
+  Total Devices : 1
+    Persistence : Superblock is persistent
+
+    Update Time : Sat Dec  5 10:15:05 2026
+          State : clean 
+ Active Devices : 1
+Working Devices : 1
+ Failed Devices : 0
+  Spare Devices : 0
+
+           Name : enjoysynology:3  (local to host enjoysynology)
+           UUID : f54ddaad:a010c17f:34fc9c4b:e5ff171a
+         Events : 377
+
+    Number   Major   Minor   RaidDevice State
+       0       8        3        0      active sync   /dev/sata1p3
+--- mount 中 volume/md/lvm 相关（注意 rw/ro）---
+/dev/md0 on / type ext4 (rw,noatime,prjquota,rootprjquota,data=ordered)
+/dev/mapper/vg2-volume_2 on /volume2 type btrfs (rw,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=256,subvol=/@syno)
+/dev/mapper/cryptvol_1 on /volume1 type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=256,subvol=/@syno)
+/dev/mapper/cryptvol_1 on /volume1/@docker type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=256,subvol=/@syno)
+/dev/mapper/cryptvol_1 on /volume1/@docker/btrfs type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=256,subvol=/@syno)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/Alist_Transfer_station type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=375,subvol=/@syno/Alist_Transfer_station)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/aliyun_backup type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=471,subvol=/@syno/aliyun_backup)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/books type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=442,subvol=/@syno/books)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/docker type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=258,subvol=/@syno/docker)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/Download type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=305,subvol=/@syno/Download)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/drive type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=463,subvol=/@syno/drive)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/Frp type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=454,subvol=/@syno/Frp)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/homes type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=257,subvol=/@syno/homes)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/images type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=460,subvol=/@syno/images)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/Logs type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=455,subvol=/@syno/Logs)
+/dev/mapper/vg2-volume_2 on /volume1/@appdata/ContainerManager/all_shares/media type btrfs (rw,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=257,subvol=/@syno/media)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/music type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=435,subvol=/@syno/music)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/photo type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=274,subvol=/@syno/photo)
+/dev/mapper/vg2-volume_2 on /volume1/@appdata/ContainerManager/all_shares/surveillance type btrfs (rw,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=261,subvol=/@syno/surveillance)
+/dev/mapper/vg2-volume_2 on /volume1/@appdata/ContainerManager/all_shares/个人资料 type btrfs (rw,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=271,subvol=/@syno/个人资料)
+/dev/mapper/vg2-volume_2 on /volume1/@appdata/ContainerManager/all_shares/百度云 type btrfs (rw,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=259,subvol=/@syno/百度云)
+/dev/mapper/vg2-volume_2 on /volume1/@appdata/ContainerManager/all_shares/迅雷 type btrfs (rw,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=260,subvol=/@syno/迅雷)
+/dev/mapper/cryptvol_1 on /volume1/@appdata/ContainerManager/all_shares/阿里云 type btrfs (ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=374,subvol=/@syno/阿里云)
+--- df -k（文件系统类型见上方 mount 记录）---
+Filesystem              1K-blocks       Used Available Use% Mounted on
+/dev/md0                  8191352    4607828   3464740  58% /
+/dev/vg2/volume_2      1864284244 1655980296 208303948  89% /volume2
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1
+/dev/loop0                  27633        770     24570   4% /tmp/SynologyAuthService
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/Alist_Transfer_station
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/aliyun_backup
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/books
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/docker
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/Download
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/drive
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/Frp
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/homes
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/images
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/Logs
+/dev/vg2/volume_2      1864284244 1655980296 208303948  89% /volume1/@appdata/ContainerManager/all_shares/media
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/music
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/photo
+/dev/vg2/volume_2      1864284244 1655980296 208303948  89% /volume1/@appdata/ContainerManager/all_shares/surveillance
+/dev/vg2/volume_2      1864284244 1655980296 208303948  89% /volume1/@appdata/ContainerManager/all_shares/个人资料
+/dev/vg2/volume_2      1864284244 1655980296 208303948  89% /volume1/@appdata/ContainerManager/all_shares/百度云
+/dev/vg2/volume_2      1864284244 1655980296 208303948  89% /volume1/@appdata/ContainerManager/all_shares/迅雷
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1/@appdata/ContainerManager/all_shares/阿里云
+--- btrfs 视图（若文件系统为 btrfs，只读命令）---
+Label: '2023.11.24-15:38:37 v69057'  uuid: 8978bd1d-4a22-42e5-871d-6655c4382e91
+	Total devices 1 FS bytes used 1.54TiB
+	devid    1 size 1.81TiB used 1.60TiB path /dev/mapper/vg2-volume_2
+
+Label: '2023.11.02-16:26:30 v69057'  uuid: 5d2e7e08-f4db-4238-9915-ae4194247bdf
+	Total devices 1 FS bytes used 1011.81GiB
+	devid    1 size 1.81TiB used 1.75TiB path /dev/mapper/cryptvol_1
+
+Overall:
+    Device size:		   1.81TiB
+    Device allocated:		   1.75TiB
+    Device unallocated:		  63.91GiB
+    Device missing:		     0.00B
+    Used:			1021.60GiB
+    Free (estimated):		 821.91GiB	(min: 789.95GiB)
+    Data ratio:			      1.00
+    Metadata ratio:		      2.00
+    Global reserve:		   1.39GiB	(used: 0.00B)
+
+Data,single: Size:1.72TiB, Used:1002.01GiB
+   /dev/mapper/cryptvol_1	   1.72TiB
+
+Metadata,DUP: Size:14.00GiB, Used:9.79GiB
+   /dev/mapper/cryptvol_1	  28.00GiB
+
+System,DUP: Size:32.00MiB, Used:48.00KiB
+   /dev/mapper/cryptvol_1	  64.00MiB
+
+Unallocated:
+   /dev/mapper/cryptvol_1	  63.91GiB
+--- LVM（若有）---
+  LV                    VG   Attr       LSize  Pool Origin Data%  Meta%  Move Log Cpy%Sync Convert
+  syno_vg_reserved_area vg1  -wi-a----- 12.00m                                                    
+  volume_1              vg1  -wi-ao----  1.81t                                                    
+  syno_vg_reserved_area vg2  -wi-a----- 12.00m                                                    
+  volume_2              vg2  -wi-ao----  1.81t                                                    
+  VG   #PV #LV #SN Attr   VSize VFree  
+  vg1    1   2   0 wz--n- 1.81t 792.00m
+  vg2    1   2   0 wz--n- 1.81t 792.00m
+  PV         VG   Fmt  Attr PSize PFree  
+  /dev/md2   vg1  lvm2 a--  1.81t 792.00m
+  /dev/md3   vg2  lvm2 a--  1.81t 792.00m
+--- Synology 存储池元数据目录 /etc/space ---
+total 292
+drwx------  3 root root  4096 Dec  5 02:26 .
+drwxr-xr-x 52 root root  4096 Dec  5 02:27 ..
+-rw-r--r--  1 root root    58 Nov  3  2023 space_history_20231102_091650.xml
+-rw-r--r--  1 root root  1225 Nov  3  2023 space_history_20231103_002616.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_002618.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_054442.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_054444.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_063754.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_063757.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_191547.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_191549.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_204816.xml
+-rw-r--r--  1 root root  1339 Nov  3  2023 space_history_20231103_204819.xml
+-rw-r--r--  1 root root  1115 Nov 24  2023 space_history_20231124_231604.xml
+-rw-r--r--  1 root root  1115 Nov 24  2023 space_history_20231124_231608.xml
+-rw-r--r--  1 root root  2058 Nov 24  2023 space_history_20231124_232207.xml
+-rw-r--r--  1 root root  2172 Nov 24  2023 space_history_20231124_233825.xml
+-rw-r--r--  1 root root  2185 Dec  4  2023 space_history_20231204_112316.xml
+-rw-r--r--  1 root root  2185 Dec  4  2023 space_history_20231204_112321.xml
+-rw-r--r--  1 root root  2185 Dec 11  2023 space_history_20231211_233705.xml
+-rw-r--r--  1 root root  2185 Dec 11  2023 space_history_20231211_233708.xml
+-rw-r--r--  1 root root  2185 Feb  6  2024 space_history_20240206_201026.xml
+-rw-r--r--  1 root root  2185 Feb  6  2024 space_history_20240206_201032.xml
+-rw-r--r--  1 root root  2185 Mar 11  2024 space_history_20240311_093610.xml
+-rw-r--r--  1 root root  2185 Mar 11  2024 space_history_20240311_093613.xml
+-rw-r--r--  1 root root  2185 Mar 13  2024 space_history_20240313_102616.xml
+-rw-r--r--  1 root root  2185 Mar 13  2024 space_history_20240313_102621.xml
+-rw-r--r--  1 root root  2185 Mar 16  2024 space_history_20240316_110718.xml
+-rw-r--r--  1 root root  2185 Mar 16  2024 space_history_20240316_110722.xml
+-rw-r--r--  1 root root  2185 Apr 10  2024 space_history_20240410_171721.xml
+-rw-r--r--  1 root root  2185 Apr 10  2024 space_history_20240410_171727.xml
+-rw-r--r--  1 root root  2185 Apr 20  2024 space_history_20240420_133043.xml
+-rw-r--r--  1 root root  2185 Apr 20  2024 space_history_20240420_133048.xml
+-rw-r--r--  1 root root  2185 Jun 12  2024 space_history_20240612_092111.xml
+-rw-r--r--  1 root root  2185 Jun 12  2024 space_history_20240612_092115.xml
+-rw-r--r--  1 root root  2185 Jul 31  2024 space_history_20240731_090356.xml
+-rw-r--r--  1 root root  2185 Jul 31  2024 space_history_20240731_090400.xml
+-rw-r--r--  1 root root  2185 Oct  4  2024 space_history_20241004_102000.xml
+-rw-r--r--  1 root root  2185 Oct  4  2024 space_history_20241004_102003.xml
+-rw-r--r--  1 root root  2185 Dec  5  2024 space_history_20241205_125748.xml
+-rw-r--r--  1 root root  2185 Dec  5  2024 space_history_20241205_125752.xml
+-rw-r--r--  1 root root  2185 Dec 10  2024 space_history_20241210_150028.xml
+-rw-r--r--  1 root root  2185 Dec 16  2024 space_history_20241216_231500.xml
+-rw-r--r--  1 root root  2185 Dec 16  2024 space_history_20241216_231504.xml
+-rw-r--r--  1 root root  2185 Apr  2  2025 space_history_20250402_213911.xml
+-rw-r--r--  1 root root  2185 Apr  2  2025 space_history_20250402_213915.xml
+-rw-r--r--  1 root root  2185 May 26  2025 space_history_20250526_170420.xml
+-rw-r--r--  1 root root  2185 May 26  2025 space_history_20250526_170424.xml
+-rw-r--r--  1 root root  2185 Jun 16  2025 space_history_20250616_003300.xml
+-rw-r--r--  1 root root  2185 Jun 16  2025 space_history_20250616_003304.xml
+-rw-r--r--  1 root root  2185 Oct  9  2025 space_history_20251009_192045.xml
+-rw-r--r--  1 root root  2185 Oct  9  2025 space_history_20251009_192050.xml
+-rw-r--r--  1 root root  2185 Nov 11  2025 space_history_20251111_113205.xml
+-rw-r--r--  1 root root  2185 Nov 11  2025 space_history_20251111_113209.xml
+-rw-r--r--  1 root root  2185 Dec 27  2025 space_history_20251227_201925.xml
+-rw-r--r--  1 root root  2185 Dec 27  2025 space_history_20251227_201928.xml
+-rw-r--r--  1 root root  2185 Dec 28  2025 space_history_20251228_193732.xml
+-rw-r--r--  1 root root  2185 Dec 28  2025 space_history_20251228_193735.xml
+-rw-r--r--  1 root root  2185 Jan  4  2026 space_history_20260104_193637.xml
+-rw-r--r--  1 root root  2185 Jan  4  2026 space_history_20260104_193641.xml
+-rw-r--r--  1 root root  2185 Jan  4  2026 space_history_20260104_194328.xml
+-rw-r--r--  1 root root  2185 Jan  4  2026 space_history_20260104_194332.xml
+-rw-r--r--  1 root root  2185 Jan 10  2026 space_history_20260110_205802.xml
+-rw-r--r--  1 root root  2185 Jan 10  2026 space_history_20260110_205806.xml
+-rw-r--r--  1 root root  2185 Oct 30 21:44 space_history_20261030_214405.xml
+-rw-r--r--  1 root root  2185 Oct 30 21:44 space_history_20261030_214409.xml
+-rw-r--r--  1 root root  2186 Dec  5 02:25 space_history_20261205_022537.xml
+-rw-r--r--  1 root root  2186 Dec  5 02:26 space_history_20261205_022640.xml
+drwx------  3 root root 16384 Dec  5 02:27 space_table
+-rw-r--r--  1 root root   118 Oct 30 21:44 vspace_layer.conf
+>>> /etc/space/space_history_20231102_091650.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+</spaces>
+
+>>> /etc/space/space_history_20231103_002616.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="1989400330240" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_002618.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_054442.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_054444.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_063754.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_063757.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_191547.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_191549.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_204816.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231103_204819.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="1">
+							</disk>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231124_231604.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231124_231608.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+</spaces>
+
+>>> /etc/space/space_history_20231124_232207.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="1989400330240" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1" dev_path="/dev/vg1/volume_1" uuid="g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat">
+				</volume>
+			</volumes>
+			<iscs
+>>> /etc/space/space_history_20231124_233825.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume1
+>>> /etc/space/space_history_20231204_112316.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20231204_112321.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20231211_233705.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20231211_233708.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240206_201026.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240206_201032.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240311_093610.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240311_093613.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240313_102616.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240313_102621.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240316_110718.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240316_110722.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240410_171721.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240410_171727.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240420_133043.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240420_133048.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240612_092111.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240612_092115.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240731_090356.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20240731_090400.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20241004_102000.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20241004_102003.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20241205_125748.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20241205_125752.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20241210_150028.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20241216_231500.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20241216_231504.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20250402_213911.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20250402_213915.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20250526_170420.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20250526_170424.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20250616_003300.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20250616_003304.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251009_192045.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251009_192050.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251111_113205.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251111_113209.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251227_201925.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251227_201928.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251228_193732.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20251228_193735.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20260104_193637.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20260104_193641.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20260104_194328.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20260104_194332.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20260110_205802.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20260110_205806.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20261030_214405.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20261030_214409.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume p
+>>> /etc/space/space_history_20261205_022537.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="crashed" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume 
+>>> /etc/space/space_history_20261205_022640.xml
+<?xml version="1.0" encoding="UTF-8"?>
+<spaces>
+	<space path="/dev/vg2" reference="@storage_pool" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_2" >
+		<device>
+			<lvm path="/dev/vg2" uuid="ByIwsV-8TyZ-XYzk-nQK4-lehB-3y0Y-nTOWW0" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md3" uuid="f54ddaad:a010c17f:34fc9c4b:e5ff171a" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="normal" dev_path="/dev/sata1p3" physical_location="0-2" model="ST2000VN004-2E4164" serial="Z8LSZ2NJ" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume path="/volume2" dev_path="/dev/vg2/volume_2" uuid="dcsGtp-lhxL-8YkS-AqWm-oWJ7-fIpI-vo0xSY" type="btrfs">
+				</volume>
+			</volumes>
+			<iscsitrgs>
+			</iscsitrgs>
+		</reference>
+	</space>
+	<space path="/dev/vg1" reference="@storage_pool" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" device_type="2" drive_type="0" container_type="2" limited_raidgroup_num="24" space_id="reuse_1" >
+		<device>
+			<lvm path="/dev/vg1" uuid="XthF8R-DJQA-D2nS-Cwfz-dL5A-oJe6-lBy2Hy" designed_pv_counts="1" status="normal" total_size="1989412913152" free_size="830472192" pe_size="4194304" expansible="0" max_size="1942790208">
+				<raids>
+					<raid path="/dev/md2" uuid="eb7ee31d:83a9173c:93a2318a:47bce7db" level="raid1" version="1.2" layout="0">
+						<disks>
+							<disk status="crashed" dev_path="/dev/sata2p3" physical_location="0-1" model="ST2000VN004-2E4164" serial="Z8LSZ3LT" partition_version="9" partition_start="21241856" partition_size="3885582496" slot="0">
+							</disk>
+						</disks>
+					</raid>
+				</raids>
+			</lvm>
+		</device>
+		<reference>
+			<volumes>
+				<volume 
+>>> /etc/space/vspace_layer.conf
+g5FBjR-RdHU-dJjH-9O05-Ih6V-sSzS-9Y3mat="SPACE:/dev/vg1/volume_1,ENC_VOLUME:/dev/mapper/cryptvol_1,REFERENCE:/volume1"
+
+
+==================== 4. 源卷 volume1 / 目标卷 volume2 状态 ====================
+--- /volume1 ---
+drwxr-xr-x 1 root root 878 Nov 17 17:11 /volume1
+挂载记录: /dev/mapper/cryptvol_1 /volume1 btrfs ro,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=256,subvol=/@syno 0 0
+>> 挂载为【只读】
+Filesystem              1K-blocks       Used Available Use% Mounted on
+/dev/mapper/cryptvol_1 1864268516 1050751408 813517108  57% /volume1
+--- /volume2 ---
+drwxr-xr-x 1 root root 1058 Dec  5 10:16 /volume2
+挂载记录: /dev/vg2/volume_2 /volume2 btrfs rw,nodev,relatime,ssd,synoacl,space_cache=v2,auto_reclaim_space,metadata_ratio=50,block_group_cache_tree,syno_allocator,subvolid=256,subvol=/@syno 0 0
+>> 挂载为【读写 rw】（脚本全程不会写它）
+Filesystem         1K-blocks       Used Available Use% Mounted on
+/dev/vg2/volume_2 1864284244 1655980296 208303948  89% /volume2
+--- volume2 可写性（在目标卷写测试文件，正常）---
+volume2 可写
+
+==================== 5. volume1 顶层条目与体量（坏盘上元数据扫描，逐项 90s 超时保护） ====================
+--- 顶层清单 ---
+total 8.0K
+drwxr-xr-x   1 root                root                 878 Nov 17 17:11 .
+drwxr-xr-x  26 root                root                4.0K Nov  5 08:17 ..
+d---------+  1 root                root                  46 Oct 16  2024 Alist_Transfer_station
+d---------+  1 root                root                 150 Nov 10 20:09 aliyun_backup
+drwxr-xr-x   1 root                root                1.1K Nov  5 14:46 @appconf
+drwxr-xr-x   1 root                root                1.1K Nov  5 14:46 @appdata
+drwxr-xr-x   1 root                root                1.1K Nov  5 14:46 @apphome
+drwxr-xr-x   1 root                root                1.1K Nov  5 14:46 @appshare
+drwxr-xr-x   1 root                root                 588 Nov  5 14:46 @appstore
+drwxr-xr-x   1 root                root                 588 Nov  5 14:46 @apptemp
+drwx------   1 root                root                 612 Nov 10 10:30 backups
+drwx------   1 root                root                  26 Nov 17 20:56 book
+d---------+  1 root                root                1.3K Nov 17 17:16 books
+drwx------   1 root                root                 154 Sep  9 14:44 claude-data
+drwxr-xr-x   1 root                root                  56 Nov  3  2023 @cloudsync
+drwxr-xr-x   1 root                root                 220 Dec  4 21:01 @config_backup
+drwxr-xr-x   1 root                root                 148 Nov  3  2023 @database
+drwx--x---   1 root                root                 178 Nov 26 09:34 @docker
+drwxr-xr-x+  1 root                root                 386 Nov 26 10:40 docker
+drwxr-xr-x   1 DownloadStation     DownloadStation       12 Feb 15  2025 @download
+d---------+  1 root                root                  84 Nov  6  2023 Download
+d---------+  1 root                root                  48 Oct 25  2024 drive
+drwxrwxrwx+  1 root                root                 256 Dec  5 00:01 @eaDir
+d---------+  1 root                root                 564 Dec  2 12:41 Frp
+drwx------   1 root                root                 360 Oct 18  2024 @GuestImage
+drwx--x--x   1 root                root                1.2K Nov 24 19:28 hermes-data
+drwx--x--x+  1 root                root                  76 Mar 14  2026 homes
+d---------+  1 root                root                 156 Dec  5 01:59 images
+drwxr-xr-x   1 root                root                  12 Nov  6  2023 @iSCSI
+d---------+  1 root                root                 102 Mar 18  2026 Logs
+d---------+  1 root                root                1.4K Nov  6 11:57 music
+drwx------   1 root                root                 880 May  6  2026 @openclaw
+d---------+  1 SynologyPhotos      SynologyPhotos       19K May  7  2026 photo
+drwx------   1 root                root                 216 Oct 18  2024 @Repository
+drwxr-xr-x   1 root                root                  24 Dec  5 02:25 @S2S
+drwxr-xr-x   1 root                root                 332 Dec  5 00:01 @sharesnap
+drwxr-xr-x   1 root                root                  48 Sep 22 17:10 @ssbackup
+drwxr-xr-x   1 SurveillanceStation SurveillanceStation  646 Dec  5 02:26 @surveillance
+drwxr-xr-x   1 root                root                  44 Nov  3  2023 @synoconfd
+drwxr-xr-x   1 root                users                 12 Nov  3  2023 @SynoDrive
+drwxr-xr-x   1 root                root                  24 Nov  3  2023 @SynologyApplicationService
+drwxr-xr-x   1 root                root                  54 Nov  2 10:29 @synologydrive
+drwxr-xr-x   1 root                root                  40 Nov  3  2023 @SynologyDriveShareSync
+drwxrwxrwt   1 root                root                  96 Dec  5 00:01 @tmp
+drwxr-xr-x   1 root                root                  12 Nov  3  2023 @USBCopy
+drwxr-xr-x   1 root                root                 344 Nov  5 17:25 @userpreference
+-rw-r--r--   1 root                root                 165 Nov  6  2023 vdsm_repo.conf
+drwxr-xr-x   1 root                root                   0 Mar 14  2026 @webdav
+d---------+  1 root                root                 146 Nov 10 08:17 阿里云
+--- 各条目体量 du（仅读元数据；卡住的条目会被超时跳过，本身就是坏道线索）---
+16K	/volume1/Alist_Transfer_station
+4.4G	/volume1/aliyun_backup
+38M	/volume1/@appconf
+0	/volume1/@apphome
+0	/volume1/@appshare
+2.7G	/volume1/@appstore
+0	/volume1/@apptemp
+2.8G	/volume1/backups
+980K	/volume1/book
+36G	/volume1/books
+37M	/volume1/claude-data
+29M	/volume1/@cloudsync
+52K	/volume1/@config_backup
+992M	/volume1/@database
+3.5G	/volume1/docker
+4.0K	/volume1/@download
+0	/volume1/Download
+284K	/volume1/drive
+864K	/volume1/@eaDir
+14M	/volume1/Frp
+17G	/volume1/@GuestImage
+152G	/volume1/homes
+181G	/volume1/images
+9.3G	/volume1/@iSCSI
+55M	/volume1/Logs
+91G	/volume1/music
+1.7G	/volume1/@openclaw
+66G	/volume1/photo
+228K	/volume1/@Repository
+40K	/volume1/@S2S
+52K	/volume1/@ssbackup
+163M	/volume1/@surveillance
+8.0K	/volume1/@synoconfd
+19M	/volume1/@SynoDrive
+24K	/volume1/@SynologyApplicationService
+256K	/volume1/@SynologyDriveShareSync
+4.0K	/volume1/@tmp
+92K	/volume1/@USBCopy
+280K	/volume1/@userpreference
+4.0K	/volume1/vdsm_repo.conf
+0	/volume1/@webdav
+2.8G	/volume1/阿里云
+顶层条目数: 47
+
+==================== 6. 物理盘 SMART（源盘状态决定抢救策略激进程度） ====================
+smartctl 路径: smartctl
+
+==================== 7. 内核错误日志（medium error / I/O error / ata / reset） ====================
+--- dmesg 关键字统计 ---
+medium error 行数 : 0
+I/O error 行数    : 2
+ata/link reset    : 2
+buffer I/O error  : 0
+--- 相关明细（末 80 行）---
+[3040490.049819] md2: [Self Heal] Retry sector [2395822168] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049827] md2: [Self Heal] Retry sector [2395822176] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049836] md2: [Self Heal] Retry sector [2395822184] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049844] md2: [Self Heal] Retry sector [2395822192] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049853] md2: [Self Heal] Retry sector [2395822200] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049861] md2: [Self Heal] Retry sector [2395822208] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049869] md2: [Self Heal] Retry sector [2395822216] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049878] md2: [Self Heal] Retry sector [2395822224] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049887] md2: [Self Heal] Retry sector [2395822232] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049895] md2: [Self Heal] Retry sector [2395822240] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049904] md2: [Self Heal] Retry sector [2395822248] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049912] md2: [Self Heal] Retry sector [2395822256] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049921] md2: [Self Heal] Retry sector [2395822264] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049929] md2: [Self Heal] Retry sector [2395822272] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049938] md2: [Self Heal] Retry sector [2395822280] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049946] md2: [Self Heal] Retry sector [2395822288] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049955] md2: [Self Heal] Retry sector [2395822296] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049963] md2: [Self Heal] Retry sector [2395822304] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049971] md2: [Self Heal] Retry sector [2395822312] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049979] md2: [Self Heal] Retry sector [2395822320] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049988] md2: [Self Heal] Retry sector [2395822328] round [1/1] start: choose disk [0:sata2p3]
+[3040490.049998] md2: [Self Heal] Retry sector [2395822336] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050007] md2: [Self Heal] Retry sector [2395822344] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050020] md2: [Self Heal] Retry sector [2395822352] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050029] md2: [Self Heal] Retry sector [2395822360] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050038] md2: [Self Heal] Retry sector [2395822368] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050047] md2: [Self Heal] Retry sector [2395822376] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050055] md2: [Self Heal] Retry sector [2395822384] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050066] md2: [Self Heal] Retry sector [2395822392] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050075] md2: [Self Heal] Retry sector [2395822400] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050084] md2: [Self Heal] Retry sector [2395822408] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050092] md2: [Self Heal] Retry sector [2395822416] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050101] md2: [Self Heal] Retry sector [2395822424] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050109] md2: [Self Heal] Retry sector [2395822432] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050118] md2: [Self Heal] Retry sector [2395822440] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050127] md2: [Self Heal] Retry sector [2395822448] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050137] md2: [Self Heal] Retry sector [2395822456] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050146] md2: [Self Heal] Retry sector [2395822464] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050157] md2: [Self Heal] Retry sector [2395822472] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050166] md2: [Self Heal] Retry sector [2395822480] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050175] md2: [Self Heal] Retry sector [2395822488] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050183] md2: [Self Heal] Retry sector [2395822496] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050192] md2: [Self Heal] Retry sector [2395822504] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050201] md2: [Self Heal] Retry sector [2395822512] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050211] md2: [Self Heal] Retry sector [2395822520] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050220] md2: [Self Heal] Retry sector [2395822528] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050229] md2: [Self Heal] Retry sector [2395822536] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050239] md2: [Self Heal] Retry sector [2395822544] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050249] md2: [Self Heal] Retry sector [2395822552] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050258] md2: [Self Heal] Retry sector [2395822560] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050266] md2: [Self Heal] Retry sector [2395822568] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050276] md2: [Self Heal] Retry sector [2395822576] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050286] md2: [Self Heal] Retry sector [2395822584] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050295] md2: [Self Heal] Retry sector [2395822592] round [1/1] start: choose disk [0:sata2p3]
+[3040490.050305] md2: [Self Heal] Retry sector [2395822600] round [1/1] start: choose disk [0:sata2p3]
+[3040496.978789] ata2.00 (slot 1): exception Emask 0x0 SAct 0xfa0 SErr 0x0 action 0x0
+[3040496.987287] ata2.00 (slot 1): irq_stat 0x40000008
+[3040496.992736] ata2.00 (slot 1): failed command: READ FPDMA QUEUED
+[3040496.999561] ata2.00 (slot 1): cmd 60/c0:28:50:7f:11/02:00:90:00:00/40 tag 5 ncq 360448 in
+[3040497.018375] ata2.00 (slot 1): status: { DRDY ERR }
+[3040497.023925] ata2.00 (slot 1): error: { UNC }
+[3040497.112854] ata2.00 (slot 1): configured for UDMA/133
+[3040497.837816] sd 1:0:0:0: [sata2] tag#5 read unc at 2417066336
+[3040497.850458] sata2p3 auto_remap 0
+[3040497.854263] sd 1:0:0:0: [sata2] tag#5 UNKNOWN(0x2003) Result: hostbyte=0x00 driverbyte=0x08
+[3040497.863795] sd 1:0:0:0: [sata2] tag#5 Sense Key : 0x3 [current] [descriptor] 
+[3040497.871965] sd 1:0:0:0: [sata2] tag#5 ASC=0x11 ASCQ=0x4 
+[3040497.878093] sd 1:0:0:0: [sata2] tag#5 CDB: opcode=0x28 28 00 90 11 7f 50 00 02 c0 00
+[3040497.886938] blk_update_request: I/O error, dev sata2, sector 2417066336
+[3040498.414601] ata2 (slot 1): EH complete
+[3040498.478847] BTRFS: read error corrected: ino 723 off 29609984 (dev /dev/mapper/cryptvol_1 sector 2395762064)
+[3040498.484081] BTRFS: read error corrected: ino 723 off 29614080 (dev /dev/mapper/cryptvol_1 sector 2395762072)
+[3040498.484107] BTRFS: read error corrected: ino 723 off 29618176 (dev /dev/mapper/cryptvol_1 sector 2395762080)
+[3040498.484123] BTRFS: read error corrected: ino 723 off 29622272 (dev /dev/mapper/cryptvol_1 sector 2395762088)
+[3040498.560505] BTRFS: read error corrected: ino 723 off 29626368 (dev /dev/mapper/cryptvol_1 sector 2395762096)
+[3040498.560507] BTRFS: read error corrected: ino 723 off 29630464 (dev /dev/mapper/cryptvol_1 sector 2395762104)
+[3040498.560523] BTRFS: read error corrected: ino 723 off 29638656 (dev /dev/mapper/cryptvol_1 sector 2395762120)
+[3040498.560552] BTRFS: read error corrected: ino 723 off 29634560 (dev /dev/mapper/cryptvol_1 sector 2395762112)
+[3040498.913069] BTRFS: read error corrected: ino 723 off 29642752 (dev /dev/mapper/cryptvol_1 sector 2395762128)
+[3040498.913084] BTRFS: read error corrected: ino 723 off 29646848 (dev /dev/mapper/cryptvol_1 sector 2395762136)
+--- /var/log/messages 中的磁盘错误（末50条）---
+2026-11-05T14:46:38+08:00 enjoysynology kernel: [493438.250451] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:38+08:00 enjoysynology kernel: [493438.299971] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:38+08:00 enjoysynology kernel: [493438.309692] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:38+08:00 enjoysynology kernel: [493438.427305] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:38+08:00 enjoysynology kernel: [493438.448545] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:51+08:00 enjoysynology kernel: [493451.564683] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.614151] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.663206] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.672934] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.765428] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.814591] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.863676] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.873398] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493451.990994] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:52+08:00 enjoysynology kernel: [493452.011023] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.679426] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.728776] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.778035] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.787760] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.877653] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.926797] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.976218] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493456.985942] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493457.108760] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:46:57+08:00 enjoysynology kernel: [493457.133357] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493465.979268] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.028292] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.077318] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.087044] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.176757] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.226152] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.275597] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.285328] Buffer I/O error on dev usb1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.402513] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-11-05T14:47:06+08:00 enjoysynology kernel: [493466.422285] Buffer I/O error on dev usb1p1, logical block in range 0 + 0-2(12) , async page read
+2026-12-05T02:25:24+08:00 enjoysynology kernel: [3040489.947146] ata2.00 (slot 1): error: { UNC }
+2026-12-05T02:25:27+08:00 enjoysynology kernel: [3040490.020673] blk_update_request: I/O error, dev sata2, sector in range 2417065984 + 0-2(12)
+2026-12-05T02:25:27+08:00 enjoysynology kernel: [3040490.036181] BTRFS error (device dm-4): bdev /dev/mapper/cryptvol_1 errs: wr 0, rd 1, flush 0, corrupt 0, gen 0
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040497.023925] ata2.00 (slot 1): error: { UNC }
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040497.886938] blk_update_request: I/O error, dev sata2, sector 2417066336
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.478847] BTRFS: read error corrected: ino 723 off 29609984 (dev /dev/mapper/cryptvol_1 sector 2395762064)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.484081] BTRFS: read error corrected: ino 723 off 29614080 (dev /dev/mapper/cryptvol_1 sector 2395762072)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.484107] BTRFS: read error corrected: ino 723 off 29618176 (dev /dev/mapper/cryptvol_1 sector 2395762080)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.484123] BTRFS: read error corrected: ino 723 off 29622272 (dev /dev/mapper/cryptvol_1 sector 2395762088)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.560505] BTRFS: read error corrected: ino 723 off 29626368 (dev /dev/mapper/cryptvol_1 sector 2395762096)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.560507] BTRFS: read error corrected: ino 723 off 29630464 (dev /dev/mapper/cryptvol_1 sector 2395762104)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.560523] BTRFS: read error corrected: ino 723 off 29638656 (dev /dev/mapper/cryptvol_1 sector 2395762120)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.560552] BTRFS: read error corrected: ino 723 off 29634560 (dev /dev/mapper/cryptvol_1 sector 2395762112)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.913069] BTRFS: read error corrected: ino 723 off 29642752 (dev /dev/mapper/cryptvol_1 sector 2395762128)
+2026-12-05T02:25:33+08:00 enjoysynology kernel: [3040498.913084] BTRFS: read error corrected: ino 723 off 29646848 (dev /dev/mapper/cryptvol_1 sector 2395762136)
+--- /var/log 列表 ---
+total 82456
+drwxr-xr-x 25 root                root                   20480 Dec  5 09:28 .
+drwxr-xr-x 15 root                root                    4096 Oct 30 21:44 ..
+-rw-rw----  1 system              log                     2404 Oct 30 21:43 apparmor.log
+-rw-r-----  1 root                log                  2350514 Dec  5 10:03 auth.log
+-rw-r-----  1 root                log                   243144 Nov 18 10:15 auth.log.1.xz
+-rw-r-----  1 root                log                   256168 Nov 10 04:09 auth.log.2.xz
+-rw-r-----  1 root                log                   204224 Oct 28 04:36 auth.log.3.xz
+-rw-r-----  1 root                log                   194348 Oct 25 08:34 auth.log.4.xz
+-rw-r-----  1 root                log                   192788 Oct 24 01:33 auth.log.5.xz
+-rw-r-----  1 root                log                   216908 Oct 21 13:21 auth.log.6.xz
+-rw-r-----  1 root                log                   176796 Oct  6 17:21 auth.log.7.xz
+-rw-r-----  1 root                log                   185272 Oct  3 02:20 auth.log.8.xz
+-rw-r-----  1 root                log                   221116 Sep 30 04:18 auth.log.9.xz
+-rw-r--r--  1 root                root                       0 May 10  2026 auto-archive.log
+-rw-r--r--  1 root                root                     188 May  7  2026 auto-archive.log.1.xz
+-rw-rw----  1 system              log                   355865 Dec  5 10:16 bash_err.log
+-rw-rw----  1 system              log                    24468 Dec  4 12:15 bash_err.log.1.xz
+-rw-rw----  1 system              log                    25152 Dec  3 21:46 bash_err.log.2.xz
+-rw-rw----  1 system              log                    36552 Dec  3 17:53 bash_err.log.3.xz
+-rw-rw----  1 system              log                    34784 Dec  3 13:26 bash_err.log.4.xz
+-rw-rw----  1 system              log                   166621 Dec  5 10:16 bash_history.log
+-rw-rw----  1 system              log                   101836 Nov  2 16:41 bash_history.log.1.xz
+drw-r--r--  2 root                root                    4096 Feb  1  2026 bios
+-rw-rw----  1 system              log                    56426 Oct 30 21:46 boot-time-detail.log
+
+==================== 8. USB 与外接设备（为 P1 外接盘预案摸底） ====================
+|__usb1          1d6b:0002:0404 09  2.00  480MBit/s 0mA 1IF  (Linux 4.4.302+ xhci-hcd xHCI Host Controller 0000:00:15.0) hub
+  |__1-4         f400:f400:0100 00  2.00  480MBit/s 200mA 1IF  (Synology DiskStation 7F00148057345A25)
+|__usb2          1d6b:0003:0404 09  3.00 5000MBit/s 0mA 1IF  (Linux 4.4.302+ xhci-hcd xHCI Host Controller 0000:00:15.0) hub
+Attached devices:
+Host: scsi0 Channel: 00 Id: 00 Lun: 00
+  Vendor: ATA      Model: ST2000VN004-2E4164       Rev: SC11
+  Type:   Direct-Access                    ANSI  SCSI revision: 05
+Host: scsi1 Channel: 00 Id: 00 Lun: 00
+  Vendor: ATA      Model: ST2000VN004-2E4164       Rev: SC11
+  Type:   Direct-Access                    ANSI  SCSI revision: 05
+Host: scsi2 Channel: 00 Id: 00 Lun: 00
+  Vendor: Synology Model: DiskStation              Rev: DL17
+  Type:   Direct-Access                    ANSI  SCSI revision: 06
+
+==================== 9. 网络与服务（仅监听口） ====================
+tcp        0      0 0.0.0.0:5000            0.0.0.0:*               LISTEN      15312/nginx: master 
+tcp6       0      0 :::5000                 :::*                    LISTEN      15312/nginx: master 
+
+############################################################
+# 诊断采集结束。请将以下文件完整回传给 Hermes：
+#   /volume2/rescue-diag-20261205-101631.txt
+# 在 File Station 中位于 /volume2 或 /tmp；或直接 cat 全文复制。
+# 注意：本脚本未对 volume1 做任何写/修复/重启操作。
+############################################################
