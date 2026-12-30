@@ -175943,7 +175943,7 @@
       "startLine": 53,
       "endLine": 53,
       "source": "memory",
-      "snippet": "Assistant: 找到了！zai 的 API key 在 `auth-profiles.json` 中：`33838b1cec6b454c824d87bfd2161b87.j7D7D7gtNgACDHVa` 现在修改反思脚本，直接用智谱 API 调用：",
+      "snippet": "Assistant: 找到了！zai 的 API key 在 `auth-profiles.json` 中：`zai-key-REDACTED-20261230-B` 现在修改反思脚本，直接用智谱 API 调用：",
       "recallCount": 0,
       "dailyCount": 1,
       "groundedCount": 0,

@@ -13,7 +13,7 @@
 [main/sessions/main/19e862c5-4d38-4763-98c2-87cb52aa9019.jsonl#L29] Assistant: ✅ GitHub 同步完成：没有变更需要同步
 [main/sessions/main/19e862c5-4d38-4763-98c2-87cb52aa9019.jsonl#L30] Assistant: ✅ GitHub 同步完成 **提交:** `0aa60cd` — Auto sync: 2026-08-14 23:30:11 **变更:** 7 个文件，+72 / -27 **推送:** master → master（成功） **新增:** `memory/2026-08-14.md` > ⚠️ pre-commit hook 有一条 warning（null byte in input），不影响同步结果。
 [main/sessions/main/409a738f-5d87-4ccf-babf-8e515733b559.jsonl#L8] Assistant: ✅ GitHub 同步完成 **提交:** `0aa60cd` — Auto sync: 2026-08-14 23:30:11 **变更:** 7 个文件，+72 / -27 **推送:** master → master（成功） **新增:** `memory/2026-08-14.md` > ⚠️ pre-commit hook 有一条 warning（null byte in input），不影响同步结果。
-[main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L5] User: 请将当前openclaw环境中用到的glm系列模型的api key切换为：c2078ce960e54e39a6387792856c95ba.Pi7hIjC78fNU89mg ， 并确保使用该key可以正常使用。请一步步思考并展示推理，先理解需求，做好规划，经我决策后，再执行。
+[main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L5] User: 请将当前openclaw环境中用到的glm系列模型的api key切换为：zai-key-REDACTED-20261230-A ， 并确保使用该key可以正常使用。请一步步思考并展示推理，先理解需求，做好规划，经我决策后，再执行。
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L6] Assistant: [assistant turn failed before producing content]
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L8] Assistant: 收到。我先按要求做需求理解和现状调研，把方案摆出来给你决策，**暂不修改任何配置**。 ## 第一步：理解需求 - **目标**：把 OpenClaw 环境里所有 GLM 系列模型的 API key 替换为新 key - **验证**：替换后确保新 key 能正常调用 GLM 模型 - **约束**：只动 GLM 相关配置，不影响其他 provider；不动认证/OAuth 等红线配置 先做调研，确认 GLM key 到底配置在哪些地方（可能不止 openclaw.json 一处）。
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L11] Assistant: 配置文件在 `~/.openclaw/openclaw.json`，但刚才的扫描没匹配到 GLM 字样。深入看一下配置结构，GLM key 可能在 credentials 目录或 provider 配置里。
@@ -72,7 +72,7 @@
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L94] Assistant: 完整 key 不匹配，可能我推断的旧 key 有出入。看看实际存储的完整 key（打码显示）。
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L96] Assistant: 奇怪，前后缀都吻合但整串不匹配。用 diff 定位差异（不泄露完整 key）。
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L98] Assistant: 找到差异了：DB 中实际旧 key 第 24 位是 `d`（`bfd2161b87`），我推断的少了 `d`。用文件实际内容直接替换，不依赖推断值。先确认脚本里硬编码的 key 是否与 DB 一致。
-[main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L100] Assistant: 所有位置旧 key 一致（49 位，`33838b1cec6b454c824d87bfd2161b87.j7D7D7gtNgACDHVa`）。现在统一替换 A 类 + B 类共 6 处。
+[main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L100] Assistant: 所有位置旧 key 一致（49 位，`zai-key-REDACTED-20261230-B`）。现在统一替换 A 类 + B 类共 6 处。
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L102] Assistant: /root/scripts 下两个文件没匹配到，但之前 grep 明明有。检查是否硬链接到 workspace 版本（那 workspace 已改就等于 /root 已改）。
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L104] Assistant: **关键发现**：`/root/scripts` 与 `workspace/scripts` 是**硬链接**（inode 相同），workspace 版修改后 /root 版已自动同步。所以 6 处实际对应 4 个文件，全部替换完成 ✅（两处路径 grep 均确认新 key 已写入、旧 key 已消失）。 现在重启 gateway 使 sqlite 中的 auth profile 生效。
 [main/sessions/main/440e7abd-9c87-4c04-964a-adfb3d2cb285.jsonl#L106] Assistant: Gateway 正在运行。执行重启。
