@@ -1,0 +1,22 @@
+{
+  "_version": "3.0.8",
+  "skillSupplements": {},
+  "templates": {
+    "trd": ".cospowers/templates/3-overall-design/design/overall-design/technical-requirements-design",
+    "overall-design": ".cospowers/templates/3-overall-design/overall-design-template.md",
+    "overall-design-chapters": ".cospowers/templates/3-overall-design/design/overall-design",
+    "openapi": ".cospowers/templates/3-overall-design/openapi-template.yaml"
+  },
+  "rules": {
+    "authoring": ".cospowers/rules/3-overall-design/authoring-rules.md",
+    "design-review": ".cospowers/rules/3-overall-design/rules/design-review",
+    "dfx": ".cospowers/rules/3-overall-design/rules/dfx",
+    "business": ".cospowers/rules/3-overall-design/rules/business"
+  },
+  "evaluators": {
+    "overall-design": "cospowers-overall-design:overall-design-evaluator"
+  },
+  "integrations": {
+    "designMaster": "design-master-perspective"
+  }
+}

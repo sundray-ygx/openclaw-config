@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DeepSeek Harness (DSH) 深度解读报告</title>
+<style>
+:root {
+  --bg: #0d1117;
+  --bg-card: #161b22;
+  --bg-hover: #1c2128;
+  --border: #30363d;
+  --text: #e6edf3;
+  --text-dim: #8b949e;
+  --accent: #58a6ff;
+  --accent-dim: #1f6feb;
+  --green: #3fb950;
+  --red: #f85149;
+  --orange: #d29922;
+  --purple: #bc8cff;
+  --radius: 8px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border);
+  padding: 24px 0;
+  position: fixed;
+  top: 0; left: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+}
+.sidebar-title {
+  padding: 0 20px 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+.sidebar-title small { display: block; font-size: 12px; font-weight: 400; color: var(--text-dim); margin-top: 4px; }
+.sidebar nav a {
+  display: block;
+  padding: 6px 20px;
+  color: var(--text-dim);
+  text-decoration: none;
+  font-size: 13.5px;
+  border-left: 3px solid transparent;
+  transition: all 0.2s;
+}
+.sidebar nav a:hover { color: var(--accent); background: var(--bg-hover); border-left-color: var(--accent); }
+.sidebar nav a.sub { padding-left: 36px; font-size: 13px; }
+.sidebar nav a.active { color: var(--accent); border-left-color: var(--accent); background: var(--bg-hover); }
+
+/* Main */
+.main {
+  flex: 1;
+  margin-left: 280px;
+  max-width: 900px;
+  padding: 48px 56px 80px;
+}
+
+/* Typography */
+h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.5px; }
+h2 {
+  font-size: 24px; font-weight: 700; margin: 48px 0 20px;
+  padding-bottom: 10px; border-bottom: 1px solid var(--border);
+  color: var(--text); letter-spacing: -0.3px;
+  scroll-margin-top: 20px;
+}
+h2 .num { color: var(--accent); margin-right: 8px; }
+h3 { font-size: 18px; font-weight: 600; margin: 32px 0 14px; color: var(--text); scroll-margin-top: 20px; }
+h4 { font-size: 15px; font-weight: 600; margin: 20px 0 10px; color: var(--accent); }
+p { margin-bottom: 14px; }
+strong { color: var(--text); font-weight: 600; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  background: #1e242c; padding: 2px 6px; border-radius: 4px;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+  font-size: 13px; color: var(--orange);
+}
+pre {
+  background: #010409; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; overflow-x: auto; margin: 16px 0;
+}
+pre code { background: none; padding: 0; color: var(--text); font-size: 13px; line-height: 1.6; }
+blockquote {
+  border-left: 4px solid var(--accent-dim);
+  padding: 12px 20px; margin: 16px 0;
+  background: var(--bg-card); border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text-dim);
+}
+blockquote strong { color: var(--accent); }
+
+/* Lists */
+ul, ol { margin: 10px 0 16px 4px; }
+li { margin-bottom: 6px; }
+
+/* Tables */
+table {
+  width: 100%; border-collapse: collapse; margin: 16px 0;
+  font-size: 13.5px; overflow: hidden; border-radius: var(--radius);
+}
+th {
+  background: var(--bg-card); padding: 10px 14px; text-align: left;
+  font-weight: 600; color: var(--accent); border: 1px solid var(--border);
+}
+td { padding: 10px 14px; border: 1px solid var(--border); vertical-align: top; }
+tr:nth-child(even) td { background: rgba(22,27,34,0.5); }
+tr:hover td { background: var(--bg-hover); }
+
+/* Cards */
+.card {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 20px 24px; margin: 16px 0;
+}
+.card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0; }
+@media (max-width: 768px) { .card-grid { grid-template-columns: 1fr; } }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, #0d1117, #161b22);
+  border: 1px solid var(--border);
+  border-radius: 12px; padding: 36px 40px; margin-bottom: 40px;
+}
+.hero h1 { font-size: 36px; margin-bottom: 12px; }
+.hero .meta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+.hero .tag {
+  background: var(--bg-card); border: 1px solid var(--border);
+  padding: 4px 14px; border-radius: 20px; font-size: 12px; color: var(--text-dim);
+}
+.hero .tag.hot { border-color: var(--orange); color: var(--orange); }
+
+/* ASCII Art blocks */
+.ascii {
+  background: #010409; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 20px; margin: 16px 0; font-family: monospace; font-size: 12.5px;
+  line-height: 1.5; color: var(--text-dim); overflow-x: auto; white-space: pre;
+}
+
+/* Badges */
+.badge { display: inline-block; padding: 2px 10px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+.badge-green { background: rgba(63,185,80,0.15); color: var(--green); }
+.badge-red { background: rgba(248,81,73,0.15); color: var(--red); }
+.badge-orange { background: rgba(210,153,34,0.15); color: var(--orange); }
+.badge-blue { background: rgba(88,166,255,0.15); color: var(--accent); }
+
+/* Highlight box */
+.highlight {
+  background: rgba(88,166,255,0.08); border-left: 4px solid var(--accent);
+  padding: 16px 20px; border-radius: 0 var(--radius) var(--radius) 0; margin: 16px 0;
+}
+.highlight strong { color: var(--accent); }
+.warning {
+  background: rgba(210,153,34,0.08); border-left: 4px solid var(--orange);
+  padding: 16px 20px; border-radius: 0 var(--radius) var(--radius) 0; margin: 16px 0;
+}
+.warning strong { color: var(--orange); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+/* Mobile */
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { margin-left: 0; padding: 32px 20px 60px; }
+}
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-title">
+    DSH 深度解读
+    <small>2026-08-14 · 基于 GitHub 实录</small>
+  </div>
+  <nav id="toc">
+    <a href="#sec1">一、DSH 是什么？</a>
+    <a href="#sec2">二、解决了什么问题？</a>
+    <a href="#sec2-1" class="sub">2.1 行业痛点</a>
+    <a href="#sec2-2" class="sub">2.2 DSH 的解法</a>
+    <a href="#sec3">三、技术架构深度解读</a>
+    <a href="#sec3-2" class="sub">3.2 Cordis 框架</a>
+    <a href="#sec3-3" class="sub">3.3 核心概念地图</a>
+    <a href="#sec3-4" class="sub">3.4 工具与能力生态</a>
+    <a href="#sec4">四、应用场景</a>
+    <a href="#sec5">五、如何使用？</a>
+    <a href="#sec6">六、与竞品对比</a>
+    <a href="#sec7">七、对行业的影响与判断</a>
+    <a href="#sec8">八、局限性与风险</a>
+    <a href="#sec9">九、给研发团队的建议</a>
+    <a href="#appendix">附录：快速参考</a>
+  </nav>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+<!-- Hero -->
+<div class="hero">
+  <h1>🚀 DeepSeek Harness (DSH)</h1>
+  <p style="font-size: 18px; color: var(--text-dim);">深度解读报告 — "一切皆插件"的开源 AI Agent 框架</p>
+  <div class="meta">
+    <span class="tag">📅 2026-08-14</span>
+    <span class="tag">🏷️ v0.1.0-rc.5</span>
+    <span class="tag">📜 MIT</span>
+    <span class="tag">💻 TypeScript + Python</span>
+    <span class="tag hot">⭐ 78,871 Stars (24h)</span>
+  </div>
+</div>
+
+<blockquote>
+  <strong>数据来源：</strong>本报告所有数据来自 GitHub 仓库 <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank">deepseek-ai/deepseek-harness</a> 的真实抓取（README、架构文档、包目录、代码结构），非编造。
+</blockquote>
+
+<!-- ==================== Section 1 ==================== -->
+<h2 id="sec1"><span class="num">一</span>DSH 是什么？</h2>
+
+<div class="highlight">
+  <p><strong>一句话定位：</strong>DSH 是 DeepSeek 开源的 AI 智能体框架（Agent Harness），核心理念是<strong>"一切皆插件"</strong>。</p>
+</div>
+
+<table>
+  <tr><th style="width:130px;">项目</th><td>内容</td></tr>
+  <tr><td><strong>全名</strong></td><td>DeepSeek Harness，简称 <code>dsh</code></td></tr>
+  <tr><td><strong>定位</strong></td><td>开源 Agent Harness — 不是"模型"，而是让模型变成"能干活的智能体"的那层<strong>软件骨架</strong></td></tr>
+  <tr><td><strong>类比</strong></td><td>如果 LLM 是"大脑"，DSH 就是"身体+神经系统+手脚"——它决定了 AI 如何看文件、执行命令、调用工具、管理会话</td></tr>
+  <tr><td><strong>开发者</strong></td><td>DeepSeek AI（深度求索）</td></tr>
+  <tr><td><strong>发布时间</strong></td><td>2026-08-13</td></tr>
+  <tr><td><strong>许可证</strong></td><td><span class="badge badge-green">MIT</span>（最宽松，商用无限制）</td></tr>
+  <tr><td><strong>技术栈</strong></td><td>TypeScript（主框架）+ Python SDK</td></tr>
+  <tr><td><strong>当前状态</strong></td><td><span class="badge badge-orange">v0.1.0-rc.5 开发者预览</span> — 明确提示"会有破坏性变更"</td></tr>
+  <tr><td><strong>热度</strong></td><td>发布约 24 小时内 GitHub Star 突破 <strong>78,871</strong> ⭐</td></tr>
+</table>
+
+<h4>这个 Star 数意味着什么？</h4>
+<p>作为参照：Claude Code（Anthropic 官方 CLI Agent）发布数月累计约 30K Star，OpenHands（知名开源 Agent 框架）积累约半年达到 50K。DSH 一天内的关注度，说明市场对"DeepSeek 出品 + 插件化 Agent 架构"的高度期待。</p>
+
+<!-- ==================== Section 2 ==================== -->
+<h2 id="sec2"><span class="num">二</span>解决了什么问题？</h2>
+
+<h3 id="sec2-1">2.1 行业痛点</h3>
+<p>当前 AI Agent 领域面临三个核心矛盾：</p>
+
+<div class="card-grid">
+  <div class="card">
+    <h4 style="color: var(--red);">① 架构僵化</h4>
+    <p>现有 Agent 工具（Cursor、Cline 等）功能耦合在核心代码中，想替换一个模型、换一个沙箱、加一个自定义工具，需要 <strong>fork 改源码</strong>。</p>
+  </div>
+  <div class="card">
+    <h4 style="color: var(--orange);">② 扩展困难</h4>
+    <p>开发者想加"网页搜索""数据库查询""自定义审批流"等能力时，缺乏<strong>标准化的插件接口</strong>，每个工具的接入方式都不同。</p>
+  </div>
+  <div class="card" style="grid-column: span 2;">
+    <h4 style="color: var(--purple);">③ 不可组合</h4>
+    <p>企业需要"用 A 的代码执行 + B 的模型 + C 的权限策略"，但现有工具的各层是<strong>焊死的</strong>，无法像积木一样自由拼装。DSH 解决的就是这个问题——每个零件都能拆换。</p>
+  </div>
+</div>
+
+<h3 id="sec2-2">2.2 DSH 的解法：一切皆插件</h3>
+
+<div class="highlight">
+  <p>DSH 的根本设计决策：<strong>框架本身没有不可替代的核心（no privileged core）</strong>。</p>
+</div>
+
+<table>
+  <tr><th>能力</th><th>传统框架</th><th>DSH</th></tr>
+  <tr><td>模型适配器</td><td>硬编码在核心</td><td>✅ 插件 — 可换任意 LLM</td></tr>
+  <tr><td>工具注册表</td><td>固定工具集</td><td>✅ 插件 — 可加任意自定义工具</td></tr>
+  <tr><td>会话日志</td><td>单一存储</td><td>✅ 插件 — 可换 JSONL / SQLite</td></tr>
+  <tr><td>Agent 循环</td><td>核心逻辑不可改</td><td>✅ <strong>连 Agent 循环本身也是插件</strong></td></tr>
+  <tr><td>沙箱、权限、文件系统</td><td>无或硬编码</td><td>✅ 全部可替换</td></tr>
+</table>
+
+<div class="card">
+  <h4>🎲 类比理解</h4>
+  <table>
+    <tr><th>传统 Agent 工具</th><th>DSH</th></tr>
+    <tr><td>一台焊死的笔记本电脑</td><td>一套<strong>乐高积木</strong>，每个零件都能拆换</td></tr>
+    <tr><td>想换 GPU？得拆主板</td><td>想换模型？挂个插件就行</td></tr>
+    <tr><td>想加外设？看有没有接口</td><td>想加工具？按标准写个插件</td></tr>
+  </table>
+</div>
+
+<!-- ==================== Section 3 ==================== -->
+<h2 id="sec3"><span class="num">三</span>技术架构深度解读</h2>
+
+<h3>3.1 整体架构一览</h3>
+<div class="ascii">┌─────────────────────────────────────────────────┐
+│                  用户交互层                       │
+│   Web UI  │  CLI Headless  │  Python SDK  │  ACP  │
+├─────────────────────────────────────────────────┤
+│                Profile 组合层                     │
+│    Profile = 有序的 Bundle 栈 + 用户覆盖           │
+├─────────────────────────────────────────────────┤
+│              Cordis 插件框架层                     │
+│  插件注册 · 服务发现 · 事件总线 · 生命周期管理       │
+├─────────────────────────────────────────────────┤
+│                 核心能力层                         │
+│ Session │ Tools │ Agent Loop │ LLM │ FS │ Shell  │
+│ System Prompt │ Sandbox │ Subagent │ Goal │ ...  │
+├─────────────────────────────────────────────────┤
+│              底层运行时                           │
+│    Node.js (TS) │ Python SDK │ Landlock 沙箱      │
+└─────────────────────────────────────────────────┘</div>
+
+<h3 id="sec3-2">3.2 Cordis 框架：插件间的"操作系统"</h3>
+<p>DSH 的底层引擎叫 <strong>Cordis</strong>（来自 <code>cordiverse/cordis</code>），设计思想来自论文《A Programming Paradigm for Spatiotemporal Composability》（时空可组合性的编程范式）。</p>
+
+<h4>Cordis 的 5 个核心理念</h4>
+<table>
+  <tr><th>理念</th><th>通俗解释</th><th>类比</th></tr>
+  <tr><td><strong>插件 = Service 实现</strong></td><td>每个插件是一个"服务提供者"，实现某个接口</td><td>每个 USB 设备都遵循 USB 标准</td></tr>
+  <tr><td><strong>Context = 服务仓库</strong></td><td>中心仓库（ctx），插件通过 key 找到彼此</td><td>操作系统的设备管理器</td></tr>
+  <tr><td><strong>inject 声明依赖</strong></td><td>插件声明"我需要哪些服务"，框架自动排序</td><td>即插即用，系统自动识别</td></tr>
+  <tr><td><strong>Typed Events 通信</strong></td><td>插件通过类型安全的事件通信（4种模式）</td><td>消息总线 / 事件订阅</td></tr>
+  <tr><td><strong>注册是可逆的</strong></td><td>所有注册在插件卸载时自动清理</td><td>USB 拔出后系统自动注销设备</td></tr>
+</table>
+
+<h4>4 种事件分发模式</h4>
+<table>
+  <tr><th>模式</th><th>行为</th><th>用途</th></tr>
+  <tr><td><code>emit</code></td><td>观察者模式，按注册顺序通知</td><td>日志、监控</td></tr>
+  <tr><td><code>waterfall</code></td><td><strong>环形中间件</strong>，每个监听器可修改数据再传递</td><td>请求拦截、策略注入</td></tr>
+  <tr><td><code>parallel</code></td><td>所有监听器并行执行</td><td>批量通知</td></tr>
+  <tr><td><code>serial</code></td><td>按顺序串行执行，有返回值</td><td>有序决策链</td></tr>
+</table>
+
+<div class="highlight">
+  <p><strong>关键设计：waterfall 是 DSH 的核心扩展机制。</strong>比如你想在模型请求前加一道"敏感信息过滤"，只需注册一个 <code>agent/pre-step</code> 的 waterfall 监听器，拦截请求 → 过滤 → 调用 <code>next()</code> 传递。</p>
+</div>
+
+<h3 id="sec3-3">3.3 核心概念地图</h3>
+
+<h4>📌 Profile 与 Bundle：分层配置系统</h4>
+<div class="ascii">启动顺序（后者覆盖前者）：
+┌──────────────────┐
+│  Bundle 1: base  │  ← 模型适配器、工具、持久化、沙箱、权限
+├──────────────────┤
+│  Bundle 2: web   │  ← Web UI（或 headless 无界面运行）
+├──────────────────┤
+│ Profile 覆盖层    │  ← 用户自己的 cordis.patch.yml
+├──────────────────┤
+│ Home 覆盖层       │  ← 全局用户覆盖
+├──────────────────┤
+│ --patch 临时覆盖  │  ← 命令行参数覆盖
+└──────────────────┘</div>
+<ul>
+  <li><strong>Profile</strong>：一个命名的组合方案，列出它叠加哪些 Bundle</li>
+  <li><strong>Bundle</strong>：一组插件配置的打包格式，可被任何 Profile 引用</li>
+  <li><strong>预置 Profile</strong>：<code>web</code>（带 Web 界面）和 <code>headless</code>（无界面一次性执行）</li>
+</ul>
+
+<h4>🔧 Capability Seam：可替换能力接口</h4>
+<p>这是 DSH <strong>最核心</strong>的架构概念。一个 "Seam"（接缝）包含三个角色：</p>
+<div class="ascii">   ┌─────────────────────┐
+   │  Service Definition  │  ← 接口定义（"我提供什么能力"）
+   │  例：ShellExecutor    │
+   └──────────┬──────────┘
+              │ 实现
+   ┌──────────▼──────────┐
+   │  Service Provider    │  ← 具体实现（"我怎么提供"）
+   │  例：bash-local /     │
+   │  bash-sandbox        │
+   └──────────┬──────────┘
+              │ 调用
+   ┌──────────▼──────────┐
+   │  Consumer            │  ← 使用者（"谁在用"）
+   │  例：tool-bash        │
+   └─────────────────────┘</div>
+
+<div class="highlight">
+  <p><strong>为什么这很重要？</strong>换一个 Provider，整个产品行为就变了：</p>
+  <ul style="margin-top: 8px;">
+    <li>把 <code>bash-local</code> 换成 <code>bash-sandbox</code> → 所有 Bash 命令自动在隔离环境运行</li>
+    <li>把文件系统 Provider 指向远程机器 → Bash、终端、LSP 全跟着走</li>
+    <li>把子 Agent Provider 换成"委派到另一个产品"→ 子任务调度方式完全改变</li>
+  </ul>
+  <p style="margin-top: 8px;"><strong>一句话：Seam 是 DSH 实现"换一个零件，整条产线适配"的关键机制。</strong></p>
+</div>
+
+<h4>📝 Session Log：唯一的真相来源</h4>
+<ul>
+  <li>DSH 的会话日志是 <strong>append-only</strong>（只追加）的事件流，是模型上下文的<strong>唯一来源</strong></li>
+  <li><strong>模型看到的一切，都必须可从日志重建</strong>（运行时不变式保证）</li>
+  <li>分支（Fork）、恢复（Resume）、回放、遥测、持久化 → 全部从这个流派生</li>
+</ul>
+
+<h4>🔄 Agent Loop：从输入到输出的完整链路</h4>
+<div class="ascii">Turn 开始
+  │
+  ▼
+领取输入消息 ──────────────────────────────┐
+  ▼                                        │
+组装 System Prompt + 工具 Schema            │
+  ▼                                        │
+agent/pre-step（拦截/重写/拒绝）             │
+  │ ← 可拒绝此轮                            │
+  ▼                                        │
+Step 开始                                   │
+  ├─► 将消息追加到 Session Log              │
+  ├─► 从日志推导模型历史                     │
+  ├─► 发送给 LLM ──► 流式返回               │
+  ├─► 模型调用工具 ──► tools/pre-execute     │
+  │                    ├─► tools/execute    │
+  │                    └─► tools/post-execute│
+  ▼                                         │
+Step 结束                                   │
+  ├─ 还有工具要执行？──► 是 ─────────────────┘
+  ▼
+agent/turn-stopping（串行决策）
+  ▼
+Turn 结束</div>
+
+<table>
+  <tr><th>概念</th><th>定义</th></tr>
+  <tr><td><strong>Turn（回合）</strong></td><td>一次输入的完整处理，包含零或多个 Step</td></tr>
+  <tr><td><strong>Step（步骤）</strong></td><td>一次模型请求 + 其触发的所有工具调用</td></tr>
+  <tr><td><strong>Round（轮次）</strong></td><td>外层策略迭代（如 Goal Round），包含一个 Turn</td></tr>
+</table>
+
+<h4>🎯 Goal：持久化任务目标</h4>
+<ul>
+  <li>一个绑定到会话的<strong>持久化完成目标</strong>，具有 <code>active / paused / blocked / complete</code> 四个状态</li>
+  <li>Goal 不是调度器，是<strong>状态</strong>：会话日志仍然是唯一真相来源</li>
+  <li>自动执行需要人类授权激活（<code>armed</code>），避免 AI 无限自动循环</li>
+</ul>
+
+<h4>🔁 Ralph Loop：多轮自动迭代</h4>
+<ul>
+  <li>一种<strong>前台全新 Agent 工作流</strong>，向一个不可变目标反复派生子 Agent</li>
+  <li>每轮之间通过共享工作区和<strong>有界结构化交接报告（Ralph Handoff）</strong>传递状态</li>
+  <li>适用于"反复尝试直到完成"的任务（如自动修 Bug）</li>
+</ul>
+
+<h3 id="sec3-4">3.4 工具与能力生态</h3>
+<p>DSH 目前内置的核心能力包（基于 <code>packages/</code> 目录）：</p>
+<table>
+  <tr><th>类别</th><th>包</th><th>说明</th></tr>
+  <tr><td><strong>Shell</strong></td><td>bash-local, bash-sandbox, pwsh</td><td>Shell 命令执行，POSIX/Windows 双栈</td></tr>
+  <tr><td><strong>文件系统</strong></td><td>fs-local, fs-sandbox</td><td>文件读写，带权限策略</td></tr>
+  <tr><td><strong>终端</strong></td><td>terminal</td><td>持久化终端会话（PTY）</td></tr>
+  <tr><td><strong>代码运行</strong></td><td>code-runtime</td><td>代码执行沙箱</td></tr>
+  <tr><td><strong>Web</strong></td><td>tool-web</td><td>网页搜索与抓取</td></tr>
+  <tr><td><strong>LLM</strong></td><td>llm-deepseek, llm-replay</td><td>模型适配器</td></tr>
+  <tr><td><strong>子Agent</strong></td><td>subagent-inprocess</td><td>子任务委派</td></tr>
+  <tr><td><strong>工作流</strong></td><td>workflow</td><td>后台工作线程</td></tr>
+  <tr><td><strong>MCP</strong></td><td>mcp</td><td>Model Context Protocol 客户端</td></tr>
+  <tr><td><strong>会话</strong></td><td>session, session-query, session-persistence</td><td>会话存储、查询、持久化</td></tr>
+  <tr><td><strong>技能</strong></td><td>skill</td><td>技能注册 + 本地实现 + 目录加载</td></tr>
+  <tr><td><strong>计划/任务</strong></td><td>plan, todo</td><td>计划模式与任务清单</td></tr>
+  <tr><td><strong>目标</strong></td><td>goal</td><td>持久化目标管理</td></tr>
+  <tr><td><strong>压缩</strong></td><td>compaction-basic</td><td>上下文压缩</td></tr>
+  <tr><td><strong>沙箱</strong></td><td>sandbox-local, sandbox-windows-acl</td><td>进程隔离（Landlock / ACL）</td></tr>
+  <tr><td><strong>遥测</strong></td><td>session-telemetry-otel</td><td>OpenTelemetry 集成</td></tr>
+  <tr><td><strong>E2B</strong></td><td>e2b</td><td>E2B 云沙箱 POC</td></tr>
+</table>
+
+<!-- ==================== Section 4 ==================== -->
+<h2 id="sec4"><span class="num">四</span>应用场景</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>💻 软件开发</h4>
+    <p>核心场景。Agent 可读写工作区文件、运行命令、执行测试。支持自动修 Bug（Headless + Ralph Loop）、代码审查（SDK 接入 CI/CD）、仓库探索。</p>
+  </div>
+  <div class="card">
+    <h4>🤖 自动化任务执行</h4>
+    <p>Headless 模式：<code>dsh --profile headless "run the tests"</code>。一次性创建会话→执行→输出→退出，适合服务器端批量和定时任务。</p>
+  </div>
+  <div class="card">
+    <h4>🔌 编程接入</h4>
+    <p><strong>Python SDK</strong>：在 Python 程序中嵌入 Agent。<strong>JSON-RPC</strong>：远程调用。<strong>ACP</strong>：自动化服务器，支持会话/权限/取消。</p>
+  </div>
+  <div class="card">
+    <h4>🏢 企业级定制</h4>
+    <p>权限审批流（waterfall 拦截）、审计合规（append-only 日志）、模型替换（自有适配器）、沙箱隔离（Landlock/ACL）、全链路遥测（OTel）。</p>
+  </div>
+</div>
+
+<div class="card">
+  <h4>🪄 独特能力：自我修改</h4>
+  <p>DSH 的 <code>web-cordis</code> 示例展示了 Agent 可以<strong>检查和修改自己的 Cordis 插件树</strong>。这意味着 Agent 能在运行时调整自己的能力和行为——目前其他 Agent 框架不具备的能力。</p>
+</div>
+
+<!-- ==================== Section 5 ==================== -->
+<h2 id="sec5"><span class="num">五</span>如何使用？</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>方式一：Web UI <span class="badge badge-green">最快上手</span></h4>
+<pre><code>npx @deepseek-ai/dsh web</code></pre>
+    <p>浏览器访问 <code>http://127.0.0.1:3080</code>，配置 API Key → 选择工作区 → 直接聊天。</p>
+  </div>
+  <div class="card">
+    <h4>方式二：Headless <span class="badge badge-blue">服务器端</span></h4>
+<pre><code>dsh --profile headless "your task"</code></pre>
+    <p>适合 CI/CD、定时任务、批处理。无 UI，一次性执行。</p>
+  </div>
+  <div class="card" style="grid-column: span 2;">
+    <h4>方式三：Python SDK <span class="badge badge-orange">编程集成</span></h4>
+<pre><code>pip install deepseek-harness-sdk</code></pre>
+<pre><code>from deepseek_harness import DeepSeekHarness
+
+with DeepSeekHarness(
+    provider="deepseek-official",
+    model="deepseek-v4-flash",
+    cwd="/path/to/workspace",
+) as harness:
+    result = harness.run("Fix the failing tests.", session_id="task-001")
+    print(result.final_response)</code></pre>
+  </div>
+  <div class="card">
+    <h4>方式四：源码运行 <span class="badge badge-blue">开发者</span></h4>
+<pre><code>git clone https://github.com/deepseek-ai/deepseek-harness.git
+cd deepseek-harness
+pnpm install && pnpm run build
+pnpm dsh web</code></pre>
+  </div>
+  <div class="card">
+    <h4>方式五：覆盖配置 <span class="badge badge-orange">高级</span></h4>
+<pre><code>dsh --profile web --dump-config      # 查看插件树
+dsh web --patch my-custom.yml        # 自定义配置
+dsh plugin --profile web @org/plugin  # 安装插件</code></pre>
+  </div>
+</div>
+
+<!-- ==================== Section 6 ==================== -->
+<h2 id="sec6"><span class="num">六</span>与竞品对比</h2>
+
+<table>
+  <tr>
+    <th>维度</th>
+    <th>DSH</th>
+    <th>Claude Code</th>
+    <th>Cursor</th>
+    <th>OpenHands</th>
+    <th>Cline</th>
+  </tr>
+  <tr><td><strong>开源</strong></td>
+    <td><span class="badge badge-green">✅ MIT</span></td>
+    <td><span class="badge badge-red">❌ 闭源</span></td>
+    <td><span class="badge badge-red">❌ 闭源</span></td>
+    <td><span class="badge badge-green">✅ MIT</span></td>
+    <td><span class="badge badge-green">✅ MIT</span></td>
+  </tr>
+  <tr><td><strong>架构</strong></td><td>一切皆插件</td><td>封闭单体</td><td>IDE 集成</td><td>Agent 框架</td><td>VS Code 插件</td></tr>
+  <tr><td><strong>模型绑定</strong></td><td><span class="badge badge-green">任意</span></td><td>Claude 限定</td><td>多模型</td><td>多模型</td><td>多模型</td></tr>
+  <tr><td><strong>扩展机制</strong></td><td>Cordis 插件</td><td>无公开</td><td>无</td><td>有</td><td>有</td></tr>
+  <tr><td><strong>Web UI</strong></td><td>✅ 内置</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td></tr>
+  <tr><td><strong>Headless</strong></td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td></tr>
+  <tr><td><strong>Python SDK</strong></td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td></tr>
+  <tr><td><strong>沙箱隔离</strong></td><td>Landlock / ACL</td><td>❌</td><td>❌</td><td>Docker</td><td>❌</td></tr>
+  <tr><td><strong>会话审计</strong></td><td>append-only</td><td>❌</td><td>❌</td><td>有</td><td>❌</td></tr>
+  <tr><td><strong>自我修改</strong></td><td><span class="badge badge-green">✅ 独有</span></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td></tr>
+  <tr><td><strong>成熟度</strong></td><td><span class="badge badge-orange">预览</span></td><td>生产级</td><td>生产级</td><td>较成熟</td><td>成熟</td></tr>
+</table>
+
+<div class="card">
+  <h4>DSH 差异化优势</h4>
+  <ol>
+    <li><strong>架构最彻底的插件化</strong> — 连 Agent Loop 本身都是插件</li>
+    <li><strong>企业级特性内置</strong> — 沙箱、审计、权限策略开箱即用</li>
+    <li><strong>多接口齐备</strong> — Web UI + CLI + Python SDK + ACP</li>
+    <li><strong>MIT 协议</strong> — 最宽松，商用零顾虑</li>
+  </ol>
+  <h4 style="margin-top: 16px;">DSH 劣势</h4>
+  <ol>
+    <li><strong>极早期</strong> — 开发者预览，API 不稳定</li>
+    <li><strong>生态空白</strong> — 插件市场尚未形成</li>
+    <li><strong>学习曲线</strong> — Cordis 需要理解，不是拿来就能用</li>
+    <li><strong>文档门槛</strong> — 侧重架构师，普通用户上手成本高</li>
+  </ol>
+</div>
+
+<!-- ==================== Section 7 ==================== -->
+<h2 id="sec7"><span class="num">七</span>对行业的影响与判断</h2>
+
+<h3>7.1 为什么一天 78K Star？</h3>
+<div class="card-grid">
+  <div class="card"><h4>① 品牌效应</h4><p>V3/R1 建立的信任，市场预期"DeepSeek 出品必属精品"</p></div>
+  <div class="card"><h4>② 方向正确</h4><p>"一切皆插件"是 Agent 框架演进的正确方向，解决了行业实际痛点</p></div>
+  <div class="card"><h4>③ MIT 开源</h4><p>在 Agent 框架普遍闭源的当下，MIT 是最大诚意</p></div>
+</div>
+
+<h3>7.2 对行业的三个影响</h3>
+<div class="card">
+  <h4>① Agent 框架从"工具"向"平台"演进</h4>
+  <p>Cordis 架构本质是 Agent 操作系统。如果成功，将催生类似 VS Code 插件市场的 DSH 插件生态（<code>dsh-plugin</code> 话题已就绪）。</p>
+</div>
+<div class="card">
+  <h4>② 插件化成为 Agent 框架标准</h4>
+  <p>DSH 会推动其他框架跟进——模型可替换、工具可替换、Agent 循环可替换。不支持插件化的框架将很难竞争。</p>
+</div>
+<div class="card">
+  <h4>③ 企业 Agent 安全基线被拉高</h4>
+  <p>内置的 Landlock/ACL 沙箱、append-only 审计、权限审批策略，为"企业可接受的 AI Agent"设定了安全基线。</p>
+</div>
+
+<h3>7.3 对 DeepSeek 的战略意义</h3>
+<p>DSH 是 DeepSeek 从"模型公司"向"AI 基础设施公司"转型的关键一步：</p>
+<div class="ascii">模型层：DeepSeek-V3/V4/R1（已有竞争力）
+    ↓
+框架层：DSH（补齐 Agent 基础设施）  ← 你在这里
+    ↓
+应用层：Web UI、企业定制（未来）</div>
+<p>通过开源框架锁定开发者心智 → 建立生态壁垒 → 降低使用 DeepSeek 模型的门槛。</p>
+
+<!-- ==================== Section 8 ==================== -->
+<h2 id="sec8"><span class="num">八</span>局限性与风险</h2>
+<table>
+  <tr><th>风险</th><th>说明</th><th>等级</th></tr>
+  <tr><td><strong>稳定性</strong></td><td>开发者预览阶段，明确告知"THERE WILL BE COMPATIBILITY-BREAKING CHANGES"</td><td><span class="badge badge-red">高</span></td></tr>
+  <tr><td><strong>生态冷启动</strong></td><td>插件市场空白，78K Star 大多是"观望者"而非"使用者"</td><td><span class="badge badge-orange">中</span></td></tr>
+  <tr><td><strong>Cordis 学习成本</strong></td><td>非主流框架，社区资源少，理解成本较高</td><td><span class="badge badge-orange">中</span></td></tr>
+  <tr><td><strong>模型耦合</strong></td><td>默认适配器和示例围绕 DeepSeek API，迁移成本未知</td><td><span class="badge badge-orange">中</span></td></tr>
+  <tr><td><strong>维护门槛</strong></td><td>50+ verify-* 脚本，开发流程重，小团队 fork 成本高</td><td><span class="badge badge-orange">中</span></td></tr>
+  <tr><td><strong>竞品跟进</strong></td><td>OpenHands 等竞品可能快速复制插件化思路</td><td><span class="badge badge-orange">中</span></td></tr>
+</table>
+
+<!-- ==================== Section 9 ==================== -->
+<h2 id="sec9"><span class="num">九</span>给研发团队的建议</h2>
+
+<div class="card-grid">
+  <div class="card" style="border-left: 4px solid var(--green);">
+    <h4 style="color: var(--green);">短期（1-3月）观望+验证</h4>
+    <ul>
+      <li><strong>不建议</strong>生产环境使用 — API 不稳定</      <li><strong>可以</strong>技术选型预研，评估 Cordis 架构</li>
+      <li><strong>推荐</strong>用 Headless 跑内部工具链任务</li>
+      <li><strong>必须</strong>等 v1.0 再考虑生产</li>
+    </ul>
+  </div>
+  <div class="card" style="border-left: 4px solid var(--accent);">
+    <h4 style="color: var(--accent);">中期（3-6月）技术储备</h4>
+    <ul>
+      <li>学习 Cordis 插件开发模式</li>
+      <li>尝试写自定义插件（知识库、代码规范检查）</li>
+      <li>评估替代 CI/CD 中 AI 辅助环节的可行性</li>
+    </ul>
+  </div>
+  <div class="card" style="border-left: 4px solid var(--purple); grid-column: span 2;">
+    <h4 style="color: var(--purple);">长期（6-12月）战略判断</h4>
+    <ul>
+      <li>如果 DSH 生态成熟（v1.0+、插件市场活跃）→ 考虑作为团队标准 Agent 框架</li>
+      <li>如果仅技术好奇 → 作为架构参考案例，学习"一切皆插件"的设计思想</li>
+    </ul>
+  </div>
+</div>
+
+<div class="highlight">
+  <h4>💡 值得学习的设计思想（即使不用 DSH）</h4>
+  <ol>
+    <li><strong>一切皆插件</strong> — 能力可替换，避免供应商锁定</li>
+    <li><strong>Session Log 作为唯一真相</strong> — append-only 日志，可审计、可回放</li>
+    <li><strong>Capability Seam 三角色分离</strong> — 接口定义、实现、使用三者解耦</li>
+    <li><strong>工具执行前置拦截</strong> — 通过事件注入安全策略，而非硬编码</li>
+    <li><strong>Goal + Round 分层</strong> — 将"目标管理"与"单次执行"分离</li>
+  </ol>
+</div>
+
+<!-- ==================== Appendix ==================== -->
+<h2 id="appendix"><span class="num">附录</span>快速参考</h2>
+
+<div class="card-grid">
+  <div class="card">
+    <h4>关键链接</h4>
+    <table>
+      <tr><td>GitHub</td><td><a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank">deepseek-ai/deepseek-harness</a></td></tr>
+      <tr><td>官网</td><td><a href="https://deepseek.com/harness" target="_blank">deepseek.com/harness</a></td></tr>
+      <tr><td>Discord</td><td><a href="https://discord.gg/Ycq5dCaS4" target="_blank">加入社区</a></td></tr>
+      <tr><td>npm</td><td><code>@deepseek-ai/dsh</code></td></tr>
+      <tr><td>插件话题</td><td><a href="https://github.com/topics/dsh-plugin" target="_blank">dsh-plugin</a></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h4>版本信息</h4>
+    <table>
+      <tr><td>版本</td><td>0.1.0-rc.5</td></tr>
+      <tr><td>创建日期</td><td>2026-08-13</td></tr>
+      <tr><td>主要语言</td><td>TypeScript</td></tr>
+      <tr><td>Node.js</td><td>22.19+ 或 24+</td></tr>
+      <tr><td>Python</td><td>3.10+</td></tr>
+      <tr><td>许可证</td><td><span class="badge badge-green">MIT</span></td></tr>
+    </table>
+  </div>
+</div>
+
+<hr style="border: none; border-top: 1px solid var(--border); margin: 40px 0;">
+<p style="color: var(--text-dim); text-align: center; font-size: 13px;">
+  DeepSeek Harness 解读报告 · 2026-08-14<br>
+  数据来源：GitHub 仓库真实抓取 · 视角：平衡（架构有深度，不逐行分析代码）
+</p>
+
+</main>
+</div>
+
+<script>
+// TOC active highlight on scroll
+const sections = document.querySelectorAll('h2[id]');
+const tocLinks = document.querySelectorAll('#toc a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const id = entry.target.id;
+      tocLinks.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+      });
+    }
+  });
+}, { rootMargin: '-80px 0px -70% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+
+</body>
+</html>

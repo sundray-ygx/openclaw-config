@@ -1,0 +1,39 @@
+{
+  "property": "16A503",
+  "type": "expense",
+  "month": "2026-09",
+  "billing_date": "2026-08-27",
+  "items": {
+    "rent": {
+      "amount": 5700.00,
+      "period": "2026.8.28-9.28",
+      "status": "待缴"
+    },
+    "property_mgmt": {
+      "amount": 288.33,
+      "period": "2026-08",
+      "status": "待缴"
+    },
+    "water": {
+      "amount": 71.24,
+      "usage": 0,
+      "unit": "m³",
+      "period": "2026-08"
+    },
+    "electricity": {
+      "amount": 280.71,
+      "usage": 0,
+      "unit": "度",
+      "period": "2026-07"
+    },
+    "gas": {
+      "amount": 61.38,
+      "usage": 0,
+      "unit": "m³",
+      "period": "2026.7.18-8.18"
+    }
+  },
+  "total": 6401.66,
+  "note": "",
+  "created_at": "2026-08-27T00:00:00+08:00"
+}

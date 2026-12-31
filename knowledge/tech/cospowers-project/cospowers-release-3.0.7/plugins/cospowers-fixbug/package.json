@@ -1,0 +1,11 @@
+{
+  "name": "cospowers-fixbug-contracts",
+  "private": true,
+  "version": "1.0.2",
+  "scripts": {
+    "validate:syntax": "node --check scripts/td_api.js && node --check scripts/get.js && node --check scripts/search.js && node --check scripts/render_dashboard.js && node --check scripts/validate-structure.js && node --check scripts/read-autorun-override.mjs && node --check scripts/paths.mjs && node --check scripts/probe-image-capability.mjs",
+    "validate:structure": "node scripts/validate-structure.js",
+    "validate": "npm run validate:syntax && npm run validate:structure",
+    "test": "node --test tests/contracts.test.mjs"
+  }
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合管理部 2026 年度 OKR 进展汇总</title>
+<style>
+:root{--ink:#1a2233;--ink2:#4a5568;--paper:#f7f4ee;--card:#fffdf8;--green:#1a7f4f;--green-bg:#e6f4ec;--yellow:#b07d10;--yellow-bg:#fdf3dd;--red:#b42318;--red-bg:#fde8e5;--gray:#8a94a6;--blue:#1e5fa8;--accent:#0f4c81}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:14.5px}
+.layout{display:flex;max-width:1360px;margin:0 auto;gap:26px;padding:30px 22px}
+nav{width:240px;flex-shrink:0;position:sticky;top:30px;align-self:flex-start;background:var(--card);border:1px solid #e5e0d5;border-radius:10px;padding:16px 14px;max-height:calc(100vh - 60px);overflow-y:auto}
+nav h3{font-size:11.5px;color:var(--gray);letter-spacing:2px;margin:10px 0 8px}
+nav a{display:block;color:var(--ink2);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px}
+nav a:hover{background:#efe9dd;color:var(--accent)}
+nav .nav-sub{margin:2px 0 6px;padding-left:16px;border-left:2px solid #e5e0d5;margin-left:8px}
+nav .nav-sub a{font-size:12px;color:var(--gray);padding:2px 8px}
+nav .nav-sub a:hover{color:var(--accent)}
+h3{scroll-margin-top:16px}
+main{flex:1;min-width:0}
+header.hero{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:30px 34px;margin-bottom:24px}
+.hero h1{font-size:25px;letter-spacing:1px;margin-bottom:8px}
+.hero .sub{color:var(--ink2);font-size:13px}
+section.card{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:28px 32px;margin-bottom:24px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:14px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+h4{font-size:13.5px;margin:14px 0 6px}
+p{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+th{background:#efe9dd;text-align:left;padding:7px 9px;border:1px solid #e0dacb;font-weight:600}
+td{padding:7px 9px;border:1px solid #e8e2d4;vertical-align:top}
+tr:nth-child(even) td{background:#fbf8f1}
+blockquote{border-left:4px solid var(--accent);background:#e3edf8;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0;font-size:13px;color:var(--ink2)}
+blockquote p{margin:0}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+code{background:#efe9dd;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{color:var(--gray);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:900px){.layout{flex-direction:column}nav{position:static;width:auto;max-height:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="nav-title" style="font-weight:700;font-size:13px;margin-bottom:8px">文档导航</div>
+<a href="#sec-1">总览</a>
+<a href="#sec-2">O1 AI-Native 组织能力（孙若淮，30%）🟡</a>
+<div class="nav-sub"><a href="#sec-2-1">O 级整体进展说明</a><a href="#sec-2-2">KR 达成明细</a><a href="#sec-2-3">本年度还需推进的关键举措（年底收口）</a></div>
+<a href="#sec-3">O2 质量运营（李进，20%）🟢</a>
+<div class="nav-sub"><a href="#sec-3-1">O 级整体进展说明</a><a href="#sec-3-2">KR 达成明细</a><a href="#sec-3-3">本年度还需推进的关键举措（年底收口）</a></div>
+<a href="#sec-4">O3 IPD + 项目管理（严国贤，30%）🟢</a>
+<div class="nav-sub"><a href="#sec-4-1">O 级整体进展说明</a><a href="#sec-4-2">KR 达成明细</a><a href="#sec-4-3">本年度还需推进的关键举措（年底收口）</a></div>
+<a href="#sec-5">O4 测试中心（张鹏，20%）🟡</a>
+<div class="nav-sub"><a href="#sec-5-1">O 级整体进展说明</a><a href="#sec-5-2">KR 达成明细</a><a href="#sec-5-3">本年度还需推进的关键举措（年底收口）</a></div>
+<a href="#sec-6">全 O 端到端闭环盘点（综管视角）</a>
+<a href="#sec-7">年底冲刺 Top 风险（需要 Boss 决策或督办的）</a>
+</nav>
+<main>
+<header class="hero"><h1>综合管理部 2026 年度 OKR 进展汇总</h1><div class="sub">年度 OKR 进展汇总 · 基准：2026 H2 OKR · 数据截至刷新材料</div></header>
+<blockquote><p>基准：H2 OKR v9.0（2026-08-20 定稿，权重 30/20/30/20）</p><p>数据截至：2026-11-09 周（标准输入：测试中心&amp;IPD复盘xls——测试中心/IPD流程两 sheet；O1 AI-Native 按 11-18 Boss 口径）</p><p>呈现口径：5 档红绿灯 + 指标三元组（目标值/实测值/状态），不做拍脑袋百分比</p><p>端到端闭环定义：综管部客户 = 内部产线 + 终端客户；闭环 = 需求识别→方案设计→方案落地→产线应用→终端反馈 全链条可验收</p></blockquote>
+<section class="card" id="sec-1"><h2>总览</h2>
+<table><tr><th>O</th><th>权重</th><th>主题</th><th>整体判断</th><th>一句话说明</th></tr><tr><td>O1</td><td>30%</td><td>AI-Native 组织能力</td><td>🟡</td><td>合规迁移实质推进（交换机/无线已迁）、底座硬指标齐（闭环率80%/覆盖率87%）；距全线L3仍有差距，看板差2项收口</td></tr><tr><td>O2</td><td>20%</td><td>质量运营</td><td>🟢</td><td>各链路高位运行，回访题上线后<strong>首次实现端到端闭环</strong>；flash攻坚仍在爬坡</td></tr><tr><td>O3</td><td>30%</td><td>IPD + 项目管理</td><td>🟢</td><td>流程体系化基本建成（四套标准流程、23项目全覆盖、零C级交付物），KR 全部达成</td></tr><tr><td>O4</td><td>20%</td><td>测试中心</td><td>🟡（主链🟢/局部🔴）</td><td>AI测试主战绩稳（1073用例100%、SONiC 3500条），但复现率33%vs50%、故障库24vs40+、无线发布项转换未开始</td></tr></table>
+</section>
+<section class="card" id="sec-2"><h2>O1 AI-Native 组织能力（孙若淮，30%）🟡</h2>
+<h3 id="sec-2-1">O 级整体进展说明</h3>
+<p><strong>底座建设与合规迁移实质推进，成熟度距三线 L3 仍有差距</strong>。关键进展：</p>
+<ul><li>✅ <strong>合规迁移落地</strong>：AI布道师完成各产线合规与成本治理宣讲；交换机、无线在职研发已完成内网模型迁移，观察一周后迁 NMC 在研人员</li><li>✅ <strong>工程化底座硬指标齐</strong>：CodeReview 闭环率 80%；cospowers 3.0 全产线接入（项目覆盖率 87%）；AI 度量看板完成 90%（差代码行覆盖率+硅基含量 2 项）；纪元运维工具试点运行（技服 14 人使用、反馈 37 处理 32 遗留 5）</li><li>✅ <strong>SONiC 智算提效实证</strong>：全流程排障链（Bug→收集→排查→结论→修复→回归）已投运，单周自主修复 19 缺陷（≈1-2 名员工产能）、提效 50%，已沉淀为 AI 工程化产物，11-12 转集团内网模型</li><li>🟡 <strong>成熟度差距待收</strong>：交换机准 L3，NMC/无线全指标 L2——根因是引入时机不同（无线引入时已处转集成阶段；交换机/NMC 有新项目全流程接入），NMC 卡在自测手工、TDD 未适配自动化平台、设备资源不足+WTP 过渡期适配</li></ul>
+<p>端到端闭环判定：<code>工具底座建设→产线嵌入→度量反馈</code> 链条基本闭合，缺的是"成熟度升档 L3"验收端最终结果。</p>
+<h3 id="sec-2-2">KR 达成明细</h3>
+<table><tr><th>KR</th><th>权重</th><th>基准目标</th><th>可衡量指标（目标/实测）</th><th>状态</th></tr><tr><td>KR1 成熟度评估与赋能</td><td>40%</td><td>交换机/NMC/无线三线 AI-Native 成熟度均达 L3；代码安全合规+研发迁移集团内网模型</td><td>成熟度：目标三线L3 / <strong>交换机准L3，NMC/无线全指标L2</strong> 🟡；内网迁移：交换机+无线在职研发<strong>已完成</strong>（观察一周后迁NMC）；合规宣讲：AI布道师完成各产线合规与成本治理宣讲 ✅</td><td>🟡</td></tr><tr><td>KR2 AI工程化底座</td><td>35%</td><td>平台落地+度量体系+提效可验证</td><td>CodeReview：<strong>闭环率80%</strong> ✅；cospowers 3.0：全产线接入、<strong>项目覆盖率87%</strong> ✅；AI度量看板：<strong>完成90%</strong>（差代码行覆盖率+硅基含量2项）🟡；纪元运维工具试点：技服<strong>14人</strong>使用、反馈37处理32遗留5 🟡；SONiC智算：费用已用5300、开发测试阶段，<strong>全流程排障链（Bug→收集→排查→结论→修复→回归）已投运</strong>，<strong>单周自主修复19缺陷（≈1-2名员工产能）、提效50%（排障口径）</strong>；功能开发口径：人工约10天/功能→全流程AI后1天完成，<strong>提效90%</strong>；沉淀AI工程化产物、11-12转集团内网模型 ✅</td><td>🟢（看板/试点收口项🟡）</td></tr><tr><td>KR3 AI激励机制</td><td>25%</td><td>双奖评选落地闭环</td><td>申报：个人20+团队17进入初评；评选闭环：目标年内完成 / <strong>初评中，H1缺失的激励闭环实质兑现</strong>；AI比武：章程待定</td><td>🟢（节点需盯）</td></tr></table>
+<h3 id="sec-2-3">本年度还需推进的关键举措（年底收口）</h3>
+<ol><li>NMC 在研人员内网模型迁移（观察一周后启动，可收口）</li><li>AI 度量看板补齐代码行覆盖率+硅基含量 2 项 → 看板 100%（年底，可收口）</li><li>纪元平台运维工具收口：UI 统一 <strong>11-20</strong> 开发完成、巡检报告统一 <strong>11-27</strong> 开发完成、遗留 5 问题闭环</li><li>双奖初评→二次评审→<strong>发放</strong>，Q3顺延过一次，严防二次顺延（11月中，需盯）</li><li>AI codeReview 准确率提升：接口插拔方式集成各产线业务知识库，让 AI 更懂业务（持续）</li><li>NMC 研发向集团 AI 效能部提 issue 共创 cospowers 3.0（持续）</li><li>项目管理配置统一：已在项目主管例会/AI布道师例会提出并修正，目标形成 IPD 和 SOP 流程标准化（持续，2027 深化）</li><li>⚠️ 成熟度升档：年底收不了"三线 L3"目标值，建议<strong>降级为"路线图定稿+条件就绪"</strong>，升档目标正式顺延 2027（NMC 需先解开发自测手工、TDD 适配自动化平台、设备资源三障碍），避免年终名义不达</li></ol>
+</section>
+<section class="card" id="sec-3"><h2>O2 质量运营（李进，20%）🟢</h2>
+<h3 id="sec-3-1">O 级整体进展说明</h3>
+<p><strong>四条链路高位运行，本期达成端到端闭环里程碑</strong>。关键进展：</p>
+<ul><li>✅ <strong>闭环里程碑</strong>：11-03 工单回访系统上线（两道产品质量题按产线分题回访+月度汇总给 5 条产线），<code>问题发现→兜底/共性决策→主动修复→客户交付→客户反馈感知</code> 全链条首次打通</li><li>✅ <strong>兜底与大客户高位</strong>：兜底闭环率 87%（环比+1pct）；大客户运营 2→10 家、Q4 累计 213 条</li><li>✅ <strong>主动修复落地</strong>：NAC-6300H 主动修复推进中</li><li>🟡 <strong>爬坡项</strong>：TS 框 flash 高风险修复（设备 67%→客户 69%，周环比小幅提升）仍在爬坡；保隆软件兜底方案待验证</li></ul>
+<p>端到端闭环判定：✅ <strong>已闭环</strong>（验收端回访系统已上线运行）。</p>
+<h3 id="sec-3-2">KR 达成明细</h3>
+<table><tr><th>KR</th><th>权重</th><th>基准目标</th><th>可衡量指标（目标/实测）</th><th>状态</th></tr><tr><td>KR1 质量运营与兜底管理</td><td>35%</td><td>兜底闭环+共性修复+大客户运营</td><td>兜底闭环率：高位线 / <strong>87%</strong>（45闭环39）✅；共性问题决策率：— / <strong>88.9%</strong>（18个）✅；大客户：目标周度运营启动 / <strong>2→10家，Q4累计213条</strong> ✅ 超预期；TS框flash高风险：目标清零攻坚 / <strong>设备67%、客户69%，KA 5/31家</strong> 🟡</td><td>🟢（flash项🟡）</td></tr><tr><td>KR2 排障工具与知识运营</td><td>35%</td><td>工具升级+agent建设+产线使用</td><td>巡检工具：<strong>集成纪元平台正式发布</strong> ✅；网页排障：只读快速模式上线+会话检索/评价 ✅；NMC排障agent：知识库分层重构中（AP知识库校对中）</td><td>🟢</td></tr><tr><td>KR3 外部质量感知</td><td>30%</td><td>回访系统调研上线</td><td>回访系统：目标11月初上线 / <strong>11-03 实际上线</strong> ✅；技服沟通机制：目标11月建立 / 按计划推进</td><td>✅</td></tr></table>
+<h3 id="sec-3-3">本年度还需推进的关键举措（年底收口）</h3>
+<ol><li>TS 框 flash 高风险修复攻坚收口（设备67%→目标区间，12月底，需盯）</li><li>NAC-6300H 31家 KA 客户修复完成（11-30 硬节点）</li><li>保隆汽车 5 个兜底关键问题（SW×3/无线×2）排查闭环（12月，需盯）</li><li>大客户 Q4 12月回访：调研题目对齐+首轮结果回收（12月，可收口）——这是闭环"最后一米"的首个验收数据</li><li>信锐典型问题月报对标深信服建立（12月，新增项）</li></ol>
+</section>
+<section class="card" id="sec-4"><h2>O3 IPD + 项目管理（严国贤，30%）🟢</h2>
+<h3 id="sec-4-1">O 级整体进展说明</h3>
+<p><strong>体系化建设基本完成，是四个 O 中"基础设施"最扎实的一个</strong>。关键进展：</p>
+<ul><li>✅ <strong>流程全覆盖</strong>：四套标准化 IPD 交付流程发布（信锐盒子瀑布/R版本/硬件开发/硬件R版本），软硬件流程融合（硬件审计节点补入）</li><li>✅ <strong>项目全量上系统</strong>：主线 7+R16 共 23 个项目全量 IPD 系统管理，关键交付物<strong>零 C 级</strong>；需求管理 0→1 治理（超 8 个项目进立项及需求阶段）</li><li>✅ <strong>闭环有全链条样本</strong>：智恒星走完 <code>立项→开发→发布→广泛销售质量运营</code> 全程（客户侧 21 家：Beta8+转交付2+交付11）；项目奖励机制完成制定并初次评审；OneTrack 四产线里程碑制定完成；集群-控制器无损进入运营阶段</li></ul>
+<p>端到端闭环判定：✅ <strong>已闭环且有全链条样本</strong>。</p>
+<h3 id="sec-4-2">KR 达成明细</h3>
+<table><tr><th>KR</th><th>权重</th><th>基准目标</th><th>可衡量指标（目标/实测）</th><th>状态</th></tr><tr><td>KR1 IPD流程落地能力</td><td>40%</td><td>100%项目通过IPD规范化管理</td><td>上系统项目：目标100% / <strong>主线7+R16=23个全覆盖</strong> ✅；标准流程：<strong>4套发布覆盖全部项目类型</strong> ✅；零召回：目标无新增版本召回 / <strong>无召回</strong> ✅；软硬件流程融合发布 ✅；需求管理0→1治理（超8项目进立项及需求阶段）✅</td><td>✅</td></tr><tr><td>KR2 流程执行质量</td><td>35%</td><td>交付后问题外溢受控</td><td>C级交付物：目标0 / <strong>0</strong> ✅；质量运营：<strong>累计服务客户30+，零交付质量致满意度下降</strong> ✅；最佳实践：项目沙盘/测试方案/价值运营已收集 ✅；看板：IPD概览+公开项目看板双上线 ✅</td><td>✅</td></tr><tr><td>KR3 流程机制完善</td><td>25%</td><td>过程执行率+机制完善</td><td>奖励机制：<strong>制定完成+初次评审</strong> ✅；角色工作坊：目标推广 / <strong>每产线1-2次、累计20+人次</strong> ✅；OneTrack：<strong>4产线里程碑目标制定完成，各部门完成第一次进展更新</strong> ✅</td></tr></table>
+<h3 id="sec-4-3">本年度还需推进的关键举措（年底收口）</h3>
+<ol><li>双奖项目类申报偏少：截止延长后冲一轮申报量（11月）</li><li>硬件 PCN 流程上 IPD 系统（本周计划内，11月收口）</li><li>工作坊按角色认知覆盖各产线 IPD 关键活动（12月）</li><li>IPD 流程指标概览看板与公开项目看板数据持续运营（已上线，常态盯守）</li><li>OneTrack 各产品线里程碑按月更新执行（12月）</li></ol>
+</section>
+<section class="card" id="sec-5"><h2>O4 测试中心（张鹏，20%）🟡</h2>
+<h3 id="sec-5-1">O 级整体进展说明</h3>
+<p><strong>AI 测试主战绩全面兑现、可靠性基建全部建成，质量矛盾类验收指标仍有缺口</strong>。关键进展：</p>
+<ul><li>✅ <strong>可靠性工具基建全部发布</strong>：new WTP 场景控制（7-17）、AI 接入场景编排（8-7）、多设备联动（8-28）、实验室中台（9-11）、故障库→WTP 场景联动（9-30）</li><li>✅ <strong>AI 测试主战绩</strong>：NMC 无损自动化 <strong>1073 用例、目标 100% 达成</strong>；TD 70 个、占比 34.44%（目标 20%）；编写效率 20 个/天 vs 手工 8 个/天，<strong>效能超一倍</strong></li><li>✅ <strong>SONiC AI 测试三模块落地</strong>：mlag 540 条+30 问题、BGP 2000+（每条人工审核）已执行、VRF 200+/14 问题；迭代 0 累计转化 <strong>3500 条，12 月冲刺 7000 条/80%</strong></li><li>✅ <strong>DFX 0→1</strong>：110+ 插件、19 有效 TD、控制器无损版本落地并启动质量运营</li><li>🟡 <strong>量化承诺缺口</strong>：复现率 33%（目标≥50%）；故障库 24/40+（转WTP 8、固化 30）；无线发布项案例转换<strong>未开始</strong>（目标 80%）、新硬件 67%（目标 90%）</li><li>⚪ <strong>待开始</strong>：AI-agent 自动化方案（目标 25 个/天，12 月）——当前项目在系统需求阶段<strong>待开始</strong></li></ul>
+<p>端到端闭环判定：🟡 <strong>链条全通、验收端指标未达</strong>——转化链条跑通，复现率/场景库两个验收数字与基准有实质缺口。</p>
+<h3 id="sec-5-2">KR 达成明细</h3>
+<table><tr><th>KR</th><th>基准目标</th><th>可衡量指标（目标/实测）</th><th>状态</th></tr><tr><td>xls-O1/KR1 稳定性测试主动暴露</td><td>复现率≥50%、TOP月均≥3</td><td>复现率：<strong>33%（复现环境专项9问3中）</strong> 🔴；TOP问题：<strong>8月2/9月5/10月5，月均4</strong> ✅；平台初验：7问复现尝试成功2个、识别TOP4（独立数据）</td><td>🟡</td></tr><tr><td>xls-O1/KR2 交付端质量</td><td>POC通过率≥90%、新交付主场景零质量问题</td><td>智恒星：<strong>POC客户20+、零严重软件质量反馈</strong> ✅；质量运营累计超1个月</td><td>✅</td></tr><tr><td>xls-O1/KR3 DFX体系补齐</td><td>DFX 公共测试平台本地化落地、无测试盲区</td><td><strong>110+插件、19有效TD、无损版本落地</strong>（0→1）✅；已启动质量运营持续收集数据反馈 DFX 测试情况</td><td>✅</td></tr><tr><td>xls-O2/KR1 NMC AI自动化</td><td>无损集成自动化≥50%、BUG≥50个</td><td><strong>1073用例（目标100%）</strong>、TD 70/34.44%、<strong>20个/天 vs 手工8个/天效能超一倍</strong>；待版本发布后复盘覆盖质量</td><td>✅</td></tr><tr><td>xls-O2/KR1 NMC AI案例设计+自动化</td><td>设计效率+50%、834条发布项、AI-agent 25个/天</td><td>案例设计初版完成、集群/无损提效50%+，<strong>11月验证测试点准确性并插件化合入 cospowers</strong>；发布项自动化<strong>700/834=83%，1109周整完</strong> ✅；AI-agent<strong>待开始</strong>（系统需求阶段）⚪；工具调度平台<strong>已完成</strong>，可快速封装调用</td><td>🟡</td></tr><tr><td>xls-O2/KR1 SONiC AI测试</td><td>2模块验证(10-31)→质量改进(11-10)→全模块(11-30)</td><td>mlag 540+30问题 ✅、BGP 2000+（全审核）已执行 ✅、VRF 200+/14问题 ✅；迭代0累计<strong>3500条，12月冲刺7000条/80%</strong></td><td>🟢</td></tr><tr><td>xls-O2/KR1 无线全流程提效</td><td>测试点200/d、步骤100/d、发布项转换80%、新硬件90%</td><td>新项目方案验证<strong>待做</strong>；发布项转换<strong>未开始</strong>；新硬件<strong>67%</strong> 🟡</td><td>🔴</td></tr><tr><td>xls-O2/KR2 AI Native质量卡点规范</td><td>门禁标准+流水线触发</td><td><strong>进度 0.8</strong>：初版自动化方案门禁标准<strong>完成</strong> ✅、质量门禁（含流水线触发）<strong>完成50%</strong>；后续自动化构建平台自愈流程执行数据自动收集</td><td>🟡</td></tr></table>
+<h3 id="sec-5-3">本年度还需推进的关键举措（年底收口）</h3>
+<ol><li>发布项自动化 834 条 1109 周整完（剩 134 条）——收尾后版本发布复盘自动化覆盖质量</li><li>SONiC 迭代0 全模块 AI 测试执行（11-30），12 月冲刺转化 7000 条/80%</li><li>无线发布项案例转换启动（当前未开始，目标 80%）——<strong>年底无法达成，建议正式降级或转2027</strong></li><li>AI-agent 自动化方案（25个/天）：项目过系统需求阶段后启动，12 月可用性存疑——建议按"平台已就绪、随项目节奏启动"口径收口</li><li>AI Native 质量卡点规范 0.8→1.0：质量门禁含流水线触发完成剩余 50%</li><li>复现率 33%→50%：12 月底力争 40%+，目标值建议顺延口径说明</li><li>故障库 24→40+：12 月按 1组×3场景/月节奏，年底冲 32-36，全额需 2027Q1——按"机制已建、存量欠账"口径收口</li></ol>
+</section>
+<section class="card" id="sec-6"><h2>全 O 端到端闭环盘点（综管视角）</h2>
+<table><tr><th>链路</th><th>闭环状态</th><th>证据</th></tr><tr><td>质量运营：发现→决策→修复→交付→<strong>客户反馈感知</strong></td><td>✅ 全链闭环</td><td>回访两题11-03上线，12月大客户回访将产出首批闭环验收数据</td></tr><tr><td>IPD：立项→流程→审计→交付→质量运营→客户</td><td>✅ 全链闭环</td><td>智恒星全程走完（交付11家+运营中，软件收敛）</td></tr><tr><td>AI测试：场景收集→转化→自动化→TD→修复验证</td><td>🟡 链通、验收数字未达</td><td>复现率33% vs 50%、场景库24 vs 40、自愈效率未达标</td></tr><tr><td>AI-Native：底座→产线嵌入→度量反馈→成熟度升档</td><td>🟡 前段闭合、验收端停滞</td><td>cospowers全嵌入+度量链路打通中；成熟度升档0，跨产线资源问题</td></tr></table>
+</section>
+<section class="card" id="sec-7"><h2>年底冲刺 Top 风险（需要 Boss 决策或督办的）</h2>
+<table><tr><th>#</th><th>风险项</th><th>归属</th><th>性质</th><th>建议</th></tr><tr><td>1</td><td>无线发布项案例转换未开始（目标80%）</td><td>O4</td><td>年底无法达成</td><td>建议正式降级或转2027</td></tr><tr><td>2</td><td>AI-agent 自动化方案（25个/天）待开始</td><td>O4</td><td>项目在系统需求阶段</td><td>按"平台已就绪、随项目节奏启动"口径收口</td></tr><tr><td>3</td><td>复现率 33% vs ≥50%</td><td>O4</td><td>量化承诺缺口</td><td>12月底力争40%+，目标值顺延口径说明</td></tr><tr><td>4</td><td>成熟度升档距三线 L3 有差距</td><td>O1</td><td>引入时机差异 + NMC 工具适配障碍</td><td>降级为"路线图定稿"，升档顺延2027；NMC 先解自测手工/TDD 适配/设备资源三障碍</td></tr><tr><td>5</td><td>TS框flash + KA修复（11-30）</td><td>O2</td><td>硬节点</td><td>正常盯守，暂无需干预</td></tr><tr><td>6</td><td>双奖二次顺延风险</td><td>O1/KR3</td><td>节点风险</td><td>11月中评审必须落锤</td></tr></table>
+<p><em>数据源：①综合管理部-测试中心&amp;IPD-2026年OKR复盘.xls（1109周，测试中心/IPD流程两 sheet 为唯一标准输入）②AI-Native汇总v1.1（O1，11-18 Boss 口径）。H2 v9.0 为唯一基准；周报-20061109周不再作为测试中心/IPD数据源。</em></p>
+</section>
+<footer>生成于 Hermes · 数据以各线分册 md 为准</footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "cospowers-tdd-slim",
+  "private": true,
+  "version": "0.4.1",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "validate": "node --check scripts/manager.js && node --check scripts/lib.js && node --check steps/verify-scope.js && node --check steps/unit-tests.js && node --test tests/*.test.js"
+  }
+}

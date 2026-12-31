@@ -1,0 +1,5 @@
+interface:
+  display_name: "Verify Tdd Loop"
+  short_description: "Help with Verify Tdd Loop tasks"
+policy:
+  allow_implicit_invocation: false

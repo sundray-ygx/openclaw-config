@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPSIP 产线 2026 年度 OKR 进展汇总</title>
+<style>
+:root{--ink:#1a2233;--ink2:#4a5568;--paper:#f7f4ee;--card:#fffdf8;--green:#1a7f4f;--green-bg:#e6f4ec;--yellow:#b07d10;--yellow-bg:#fdf3dd;--red:#b42318;--red-bg:#fde8e5;--gray:#8a94a6;--blue:#1e5fa8;--accent:#0f4c81}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:14.5px}
+.layout{display:flex;max-width:1360px;margin:0 auto;gap:26px;padding:30px 22px}
+nav{width:240px;flex-shrink:0;position:sticky;top:30px;align-self:flex-start;background:var(--card);border:1px solid #e5e0d5;border-radius:10px;padding:16px 14px;max-height:calc(100vh - 60px);overflow-y:auto}
+nav h3{font-size:11.5px;color:var(--gray);letter-spacing:2px;margin:10px 0 8px}
+nav a{display:block;color:var(--ink2);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px}
+nav a:hover{background:#efe9dd;color:var(--accent)}
+nav .nav-sub{margin:2px 0 6px;padding-left:16px;border-left:2px solid #e5e0d5;margin-left:8px}
+nav .nav-sub a{font-size:12px;color:var(--gray);padding:2px 8px}
+nav .nav-sub a:hover{color:var(--accent)}
+h3{scroll-margin-top:16px}
+main{flex:1;min-width:0}
+header.hero{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:30px 34px;margin-bottom:24px}
+.hero h1{font-size:25px;letter-spacing:1px;margin-bottom:8px}
+.hero .sub{color:var(--ink2);font-size:13px}
+section.card{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:28px 32px;margin-bottom:24px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:14px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+h4{font-size:13.5px;margin:14px 0 6px}
+p{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+th{background:#efe9dd;text-align:left;padding:7px 9px;border:1px solid #e0dacb;font-weight:600}
+td{padding:7px 9px;border:1px solid #e8e2d4;vertical-align:top}
+tr:nth-child(even) td{background:#fbf8f1}
+blockquote{border-left:4px solid var(--accent);background:#e3edf8;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0;font-size:13px;color:var(--ink2)}
+blockquote p{margin:0}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+code{background:#efe9dd;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{color:var(--gray);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:900px){.layout{flex-direction:column}nav{position:static;width:auto;max-height:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="nav-title" style="font-weight:700;font-size:13px;margin-bottom:8px">文档导航</div>
+<a href="#sec-1">总览</a>
+<a href="#sec-2">O1 聚焦医疗、高校、商企行业，挖掘购买驱动力与高价值场景，实现 H2 业务增长（刘运强）</a>
+<div class="nav-sub"><a href="#sec-2-1">1. 目标回顾（H2 基准）</a><a href="#sec-2-2">2. 关键进展（截至 11-16）</a><a href="#sec-2-3">3. 可衡量指标面板</a><a href="#sec-2-4">4. 差距判断 + 年底前关键举措</a></div>
+<a href="#sec-3">O2 夯实 IPSIP 质量底座，聚焦 TOP 问题与可靠性短板（明勇/张力军/王博）</a>
+<div class="nav-sub"><a href="#sec-3-1">1. 目标回顾（H2 基准）</a><a href="#sec-3-2">2. 关键进展（截至 11-16）</a><a href="#sec-3-3">3. 可衡量指标面板</a><a href="#sec-3-4">4. 差距判断 + 年底前关键举措</a></div>
+<a href="#sec-4">O3 重塑 AI-Native 研发范式，驱动 IPSIP 极速创新与交付（颜骏）</a>
+<div class="nav-sub"><a href="#sec-4-1">1. 目标回顾（H2 基准）</a><a href="#sec-4-2">2. 关键进展（截至 11-16）</a><a href="#sec-4-3">3. 可衡量指标面板</a><a href="#sec-4-4">4. 差距判断 + 年底前关键举措</a></div>
+<a href="#sec-5">O4 打造懂客户、敢攻坚的自驱型团队（刘运强/韦美清）</a>
+<div class="nav-sub"><a href="#sec-5-1">1. 目标回顾（H2 基准）</a><a href="#sec-5-2">2. 关键进展（截至 11-16）</a><a href="#sec-5-3">3. 可衡量指标面板</a><a href="#sec-5-4">4. 差距判断 + 年底前关键举措</a></div>
+<a href="#sec-6">全 O 端到端闭环盘点</a>
+<a href="#sec-7">年底冲刺 Top 风险（需要 Boss 决策或督办的）</a>
+</nav>
+<main>
+<header class="hero"><h1>IPSIP 产线 2026 年度 OKR 进展汇总</h1><div class="sub">年度 OKR 进展汇总 · 基准：2026 H2 OKR · 数据截至刷新材料</div></header>
+<blockquote><p>基准：IPSIP-OKR-2026H2（8 个 KR，O/KR 结构与权重以 H2 基准表为准）</p><p>数据截至：2026-11-16 周（源：IPSIP OKR 刷新表「11.16更新」sheet，交叉参照「临时」sheet 与 9/10 月差异分析）</p><p>呈现口径：红绿灯 + 指标三元组（基准目标值 / 当前实测值 / 状态），不拍脑袋估达成度百分比</p><p>端到端闭环定义：IPSIP 客户 = 行业终端客户（高校/医疗/商企/央国企）；闭环 = 需求识别→产品方案→版本发布→市场验证→客户反馈 全链条可验收</p></blockquote>
+<section class="card" id="sec-1"><h2>总览</h2>
+<table><tr><th>O</th><th>主题</th><th>整体判断</th><th>一句话说明</th></tr><tr><td>O1</td><td>行业聚焦与业务增长</td><td>🟡</td><td>KR3 产品补齐实质兑现（3 版本已发布+市场增量 283.6w）；KR1/KR2 调研完成但报告/落地均延期，AI 研发 Q4 未投入</td></tr><tr><td>O2</td><td>质量底座</td><td>🔴（1🟢1🟡1🔴）</td><td>稳定性专项已暂停（资源让位国产化）；竞品对标完成但改进未启动；对接工具 11-30 推广、指标 12 月回填</td></tr><tr><td>O3</td><td>AI-Native 研发范式</td><td>🟡</td><td>AI 底座与 CICD 链路全通、3.7.13.2 阶段验证人力降 18.96%，但距 60% 目标缺口大，全流程自动化未拉通</td></tr><tr><td>O4</td><td>自驱型团队</td><td>🟢</td><td>客户走访→roadmap 转化机制闭环（5 项需求纳入）；3 名校招新人全部转正</td></tr></table>
+</section>
+<section class="card" id="sec-2"><h2>O1 聚焦医疗、高校、商企行业，挖掘购买驱动力与高价值场景，实现 H2 业务增长（刘运强）</h2>
+<h3 id="sec-2-1">1. 目标回顾（H2 基准）</h3>
+<ul><li><strong>KR1</strong>：完成医疗、高校行业购买驱动力分析，输出《行业购买驱动力分析报告》（调研≥10 家客户），T=9.30 前完成报告并评审</li><li><strong>KR2</strong>：AIoT 高价值场景验证 + AI 差异化竞争力构建，推动≥1 个标杆项目含 AI 功能落地，T=11.15 前完成客户项目验证</li><li><strong>KR3</strong>：针对行业上攻产品短板（高校/医疗/政府央国企垂管/大企业），提升方案完整性，年底前完成大采集主机、能耗、IT 资产能力补齐</li></ul>
+<h3 id="sec-2-2">2. 关键进展（截至 11-16）</h3>
+<ul><li><strong>客户调研完成</strong>：深京沪 10 家医疗/高校客户线下深度调研，产研与市场侧对齐结论并落地执行——医疗=事件驱动+高性价比弱电间方案（M680 解绑 M1200、低价门禁套件）；高校=学生安全引导+圈层样板复制</li><li><strong>版本补齐实质兑现（KR3）</strong>：已发布 M3200 大采集主机版（2026 年 86 台/28 客户/10w 以上项目 12 个，项目销售合计 <strong>283.6w</strong>，支撑甘肃省公安厅、京东方算力中心落地）、能耗管理&amp;拓扑驾驶舱版（拓扑 5 客户在用、能耗 beta 中）；IT 资产版在迭代开发，数据库国产化版在开发（甘肃武警、鄂尔多斯银行已有需求咨询）</li><li><strong>AIoT（KR2）</strong>：需求调研结项（10 客户线下+30 人线上，24% 提及 AI），产品锚定告警类 AI 功能；<strong>研发 Q4 未投入</strong>（资源让位国产化数据库版本），版本规划未落地</li></ul>
+<h3 id="sec-2-3">3. 可衡量指标面板</h3>
+<table><tr><th>KR</th><th>基准目标</th><th>当前实测</th><th>状态</th></tr><tr><td>KR1 驱动力分析报告</td><td>9.30 输出报告并评审</td><td>调研 10/10 家完成 ✅；报告完成 50%，产出推迟 3 个月</td><td>🟡</td></tr><tr><td>KR2 AIoT 验证+标杆落地</td><td>11.15 前完成≥1 个客户项目验证</td><td>需求调研完成 ✅；场景验证报告未启动 ⚪；标杆项目落地 0 个，产出推迟 4 个月</td><td>🔴（研发未投入）</td></tr><tr><td>KR3 方案完整性补齐</td><td>年底前大采集主机/能耗/IT 资产补齐</td><td>M3200 ✅ 已发布+销量 86 台/283.6w；能耗&amp;拓扑 ✅ 已发布（能耗 beta 验证中）；IT 资产迭代 1 预计推迟 2 周（2027-01 底）</td><td>🟢（IT 资产🟡）</td></tr></table>
+<h3 id="sec-2-4">4. 差距判断 + 年底前关键举措</h3>
+<ul><li><strong>①已达标收口</strong>：KR3 大采集主机/能耗/拓扑补齐——已有市场增量数据（283.6w）</li><li><strong>②年底可收口</strong>：</li></ul>
+<p>- 12-30 前 DCIM 场景机会分析报告（产线认可级）——张力军</p>
+<p>- 12-30 前产品线 AI 需求梳理、评审及确认，输出《产品线 AI 需求规划清单》——张力军</p>
+<p>- 2027-01 底 IT 资产版本迭代 1（网络拓扑/协议对接/ECC800/snmp trap）——韦美清</p>
+<ul><li><strong>③收不了（建议降级/顺延）</strong>：</li></ul>
+<p>- KR1 最终报告：样本范围不足，顺延至 <strong>2027-01-30</strong> 完成全国样本调研+最终报告（张力军）</p>
+<p>- KR2 标杆项目 AI 落地：H2 无法达成，建议按"调研结项+规划清单输出"口径收口，落地转 2027 版本规划</p>
+<p><strong>闭环链路</strong>：<code>客户调研→需求结论→版本发布→市场验证</code> —— KR3 链路已走通（M3200 有销量证据，能耗待 beta 验证出数据）；KR1/KR2 断在「结论→落地」一环（报告延期、AI 研发零投入）。</p>
+</section>
+<section class="card" id="sec-3"><h2>O2 夯实 IPSIP 质量底座，聚焦 TOP 问题与可靠性短板（明勇/张力军/王博）</h2>
+<h3 id="sec-3-1">1. 目标回顾（H2 基准）</h3>
+<ul><li><strong>KR1（对标）</strong>：≥2 个核心产品竞品质量对标（数据中心场景，对标维谛/共济/计通/龙控），9.15 前输出报告</li><li><strong>KR2（交付效率）</strong>：物联网第三方传感器对接工具（Modbus RTU/SNMP），对接周期 5 天→2.5 天（缩短 50%），10.31 上线 v1.0</li><li><strong>KR3（稳定性）</strong>：稳定性 TOP3 问题故障率对比 H1 下降 20%，9.30 方案、11.30 达标</li></ul>
+<h3 id="sec-3-2">2. 关键进展（截至 11-16）</h3>
+<ul><li><strong>竞品对标（KR1）✅ 完成</strong>：参考 2 个大项目（京东方、渭南大数据中心）+6 个招标项目+4 家友商材料，输出《竞品质量对标报告》；核心差距=采集周期/离线时间/告警响应/短信电话响应四项指标需从<strong>分钟级→秒级</strong>；结果已作为大型 EDC/IDC 场景产品迭代输入</li><li><strong>对接工具（KR2）</strong>：SNMP + Modbus RTU 自助做包工具 v1.0 已开发+外部检视；11.2 外部检视提出 5 项体验优化导致返工约 4 周，推广由 10.31 推迟至 11.30；<strong>尚未推广、无实测数据</strong></li><li><strong>稳定性专项（KR3）🔴 已暂停</strong>：负责人明勇同时承担主线版本+数据库国产化主要模块，权衡后暂停投入（"重要非紧急"降级）</li></ul>
+<h3 id="sec-3-3">3. 可衡量指标面板</h3>
+<table><tr><th>KR</th><th>基准目标</th><th>当前实测</th><th>状态</th></tr><tr><td>KR1 竞品质量对标</td><td>2 个核心产品对标报告 9.15</td><td>报告已输出 ✅（2 大项目/6 招标/4 友商）；但研发改进<strong>未启动</strong>，市场验证未完成</td><td>🟡</td></tr><tr><td>KR2 对接工具</td><td>10.31 v1.0 上线；对接周期 5→2.5 天；做包工单 73→36 单/月</td><td>v1.0 开发+检视完成 ✅；推广推迟至 11-30；效果指标无实测（预估缩 50%，12-30 复盘回填）</td><td>🟡</td></tr><tr><td>KR3 稳定性 TOP3</td><td>故障率较 H1 降 20%（11.30 达标）</td><td>完成率 <strong>0%</strong>，专项已暂停</td><td>🔴</td></tr></table>
+<h3 id="sec-3-4">4. 差距判断 + 年底前关键举措</h3>
+<ul><li><strong>①已达标收口</strong>：竞品对标报告（KR1 的 M 部分）</li><li><strong>②年底可收口</strong>：</li></ul>
+<p>- 11-17 完成检视优化（数据类型/传感器导入/平台跳转）、11-18 复检、11-19 一线培训+V1.0 试点（廖文聪/王博）</p>
+<p>- 11-30 完成全部 5 项优化并推广（王博）</p>
+<p>- 12-30 满意度问卷+对接周期实测数据回填 KR2 的 M 指标（王博）——<strong>年底以实测数据判定目标是否达成</strong></p>
+<ul><li><strong>③收不了（建议降级/顺延）</strong>：</li></ul>
+<p>- KR3 稳定性 TOP3 降 20%：年底无法达成，产线已给出顺延方案——2027Q1 投入人力分析、Q2 落地、<strong>Q3 降 10%、Q4 降 20%</strong>（明勇）；建议正式调基并说明资源约束</p>
+<p>- 对接效果指标（周期 2.5 天/工单 36 单）：12-30 前只有推广+首批数据，全年目标口径建议按"工具上线+试点实测"收口，指标判定顺延 2027-03</p>
+<p><strong>闭环链路</strong>：<code>对标/问题发现→根因→改进落地→效果验证</code> —— KR2 链路走到「工具交付」，断在「推广→效果实测」（11-30 推广、12-30 数据回填）；KR1 断在「对标→研发改进」一环（差距明确但改进未排期）；KR3 整链停摆。</p>
+</section>
+<section class="card" id="sec-4"><h2>O3 重塑 AI-Native 研发范式，驱动 IPSIP 极速创新与交付（颜骏）</h2>
+<h3 id="sec-4-1">1. 目标回顾（H2 基准）</h3>
+<ul><li><strong>KR1</strong>：深化 AI 辅助研发闭环（需求→设计→编码→测试），自动化率达 60%；开发口径=AI 辅助代码生成率≥70%、交付周期缩短 60%（12.31）；测试口径=AI 生成用例占比≥60%、评审通过率≥90%、覆盖核心模块≥80%（11.30）</li></ul>
+<h3 id="sec-4-2">2. 关键进展（截至 11-16）</h3>
+<ul><li><strong>AI 底座三方向建成</strong>（合计 31 人天）：测试（知识库+需求缺陷预防 Skill+灵测 2.0 适配）、后台（知识库+AI 调试+CICD-agent+traceID）、UI（知识库+代码生成平台+智能 mock Skill）；UI 侧 5 个里程碑全部完成，简单页面可直接生成可用代码</li><li><strong>流程贯通</strong>：CICD「代码审核→打包→升级→执行灵测自动化测试」已贯通，日常回归交给流水线；KB 包流水线改造暂停（技术支持人力未投入）；agent 开发调试 CICD 闭环基建完成、试点中</li><li><strong>IPSIP 3.7.13.2 阶段验证数据</strong>：AI 引入后项目整体人力投入<strong>减少 18.96%</strong>（目标降幅 60%；原「开发转集成 -38.6%/测试设计 -35.7%」为旧版口径，11-16 定稿已废弃）；230 个自动化用例+1 个性能模拟工具，自动化编写效率×2；需求缺陷预防 Skill 识别缺陷占比 <strong>65%</strong>；用例步骤编写效率 +43%；网络拓扑模块转测后台 <strong>0 缺陷</strong>；转测案例 BUG 比 11.24（超历史均值，集成测试中非最终数据）</li><li>10-12 版本发布流水线自动化改造完成；cospower TDD 试点暂停转 cospower 3.0 工作流</li></ul>
+<h3 id="sec-4-3">3. 可衡量指标面板</h3>
+<table><tr><th>KR</th><th>基准目标</th><th>当前实测</th><th>状态</th></tr><tr><td>自动化率/提效</td><td>交付周期缩短 60%（代码生成率≥70%）</td><td>整体人力投入 <strong>-18.96%</strong>（定稿口径；旧版分阶段 -38.6%/-35.7% 已废弃）</td><td>🔴 缺口大</td></tr><tr><td>AI 用例占比</td><td>≥60%（评审通过率≥90%）</td><td>AI 辅助用例已在网络拓扑/协议对接两模块试点 ✅；整体占比低于 60% ⚪</td><td>🟡</td></tr><tr><td>覆盖率</td><td>核心功能模块≥80%</td><td>3.7.13.2 网络拓扑/协议对接已试点；全量扩展中</td><td>🟡</td></tr><tr><td>质量侧佐证</td><td>—（过程指标）</td><td>需求缺陷预防 Skill 占缺陷发现 65% ✅；网络拓扑转测后台 0 缺陷 ✅；BUG 比 11.24 超均值 ✅</td><td>🟢</td></tr></table>
+<h3 id="sec-4-4">4. 差距判断 + 年底前关键举措</h3>
+<ul><li><strong>①已达标收口</strong>：AI 底座（三方向知识库/平台/CICD 骨架）+ 3.7.13.2 阶段性提效验证——链路首次端到端可测</li><li><strong>②年底可收口</strong>：</li></ul>
+<p>- 12-30 补齐 UI 设计规范+组件使用规范、组件添加 UID（董赛）</p>
+<p>- 12-30 适配 cospower 3.0、拉通全流程；落地「工作空间」开发规范（颜骏）</p>
+<p>- 11-30 AI 辅助测试流程规范发布+覆盖率报告（已具备验证基础）</p>
+<ul><li><strong>③收不了（建议降级/顺延）</strong>：</li></ul>
+<p>- 「交付周期缩短 60%/自动化率 60%」年底无法达成（当前 18.96%），缺口根因=UI 生成质量不稳定、全流程手动触发未拉通、全栈试点无端到端样板、AI 上下文共享缺失</p>
+<p>- AI 用例占比 60% 目标挂到 <strong>3.7.13.3 版本</strong>严格执行 IPD 需求质量后冲刺（韦美清）；建议年度按「底座建成+阶段验证 18.96%」口径收口</p>
+<p><strong>闭环链路</strong>：<code>需求 IPD→设计→编码→自动化测试→提效度量</code> —— 底座与各环节单点全部跑通，<strong>断在环节间未自动拉通</strong>（各步骤手动触发）；提效闭环「投入基准→AI 引入→18.96% 实测」已走通，但验收端与 60% 目标有实质缺口。</p>
+</section>
+<section class="card" id="sec-5"><h2>O4 打造懂客户、敢攻坚的自驱型团队（刘运强/韦美清）</h2>
+<h3 id="sec-5-1">1. 目标回顾（H2 基准）</h3>
+<ul><li><strong>KR1</strong>：建立关键岗位客户走访机制，需求转化为产品公共需求≥2 项/季度纳入 roadmap，产线内建走访信息交流机制</li><li><strong>KR2</strong>：校招新人 AIoT 定向培养（首批 3 人，3 个月内项目答辩+技术测评考核，9.30 首期考核）</li></ul>
+<h3 id="sec-5-2">2. 关键进展（截至 11-16）</h3>
+<ul><li><strong>客户走访机制（KR1）✅</strong>："客户走访-产品改进输入"机制已建立并运行；Q3-Q4 基于北京/上海/福建等区域调研输出改进方向，<strong>Q3Q4 纳入 roadmap 核心需求 5 项</strong>（告警精细化、3D 建模、AI 运维、日志审计、M680 低成本方案）；部门周例会/月度例会 2 次调研分享、拜访项目文档全员共享；客户导向流程改进落地——3.7.13.2 设计阶段先由市场/技服评审功能价值再写设计文档，网络拓扑模块按此执行后转测无场景遗漏类 bug</li><li><strong>校招培养（KR2）✅</strong>：3 名校招新人全部通过转正答辩（项目/技术/AI），均在 IT 资产版本独立完成功能开发，具备借助 AI 独立负责简单模块的能力</li></ul>
+<h3 id="sec-5-3">3. 可衡量指标面板</h3>
+<table><tr><th>KR</th><th>基准目标</th><th>当前实测</th><th>状态</th></tr><tr><td>KR1 走访机制+需求转化</td><td>≥2 项公共需求/季度纳入 roadmap</td><td>机制建立并运行 ✅；Q3Q4 纳入 roadmap <strong>5 项</strong>（≥2/季 ✅）</td><td>🟢</td></tr><tr><td>KR2 校招 AIoT 培养</td><td>3 人 9.30 前考核通过</td><td><strong>3/3 通过</strong>转正答辩，具备 AI 辅助独立开发能力</td><td>🟢</td></tr></table>
+<h3 id="sec-5-4">4. 差距判断 + 年底前关键举措</h3>
+<ul><li><strong>①已达标收口</strong>：两条 KR 均达成</li><li><strong>②持续运营</strong>：KR1 为机制型 KR，年底按"持续运营"收口；客户导向版本开发流程改进在 3.7.13.3+ 持续推广</li><li><strong>③后续梯队</strong>：2027Q2 培养独立负责 IPSIP 业务的 UI 开发工程师（消除 UI 单点风险）+1 名全栈开发（韦美清）</li></ul>
+<p><strong>闭环链路</strong>：<code>客户走访→需求识别→roadmap 转化→版本改进</code> —— 全链闭环 ✅，且已在 3.7.13.2 产生质量证据（0 场景遗漏 bug）。</p>
+</section>
+<section class="card" id="sec-6"><h2>全 O 端到端闭环盘点</h2>
+<table><tr><th>链路</th><th>闭环状态</th><th>证据/断点</th></tr><tr><td>O1 行业：调研→结论→版本发布→市场验证</td><td>🟡 KR3 通、KR1/KR2 断在落地</td><td>M3200 有销量证据（86 台/283.6w）；驱动力报告延期 3 个月、AI 研发 Q4 零投入</td></tr><tr><td>O2 质量：对标→根因→改进→效果验证</td><td>🔴 两处断链</td><td>对标差距明确但研发改进未启动；工具 11-30 推广、12-30 才有实测；稳定性专项停摆</td></tr><tr><td>O3 AI-Native：需求→设计→编码→测试→提效</td><td>🟡 单点全通、链未拉通</td><td>各环节手动触发；提效实测 18.96% vs 目标 60%</td></tr><tr><td>O4 团队：走访→转化→roadmap→版本改进</td><td>✅ 全链闭环</td><td>5 项需求纳入 roadmap + 3.7.13.2 质量佐证</td></tr></table>
+</section>
+<section class="card" id="sec-7"><h2>年底冲刺 Top 风险（需要 Boss 决策或督办的）</h2>
+<table><tr><th>#</th><th>风险项</th><th>归属</th><th>性质</th><th>建议</th></tr><tr><td>1</td><td>O1-KR2 AIoT 标杆落地 0（研发 Q4 零投入）</td><td>O1</td><td>目标悬空</td><td>按"调研结项+AI 需求规划清单"口径收口，落地转 2027</td></tr><tr><td>2</td><td>O2-KR3 稳定性降 20% 已暂停</td><td>O2</td><td>目标悬空</td><td>确认顺延方案（2027Q3 降 10%/Q4 降 20%）为正式调基，避免年终名义不达</td></tr><tr><td>3</td><td>O2-KR1 对标差距（分钟级→秒级）改进未排期</td><td>O2</td><td>改进断链</td><td>将秒级指标补齐纳入 2027 版本规划并定责任人</td></tr><tr><td>4</td><td>O3 60% 自动化率 vs 实测 18.96%</td><td>O3</td><td>量化缺口大</td><td>年度按"底座建成+阶段验证"口径收口，60% 目标挂 3.7.13.3 版本</td></tr><tr><td>5</td><td>O2-KR2 效果指标无实测（12-30 才回填）</td><td>O2</td><td>验收滞后</td><td>盯 11-19 试点与 11-30 推广两个硬节点</td></tr><tr><td>6</td><td>IT 资产版本推迟 2 周（2027-01 底发布）</td><td>O1/KR3</td><td>节点风险</td><td>正常盯守；人力抽调（定制支持+校招面试）根因需在 12 月排期中规避</td></tr></table>
+<p><em>数据源：IPSIP OKR 刷新表「11.16更新」sheet（唯一最新口径）、「临时」sheet（过程口径，与最新口径冲突处以 11.16 为准）、工作表1（早期口径）；演进参照《IPSIP 产线 OKR 完成情况差异分析》（全局审视-2026Q4）。KR 自报完成率（50%/80%/58% 等）仅作参考，以指标三元组为准。</em></p>
+</section>
+<footer>生成于 Hermes · 数据以各线分册 md 为准</footer>
+</main>
+</div>
+</body>
+</html>

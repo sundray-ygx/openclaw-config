@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>SONiC NS6820 迭代0测试方案 · 评审意见</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:#f0f2f5;color:#2b2f36;font-size:14px;line-height:1.65;}
+.hero{background:linear-gradient(135deg,#184199 0%,#366AB5 100%);color:#fff;padding:36px 56px;}
+.hero h1{font-size:26px;font-weight:700;letter-spacing:1px;}
+.hero .sub{margin-top:10px;font-size:13px;opacity:.85;}
+.hero .tags{margin-top:14px;}
+.hero .tag{display:inline-block;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:3px 12px;margin-right:8px;font-size:12px;}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 40px 60px;}
+h2{font-size:19px;color:#184199;border-left:5px solid #366AB5;padding-left:12px;margin:36px 0 16px;}
+.card{background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(24,65,153,.08);padding:22px 26px;margin-bottom:14px;}
+.verdict{display:flex;gap:14px;margin-top:14px;flex-wrap:wrap;}
+.vbox{flex:1;min-width:280px;background:#fff;border-radius:8px;box-shadow:0 1px 4px rgba(24,65,153,.08);padding:20px 22px;border-top:4px solid #366AB5;}
+.vbox.red{border-top-color:#d64541;}
+.vbox.green{border-top-color:#2e9e5b;}
+.vbox h3{font-size:15px;margin-bottom:8px;color:#184199;}
+.vbox.red h3{color:#d64541;}
+.vbox.green h3{color:#2e9e5b;}
+table{width:100%;border-collapse:collapse;background:#fff;font-size:13px;}
+th{background:#366AB5;color:#fff;padding:9px 12px;text-align:left;font-weight:600;white-space:nowrap;}
+td{padding:8px 12px;border-bottom:1px solid #e8ecf3;vertical-align:top;}
+tr:nth-child(even) td{background:#f7f9fc;}
+.sev{display:inline-block;padding:1px 9px;border-radius:3px;font-size:12px;font-weight:600;white-space:nowrap;}
+.s-red{background:#fdecea;color:#d64541;}
+.s-orange{background:#fef3e6;color:#c96a10;}
+.s-yellow{background:#fff8e1;color:#a3840b;}
+.s-gray{background:#eef1f6;color:#5b6472;}
+.s-green{background:#e6f6ec;color:#2e9e5b;}
+.cols{display:flex;gap:14px;align-items:flex-start;}
+.col{flex:1;}
+.note{background:#f7f9fc;border-left:4px solid #366AB5;padding:12px 16px;border-radius:0 6px 6px 0;margin:12px 0;font-size:13px;}
+.ok{color:#2e9e5b;font-weight:600;}
+.miss{color:#d64541;font-weight:600;}
+.part{color:#c96a10;font-weight:600;}
+.hl td{background:#f2f8f4 !important;}
+.footer{margin-top:40px;text-align:center;font-size:12px;color:#98a1b0;}
+@media print{.hero{-webkit-print-color-adjust:exact;}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <h1>SONiC NS6820 迭代0测试方案 · 评审意见</h1>
+  <div class="sub">评审对象：SONiC_NS6820_迭代0测试方案_1008 ｜ 评审依据：测试策略模板v2.2 / 高质量测试策略设计指导书V1.8 / 统一安全底座V1.2（优秀实践）/ IPD 2.5.2 TR3-2 ｜ 2026-10-12</div>
+  <div class="tags">
+    <span class="tag">口径一：总体策略完整模板差距</span>
+    <span class="tag">口径二：迭代0增量策略定位意见</span>
+    <span class="tag">AI创新：亮点肯定＋补充约束</span>
+  </div>
+</div>
+<div class="wrap">
+
+<h2>一、总体结论</h2>
+<div class="verdict">
+  <div class="vbox red">
+    <h3>评审结论：有条件通过（修改后复审）</h3>
+    <p>执行层设计是亮点，予以肯定；<b>目标层与全局策略层缺失</b>为结构性问题（模板01-03章整段缺失），须按致命/严重意见修改后复审。</p>
+  </div>
+  <div class="vbox">
+    <h3>核心问题：目标错位（评审疑问成立）</h3>
+    <p>§1.2 中（1）项目目标（2）研发策略可行性（3）研发基建是<b>项目组/组织级目标</b>，不是测试策略的目标。缺"项目目标→测试目标"的转化链（快/准/稳/成本四维），策略无法作为测试纲领衡量工作好坏。</p>
+  </div>
+  <div class="vbox green">
+    <h3>突出亮点：执行层超模板水准</h3>
+    <p>四层Oracle判定、证据可回放、12项发布门禁（含判据+测量方法）、AI四道防线、45故障注入点+50维度快照——建议沉淀为公司级AI测试实践。</p>
+  </div>
+</div>
+
+<h2>二、模板符合性对照（口径一）</h2>
+<div class="card">
+<table>
+<tr><th>模板章节</th><th>要求</th><th>方案现状</th><th>判定</th></tr>
+<tr><td>01 项目质量目标分析</td><td>立项承接＋干系人期望＋历史度量→四维测试目标转化</td><td>无分析过程、无转化链、无干系人/历史度量输入</td><td><span class="sev s-red">🔴 整章缺失</span></td></tr>
+<tr><td>02 目标达成要素分析</td><td>鱼骨图四维＋九宫格（影响×概率）定级</td><td>§18风险有高/中等级，无定级方法</td><td><span class="sev s-red">🔴 整章缺失</span></td></tr>
+<tr><td>03 全局策略（风险消除举措）</td><td>每风险：举措＋<b>责任人＋完成时间</b></td><td>有应对方向，缺责任人/时间/分级</td><td><span class="sev s-orange">🟠 缺关键字段</span></td></tr>
+<tr><td>04 测试关键里程碑</td><td>入口/出口＋阶段质量目标</td><td>四阶段出入口达标；缺阶段量化质量目标</td><td><span class="sev s-yellow">🟡 小缺</span></td></tr>
+<tr><td>05 版本发货策略</td><td>版本类型/升级路径/不支持范围</td><td>§1.3范围边界好；缺版本类型与升级路径矩阵</td><td><span class="sev s-yellow">🟡 部分缺</span></td></tr>
+<tr><td>06 多产品联动分析</td><td>联动分层策略</td><td>单产品不适用，未声明裁剪</td><td><span class="sev s-gray">⚪ 补声明</span></td></tr>
+<tr><td>07 详细测试分析</td><td>逐特性：风险等级/责任人/测什么/怎么测＋用例复用映射</td><td>特性树骨架好；附录E是需求分解非测试分析，缺风险等级/责任人/借挖映射</td><td><span class="sev s-orange">🟠 颗粒度不足</span></td></tr>
+<tr class="hl"><td>08 环境与工具分析</td><td>数量/谁用/优先级/够不够/替换方案</td><td>§16+§17完整，有缺口应对</td><td><span class="sev s-green">✅ 达标</span></td></tr>
+<tr><td>09 测试风险管理</td><td>风险表＋消除计划＋闭环</td><td>§18有，缺闭环跟踪字段</td><td><span class="sev s-yellow">🟡 小缺</span></td></tr>
+<tr class="hl"><td>10 人员能力分析</td><td>能力匹配＋提升计划＋结论</td><td>§19认证计划＋当前情况＋工作安排</td><td><span class="sev s-green">✅ 达标</span></td></tr>
+</table>
+<div class="note">结构性结论：缺失集中在"目标→要素→全局策略"主线——正是 TR3-2"不可裁剪"活动的核心。指导书背景章点名的问题（跳过全局风险把控、直接进详细测试分析）在本方案中同样存在。</div>
+</div>
+
+<h2>三、口径二：迭代0定位的评审意见</h2>
+<div class="card">
+<table>
+<tr><th style="width:90px">编号</th><th style="width:110px">级别</th><th>意见</th><th style="width:38%">建议</th></tr>
+<tr><td><b>R1</b></td><td><span class="sev s-red">致命</span></td><td><b>目标章节重构</b>：§1.2（1）（2）（3）为项目组目标；过程目标自认"阈值待锁定"＝无目标</td><td>剥离（1）（2）（3）；按快/准/稳/成本四维拆解测试目标并量化（例：【快】前4周完成M-LAG/BGP/BFD首轮质量摸底并输出模块风险分级），每目标配测试工程技术改进项</td></tr>
+<tr><td><b>R2</b></td><td><span class="sev s-orange">严重</span></td><td><b>缺目标达成要素分析</b>：CPU未闭环、测试床仅3台、开发缺6/测试缺1、AI准确率80%等均为达成要素，仅平铺罗列</td><td>按模板02补鱼骨图＋九宫格定级；AI误判/人审流于形式等AI特殊风险入统一框架</td></tr>
+<tr><td><b>R3</b></td><td><span class="sev s-orange">严重</span></td><td><b>风险举措不可跟踪</b>：§18负责人多数为空、无完成时间；人力短缺仅"招聘中"四字</td><td>补齐"责任人＋完成时间＋闭环状态"；人力短缺给出Plan B（需求裁剪/外部支援/AI替代边界）</td></tr>
+<tr><td><b>R4</b></td><td><span class="sev s-orange">严重</span></td><td><b>详细测试分析颗粒度不足</b>：无逐特性风险等级/责任人；元脉4000＋/sonic-mgmt 5000＋/AI生成6265点三来源无特性级映射与去重规则</td><td>对M-LAG/BGP/BFD/升级等高风险特性建分析表（模板07列结构）；三来源用例给出复用/修改/删除映射与去重归并规则</td></tr>
+<tr><td><b>R5</b></td><td><span class="sev s-yellow">一般</span></td><td>里程碑缺阶段量化质量目标，§14门禁发布前才算总账</td><td>将12项门禁分解挂接§15.2各阶段出口（如系统阶段"门禁预检通过N/12＋高风险特性DI收敛"）</td></tr>
+<tr><td><b>R6</b></td><td><span class="sev s-yellow">一般</span></td><td>缺版本发货策略：版本类型、迭代0↔后续迭代升级路径未声明</td><td>补版本类型（探索/内部发布）、升级路径支持矩阵与不支持范围</td></tr>
+<tr><td><b>R7</b></td><td><span class="sev s-gray">建议</span></td><td>模板裁剪项未显式声明，评审时逐条争议</td><td>文档头声明裁剪清单（多产品联动不适用、Beta归迭代1等）</td></tr>
+<tr><td><b>R8</b></td><td><span class="sev s-gray">建议</span></td><td>迭代0承担的"替换预演/差距分析"散落在§2.6/§4.5，范围漂移风险</td><td>列入测试范围表并定义产出物</td></tr>
+</table>
+</div>
+
+<h2>四、亮点肯定（评审会明确认可）</h2>
+<div class="card">
+<table>
+<tr><th style="width:34%">亮点</th><th style="width:20%">出处</th><th>价值</th></tr>
+<tr><td>四层Oracle判定（配置/控制面/数据面/真实流量）＋硬件域特化</td><td>§10.3 / §9.3</td><td>直击"单层正常实际错"漏判问题，方法论优于优秀实践</td></tr>
+<tr><td>证据可回放（不可变/可定位/可重放）</td><td>§10.4</td><td>AI批量执行下质量结论可信度的必要条件，多数团队缺这一环</td></tr>
+<tr><td>12项发布质量门禁（通用6＋硬件H1-H5，判据＋测量方法）</td><td>§14.2 / §9.4 / 附录C</td><td>每项对应到故障注入编号，可执行性远超模板</td></tr>
+<tr><td>AI质量保证四道防线＋人机分界（候选池人工确认真伪）</td><td>§11 / §10.5</td><td>AI不单独定案的机制设计成熟</td></tr>
+<tr><td>硬件域全量覆盖＋重点域（内存/磁盘/CPU/光模块）；CPU"未闭环"诚实标注</td><td>§9 / §9.5</td><td>直击SONiC资源消耗高企的真实风险，工程诚实值得肯定</td></tr>
+<tr><td>45故障注入点＋50维度快照＋配置/拓扑变更类重点覆盖</td><td>附录B/C / §6.4</td><td>基于实测高频问题定向加强，非均匀用力</td></tr>
+</table>
+</div>
+
+<h2>五、AI创新定位：亮点肯定＋补充约束</h2>
+<div class="card">
+<div class="cols">
+<div class="col">
+<p><b>约束1（一般）｜AI能力量化退出基线</b><br>§10.8已有当前效果（6265测试点/准确率80%），但§1.2(5)"AI用例有效率"只有跟踪无阈值。建议设定：人工采纳率≥X%、复核推翻率≤Y%——否则"用实测数据证明策略有效"没有验收标准。</p>
+<p style="margin-top:12px"><b>约束2（一般）｜人审可行性评估</b><br>十Skill链要求三处人工评审，4名测试（缺1）对6265测试点，吞吐量存疑。需给出人审抽样策略（高风险全审、低风险抽审比例），否则§10.5流于形式——恰违背§19初衷。</p>
+</div>
+<div class="col">
+<p><b>约束3（一般）｜三来源用例去重机制</b><br>元脉4000＋/sonic-mgmt 5000＋/AI生成6265点之间需去重与冲突判定规则（谁优先、怎么合并），当前未提及——与R4合并落实。</p>
+<p style="margin-top:12px"><b>约束4（建议）｜AI链路降级预案</b><br>对"AI执行链路整体不可用"（VDI故障、模型服务中断）给出人工降级执行的优先级排序，纳入§18风险管理。</p>
+</div>
+</div>
+</div>
+
+<h2>六、评审批示（可直接贴评审系统）</h2>
+<div class="card" style="font-size:13px;">
+<p>1.【致命】测试目标不聚焦：§1.2（1）（2）（3）为项目组目标而非测试目标，缺转化链。请按模板1.2重构：剥离项目目标，按快/准/稳/资源成本四维拆解测试目标，量化为可验证指标并配测试工程技术改进项。</p>
+<p style="margin-top:8px">2.【严重】缺目标达成要素分析：请按模板02补鱼骨图四维拆解与九宫格风险定级，将CPU未闭环、测试床不足、人力缺口、AI质量风险纳入统一定级框架。</p>
+<p style="margin-top:8px">3.【严重】风险举措不可跟踪：§18缺责任人与完成时间，人力短缺缺Plan B。请补齐"责任人＋完成时间＋闭环状态"。</p>
+<p style="margin-top:8px">4.【严重】详细测试分析颗粒度不足：请对M-LAG/BGP/BFD/升级等高风险特性建分析表，补风险等级、测试责任人、三来源用例（元脉/sonic-mgmt/AI生成）复用映射与去重规则。</p>
+<p style="margin-top:8px">5.【一般】里程碑缺阶段量化质量目标：请将§14发布门禁逐项分解挂接§15.2各阶段出口。</p>
+<p style="margin-top:8px">6.【一般】缺版本发货策略：请补版本类型定义、升级路径支持矩阵与不支持范围。</p>
+<p style="margin-top:8px">7.【一般】AI测试补量化退出基线（采纳率/复核推翻率）与人审抽样策略，评估4人对6265测试点的人审可行性。</p>
+<p style="margin-top:8px">8.【建议】显式声明模板裁剪项（多产品联动不适用、Beta归迭代1）。</p>
+<p style="margin-top:8px">9.【建议】迭代0承担的"替换预演/差距分析"列入范围表并定义产出物。</p>
+<p style="margin-top:8px">10.【建议】补AI执行链路不可用的人工降级预案，纳入风险管理。</p>
+<p style="margin-top:14px"><b>评审结论建议：有条件通过（修改后复审）</b>——执行层设计为亮点予以肯定；目标层与全局策略层缺失为结构性问题，须按意见1-4修改后复审。</p>
+</div>
+
+<div class="footer">SONiC NS6820 迭代0测试方案评审 · 2026-10-12 · 依据：测试策略模板v2.2 / 指导书V1.8 / 统一安全底座V1.2 / IPD 2.5.2 TR3-2</div>
+</div>
+</body>
+</html>

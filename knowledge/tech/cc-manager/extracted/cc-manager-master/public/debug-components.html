@@ -1,0 +1,1194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UI 组件库</title>
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --primary-light: rgba(59, 130, 246, 0.1);
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --bg-base: #f8fafc;
+            --bg-surface: #ffffff;
+            --bg-elevated: #f1f5f9;
+            --bg-muted: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #94a3b8;
+            --text-faint: #cbd5e1;
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+            --radius-sm: 4px;
+            --radius-md: 6px;
+            --radius-lg: 8px;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow-md: 0 4px 6px rgba(0,0,0,0.07);
+            --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-base);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 32px;
+        }
+
+        .page-header {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .page-header p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .component-section {
+            max-width: 1200px;
+            margin: 0 auto 40px;
+        }
+
+        .section-title {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--primary-light);
+        }
+
+        .component-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 24px;
+        }
+
+        .component-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 14px 20px;
+            background: var(--bg-elevated);
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .card-tag {
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .card-body { padding: 20px; }
+
+        .demo-group { margin-bottom: 20px; }
+        .demo-group:last-child { margin-bottom: 0; }
+
+        .demo-label {
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .demo-row {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .demo-stack { display: flex; flex-direction: column; gap: 8px; }
+
+        .code-block {
+            margin-top: 16px;
+            padding: 12px;
+            background: #1e293b;
+            border-radius: var(--radius-md);
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 0.75rem;
+            color: #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .code-block code { white-space: pre-wrap; }
+
+        /* ========== 开关组件 ========== */
+        .toggle-switch {
+            position: relative;
+            width: 52px;
+            height: 24px;
+            background: var(--bg-muted);
+            border: 1px solid var(--border-medium);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .toggle-switch:hover { border-color: var(--primary); }
+        .toggle-switch .switch-thumb {
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        .toggle-switch.active { background: var(--primary); border-color: var(--primary); }
+        .toggle-switch.active .switch-thumb { transform: translateX(28px); }
+
+        /* 小号开关 */
+        .toggle-switch.sm { width: 44px; height: 22px; }
+        .toggle-switch.sm .switch-thumb { width: 18px; height: 18px; }
+        .toggle-switch.sm.active .switch-thumb { transform: translateX(22px); }
+
+        /* 开关行 */
+        .switch-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 14px;
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+        }
+        .switch-row:hover { border-color: var(--border-medium); }
+        .switch-row .label { font-size: 0.85rem; font-weight: 500; flex: 1; }
+        .switch-row .info-icon {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            cursor: help;
+            opacity: 0.6;
+            transition: opacity 0.2s;
+        }
+        .switch-row .info-icon:hover { opacity: 1; color: var(--primary); }
+
+        /* ========== 按钮组件 ========== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: var(--primary-hover); }
+        .btn-secondary { background: transparent; border-color: var(--border-medium); color: var(--text-primary); }
+        .btn-secondary:hover { background: var(--bg-elevated); }
+        .btn-success { background: var(--success); color: white; }
+        .btn-danger { background: var(--danger); color: white; }
+        .btn-ghost { background: transparent; color: var(--text-secondary); }
+        .btn-ghost:hover { background: var(--bg-elevated); color: var(--text-primary); }
+        .btn-sm { padding: 5px 12px; font-size: 0.75rem; }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* ========== 表单组件 ========== */
+        .form-input {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            transition: all 0.2s ease;
+        }
+        .form-input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+        .form-input::placeholder { color: var(--text-faint); }
+
+        .form-textarea {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            resize: vertical;
+            min-height: 80px;
+            font-family: inherit;
+        }
+        .form-textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-light); }
+
+        .form-item { margin-bottom: 16px; }
+        .form-item:last-child { margin-bottom: 0; }
+        .form-label { display: block; margin-bottom: 6px; font-size: 0.8rem; color: var(--text-secondary); font-weight: 500; }
+        .form-hint { margin-top: 4px; font-size: 0.75rem; color: var(--text-muted); }
+
+        /* ========== 下拉组件 ========== */
+        .select-wrapper { position: relative; width: 100%; }
+
+        /* 原生下拉 */
+        .form-select {
+            width: 100%;
+            padding: 10px 36px 10px 14px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12'%3E%3Cpath fill='%2394a3b8' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+        }
+        .form-select:focus { outline: none; border-color: var(--primary); }
+
+        /* 自定义下拉 */
+        .custom-select-display {
+            width: 100%;
+            padding: 10px 36px 10px 14px;
+            font-size: 0.85rem;
+            border: 1px solid var(--border-medium);
+            border-radius: var(--radius-md);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+        .custom-select-display:hover { border-color: var(--primary); }
+        .custom-select-display::after {
+            content: '';
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: 5px solid transparent;
+            border-top-color: var(--text-muted);
+        }
+        .custom-select-display.open { border-color: var(--primary); }
+        .custom-select-display.open::after { transform: translateY(-50%) rotate(180deg); }
+
+        .custom-select-dropdown {
+            position: absolute;
+            top: calc(100% + 4px);
+            left: 0;
+            right: 0;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            max-height: 200px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-8px);
+            transition: all 0.2s ease;
+            z-index: 100;
+        }
+        .custom-select-dropdown.open { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        .select-option {
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .select-option:hover { background: var(--bg-elevated); }
+        .select-option.selected { background: var(--primary-light); color: var(--primary); }
+
+        /* 带状态的下拉选项 */
+        .select-option .status-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .select-option .status-dot.completed { background: var(--success); }
+        .select-option .status-dot.running { background: var(--warning); }
+        .select-option .status-dot.pending { background: var(--text-muted); }
+
+        /* ========== 单选卡片 ========== */
+        .radio-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .radio-card:hover { border-color: var(--border-medium); background: var(--bg-elevated); }
+        .radio-card.selected { border-color: var(--primary); background: var(--primary-light); }
+        .radio-card .radio-dot {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-medium);
+            border-radius: 50%;
+            position: relative;
+        }
+        .radio-card.selected .radio-dot { border-color: var(--primary); }
+        .radio-card.selected .radio-dot::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: var(--primary);
+            border-radius: 50%;
+        }
+        .radio-card .radio-label { font-size: 0.85rem; flex: 1; }
+        .radio-card .radio-hint { font-size: 0.75rem; color: var(--text-muted); }
+
+        /* ========== Tab 组件 ========== */
+        .mini-tabs {
+            display: inline-flex;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+        .mini-tab {
+            padding: 7px 16px;
+            font-size: 0.8rem;
+            background: var(--bg-surface);
+            border: none;
+            border-right: 1px solid var(--border-light);
+            cursor: pointer;
+            color: var(--text-secondary);
+            transition: all 0.2s;
+        }
+        .mini-tab:last-child { border-right: none; }
+        .mini-tab:hover { background: var(--bg-elevated); }
+        .mini-tab.active { background: var(--primary); color: white; }
+
+        .channel-tabs {
+            display: inline-flex;
+            gap: 4px;
+            padding: 4px;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-md);
+        }
+        .channel-tab {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            background: transparent;
+            border: none;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s;
+        }
+        .channel-tab:hover { background: var(--bg-surface); }
+        .channel-tab.active { background: var(--bg-surface); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+        /* ========== 弹窗组件 ========== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s;
+        }
+        .modal-overlay.visible { opacity: 1; visibility: visible; }
+
+        .modal {
+            background: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            width: 90%;
+            max-width: 420px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.95);
+            transition: transform 0.2s;
+        }
+        .modal-overlay.visible .modal { transform: scale(1); }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-light);
+        }
+        .modal-title { font-size: 1rem; font-weight: 600; }
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            line-height: 1;
+        }
+        .modal-close:hover { color: var(--text-primary); }
+
+        .modal-body { padding: 20px; overflow-y: auto; flex: 1; }
+        .modal-footer {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+            padding: 16px 20px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        /* ========== 右键菜单 ========== */
+        .context-menu {
+            position: fixed;
+            min-width: 160px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            box-shadow: var(--shadow-lg);
+            z-index: 1100;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.95);
+            transition: all 0.15s;
+        }
+        .context-menu.visible { opacity: 1; visibility: visible; transform: scale(1); }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+        .menu-item:hover { background: var(--bg-elevated); }
+        .menu-item.danger { color: var(--danger); }
+        .menu-item.danger:hover { background: rgba(239,68,68,0.1); }
+        .menu-item .icon { width: 18px; text-align: center; }
+        .menu-divider { height: 1px; background: var(--border-light); margin: 4px 0; }
+
+        /* ========== 列表项 ========== */
+        .list-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-md);
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .list-item:hover { border-color: var(--border-medium); background: var(--bg-elevated); }
+        .list-item.selected { border-color: var(--primary); background: var(--primary-light); }
+        .list-item .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--text-muted);
+        }
+        .list-item.active .status-dot { background: var(--success); box-shadow: 0 0 6px var(--success); }
+        .list-item .item-label { font-size: 0.85rem; flex: 1; }
+
+        /* ========== 徽标 ========== */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 3px 10px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            border-radius: 12px;
+        }
+        .badge-primary { background: var(--primary-light); color: var(--primary); }
+        .badge-success { background: rgba(34,197,94,0.1); color: var(--success); }
+        .badge-warning { background: rgba(245,158,11,0.1); color: var(--warning); }
+        .badge-danger { background: rgba(239,68,68,0.1); color: var(--danger); }
+
+        /* ========== 加载与进度 ========== */
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border-light);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--bg-muted);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+        .progress-bar .fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 3px;
+            transition: width 0.3s;
+        }
+
+        /* ========== Toast 提示 ========== */
+        .toast {
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .toast.success { background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); color: var(--success); }
+        .toast.error { background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); color: var(--danger); }
+        .toast.info { background: var(--primary-light); border: 1px solid rgba(59,130,246,0.3); color: var(--primary); }
+
+        /* ========== 目录树 ========== */
+        .tree-view {
+            font-size: 0.85rem;
+            user-select: none;
+        }
+        .tree-node {
+            display: flex;
+            align-items: center;
+            padding: 5px 8px;
+            cursor: pointer;
+            border-radius: var(--radius-sm);
+            color: var(--text-primary);
+        }
+        .tree-node:hover { background: var(--bg-elevated); }
+        .tree-node.selected { background: var(--primary-light); color: var(--primary); }
+        .tree-node .icon {
+            width: 18px;
+            height: 18px;
+            margin-right: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .tree-node .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .tree-node .toggle {
+            width: 16px;
+            height: 16px;
+            margin-right: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+        }
+        .tree-node .toggle:hover { color: var(--text-primary); }
+        .tree-children { padding-left: 18px; }
+        .tree-children.collapsed { display: none; }
+
+        /* 文件类型图标颜色 */
+        .tree-node .icon.dir { color: var(--warning); }
+        .tree-node .icon.file-md { color: #083fa1; }
+        .tree-node .icon.file-js { color: #f7df1e; }
+        .tree-node .icon.file-ts { color: #3178c6; }
+        .tree-node .icon.file-json { color: #cbcb41; }
+        .tree-node .icon.file-html { color: #e34c26; }
+        .tree-node .icon.file-css { color: #264de4; }
+    </style>
+</head>
+<body>
+    <div class="page-header">
+        <h1>UI 组件库</h1>
+        <p>共 13 个标准组件，所有组件均可交互预览</p>
+    </div>
+
+    <!-- 开关组件 -->
+    <div class="component-section">
+        <div class="section-title">开关 Toggle</div>
+        <div class="component-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">开关组件</span>
+                    <span class="card-tag">交互</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-label">标准尺寸</div>
+                        <div class="demo-row">
+                            <div class="toggle-switch" onclick="this.classList.toggle('active')"><span class="switch-thumb"></span></div>
+                            <div class="toggle-switch active" onclick="this.classList.toggle('active')"><span class="switch-thumb"></span></div>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">小号尺寸（设置面板用）</div>
+                        <div class="demo-row">
+                            <div class="toggle-switch sm" onclick="this.classList.toggle('active')"><span class="switch-thumb"></span></div>
+                            <div class="toggle-switch sm active" onclick="this.classList.toggle('active')"><span class="switch-thumb"></span></div>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">开关行（设置项）</div>
+                        <div class="demo-stack">
+                            <div class="switch-row">
+                                <div class="toggle-switch sm" onclick="this.classList.toggle('active')"><span class="switch-thumb"></span></div>
+                                <span class="label">日志模式</span>
+                                <span class="info-icon" title="记录会话屏幕快照">ⓘ</span>
+                            </div>
+                            <div class="switch-row">
+                                <div class="toggle-switch sm active" onclick="this.classList.toggle('active')"><span class="switch-thumb"></span></div>
+                                <span class="label">新建会话通知</span>
+                                <span class="info-icon" title="新会话默认开启通知">ⓘ</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="toggle-switch"&gt;&lt;span class="switch-thumb"&gt;&lt;/span&gt;&lt;/div&gt;
+&lt;div class="switch-row"&gt;...&lt;/div&gt;</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 按钮组件 -->
+    <div class="component-section">
+        <div class="section-title">按钮 Button</div>
+        <div class="component-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">按钮组件</span>
+                    <span class="card-tag">交互</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-label">按钮类型</div>
+                        <div class="demo-row">
+                            <button class="btn btn-primary">主要</button>
+                            <button class="btn btn-secondary">次要</button>
+                            <button class="btn btn-success">成功</button>
+                            <button class="btn btn-danger">危险</button>
+                            <button class="btn btn-ghost">幽灵</button>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">尺寸与状态</div>
+                        <div class="demo-row">
+                            <button class="btn btn-primary btn-sm">小号按钮</button>
+                            <button class="btn btn-secondary btn-sm">小号次要</button>
+                            <button class="btn btn-primary" disabled>禁用状态</button>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;button class="btn btn-primary"&gt;主要&lt;/button&gt;
+&lt;button class="btn btn-secondary btn-sm"&gt;小号&lt;/button&gt;</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 表单组件 -->
+    <div class="component-section">
+        <div class="section-title">表单 Form</div>
+        <div class="component-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">输入组件</span>
+                    <span class="card-tag">表单</span>
+                </div>
+                <div class="card-body">
+                    <div class="form-item">
+                        <label class="form-label">文本输入</label>
+                        <input type="text" class="form-input" placeholder="请输入文本..." />
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">多行文本</label>
+                        <textarea class="form-textarea" placeholder="请输入多行文本..."></textarea>
+                    </div>
+                    <div class="form-item">
+                        <label class="form-label">带提示</label>
+                        <input type="text" class="form-input" placeholder="请输入..." />
+                        <div class="form-hint">这里是提示文字，帮助用户理解</div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="form-item"&gt;
+  &lt;label class="form-label"&gt;标签&lt;/label&gt;
+  &lt;input class="form-input" placeholder="..." /&gt;
+  &lt;div class="form-hint"&gt;提示&lt;/div&gt;
+&lt;/div&gt;</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 下拉组件 -->
+    <div class="component-section">
+        <div class="section-title">下拉选择 Select</div>
+        <div class="component-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">下拉组件</span>
+                    <span class="card-tag">选择</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-label">原生下拉（简单场景）</div>
+                        <select class="form-select">
+                            <option value="">请选择...</option>
+                            <option value="1">选项一</option>
+                            <option value="2">选项二</option>
+                            <option value="3">选项三</option>
+                        </select>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">自定义下拉（支持样式定制）</div>
+                        <div class="select-wrapper">
+                            <div class="custom-select-display" id="select1" onclick="toggleSelect('select1')">请选择选项...</div>
+                            <div class="custom-select-dropdown" id="select1-dropdown">
+                                <div class="select-option" onclick="selectOption('select1', this, '选项一')">选项一</div>
+                                <div class="select-option" onclick="selectOption('select1', this, '选项二')">选项二</div>
+                                <div class="select-option" onclick="selectOption('select1', this, '选项三')">选项三</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">带状态下拉（任务选择）</div>
+                        <div class="select-wrapper">
+                            <div class="custom-select-display" id="select2" onclick="toggleSelect('select2')">选择任务...</div>
+                            <div class="custom-select-dropdown" id="select2-dropdown">
+                                <div class="select-option" onclick="selectOption('select2', this, '已完成的任务')"><span class="status-dot completed"></span>已完成的任务</div>
+                                <div class="select-option" onclick="selectOption('select2', this, '进行中的任务')"><span class="status-dot running"></span>进行中的任务</div>
+                                <div class="select-option" onclick="selectOption('select2', this, '待执行的任务')"><span class="status-dot pending"></span>待执行的任务</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;select class="form-select"&gt;...&lt;/select&gt;
+
+&lt;div class="select-wrapper"&gt;
+  &lt;div class="custom-select-display"&gt;请选择...&lt;/div&gt;
+  &lt;div class="custom-select-dropdown"&gt;
+    &lt;div class="select-option"&gt;选项&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></div>
+                </div>
+            </div>
+
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">单选卡片</span>
+                    <span class="card-tag">选择</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-label">卡片式单选（突出显示）</div>
+                    <div class="demo-stack">
+                        <div class="radio-card selected" onclick="selectRadio(this)">
+                            <span class="radio-dot"></span>
+                            <span class="radio-label">选项一</span>
+                        </div>
+                        <div class="radio-card" onclick="selectRadio(this)">
+                            <span class="radio-dot"></span>
+                            <span class="radio-label">选项二</span>
+                        </div>
+                        <div class="radio-card" onclick="selectRadio(this)">
+                            <span class="radio-dot"></span>
+                            <span class="radio-label">选项三（带说明）</span>
+                            <span class="radio-hint">这是说明文字</span>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="radio-card selected"&gt;
+  &lt;span class="radio-dot"&gt;&lt;/span&gt;
+  &lt;span class="radio-label"&gt;选项&lt;/span&gt;
+&lt;/div&gt;</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tab 组件 -->
+    <div class="component-section">
+        <div class="section-title">选项卡 Tab</div>
+        <div class="component-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">Tab 组件</span>
+                    <span class="card-tag">导航</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-label">Mini Tab（紧凑型）</div>
+                        <div class="mini-tabs">
+                            <button class="mini-tab active" onclick="switchTab(this)">映射</button>
+                            <button class="mini-tab" onclick="switchTab(this)">本地</button>
+                        </div>
+                        <div class="mini-tabs" style="margin-top: 8px;">
+                            <button class="mini-tab active" onclick="switchTab(this)">PC</button>
+                            <button class="mini-tab" onclick="switchTab(this)">移动</button>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">Channel Tab（渠道型）</div>
+                        <div class="channel-tabs">
+                            <button class="channel-tab active" onclick="switchTab(this)">🪟 Windows</button>
+                            <button class="channel-tab" onclick="switchTab(this)">💬 企业微信</button>
+                            <button class="channel-tab" onclick="switchTab(this)">📌 钉钉</button>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="mini-tabs"&gt;
+  &lt;button class="mini-tab active"&gt;选项&lt;/button&gt;
+&lt;/div&gt;
+
+&lt;div class="channel-tabs"&gt;
+  &lt;button class="channel-tab active"&gt;🪟 Windows&lt;/button&gt;
+&lt;/div&gt;</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 弹窗组件 -->
+    <div class="component-section">
+        <div class="section-title">弹窗 Modal</div>
+        <div class="component-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">弹窗组件</span>
+                    <span class="card-tag">覆盖</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-row">
+                            <button class="btn btn-primary" onclick="showModal()">打开模态弹窗</button>
+                            <button class="btn btn-secondary" oncontextmenu="showContextMenu(event); return false;">右键打开菜单</button>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">Toast 提示</div>
+                        <div class="demo-stack">
+                            <div class="toast success">✓ 操作成功！数据已保存。</div>
+                            <div class="toast error">✕ 操作失败：网络连接超时。</div>
+                            <div class="toast info">ℹ 提示：请先保存当前编辑内容。</div>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="modal-overlay visible"&gt;
+  &lt;div class="modal"&gt;
+    &lt;div class="modal-header"&gt;标题&lt;/div&gt;
+    &lt;div class="modal-body"&gt;内容&lt;/div&gt;
+    &lt;div class="modal-footer"&gt;按钮&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+&lt;div class="context-menu visible"&gt;
+  &lt;div class="menu-item"&gt;操作&lt;/div&gt;
+  &lt;div class="menu-divider"&gt;&lt;/div&gt;
+  &lt;div class="menu-item danger"&gt;删除&lt;/div&gt;
+&lt;/div&gt;</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 列表组件 -->
+    <div class="component-section">
+        <div class="section-title">列表 List</div>
+        <div class="component-grid">
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">列表项组件</span>
+                    <span class="card-tag">数据</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-label">会话列表</div>
+                        <div class="demo-stack">
+                            <div class="list-item" onclick="selectList(this)">
+                                <span class="status-dot"></span>
+                                <span class="item-label">空闲会话</span>
+                            </div>
+                            <div class="list-item active" onclick="selectList(this)">
+                                <span class="status-dot"></span>
+                                <span class="item-label">运行中会话</span>
+                            </div>
+                            <div class="list-item selected" onclick="selectList(this)">
+                                <span class="status-dot"></span>
+                                <span class="item-label">选中的会话</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">徽标</div>
+                        <div class="demo-row">
+                            <span class="badge badge-primary">主要</span>
+                            <span class="badge badge-success">成功</span>
+                            <span class="badge badge-warning">警告</span>
+                            <span class="badge badge-danger">危险</span>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="list-item selected"&gt;
+  &lt;span class="status-dot"&gt;&lt;/span&gt;
+  &lt;span class="item-label"&gt;项目&lt;/span&gt;
+&lt;/div&gt;
+
+&lt;span class="badge badge-primary"&gt;标签&lt;/span&gt;</code></div>
+                </div>
+            </div>
+
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">目录树组件</span>
+                    <span class="card-tag">导航</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-label">文件树</div>
+                        <div class="tree-view" id="demoTree">
+                            <div class="tree-node" onclick="toggleTree(this)">
+                                <span class="toggle">▼</span>
+                                <span class="icon dir">📁</span>
+                                <span class="name">src</span>
+                            </div>
+                            <div class="tree-children">
+                                <div class="tree-node" onclick="toggleTree(this)">
+                                    <span class="toggle">▼</span>
+                                    <span class="icon dir">📁</span>
+                                    <span class="name">components</span>
+                                </div>
+                                <div class="tree-children">
+                                    <div class="tree-node selected" onclick="selectTreeNode(this)">
+                                        <span class="toggle"></span>
+                                        <span class="icon file-js">📄</span>
+                                        <span class="name">Button.js</span>
+                                    </div>
+                                    <div class="tree-node" onclick="selectTreeNode(this)">
+                                        <span class="toggle"></span>
+                                        <span class="icon file-js">📄</span>
+                                        <span class="name">Modal.js</span>
+                                    </div>
+                                </div>
+                                <div class="tree-node" onclick="selectTreeNode(this)">
+                                    <span class="toggle"></span>
+                                    <span class="icon file-ts">📄</span>
+                                    <span class="name">index.ts</span>
+                                </div>
+                                <div class="tree-node" onclick="selectTreeNode(this)">
+                                    <span class="toggle"></span>
+                                    <span class="icon file-css">📄</span>
+                                    <span class="name">styles.css</span>
+                                </div>
+                            </div>
+                            <div class="tree-node" onclick="selectTreeNode(this)">
+                                <span class="toggle"></span>
+                                <span class="icon file-json">📄</span>
+                                <span class="name">package.json</span>
+                            </div>
+                            <div class="tree-node" onclick="selectTreeNode(this)">
+                                <span class="toggle"></span>
+                                <span class="icon file-md">📄</span>
+                                <span class="name">README.md</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="tree-view"&gt;
+  &lt;div class="tree-node"&gt;
+    &lt;span class="toggle"&gt;▼&lt;/span&gt;
+    &lt;span class="icon dir"&gt;📁&lt;/span&gt;
+    &lt;span class="name"&gt;目录名&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class="tree-children"&gt;...&lt;/div&gt;
+&lt;/div&gt;</code></div>
+                </div>
+            </div>
+
+            <div class="component-card">
+                <div class="card-header">
+                    <span class="card-title">状态指示</span>
+                    <span class="card-tag">反馈</span>
+                </div>
+                <div class="card-body">
+                    <div class="demo-group">
+                        <div class="demo-label">加载动画</div>
+                        <div class="demo-row">
+                            <div class="spinner"></div>
+                            <span style="color: var(--text-muted);">加载中...</span>
+                        </div>
+                    </div>
+                    <div class="demo-group">
+                        <div class="demo-label">进度条</div>
+                        <div class="demo-stack">
+                            <div class="progress-bar"><div class="fill" style="width: 30%"></div></div>
+                            <div class="progress-bar"><div class="fill" style="width: 65%"></div></div>
+                            <div class="progress-bar"><div class="fill" style="width: 90%"></div></div>
+                        </div>
+                    </div>
+                    <div class="code-block"><code>&lt;div class="spinner"&gt;&lt;/div&gt;
+
+&lt;div class="progress-bar"&gt;
+  &lt;div class="fill" style="width: 60%"&gt;&lt;/div&gt;
+&lt;/div&gt;</code></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 模态弹窗 -->
+    <div class="modal-overlay" id="demoModal" onclick="if(event.target===this)closeModal()">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">弹窗标题</span>
+                <button class="modal-close" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p style="margin-bottom: 16px; color: var(--text-secondary);">这是弹窗内容区域，支持滚动和任意内容。</p>
+                <div class="form-item">
+                    <label class="form-label">输入内容</label>
+                    <input type="text" class="form-input" placeholder="请输入..." />
+                </div>
+                <div class="form-item">
+                    <label class="form-label">选择类型</label>
+                    <select class="form-select">
+                        <option>类型一</option>
+                        <option>类型二</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">取消</button>
+                <button class="btn btn-primary" onclick="closeModal()">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 右键菜单 -->
+    <div class="context-menu" id="contextMenu">
+        <div class="menu-item"><span class="icon">🔔</span>开启通知</div>
+        <div class="menu-item"><span class="icon">✏️</span>编辑</div>
+        <div class="menu-item"><span class="icon">📋</span>复制</div>
+        <div class="menu-divider"></div>
+        <div class="menu-item danger"><span class="icon">🗑️</span>删除</div>
+    </div>
+
+    <script>
+        // Tab 切换
+        function switchTab(el) {
+            el.parentElement.querySelectorAll('[class*="tab"]').forEach(t => t.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        // 单选卡片
+        function selectRadio(el) {
+            document.querySelectorAll('.radio-card').forEach(r => r.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        // 列表选择
+        function selectList(el) {
+            el.parentElement.querySelectorAll('.list-item').forEach(i => i.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        // 目录树交互
+        function toggleTree(el) {
+            const children = el.nextElementSibling;
+            const toggle = el.querySelector('.toggle');
+            if (children && children.classList.contains('tree-children')) {
+                children.classList.toggle('collapsed');
+                toggle.textContent = children.classList.contains('collapsed') ? '▶' : '▼';
+            }
+        }
+
+        function selectTreeNode(el) {
+            document.querySelectorAll('.tree-node.selected').forEach(n => n.classList.remove('selected'));
+            el.classList.add('selected');
+        }
+
+        // 自定义下拉
+        function toggleSelect(id) {
+            const display = document.getElementById(id);
+            const dropdown = document.getElementById(id + '-dropdown');
+            const isOpen = dropdown.classList.contains('open');
+
+            // 关闭所有
+            document.querySelectorAll('.custom-select-dropdown').forEach(d => d.classList.remove('open'));
+            document.querySelectorAll('.custom-select-display').forEach(d => d.classList.remove('open'));
+
+            if (!isOpen) {
+                display.classList.add('open');
+                dropdown.classList.add('open');
+            }
+        }
+
+        function selectOption(id, el, value) {
+            document.getElementById(id).textContent = value;
+            document.querySelectorAll('#' + id + '-dropdown .select-option').forEach(o => o.classList.remove('selected'));
+            el.classList.add('selected');
+            toggleSelect(id);
+        }
+
+        // 模态弹窗
+        function showModal() {
+            document.getElementById('demoModal').classList.add('visible');
+        }
+
+        function closeModal() {
+            document.getElementById('demoModal').classList.remove('visible');
+        }
+
+        // 右键菜单
+        function showContextMenu(e) {
+            e.preventDefault();
+            const menu = document.getElementById('contextMenu');
+            menu.style.left = e.clientX + 'px';
+            menu.style.top = e.clientY + 'px';
+            menu.classList.add('visible');
+        }
+
+        // 全局点击关闭
+        document.addEventListener('click', function(e) {
+            // 关闭下拉
+            if (!e.target.closest('.select-wrapper')) {
+                document.querySelectorAll('.custom-select-dropdown').forEach(d => d.classList.remove('open'));
+                document.querySelectorAll('.custom-select-display').forEach(d => d.classList.remove('open'));
+            }
+            // 关闭右键菜单
+            if (!e.target.closest('.context-menu')) {
+                document.getElementById('contextMenu').classList.remove('visible');
+            }
+        });
+
+        // ESC 关闭弹窗
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeModal();
+        });
+    </script>
+</body>
+</html>

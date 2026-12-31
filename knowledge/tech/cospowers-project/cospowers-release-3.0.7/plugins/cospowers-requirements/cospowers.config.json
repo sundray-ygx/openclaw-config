@@ -1,0 +1,27 @@
+{
+  "_version": "3.0.6",
+  "templates": {
+    "ai-requirement": ".cospowers/templates/1-user-requirements/user-requirement-template.md",
+    "requirement-brief": ".cospowers/templates/1-user-requirements/requirement-brief-template.md"
+  },
+  "rules": {
+    "authoring": "skills/cos-user-requirement/references/authoring-rules.md",
+    "briefDfxBaseline": ".cospowers/rules/1-user-requirements/checklists/dfx-baseline.md",
+    "authoringChecklists": [
+      ".cospowers/rules/1-user-requirements/checklists/dfx-baseline.md",
+      ".cospowers/rules/1-user-requirements/checklists/product-spec-baseline.md",
+      ".cospowers/rules/1-user-requirements/checklists/quality-standard.md"
+    ],
+    "evaluationChecklists": [
+      ".cospowers/rules/1-user-requirements/checklists/document-writing-standards.md",
+      ".cospowers/rules/1-user-requirements/checklists/ai-native-document.md",
+      ".cospowers/rules/1-user-requirements/checklists/quality-standard.md",
+      ".cospowers/rules/1-user-requirements/checklists/planning-principles.md",
+      ".cospowers/rules/1-user-requirements/checklists/experience-guide.md",
+      ".cospowers/rules/1-user-requirements/checklists/dfx-baseline.md"
+    ]
+  },
+  "evaluators": {
+    "aireq": "cospowers-requirements:requirement-evaluator"
+  }
+}

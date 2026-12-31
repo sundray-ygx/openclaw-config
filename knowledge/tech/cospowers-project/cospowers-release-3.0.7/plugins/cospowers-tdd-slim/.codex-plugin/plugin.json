@@ -1,0 +1,17 @@
+{
+  "name": "cospowers-tdd-slim",
+  "version": "0.4.1",
+  "description": "Lightweight coding executor: one coder slot, everything else is a pluggable step.",
+  "author": { "name": "CoSpowers Team" },
+  "keywords": ["skills", "tdd", "coding", "workflow", "slim"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers TDD Slim",
+    "shortDescription": "Run frozen tasks through a minimal coder + pluggable steps loop",
+    "longDescription": "Reads tasks.json, builds a brief per task, runs a fresh coder per round, then runs configured steps (unit tests, scope fence, platform tests). Every step is a command or a prompt file that reads request.json and writes report.json.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["Run tdd-slim for the latest decomposed tasks in this project."]
+  }
+}

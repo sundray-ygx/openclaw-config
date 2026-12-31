@@ -1,0 +1,7 @@
+{
+  "name": "cospowers-module-design",
+  "description": "CoSpowers 3.0 single-entry module-design workflow from TR3 overall design and OpenAPI through module option selection, Detail/Brief PEV, database/FMEA design, and independent quality gates",
+  "version": "3.0.11",
+  "author": {"name": "CoSpowers Team"},
+  "keywords": ["skills", "module-design", "fmea", "database-design", "workflow"]
+}

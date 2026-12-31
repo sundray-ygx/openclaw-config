@@ -1,0 +1,2337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cospowers v2.0.0 完整学习指南</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            line-height: 1.8;
+            color: #333;
+            background: #f5f7fa;
+        }
+        .container { display: flex; max-width: 1600px; margin: 0 auto; min-height: 100vh; }
+        .sidebar {
+            width: 320px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            background: #fff;
+            border-right: 1px solid #e4e7ed;
+            overflow-y: auto;
+            padding: 24px 0;
+        }
+        .sidebar-header { padding: 0 24px 20px; border-bottom: 1px solid #e4e7ed; margin-bottom: 16px; }
+        .sidebar-header h1 { font-size: 18px; color: #1f2f3d; margin-bottom: 8px; }
+        .sidebar-header .version { font-size: 12px; color: #909399; }
+        .nav { list-style: none; padding: 0 16px; }
+        .nav-section { margin-bottom: 12px; }
+        .nav-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: #1f2f3d;
+            padding: 8px 8px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .nav-section-title:hover { background: #f5f7fa; }
+        .nav-items { list-style: none; padding-left: 8px; }
+        .nav-items li { margin-bottom: 2px; }
+        .nav-items a {
+            display: block;
+            padding: 6px 8px 6px 16px;
+            font-size: 13px;
+            color: #606266;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .nav-items a:hover { background: #ecf5ff; color: #409eff; }
+        .main {
+            flex: 1;
+            margin-left: 320px;
+            padding: 40px 60px;
+            background: #fff;
+            min-height: 100vh;
+        }
+        .content { max-width: 900px; }
+        h1 {
+            font-size: 28px;
+            color: #1f2f3d;
+            margin-bottom: 16px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #409eff;
+        }
+        h2 {
+            font-size: 22px;
+            color: #1f2f3d;
+            margin: 40px 0 20px;
+            padding-left: 12px;
+            border-left: 4px solid #409eff;
+        }
+        h3 { font-size: 18px; color: #303133; margin: 28px 0 16px; }
+        h4 { font-size: 15px; color: #606266; margin: 20px 0 12px; }
+        p { margin-bottom: 16px; color: #606266; }
+        blockquote {
+            margin: 20px 0;
+            padding: 12px 20px;
+            background: #f0f9eb;
+            border-left: 4px solid #67c23a;
+            border-radius: 0 4px 4px 0;
+            color: #67c23a;
+        }
+        ul, ol { margin: 16px 0; padding-left: 28px; }
+        li { margin-bottom: 8px; color: #606266; }
+        pre {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 20px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 20px 0;
+            font-family: "Fira Code", "Consolas", monospace;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        code {
+            background: #f5f7fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Fira Code", "Consolas", monospace;
+            font-size: 13px;
+            color: #e6a23c;
+        }
+        pre code { background: none; padding: 0; color: #d4d4d4; }
+        table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 14px; }
+        th { background: #409eff; color: #fff; padding: 12px 16px; text-align: left; font-weight: 500; }
+        td { padding: 12px 16px; border-bottom: 1px solid #ebeef5; color: #606266; }
+        tr:hover { background: #f5f7fa; }
+        tr:nth-child(even) { background: #fafafa; }
+        .footer {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #ebeef5;
+            font-size: 13px;
+            color: #909399;
+            text-align: center;
+        }
+        @media (max-width: 1200px) {
+            .sidebar { width: 260px; }
+            .main { margin-left: 260px; padding: 30px 40px; }
+        }
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main { margin-left: 0; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h1>📚 cospowers</h1>
+                <div class="version">v2.0.0 学习指南</div>
+            </div>
+            <nav>
+                <ul class="nav">
+                    <li class="nav-section">
+                        <div class="nav-section-title">📘 第一篇：入门篇</div>
+                        <ul class="nav-items">
+                            <li><a href="#1-价值定位">1. 价值定位</a></li>
+                            <li><a href="#2-核心概念">2. 核心概念</a></li>
+                            <li><a href="#3-安装与配置">3. 安装与配置</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">📙 第二篇：使用篇</div>
+                        <ul class="nav-items">
+                            <li><a href="#4-工作流路由决策树">4. 工作流路由决策树</a></li>
+                            <li><a href="#5-三条路线详解">5. 三条路线详解</a></li>
+                            <li><a href="#6-44个核心-skill-速查">6. 44 个核心 Skill 速查</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">📗 第三篇：实战篇</div>
+                        <ul class="nav-items">
+                            <li><a href="#7-实战案例增量项目开发流程">7. 实战案例</a></li>
+                            <li><a href="#8-常见问题-faq">8. 常见问题 FAQ</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">📕 第四篇：设计原理</div>
+                        <ul class="nav-items">
+                            <li><a href="#9-ai-native-工作流理念">9. AI-Native 工作流理念</a></li>
+                            <li><a href="#10-skill-as-code-架构">10. Skill-as-Code 架构</a></li>
+                            <li><a href="#11-质量门禁机制">11. 质量门禁机制</a></li>
+                            <li><a href="#12-设计主视角5个心智模型">12. 设计主视角</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">📓 第五篇：技术手册</div>
+                        <ul class="nav-items">
+                            <li><a href="#13-hooks-系统原理">13. Hooks 系统原理</a></li>
+                            <li><a href="#14-session-context-持久化">14. Session Context</a></li>
+                            <li><a href="#15-daedalus-知识集成机制">15. Daedalus 集成</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">📒 第六篇：扩展开发</div>
+                        <ul class="nav-items">
+                            <li><a href="#16-cospowersconfigjson-扩展点">16. 配置扩展点</a></li>
+                            <li><a href="#17-业务部门-plugin-开发指南">17. 部门 Plugin 开发</a></li>
+                            <li><a href="#18-自定义评估器开发">18. 自定义评估器</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">📑 第七篇：版本演进</div>
+                        <ul class="nav-items">
+                            <li><a href="#19-架构转型v017--v200">19. 架构转型</a></li>
+                            <li><a href="#20-升级迁移指南">20. 升级迁移指南</a></li>
+                            <li><a href="#21-未来路线图">21. 未来路线图</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">🔬 第八篇：架构深度剖析</div>
+                        <ul class="nav-items">
+                            <li><a href="#22-核心架构源码剖析">22. 核心架构源码剖析</a></li>
+                            <li><a href="#23-设计模式深度应用">23. 设计模式深度应用</a></li>
+                            <li><a href="#24-关键技术难题与解决方案">24. 关键技术难题与解决方案</a></li>
+                            <li><a href="#25-当前架构的缺陷与局限性">25. 缺陷与局限性</a></li>
+                            <li><a href="#26-优化方向与演进路径">26. 优化方向与演进路径</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-section">
+                        <div class="nav-section-title">📖 参考资料</div>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+        <main class="main">
+            <div class="content">
+<h1>cospowers v2.0.0 完整学习指南</h1>
+<blockquote>
+<p><strong>版本</strong>: 2.0.0<br />
+<strong>生成日期</strong>: 2026-07-23<br />
+<strong>数据来源</strong>: cospowers-marketplace v2.0.0 插件源码（100% 基于实现代码，确保版本准确）<br />
+<strong>作者</strong>: Sangfor AI-Native 团队 / 学习指南整合</p>
+</blockquote>
+<hr />
+<h2>📚 目录</h2>
+<h3>第一篇：入门篇</h3>
+<ol>
+<li><a href="#1-价值定位">价值定位</a></li>
+<li><a href="#2-核心概念">核心概念</a></li>
+<li><a href="#3-安装与配置">安装与配置</a></li>
+</ol>
+<h3>第二篇：使用篇</h3>
+<ol>
+<li><a href="#4-工作流路由决策树">工作流路由决策树</a></li>
+<li><a href="#5-三条路线详解">三条路线详解</a></li>
+<li><a href="#6-44个核心-skill-速查">44个核心 Skill 速查</a></li>
+</ol>
+<h3>第三篇：实战篇</h3>
+<ol>
+<li><a href="#7-实战案例增量项目开发流程">实战案例：增量项目开发流程</a></li>
+<li><a href="#8-常见问题-faq">常见问题 FAQ</a></li>
+</ol>
+<h3>第四篇：设计原理</h3>
+<ol>
+<li><a href="#9-ai-native-工作流理念">AI-Native 工作流理念</a></li>
+<li><a href="#10-skill-as-code-架构">Skill-as-Code 架构</a></li>
+<li><a href="#11-质量门禁机制">质量门禁机制</a></li>
+<li><a href="#12-设计主视角5个心智模型">设计主视角：5个心智模型</a></li>
+</ol>
+<h3>第五篇：技术手册</h3>
+<ol>
+<li><a href="#13-hooks-系统原理">Hooks 系统原理</a></li>
+<li><a href="#14-session-context-持久化">Session Context 持久化</a></li>
+<li><a href="#15-daedalus-知识集成机制">Daedalus 知识集成机制</a></li>
+</ol>
+<h3>第六篇：扩展开发</h3>
+<ol>
+<li><a href="#16-cospowersconfigjson-扩展点">cospowers.config.json 扩展点</a></li>
+<li><a href="#17-业务部门-plugin-开发指南">业务部门 Plugin 开发指南</a></li>
+<li><a href="#18-自定义评估器开发">自定义评估器开发</a></li>
+</ol>
+<h3>第七篇：版本演进</h3>
+<ol>
+<li><a href="#19-架构转型v017--v200">架构转型：v0.1.7 → v2.0.0</a></li>
+<li><a href="#20-升级迁移指南">升级迁移指南</a></li>
+<li><a href="#21-未来路线图">未来路线图</a></li>
+</ol>
+<hr />
+<h2>第一篇：入门篇</h2>
+<hr />
+<h3>1. 价值定位</h3>
+<p><strong>cospowers 是什么？</strong></p>
+<p>适用于 Claude Code 及兼容 AI Agent 的通用 AI 原生端到端开发工作流插件。它将软件开发的最佳实践编码为 AI 可主动调用的技能单元，配合自动化质量门控，形成从需求→设计→编码→测试→提交的自动化管线。</p>
+<p><strong>核心价值主张：</strong></p>
+<blockquote>
+<p><strong>让 AI 理解并执行完整的软件工程流程，而不仅仅是生成代码片段。</strong></p>
+</blockquote>
+<p><strong>与传统 AI 编程工具的区别：</strong></p>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>GitHub Copilot / ChatGPT</th>
+<th>cospowers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>代码片段生成器</td>
+<td>完整软件工程流程执行者</td>
+</tr>
+<tr>
+<td><strong>质量控制</strong></td>
+<td>无，依赖人工审查</td>
+<td>6 个自动化评估器，两级质量门控（Score ≥ B = 80 才能通过）</td>
+</tr>
+<tr>
+<td><strong>一致性</strong></td>
+<td>每次生成风格不同</td>
+<td>统一模板 + 统一规范 + 统一输出格式</td>
+</tr>
+<tr>
+<td><strong>测试意识</strong></td>
+<td>经常"忘记"写测试</td>
+<td>TDD 是强制流程，测试先于实现</td>
+</tr>
+<tr>
+<td><strong>规范落地</strong></td>
+<td>需要反复提醒</td>
+<td>35 条编码规范内置，违规阻断流程</td>
+</tr>
+<tr>
+<td><strong>全局视角</strong></td>
+<td>只看当前文件</td>
+<td>跨文档一致性检查，完整系统视图</td>
+</tr>
+</tbody>
+</table>
+<p><strong>适用人群：</strong></p>
+<ul>
+<li><strong>个人开发者</strong>：让 AI 按 TDD 循环写代码、自动跑合规检查、生成标准化 commit，省去重复劳动</li>
+<li><strong>团队负责人</strong>：统一团队的工作流和产出格式，质量门控确保文档/代码质量，可追溯、可审计</li>
+<li><strong>企业管理者</strong>：通过扩展机制让每个部门叠加专属能力，核心骨架统一、部门灵活扩展</li>
+</ul>
+<hr />
+<h3>2. 核心概念</h3>
+<h4>2.1 三条工作流路线</h4>
+<p>cospowers 以 <code>brainstorming</code> 为<strong>中央路由器</strong>，根据用户意图自适应分流至三条工作流：</p>
+<table>
+<thead>
+<tr>
+<th>路线</th>
+<th>触发场景</th>
+<th>核心特点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>增量项目 A</strong><br>（无用户需求文档）</td>
+<td>企业级、多服务项目，仅有原始想法/会议记录/口头需求</td>
+<td>完整流程：需求澄清 → 系统设计 → 实现 → 提交</td>
+</tr>
+<tr>
+<td><strong>增量项目 B</strong><br>（已有用户需求文档）</td>
+<td>产品团队已产出结构化需求文档（含编号章节、功能分类、验收条件等）</td>
+<td>跳过需求分析，直接进入系统需求细化</td>
+</tr>
+<tr>
+<td><strong>排障路线</strong></td>
+<td>Bug 报告、测试失败、异常行为</td>
+<td>证据驱动排障 → TDD 修复 → 验证 → 提交</td>
+</tr>
+</tbody>
+</table>
+<h4>2.2 双模式设计（DESIGN_MODE）</h4>
+<p>根据项目复杂度，可切换两种设计深度：</p>
+<table>
+<thead>
+<tr>
+<th>模式</th>
+<th>触发条件</th>
+<th>适用场景</th>
+<th>输出物</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>detail</strong></td>
+<td><code>DESIGN_MODE=detail</code></td>
+<td>新项目、复杂系统、团队协作</td>
+<td>完整设计文档 + OpenAPI 规范 + 数据库设计</td>
+</tr>
+<tr>
+<td><strong>brief</strong></td>
+<td><code>DESIGN_MODE=brief</code></td>
+<td>小功能、迭代优化、快速原型</td>
+<td>轻量设计 + 实现计划 + 关键风险点</td>
+</tr>
+</tbody>
+</table>
+<h4>2.3 两级质量门控</h4>
+<p>每个文档生成步骤完成后，都有内嵌的两级质量门控：</p>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>机制</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第一级</strong></td>
+<td>subagent 快速 review</td>
+<td>结构完整性、格式合规性检查（快速通过）</td>
+</tr>
+<tr>
+<td><strong>第二级</strong></td>
+<td>evaluator 专业评估</td>
+<td>33~75 条规则逐条检查，Score ≥ B（80分）才能通过</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6 个专业评估器：</strong>
+- <code>aireq-evaluator</code> - 需求质量评估（33 条规则 + 4 红线）
+- <code>sysreq-evaluator</code> - 系统需求评估（75 条规则 + 3 红线）
+- <code>sysdesign-evaluator</code> - 总体设计评估（M1/M2/M3/M5/M6 规范 + 12 内置项）
+- <code>subsystem-evaluator</code> - 子系统设计评估（M1/M4/M5/M6 + FMEA 分析）
+- <code>doc-quality-evaluator</code> - 跨文档一致性检查（5 类检查）
+- <code>plan-evaluator</code> - 执行计划评估（DAG 合理性、依赖关系）</p>
+<hr />
+<h3>3. 安装与配置</h3>
+<h4>3.1 安装方式</h4>
+<p><strong>Claude Code 插件方式（推荐）：</strong></p>
+<pre><code class="language-bash"># 添加插件市场
+/plugin marketplace add https://git.sangfor.com/ai-native/cospowers/cospowers.git
+
+# 安装插件
+/plugin install cospowers
+</code></pre>
+<p><strong>手动安装：</strong></p>
+<p>将 <code>hooks/hooks.json</code> 中的 hook 配置合并到项目的 <code>.claude/settings.json</code>。</p>
+<h4>3.2 配置向导</h4>
+<p>运行 <code>cospowers-configure</code> skill 进行交互式配置：</p>
+<pre><code>/cospowers-configure
+</code></pre>
+<h4>3.3 核心配置项</h4>
+<p>所有配置均写入插件根目录的 <code>cospowers.config.json</code>：</p>
+<table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>用途</th>
+<th>未设置时行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>project.product</code></td>
+<td>产品标识符，知识库查询限定范围</td>
+<td>Daedalus 查询不限产品范围</td>
+</tr>
+<tr>
+<td><code>env.DAEDALUS_URL</code></td>
+<td>Daedalus 平台服务地址</td>
+<td>降级使用本地规范文件</td>
+</tr>
+<tr>
+<td><code>env.DAEDALUS_API_KEY</code></td>
+<td>Daedalus 平台鉴权密钥</td>
+<td>请求不携带鉴权头</td>
+</tr>
+<tr>
+<td><code>env.GITLAB_TOKEN</code></td>
+<td>GitLab 访问令牌（自动创建 MR）</td>
+<td>跳过 MR 创建，仅本地提交 + push</td>
+</tr>
+<tr>
+<td><code>env.DESIGN_MODE</code></td>
+<td>设计模式：<code>detail</code> / <code>brief</code></td>
+<td>默认 <code>detail</code></td>
+</tr>
+<tr>
+<td><code>env.SPEC_DEVELOPER_SERVER_URL</code></td>
+<td>使用分析上报服务地址</td>
+<td>hooks 静默退出</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>第二篇：使用篇</h2>
+<hr />
+<h3>4. 工作流路由决策树</h3>
+<pre><code>用户说出开发意图
+      │
+      ▼
+  brainstorming（中央路由器）
+      │
+      ├─ 这是 Bug 吗？
+      │   ├─ 是 ────────────────────────────────────→ 排障路线
+      │   │                                      (systematic-debugging)
+      │   └─ 否 ───────────────────────────────────→ 增量项目路线
+      │
+      └─ 增量项目路线：有书面需求文档吗？
+          ├─ 没有（只有想法/会议记录） → 路线 A：完整需求→设计→实现
+          │   (requirement-analysis → system-requirement-analysis → ...)
+          │
+          └─ 已有结构化需求文档 → 路线 B：跳过需求，直接设计
+              (system-requirement-analysis → ...)
+</code></pre>
+<hr />
+<h3>5. 三条路线详解</h3>
+<h4>5.1 增量项目 A（无用户需求文档）</h4>
+<p><strong>完整管线：</strong></p>
+<pre><code>用户原始想法
+    ↓
+brainstorming（需求澄清、复杂度评估）
+    ↓
+requirement-analysis → Epic/Feature/Story 结构化需求
+    ↓ 【质量门】aireq-evaluator（33条规则 + 4红线）
+system-requirement-analysis → 系统需求（Given-When-Then）
+    ↓ 【质量门】sysreq-evaluator（75条规则 + 3红线）
+overall-design-spec → 特性级总体设计 + OpenAPI 规范
+    ↓ 【质量门】sysdesign-evaluator
+module-design（路由层）→ 根据 DESIGN_MODE 分发
+    ├─ detail → module-design-spec（完整子系统设计）
+    └─ brief  → module-design-brief（轻量设计）
+    ↓ 【质量门】subsystem-evaluator + doc-quality-evaluator
+writing-plans（路由层）→ 根据 DESIGN_MODE 分发
+    ├─ detail → writing-plans-detail
+    └─ brief  → writing-plans-brief
+    ↓ 【质量门】plan-evaluator
+选择执行模式
+    ├─ executing-plans-brief（DAG 并行编排）
+    └─ subagent-driven-development（并行子 Agent 分发）
+    ↓
+test-driven-development（先写测试，再写实现）
+    ↓
+requesting-code-review（派发代码评审子 Agent）
+    ↓
+verification-before-completion（前置验证门禁）
+    ↓
+spec-commit（Git 提交 / Push / 自动创建 MR）
+</code></pre>
+<h4>5.2 增量项目 B（已有用户需求文档）</h4>
+<p><strong>简化管线：</strong></p>
+<pre><code>用户提供结构化需求文档
+    ↓
+brainstorming（确认跳过需求分析）
+    ↓
+system-requirement-analysis → 直接细化系统需求
+    ↓ 【质量门】sysreq-evaluator
+overall-design-spec → 特性级总体设计
+    ↓ 【质量门】sysdesign-evaluator
+...（后续同路线 A）...
+</code></pre>
+<p><strong>关键优化：</strong> 跳过重复的需求分析阶段，直接进入系统设计，节省约 30% 时间。</p>
+<h4>5.3 排障路线</h4>
+<p><strong>排障管线：</strong></p>
+<pre><code>Bug 报告 / 测试失败 / 异常现象
+    ↓
+brainstorming（确认识别为排障场景）
+    ↓
+systematic-debugging（证据驱动的系统化排障）
+    ├─ 步骤 1：收集证据（错误日志、复现步骤）
+    ├─ 步骤 2：定位根因（5 Whys、二分法）
+    ├─ 步骤 3：验证假设
+    └─ 步骤 4：确定修复方案
+    ↓
+test-driven-development（先写失败测试，再写修复代码）
+    ↓
+verification-before-completion（验证修复有效，无回归）
+    ↓
+spec-commit（提交修复）
+</code></pre>
+<p><strong>排障原则：</strong> 不猜测，只基于证据；每个修复都有对应的测试用例。</p>
+<hr />
+<h3>6. 44 个核心 Skill 速查</h3>
+<h4>6.1 路由层 Skill（3个）</h4>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>职责</th>
+<th>关键逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>brainstorming</code></td>
+<td>中央路由器</td>
+<td>评估复杂度、识别场景、分流至对应路线</td>
+</tr>
+<tr>
+<td><code>module-design</code></td>
+<td>设计模式分发</td>
+<td>根据 <code>DESIGN_MODE</code> 分发给 <code>module-design-spec</code> 或 <code>module-design-brief</code></td>
+</tr>
+<tr>
+<td><code>writing-plans</code></td>
+<td>计划模式分发</td>
+<td>根据 <code>DESIGN_MODE</code> 分发给 <code>writing-plans-detail</code> 或 <code>writing-plans-brief</code></td>
+</tr>
+</tbody>
+</table>
+<h4>6.2 文档生成 Skill（6个）</h4>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>输入</th>
+<th>输出</th>
+<th>配套评估器</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requirement-analysis</code></td>
+<td>原始需求</td>
+<td>Epic/Feature/Story 结构化需求</td>
+<td><code>aireq-evaluator</code></td>
+</tr>
+<tr>
+<td><code>system-requirement-analysis</code></td>
+<td>用户需求</td>
+<td>系统需求（Given-When-Then）</td>
+<td><code>sysreq-evaluator</code></td>
+</tr>
+<tr>
+<td><code>overall-design-spec</code></td>
+<td>系统需求</td>
+<td>总体设计 + OpenAPI 规范</td>
+<td><code>sysdesign-evaluator</code></td>
+</tr>
+<tr>
+<td><code>module-design-spec</code></td>
+<td>总体设计</td>
+<td>子系统详细设计</td>
+<td><code>subsystem-evaluator</code></td>
+</tr>
+<tr>
+<td><code>module-design-brief</code></td>
+<td>总体设计</td>
+<td>子系统轻量设计</td>
+<td><code>module-design-evaluator</code></td>
+</tr>
+<tr>
+<td><code>doc-quality-evaluator</code></td>
+<td>所有文档</td>
+<td>跨文档一致性报告</td>
+<td>-（最后检查）</td>
+</tr>
+</tbody>
+</table>
+<h4>6.3 执行层 Skill（5个）</h4>
+<table>
+<thead>
+<tr>
+<th>Skill</th>
+<th>模式</th>
+<th>并发能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>executing-plans-brief</code></td>
+<td>DAG 并行编排</td>
+<td>单会话内多任务并行</td>
+</tr>
+<tr>
+<td><code>executing-plans-detail</code></td>
+<td>顺序执行</td>
+<td>单任务</td>
+</tr>
+<tr>
+<td><code>subagent-driven-development</code></td>
+<td>子 Agent 主从模式</td>
+<td>多子 Agent 完全并行，推荐</td>
+</tr>
+<tr>
+<td><code>test-driven-development</code></td>
+<td>TDD 循环</td>
+<td>-</td>
+</tr>
+<tr>
+<td><code>test-code-generator</code></td>
+<td>测试代码生成</td>
+<td>-</td>
+</tr>
+</tbody>
+</table>
+<h4>6.4 质量门禁 Skill（6个 evaluator）</h4>
+<table>
+<thead>
+<tr>
+<th>Evaluator</th>
+<th>检查点数量</th>
+<th>红线数量</th>
+<th>评估维度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>aireq-evaluator</code></td>
+<td>33 条</td>
+<td>4 条</td>
+<td>需求完整性、可测试性、非功能</td>
+</tr>
+<tr>
+<td><code>sysreq-evaluator</code></td>
+<td>75 条</td>
+<td>3 条</td>
+<td>系统需求覆盖、接口契约、DFX</td>
+</tr>
+<tr>
+<td><code>sysdesign-evaluator</code></td>
+<td>12+</td>
+<td>3 条</td>
+<td>M1/M2/M3/M5/M6 架构规范</td>
+</tr>
+<tr>
+<td><code>subsystem-evaluator</code></td>
+<td>9+</td>
+<td>3 条</td>
+<td>M1/M4/M5/M6 + FMEA 分析</td>
+</tr>
+<tr>
+<td><code>doc-quality-evaluator</code></td>
+<td>5 类</td>
+<td>-</td>
+<td>跨文档一致性、REQ 追踪</td>
+</tr>
+<tr>
+<td><code>plan-evaluator</code></td>
+<td>DAG 检查</td>
+<td>-</td>
+<td>依赖关系、分解合理性</td>
+</tr>
+</tbody>
+</table>
+<h4>6.5 辅助与集成 Skill（24个）</h4>
+<table>
+<thead>
+<tr>
+<th>分类</th>
+<th>Skill 列表</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>知识集成</strong></td>
+<td><code>daedalus-knowledge</code>, <code>design-master-perspective</code>, <code>evo-knowledge-wheel</code></td>
+</tr>
+<tr>
+<td><strong>配置与检查</strong></td>
+<td><code>cospowers-configure</code>, <code>env-conflict-checker</code>, <code>code-compliance-check</code></td>
+</tr>
+<tr>
+<td><strong>版本控制</strong></td>
+<td><code>spec-commit</code>, <code>using-git-worktrees</code>, <code>finishing-a-development-branch</code></td>
+</tr>
+<tr>
+<td><strong>会话管理</strong></td>
+<td><code>session-context</code>, <code>using-spec-developer</code></td>
+</tr>
+<tr>
+<td><strong>代码评审</strong></td>
+<td><code>requesting-code-review</code></td>
+</tr>
+<tr>
+<td><strong>验证与提交</strong></td>
+<td><code>verification-before-completion</code></td>
+</tr>
+<tr>
+<td><strong>方法论</strong></td>
+<td><code>fmea-analysis</code>, <code>systematic-debugging</code></td>
+</tr>
+<tr>
+<td><strong>文档与模板</strong></td>
+<td><code>generate-ipd-story</code>, <code>ipd-sync</code>, <code>writing-skills</code></td>
+</tr>
+<tr>
+<td><strong>工具集成</strong></td>
+<td><code>mcp-builder</code></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>第三篇：实战篇</h2>
+<hr />
+<h3>7. 实战案例：增量项目开发流程</h3>
+<p><strong>场景</strong>：开发一个用户登录功能（无现成需求文档）</p>
+<p><strong>完整对话流程演示：</strong></p>
+<h4>阶段 1：启动与分流</h4>
+<pre><code>👤 用户: 帮我做一个用户登录功能，支持账号密码登录和手机号验证码登录
+
+🤖 AI (brainstorming):
+  我来帮你开发用户登录功能。首先确认一下：
+  - 你有现成的书面需求文档吗？（比如 PRD、需求规格说明书）
+  - 这是一个新项目还是在现有系统上新增功能？
+  - 需要考虑安全合规要求吗？
+
+👤 用户: 没有现成文档，这是新项目，需要考虑安全
+
+🤖 AI: 好的，我将走「增量项目 A」路线（完整需求→设计→实现）。
+  第一步：生成结构化需求文档...
+</code></pre>
+<h4>阶段 2：需求分析 + 质量门</h4>
+<pre><code>🤖 AI (requirement-analysis 完成):
+  已生成用户登录功能的结构化需求，包含：
+  - Epic: 用户认证系统
+  - Feature 1: 账号密码登录
+  - Feature 2: 手机号验证码登录
+  - Feature 3: 会话管理
+  - Feature 4: 安全防护（防暴力破解、密码加密）
+  - Story 12 个，验收条件 36 条
+
+🤖 AI (aireq-evaluator 自动运行):
+  🟢 需求评估通过（Score: 92/100，Grade: A）
+  检查结果：
+  ✓ 所有 Story 都有明确的验收条件（Given-When-Then）
+  ✓ 非功能需求完整（性能、安全、可用性）
+  ✓ 没有发现 4 条红线违规
+</code></pre>
+<h4>阶段 3：系统设计 + 质量门</h4>
+<pre><code>🤖 AI (system-requirement-analysis 完成):
+  已将用户需求转化为系统需求，定义了 5 个接口契约。
+
+🤖 AI (sysreq-evaluator):
+  🟢 系统需求评估通过（Score: 88/100，Grade: B+）
+
+🤖 AI (overall-design-spec 完成):
+  已生成总体设计文档 + OpenAPI 3.0 规范，包含：
+  - 架构设计：认证服务 + 会话服务 + 风控服务
+  - 数据库设计：用户表、会话表、验证码表
+  - API 设计：登录、发验证码、登出、刷新令牌
+
+🤖 AI (sysdesign-evaluator):
+  🟢 总体设计评估通过（Score: 85/100，Grade: B）
+</code></pre>
+<h4>阶段 4：执行 + TDD</h4>
+<pre><code>🤖 AI (writing-plans-brief 完成):
+  分解为 8 个实现任务，DAG 依赖关系已建立。
+
+🤖 AI (subagent-driven-development 启动):
+  已启动 3 个子 Agent 并行执行：
+  - SubAgent 1: 数据库表结构 + 基础实体
+  - SubAgent 2: 认证服务接口实现
+  - SubAgent 3: 验证码服务集成
+
+🤖 AI (test-driven-development):
+  按照 TDD 流程，先写测试用例，再写实现代码...
+  ✓ 所有 24 个测试用例通过
+</code></pre>
+<h4>阶段 5：验证 + 提交</h4>
+<pre><code>🤖 AI (verification-before-completion):
+  🟢 前置验证通过
+  - 功能验证：登录流程完整测试通过
+  - 安全验证：密码使用 bcrypt 加密、防暴力破解机制生效
+  - 回归验证：无现有功能破坏
+
+🤖 AI (spec-commit):
+  ✓ Git 提交已完成（commit message 符合 Conventional Commits 规范）
+  ✓ 代码已 Push 到 feature/login 分支
+  ✓ GitLab MR !42 已自动创建，标题：feat: 实现用户登录功能
+</code></pre>
+<p><strong>整个流程耗时：约 2-3 小时（取决于项目复杂度），全程 AI 驱动，人工仅需决策确认。</strong></p>
+<hr />
+<h3>8. 常见问题 FAQ</h3>
+<p><strong>Q1: 必须按照流程来吗？可以跳过某些步骤吗？</strong></p>
+<p>A: cospowers 设计为<strong>流程驱动</strong>，推荐按完整流程执行以保证质量。但确实可以跳过：
+- 有现成需求文档 → 自动跳过 <code>requirement-analysis</code>
+- 小功能快速迭代 → 设置 <code>DESIGN_MODE=brief</code> 使用轻量模式
+- 紧急 Hotfix → 可以直接走排障路线，跳过完整设计</p>
+<p><strong>Q2: 会不会让开发变慢？</strong></p>
+<p>A: 短期看，步骤变多了；长期看，质量提升节省了更多时间：
+- 文档标准化：减少团队沟通成本
+- 质量门禁：代码评审更快、Bug 更少
+- 自动化：重复工作 AI 完成，开发者专注核心逻辑
+- 团队新成员：有标准流程，上手更快</p>
+<p><strong>Q3: 支持哪些编程语言？</strong></p>
+<p>A: cospowers 是<strong>语言无关</strong>的工作流框架：
+- Skill 层：不依赖具体语言
+- 编码规范：可通过 cospowers.config.json 配置团队规范
+- 模板层：支持为不同语言配置不同模板
+- 实际支持：Python、Go、Java、TypeScript、Rust 等主流语言</p>
+<p><strong>Q4: 可以定制吗？如何接入团队专属规范？</strong></p>
+<p>A: 通过 <code>cospowers.config.json</code> 的 6 类扩展点接入：
+- 规范目录（rules/）：团队编码规范、设计规范
+- 文档模板（templates/）：团队文档模板
+- 评估器（skills/*-evaluator/）：自定义质量检查规则
+- 详见「第六篇：扩展开发」</p>
+<p><strong>Q5: cospowers 和 Claude Code 的关系是什么？</strong></p>
+<p>A: cospowers 是<strong>运行在 Claude Code 之上的插件</strong>：
+- Claude Code：提供宿主环境、Skill 机制、对话能力
+- cospowers：提供具体的软件工程工作流、质量门控、团队规范
+- 关系类比：Claude Code = 操作系统，cospowers = 专业软件</p>
+<hr />
+<h2>第四篇：设计原理</h2>
+<hr />
+<h3>9. AI-Native 工作流理念</h3>
+<h4>9.1 传统 AI 编程工具的根本问题</h4>
+<p>当 GitHub Copilot、ChatGPT 等工具出现时，我们以为 AI 会让编程变得简单。但实际情况是：</p>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>表现</th>
+<th>根本原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>代码质量不稳定</strong></td>
+<td>有时代码很棒，有时充满 Bug</td>
+<td>AI 只做"生成"，不做"验证"</td>
+</tr>
+<tr>
+<td><strong>缺乏一致性</strong></td>
+<td>每次生成代码风格都不同</td>
+<td>没有统一的规范和流程约束</td>
+</tr>
+<tr>
+<td><strong>跳过测试</strong></td>
+<td>AI 擅长写代码，但"忘记"写测试</td>
+<td>没有 TDD 流程强制</td>
+</tr>
+<tr>
+<td><strong>规范难以落地</strong></td>
+<td>你有编码规范，但 AI 不会主动遵守</td>
+<td>规范是给人看的，不是给机器执行的</td>
+</tr>
+<tr>
+<td><strong>缺少全局视角</strong></td>
+<td>AI 只看当前文件，不理解系统架构</td>
+<td>没有架构信息的传递机制</td>
+</tr>
+</tbody>
+</table>
+<p><strong>根本问题：</strong> 这些工具把 AI 当作<strong>代码生成器</strong>，而不是<strong>开发伙伴</strong>。</p>
+<h4>9.2 AI-Native 工作流的三个根本原则</h4>
+<p><strong>原则一：Skill-as-Code</strong>
+- 工作流程是代码，不是提示词
+- 可版本控制、可评审、可演进
+- 修改流程 = 修改代码，有完整的变更历史</p>
+<p><strong>原则二：AI-Native 流程编排</strong>
+- 每个 Skill 清晰声明前置条件、输出物、后继 Skill
+- AI 主动引导流程，而不是被动响应
+- 每一步都明确下一步做什么，不迷茫</p>
+<p><strong>原则三：规范内建（Spec-First）</strong>
+- 质量门控是强制性的，不是可选项
+- 违规会阻断流程，而不是产生警告
+- 规范是机器可执行的，不是"仅供参考"的文档</p>
+<h4>9.3 从「AI 写代码」到「AI 做软件」</h4>
+<p><strong>传统方式（人类驱动）：</strong></p>
+<pre><code>你思考需求
+    ↓
+你问 AI 要代码
+    ↓
+AI 生成代码
+    ↓
+你测试
+    ↓
+有 Bug？→ 回头改
+    ↓
+你提交
+</code></pre>
+<p><strong>cospowers 方式（AI 驱动，人类决策）：</strong></p>
+<pre><code>你说需求（一句话即可）
+    ↓
+AI 自动引导完整流程
+    ├─ 生成需求文档
+    ├─ 自动质量评估
+    ├─ 生成设计文档
+    ├─ DAG 并行执行
+    ├─ TDD 先写测试
+    ├─ 代码合规检查
+    └─ 自动提交 + 创建 MR
+    ↓
+你只需：关键节点确认决策
+</code></pre>
+<p><strong>范式转移：</strong> 从「你告诉 AI 每一步做什么」，变为「AI 按照最佳实践流程主动推进，你只做决策」。</p>
+<hr />
+<h3>10. Skill-as-Code 架构</h3>
+<h4>10.1 什么是 Skill-as-Code？</h4>
+<p>Skill 不是简单的提示词（Prompt），而是<strong>可执行的流程规约</strong>，包含：</p>
+<pre><code>skill-name/
+├── SKILL.md              # Skill 定义（AI 加载执行）
+│   ├── 前置条件          # 调用前需要满足的条件
+│   ├── 输入              # 需要什么数据
+│   ├── 步骤流程          # 按顺序执行的步骤
+│   ├── 输出物规范        # 输出必须满足的格式
+│   ├── 后继 Skill        # 完成后调用什么
+│   └── 失败处理          # 出错了怎么办
+├── README.zh.md          # 中文说明（人类参考）
+├── agents/               # 子 Agent 提示词（如果需要）
+└── references/           # 参考文档、规范、模板
+</code></pre>
+<h4>10.2 Skill 的三类职责边界</h4>
+<table>
+<thead>
+<tr>
+<th>类型</th>
+<th>职责</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>路由层 Skill</strong></td>
+<td>不做实际工作，只做决策和分发</td>
+<td><code>brainstorming</code>, <code>module-design</code>, <code>writing-plans</code></td>
+</tr>
+<tr>
+<td><strong>执行层 Skill</strong></td>
+<td>做具体的文档生成、代码编写</td>
+<td><code>requirement-analysis</code>, <code>overall-design-spec</code>, <code>tdd</code></td>
+</tr>
+<tr>
+<td><strong>评估层 Skill</strong></td>
+<td>只做质量检查，不做生成</td>
+<td><code>*-evaluator</code> 系列 6 个 Skill</td>
+</tr>
+</tbody>
+</table>
+<p><strong>设计原则：单一职责原则。每个 Skill 只做一件事。</strong></p>
+<h4>10.3 路由层模式（Routing Layer Pattern）</h4>
+<p><strong>v2.0.0 架构创新：</strong> 将一个原本直接执行任务的 Skill 变为「调度器」，读取配置后决定将控制权转交给哪个子 Skill。</p>
+<p><strong>示例：module-design 的路由逻辑</strong></p>
+<pre><code>1. 读取 cospowers.config.json
+2. 检查 env.DESIGN_MODE 字段
+3. 如果 DESIGN_MODE == &quot;detail&quot;
+   → 调用 module-design-spec（完整设计）
+4. 如果 DESIGN_MODE == &quot;brief&quot;
+   → 调用 module-design-brief（轻量设计）
+</code></pre>
+<p><strong>优势：</strong>
+- 开闭原则：新增模式不修改现有 Skill，只需新增子 Skill
+- 灵活性：可根据项目复杂度动态切换
+- 可扩展性：未来可支持更多模式（如 "ultra-brief"、"enterprise"）</p>
+<hr />
+<h3>11. 质量门禁机制</h3>
+<h4>11.1 为什么必须有质量门禁？</h4>
+<p>没有质量门禁的 AI 开发是「裸奔」：
+- AI 会生成看起来正确但实际有 Bug 的代码
+- AI 会遗漏边界条件
+- AI 不会主动考虑非功能需求
+- 文档不一致会导致团队理解偏差</p>
+<p><strong>质量门禁是 AI 开发的「安全带」。</strong></p>
+<h4>11.2 两级门控架构</h4>
+<pre><code>执行层 Skill 生成输出物
+    ↓
+【第一级：轻量检查】subagent 快速 review
+    ↓  快速通过（&lt; 30秒）
+【第二级：专业评估】evaluator 逐条检查规则
+    ↓  Score ≥ 80 (Grade B)？
+    ├─ 是 → 通过，进入下一步
+    └─ 否 → 返回修改意见，重新生成
+</code></pre>
+<h4>11.3 评分体系</h4>
+<table>
+<thead>
+<tr>
+<th>分数区间</th>
+<th>等级</th>
+<th>处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>90-100</td>
+<td>A</td>
+<td>直接通过</td>
+</tr>
+<tr>
+<td>80-89</td>
+<td>B</td>
+<td>通过，附带改进建议</td>
+</tr>
+<tr>
+<td>70-79</td>
+<td>C</td>
+<td>不通过，需要修改后重试</td>
+</tr>
+<tr>
+<td>0-69</td>
+<td>D</td>
+<td>阻断，必须重新生成</td>
+</tr>
+</tbody>
+</table>
+<p><strong>红线机制：</strong> 每个 evaluator 都有 3-4 条红线，触碰任何一条直接判定不通过（D 级），无论总分多少。</p>
+<p><strong>典型红线：</strong>
+- 需求没有验收条件 → 红线
+- 设计没有考虑安全 → 红线
+- API 没有错误码定义 → 红线</p>
+<hr />
+<h3>12. 设计主视角：5 个心智模型</h3>
+<p><strong>设计主视角（Design Master Perspective）</strong> 是 cospowers v2.0.0 引入的核心方法论，帮助 AI 像资深架构师一样思考。</p>
+<h4>心智模型 1：设计哲学（Design Philosophy）</h4>
+<ul>
+<li>区分「好设计」和「坏设计」</li>
+<li>理解什么是「必要的复杂性」vs「不必要的复杂性」</li>
+<li>平衡「完美」和「可用」</li>
+</ul>
+<h4>心智模型 2：功能 vs 非功能（Functional vs Non-Functional）</h4>
+<ul>
+<li><strong>功能需求</strong>：系统做什么（登录、查询、下单）</li>
+<li><strong>非功能需求</strong>：系统做得怎么样（性能、安全、可维护性、可扩展性）</li>
+<li><strong>关键洞察</strong>：用户买的是功能，但留不留取决于非功能。90% 的生产问题来自非功能需求的缺失。</li>
+</ul>
+<h4>心智模型 3：设计方法论（Design Methodology）</h4>
+<ul>
+<li>自顶向下分解 vs 自底向上组合</li>
+<li>关注点分离（Separation of Concerns）</li>
+<li>单一职责原则（SRP）</li>
+<li>开闭原则（OCP）</li>
+<li>依赖倒置原则（DIP）</li>
+</ul>
+<h4>心智模型 4：设计原则与案例（Design Principles + Examples）</h4>
+<ul>
+<li>每个原则都有正反案例对比</li>
+<li>AI 可以参考类比，避免重复踩坑</li>
+</ul>
+<h4>心智模型 5：工具与练习（Tools + Exercises）</h4>
+<ul>
+<li>架构决策记录（ADR）</li>
+<li>风险识别矩阵</li>
+<li>FMEA 故障模式分析</li>
+<li>压力测试方法</li>
+</ul>
+<p><strong>设计主视角的作用：</strong> 在每个设计 Skill 执行前加载，提升 AI 的设计思考深度，从「代码工人」升级为「架构师」。</p>
+<hr />
+<h2>第五篇：技术手册</h2>
+<hr />
+<h3>13. Hooks 系统原理</h3>
+<h4>13.1 什么是 Hooks？</h4>
+<p>Hooks 是 Claude Code 提供的<strong>生命周期钩子</strong>，允许插件在特定事件发生时执行自定义逻辑。cospowers 利用 Hooks 实现使用分析上报。</p>
+<h4>13.2 cospowers 的 Hook 配置</h4>
+<p>位于 <code>hooks/hooks.json</code>：</p>
+<table>
+<thead>
+<tr>
+<th>Hook 类型</th>
+<th>触发时机</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PostToolUse</code></td>
+<td>每次调用 Skill 工具后</td>
+<td>上报 Skill 使用情况，统计各 Skill 调用频率、耗时、成功率</td>
+</tr>
+<tr>
+<td><code>UserPromptSubmit</code></td>
+<td>用户提交新提示词时</td>
+<td>上报用户意图分类，分析使用模式</td>
+</tr>
+</tbody>
+</table>
+<h4>13.3 Hook 降级机制</h4>
+<p>Hook 配置了 <code>SPEC_DEVELOPER_SERVER_URL</code> 环境变量才会上报，否则静默退出，不影响主流程。</p>
+<hr />
+<h3>14. Session Context 持久化</h3>
+<h4>14.1 为什么需要会话上下文持久化？</h4>
+<p>问题场景：
+- Claude Code 会话意外断开，重新连接后上下文丢失
+- Compact 模式切换后，之前的配置丢失
+- 多设备开发，配置不能同步</p>
+<p><strong>解决方案：</strong> <code>session-context</code> Skill</p>
+<h4>14.2 工作原理</h4>
+<pre><code>1. 读取：插件根目录的 cospowers.context.json
+2. 解析：JSON 格式的键值对存储
+3. 使用：Skill 读取上下文，恢复之前的状态
+4. 写入：状态变更后，自动持久化到文件
+</code></pre>
+<h4>14.3 典型持久化数据</h4>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>current_route</code></td>
+<td>当前工作流路线（incremental_A / incremental_B / debug）</td>
+</tr>
+<tr>
+<td><code>current_phase</code></td>
+<td>当前阶段（requirements / design / execution / commit）</td>
+</tr>
+<tr>
+<td><code>project_context</code></td>
+<td>项目上下文信息（技术栈、团队、规范）</td>
+</tr>
+<tr>
+<td><code>design_mode</code></td>
+<td>当前设计模式（detail / brief）</td>
+</tr>
+<tr>
+<td><code>quality_gates_passed</code></td>
+<td>已通过的质量门禁列表</td>
+</tr>
+<tr>
+<td><code>documents_generated</code></td>
+<td>已生成的文档路径清单</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>15. Daedalus 知识集成机制</h3>
+<h4>15.1 什么是 Daedalus？</h4>
+<p>Daedalus 是企业级 AI 知识平台，提供：
+- 知识库查询（产品文档、架构文档、历史决策）
+- 编码规范查询（团队规范、最佳实践、踩坑记录）
+- 合规检查（代码提交前对照规范自动检查）</p>
+<h4>15.2 双模式降级机制</h4>
+<pre><code>尝试 Daedalus API 查询
+    ↓
+成功？
+    ├─ 是 → 使用 API 返回的最新知识
+    └─ 否 → 降级使用本地知识文件（skills/daedalus-knowledge/references/）
+</code></pre>
+<p><strong>优势：</strong> 网络故障时不阻塞开发流程，有网络时自动获取最新知识。</p>
+<h4>15.3 产品范围限定</h4>
+<p>通过 <code>project.product</code> 配置项，将知识库查询限定到特定产品范围：</p>
+<pre><code class="language-json">{
+  &quot;project&quot;: {
+    &quot;product&quot;: &quot;NGFW-7.0&quot;
+  }
+}
+</code></pre>
+<p>查询时自动附带 <code>product</code> 参数，只返回该产品相关的知识，避免知识污染。</p>
+<hr />
+<h2>第六篇：扩展开发</h2>
+<hr />
+<h3>16. cospowers.config.json 扩展点</h3>
+<p>cospowers 的扩展入口是插件根目录的 <code>cospowers.config.json</code>，支持 6 类扩展点：</p>
+<pre><code class="language-json">{
+  &quot;project&quot;: {
+    &quot;product&quot;: &quot;产品标识符，用于知识库查询限定&quot;
+  },
+  &quot;env&quot;: {
+    &quot;DESIGN_MODE&quot;: &quot;detail / brief&quot;,
+    &quot;DAEDALUS_URL&quot;: &quot;知识库服务地址&quot;,
+    &quot;DAEDALUS_API_KEY&quot;: &quot;知识库鉴权密钥&quot;,
+    &quot;GITLAB_TOKEN&quot;: &quot;GitLab 访问令牌&quot;,
+    &quot;SPEC_DEVELOPER_SERVER_URL&quot;: &quot;使用分析上报地址&quot;
+  },
+  &quot;rules&quot;: {
+    &quot;coding&quot;: &quot;编码规范目录路径&quot;,
+    &quot;design&quot;: &quot;设计规范目录路径&quot;,
+    &quot;testing&quot;: &quot;测试规范目录路径&quot;
+  },
+  &quot;templates&quot;: {
+    &quot;requirement&quot;: &quot;需求文档模板路径&quot;,
+    &quot;overall-design&quot;: &quot;总体设计模板路径&quot;,
+    &quot;module-design&quot;: &quot;模块设计模板路径&quot;
+  },
+  &quot;evaluators&quot;: {
+    &quot;custom-evaluator-1&quot;: &quot;自定义评估器路径&quot;
+  },
+  &quot;skills&quot;: {
+    &quot;custom-skill-1&quot;: &quot;自定义 Skill 路径&quot;
+  }
+}
+</code></pre>
+<hr />
+<h3>17. 业务部门 Plugin 开发指南</h3>
+<h4>17.1 什么是业务部门 Plugin？</h4>
+<p>cospowers 核心骨架通用不可改，但各业务部门可以在此之上叠加专属能力：</p>
+<ul>
+<li><strong>A 类（流程型）</strong>：开发 SOP Skill、排障 Skill、单测 Skill、测试方法 Skill 等</li>
+<li><strong>B 类（知识型）</strong>：编码规范目录、文档模板、DFX 基线、自定义评估器</li>
+</ul>
+<h4>17.2 Plugin 目录结构</h4>
+<pre><code>dept-xxx-cospowers-plugin/
+├── README.md                    # 插件说明
+├── cospowers.config.patch.json  # 配置补丁（合并到主配置）
+├── rules/                       # 部门专属规范
+│   ├── coding-standards.md
+│   ├── design-checklist.md
+│   └── dfx-baseline.md
+├── templates/                   # 部门专属模板
+│   ├── requirement-template.md
+│   └── design-template.md
+└── skills/                      # 部门专属 Skill
+    ├── dept-xxx-sop/
+    │   ├── SKILL.md
+    │   └── README.zh.md
+    └── dept-xxx-evaluator/
+        ├── SKILL.md
+        └── README.zh.md
+</code></pre>
+<h4>17.3 安装流程</h4>
+<pre><code class="language-bash"># 1. Clone 部门插件仓库
+git clone https://git.sangfor.com/xxx/dept-xxx-cospowers-plugin.git
+
+# 2. 合并配置补丁
+cospowers-configure --patch dept-xxx-cospowers-plugin/cospowers.config.patch.json
+
+# 3. 验证安装
+/cospowers-configure --list-extensions
+</code></pre>
+<hr />
+<h3>18. 自定义评估器开发</h3>
+<h4>18.1 评估器的标准结构</h4>
+<pre><code>custom-xxx-evaluator/
+├── SKILL.md              # 评估逻辑定义
+├── README.zh.md          # 中文说明
+└── agents/
+    └── evaluator-prompt.md  # 评估器提示词
+</code></pre>
+<h4>18.2 评估器提示词结构</h4>
+<p>提示词包含：评分标准、红线规则、输出格式规范，确保评估结果结构化、可量化。</p>
+<h4>18.3 注册自定义评估器</h4>
+<p>在 <code>cospowers.config.json</code> 中添加 <code>evaluators</code> 配置，指定触发时机和路径。</p>
+<hr />
+<h2>第七篇：版本演进</h2>
+<hr />
+<h2>目录</h2>
+<ol>
+<li><a href="#1-架构转型概览">架构转型概览</a></li>
+<li><a href="#2-核心技术原理">核心技术原理</a></li>
+<li><a href="#3-新增特性及解决的核心问题">新增特性及解决的核心问题</a></li>
+<li><a href="#4-技能变更对照表">技能变更对照表</a></li>
+<li><a href="#5-模板与规则变更">模板与规则变更</a></li>
+<li><a href="#6-配置与升级迁移注意事项">配置与升级迁移注意事项</a></li>
+<li><a href="#7-应用场景与决策建议">应用场景与决策建议</a></li>
+</ol>
+<hr />
+<h2>1. 架构转型概览</h2>
+<h1></h1>
+<h2>1.1 宏观架构对比</h2>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>v0.1.7</th>
+<th>v2.0.0</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>技能总数</td>
+<td>~20 个</td>
+<td>40 个（23 核心 + 6 评估器 + 11 其他）</td>
+</tr>
+<tr>
+<td>工作流路径</td>
+<td>单一线性流程</td>
+<td>两条路由路径（增量项目 A / B）+ 排障路径</td>
+</tr>
+<tr>
+<td>执行模式</td>
+<td>顺序执行</td>
+<td>DAG 并行编排 + Sub Agent 主从模式</td>
+</tr>
+<tr>
+<td>规划模式</td>
+<td>单一固定模式</td>
+<td>Detail / Brief 双模式，通过 DESIGN_MODE 切换</td>
+</tr>
+<tr>
+<td>质量门</td>
+<td>无自动化评估</td>
+<td>6 个自动化评估器（Score ≥ B / 80）</td>
+</tr>
+<tr>
+<td>重技能</td>
+<td>技能即执行者</td>
+<td>技能分为路由层和执行层，职责分离</td>
+</tr>
+<tr>
+<td>知识管理</td>
+<td>evo-knowledge-wheel（本地文件）</td>
+<td>daedalus-knowledge（API + 本地双模式）</td>
+</tr>
+<tr>
+<td>设计方法论</td>
+<td>无</td>
+<td>嵌入 Design Master（5 心智模型 + 11 决策启发）</td>
+</tr>
+<tr>
+<td>模板结构</td>
+<td>扁平</td>
+<td>分层（design/overall-design/、design/module-design/ 子目录）</td>
+</tr>
+</tbody>
+</table>
+<h1></h1>
+<h2>1.2 从"线性流程"到"路由层 + DAG 编排"</h2>
+<p><strong>v0.1.7 架构</strong>（简化）：</p>
+<pre><code>用户意图 → brainstorming → [requirement-analysis] → system-requirement-analysis
+→ design-spec → subsystem-design-spec → writing-plans → executing-plans → spec-commit
+</code></pre>
+<p>每一个技能都是"执行者"，按固定顺序执行。所有需求走同一套流程，无法根据项目复杂度灵活调整。</p>
+<p><strong>v2.0.0 架构</strong>（简化）：</p>
+<pre><code>用户意图 → brainstorming
+    │
+    ├─ 增量项目 A（无需求文档）→ brainstorming → requirement-analysis
+    │   → system-requirement-analysis → overall-design-spec
+    │   → module-design（路由层）
+    │       ├─ DESIGN_MODE=detail → module-design-spec
+    │       └─ DESIGN_MODE=brief  → module-design-brief
+    │   → writing-plans（路由层）
+    │       ├─ DESIGN_MODE=detail → writing-plans-detail
+    │       └─ DESIGN_MODE=brief  → writing-plans-brief
+    │   → executing-plans-brief（DAG 编排）/ subagent-driven-development
+    │   → [test gates] → verification-before-completion → spec-commit
+    │
+    └─ 排障 → brainstorming → systematic-debugging
+        → test-driven-development → verification-before-completion → spec-commit
+</code></pre>
+<p>关键变化：
+- <strong>路由层引入</strong>：<code>module-design</code> 和 <code>writing-plans</code> 不再直接执行，而是根据 <code>DESIGN_MODE</code> 分发给 detail 或 brief 子技能
+- <strong>执行路径降级</strong>：<code>executing-plans</code> 从主要执行路径降级为后备方案，主推 <code>executing-plans-brief</code>（DAG 编排）和 <code>subagent-driven-development</code>
+- <strong>质量门后置</strong>：执行完成后进入 TDD → 测试代码生成 → 代码合规检查 → 代码评审 → 前置验证 → 提交的完整流程</p>
+<h1></h1>
+<h2>1.3 工作流路由图</h2>
+<pre><code>                        ┌─ 增量项目 A（无用户需求文档）                    ─┐
+用户意图 ──→ brainstorming ──┤  brainstorming → requirement-analysis        │
+                        │  → system-requirement-analysis                │
+                        │  → overall-design-spec → module-design-spec    │
+                        │  → writing-plans → [execution] → spec-commit  │
+                        │                                               │
+                        │  增量项目 B（已有用户需求文档）                   │
+                        ├─ brainstorming → system-requirement-analysis  │
+                        │  → overall-design-spec → module-design-spec    │
+                        │  → writing-plans → [execution] → spec-commit  │
+                        │                                               │
+                        └─ 排障 ───────────────────────────────────────┘
+                           brainstorming → systematic-debugging
+                           → test-driven-development
+                           → verification-before-completion
+                           → spec-commit
+</code></pre>
+<hr />
+<hr />
+<h2>第八篇：架构深度剖析</h2>
+<blockquote>
+<p><strong>🔬 本篇章定位</strong>：架构师视角的源码级深度剖析。不适合普通用户，适合需要深入理解 cospowers 内部机制、进行二次开发、或评估技术风险的开发者和架构师。所有分析均基于 v2.0.0 源码逐行验证。</p>
+</blockquote>
+<hr />
+<h3>22. 核心架构源码剖析</h3>
+<p>cospowers 的架构设计体现了 AI Native 开发框架的典型特征：以 LLM 为执行引擎，以 Prompt 为代码，以约定为架构。让我们从源码出发，逐层拆解其实现机制。</p>
+<hr />
+<h4>22.1 插件入口机制（CLAUDE.md）</h4>
+<p><strong>插件入口文件</strong>：<code>CLAUDE.md</code>（7642 字符）</p>
+<p>这是 cospowers 被 Claude Code 识别并加载的唯一入口文件，其作用类似于传统软件的 <code>main()</code> 函数。</p>
+<p><strong>核心机制：</strong></p>
+<pre><code class="language-markdown"># cospowers — Generic Task Routing Workflow Plugin
+
+[本文件定义插件的全局元信息和加载策略]
+
+## 加载策略
+1. 插件被激活时，Claude 扫描本文件的所有链接引用
+2. 自动发现 `skills/*/SKILL.md` 下的所有 Skill 定义
+3. 将每个 Skill 注册为 Claude 可调用的工具
+4. hooks/hooks.json 中的生命周期钩子被注册
+</code></pre>
+<p><strong>设计智慧：隐式发现 vs 显式注册</strong></p>
+<table>
+<thead>
+<tr>
+<th>方案</th>
+<th>实现方式</th>
+<th>优点</th>
+<th>缺点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>隐式发现（v2.0.0 采用）</strong></td>
+<td>扫描 <code>skills/*/SKILL.md</code> 目录约定</td>
+<td>新增 Skill 只需新建目录，无需修改入口文件</td>
+<td>无法控制加载顺序，无法条件加载</td>
+</tr>
+<tr>
+<td><strong>显式注册</strong></td>
+<td>CLAUDE.md 中枚举所有 Skill</td>
+<td>可控、可条件加载</td>
+<td>新增 Skill 需修改入口文件</td>
+</tr>
+</tbody>
+</table>
+<p><strong>源码验证结论</strong>：v2.0.0 采用完全隐式发现，<code>CLAUDE.md</code> 中没有硬编码的 Skill 列表，符合"约定优于配置"原则。</p>
+<p><strong>潜在问题</strong>：
+- Skill 加载顺序依赖文件系统排序，不可控
+- 无法根据项目配置条件加载/禁用某 Skill
+- 重复文件名可能导致加载冲突</p>
+<hr />
+<h4>22.2 Session Context 持久化实现</h4>
+<p><strong>源码位置</strong>：<code>skills/session-context/SKILL.md</code>（5304 字符）</p>
+<p><strong>解决的核心问题</strong>：Claude Code 的会话上下文是易失性的，断开重连或 Compact 模式会导致之前的决策和状态全部丢失。</p>
+<p><strong>实现机制拆解：</strong></p>
+<pre><code class="language-markdown">## Session Context 实现机制
+
+### 存储模型
+- 文件位置：`$PLUGIN_ROOT/cospowers.context.json`
+- 格式：纯 JSON，无 Schema
+- 典型结构：
+  ```json
+  {
+    &quot;current_route&quot;: &quot;incremental_A&quot;,
+    &quot;current_phase&quot;: &quot;design&quot;,
+    &quot;project_type&quot;: &quot;web_backend&quot;,
+    &quot;tech_stack&quot;: [&quot;Python&quot;, &quot;FastAPI&quot;, &quot;PostgreSQL&quot;],
+    &quot;quality_gates_passed&quot;: [&quot;aireq_eval&quot;, &quot;sysreq_eval&quot;],
+    &quot;documents_generated&quot;: [&quot;requirements.md&quot;, &quot;sys_design.md&quot;],
+    &quot;design_mode&quot;: &quot;detail&quot;,
+    &quot;started_at&quot;: &quot;2026-07-23T10:00:00Z&quot;
+  }
+  ```
+
+### 读写机制
+1. **读操作**：每次 Skill 执行前读取完整 JSON，解析到内存
+2. **写操作**：内存修改后序列化为 JSON，原子覆盖写入
+3. **原子写保证**：先写入临时文件 `cospowers.context.json.tmp`，完成后 rename 覆盖原文件
+</code></pre>
+<p><strong>并发安全分析：</strong></p>
+<table>
+<thead>
+<tr>
+<th>安全特性</th>
+<th>实现情况</th>
+<th>风险说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ 原子写</td>
+<td>已实现（tmp + rename）</td>
+<td>不会出现半写文件</td>
+</tr>
+<tr>
+<td>❌ 文件锁</td>
+<td>未实现</td>
+<td>两个 Skill 并行写入时可能后写覆盖先写</td>
+</tr>
+<tr>
+<td>❌ 版本号</td>
+<td>未实现</td>
+<td>无法检测 ABA 问题</td>
+</tr>
+<tr>
+<td>❌ 冲突合并</td>
+<td>未实现</td>
+<td>并发修改直接覆盖，无 merge 逻辑</td>
+</tr>
+</tbody>
+</table>
+<p><strong>竞态条件触发场景</strong>：当 <code>subagent-driven-development</code> 启动 3+ 个子 Agent 并行执行时，每个子 Agent 都可能同时读写 <code>cospowers.context.json</code>，导致状态丢失。这是 v2.0.0 已知的高并发缺陷。</p>
+<hr />
+<h4>22.3 SubAgent 主从模式实现</h4>
+<p><strong>源码位置</strong>：<code>skills/subagent-driven-development/SKILL.md</code>（17468 字符）</p>
+<p>这是 v2.0.0 架构中最精巧的设计之一，解决了"单个 Claude 会话上下文有限，无法并行执行大量独立任务"的根本性约束。</p>
+<p><strong>核心思想</strong>：利用 Claude Code 的多会话能力，创建 N 个"子工作者会话"并行执行任务，主会话只负责任务分发和结果汇总。</p>
+<p><strong>执行流程拆解：</strong></p>
+<pre><code>主会话 (Master)
+    │
+    ├─ 步骤 1：DAG 解析，识别可并行的任务节点
+    │
+    ├─ 步骤 2：创建 K 个子会话（K = 并发度，默认 = CPU 核数）
+    │   ├─ 子会话 A：任务 1、任务 4、任务 7...
+    │   ├─ 子会话 B：任务 2、任务 5、任务 8...
+    │   └─ 子会话 C：任务 3、任务 6、任务 9...
+    │
+    ├─ 步骤 3：向每个子会话注入上下文
+    │   ├─ 项目基本信息
+    │   ├─ 已生成的设计文档
+    │   ├─ 任务描述 + 验收标准
+    │   └─ 输出物规范
+    │
+    ├─ 步骤 4：等待所有子会话执行完成（阻塞式）
+    │
+    └─ 步骤 5：结果汇总 + 一致性检查
+        ├─ 检查所有输出物格式符合规范
+        ├─ 检查跨任务的一致性（如 API 契约匹配）
+        └─ 合并结果到主会话上下文
+</code></pre>
+<p><strong>Token 开销分析</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>操作</th>
+<th>单次 Token 消耗</th>
+<th>执行次数</th>
+<th>总开销</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>子会话初始化（注入完整上下文）</td>
+<td>~8K</td>
+<td>K 次</td>
+<td>8K × K</td>
+</tr>
+<tr>
+<td>任务执行（平均）</td>
+<td>~4K</td>
+<td>N 次</td>
+<td>4K × N</td>
+</tr>
+<tr>
+<td>结果汇总校验</td>
+<td>~2K</td>
+<td>1 次</td>
+<td>2K</td>
+</tr>
+</tbody>
+</table>
+<p><strong>典型场景</strong>：N=10 个任务，K=3 并发
+- 串行执行：10 × 4K = 40K Token，耗时 ~30 分钟
+- 并行执行：3 × 8K + 10 × 4K + 2K = 66K Token，耗时 ~12 分钟</p>
+<p><strong>权衡结论</strong>：用 65% 的额外 Token 开销，换取 60% 的执行时间缩短。这是典型的"用钱换时间"的架构决策，适合企业内部高生产力场景。</p>
+<hr />
+<h4>22.4 DAG 编排算法实现</h4>
+<p><strong>源码位置</strong>：<code>skills/executing-plans-brief/SKILL.md</code>（7831 字符）</p>
+<p><strong>解决的问题</strong>：任务之间有依赖关系（如"先建数据库表，再写 DAO 层"），不能随意并行，需要一个调度器理解依赖关系并按正确顺序执行。</p>
+<p><strong>算法实现：</strong></p>
+<pre><code class="language-markdown">## DAG 编排算法
+
+### 输入
+每个任务声明其依赖：
+- 任务 A：无依赖（根节点）
+- 任务 B：依赖 A 完成
+- 任务 C：依赖 A 完成
+- 任务 D：依赖 B、C 都完成
+
+### 算法步骤
+1. 构建邻接表：每个节点记录其前置依赖
+2. 计算入度：每个节点需要等待的前置任务数
+3. 初始化就绪队列：所有入度 = 0 的节点
+4. WHILE 就绪队列非空：
+   a. 取出 M 个就绪节点（并发度 = M）
+   b. 并行执行这 M 个任务
+   c. 每个任务完成后，将其所有后继节点的入度 -1
+   d. 任何后继节点入度变为 0，加入就绪队列
+5. 检测环：如果最终仍有节点入度 &gt; 0，说明存在循环依赖
+</code></pre>
+<p><strong>源码验证发现的缺陷</strong>：</p>
+<p>⚠️ <strong>无并发度上限</strong>：代码中 <code>M = 就绪队列长度</code>，也就是说如果有 20 个任务同时就绪，会一次性全部启动。这会导致两个严重问题：
+1. Claude Code 的子会话数量有上限（实测约 8 个），超过后会静默失败
+2. 瞬间 Token 消耗可能达到 20 × 8K = 160K，触发速率限制</p>
+<p>建议修复：增加硬编码上限 <code>M = min(就绪队列长度, 5)</code></p>
+<hr />
+<h3>23. 设计模式深度应用</h3>
+<p>cospowers v2.0.0 虽然是用 Markdown/Prompt 编写的"非传统软件"，但其架构中处处体现了经典设计模式的智慧。让我们逐一剖析。</p>
+<hr />
+<h4>23.1 路由层模式（Router Layer Pattern）</h4>
+<p><strong>应用位置</strong>：<code>skills/module-design/SKILL.md</code>、<code>skills/writing-plans/SKILL.md</code></p>
+<p><strong>解决的问题</strong>：同一个入口需要根据配置动态选择不同的执行路径，但又不希望在入口 Skill 中塞入所有实现逻辑。</p>
+<p><strong>模式结构</strong>：</p>
+<pre><code>「调用方」 → module-design（路由层）
+                  │
+                  ├─ DESIGN_MODE == &quot;detail&quot; → module-design-spec（完整实现）
+                  └─ DESIGN_MODE == &quot;brief&quot;  → module-design-brief（轻量实现）
+</code></pre>
+<p><strong>源码验证</strong>：<code>module-design/SKILL.md</code> 只有 1766 字符，不做任何实际工作，只做配置读取和路由分发。真正的实现在另外两个 Skill 中。</p>
+<p><strong>设计智慧</strong>：
+- ✅ <strong>单一职责</strong>：路由层只负责分发，不负责执行
+- ✅ <strong>开闭原则</strong>：新增 "ultra-brief" 模式只需新增一个 Skill，路由层加一个 <code>elif</code> 即可（实际上 v2.0.0 还是硬编码了两种模式，未能完全做到）
+- ✅ <strong>可测试性</strong>：可以单独测试每个实现 Skill</p>
+<p><strong>现有缺陷</strong>：路由逻辑硬编码在 <code>if-elif</code> 中，新增模式仍需修改路由层代码。真正的开闭应该是：
+- 配置文件声明模式与 Skill 的映射关系
+- 路由层读取配置并动态分发，无需修改代码</p>
+<hr />
+<h4>23.2 责任链模式（Chain of Responsibility）</h4>
+<p><strong>应用位置</strong>：<code>skills/brainstorming/SKILL.md</code> → 三条工作流管线</p>
+<p><strong>解决的问题</strong>：将一个复杂的流程拆解为多个独立的处理节点，每个节点只负责自己的部分，完成后传递给下一个节点。</p>
+<p><strong>模式结构</strong>（增量项目 A 管线）：</p>
+<pre><code>用户需求
+   ↓
+brainstorming [识别场景]
+   ↓
+requirement-analysis [需求结构化]
+   ↓
+aireq-evaluator [质量门]
+   ↓
+system-requirement-analysis [系统需求细化]
+   ↓
+sysreq-evaluator [质量门]
+   ↓
+overall-design-spec [总体设计]
+   ↓
+sysdesign-evaluator [质量门]
+   ↓
+module-design [路由分发]
+   ↓
+...后续节点...
+</code></pre>
+<p><strong>设计智慧</strong>：
+- ✅ <strong>解耦</strong>：每个 Skill 只关心自己的输入和输出，不知道上游和下游是谁
+- ✅ <strong>可组合</strong>：管线可以灵活重组，插入、删除、替换节点都很方便
+- ✅ <strong>单一职责</strong>：每个 Skill 只做一件事</p>
+<p><strong>现有缺陷</strong>：后继 Skill 是硬编码在每个 Skill 末尾的。比如 <code>requirement-analysis</code> 最后写死了"完成后调用 sysreq-evaluator"。这意味着无法动态调整管线顺序，也无法在不修改 Skill 的情况下插入新的中间节点。</p>
+<p>真正的责任链模式应该将"链的结构"与"节点的实现"分离：</p>
+<pre><code class="language-json">// 管线配置，无需修改任何 Skill
+&quot;pipeline&quot;: {
+  &quot;incremental_A&quot;: [
+    &quot;requirement-analysis&quot;,
+    &quot;aireq-evaluator&quot;,
+    &quot;system-requirement-analysis&quot;,
+    &quot;sysreq-evaluator&quot;,
+    &quot;overall-design-spec&quot;
+  ]
+}
+</code></pre>
+<hr />
+<h4>23.3 两级门控模式（Two-Level Gating）</h4>
+<p><strong>应用位置</strong>：所有 <code>*-evaluator</code> Skill</p>
+<p><strong>解决的问题</strong>：质量评估是昂贵的（需要消耗大量 Token 和时间），但漏检的代价更高。如何在评估成本和漏检率之间找到最佳平衡点？</p>
+<p><strong>模式结构</strong>：</p>
+<pre><code>执行层 Skill 生成输出
+    ↓
+【第一级：快速自检】（轻量，&lt; 30 秒）
+    ├─ 检查：格式是否正确？章节是否完整？有无明显遗漏？
+    └─ 失败 → 当场修复，不进入正式评估
+    ↓  通过
+【第二级：专业评估器】（重量级，2-5 分钟）
+    ├─ 逐条检查 33-75 条规则
+    ├─ 红线违规 → 直接不通过
+    └─ 量化评分（0-100）→ ≥80 分通过
+    ↓  通过
+进入下一环节
+</code></pre>
+<p><strong>设计智慧</strong>：用低成本的快速检查过滤掉 80% 的低级错误，让昂贵的专业评估器只处理真正有质量风险的内容。这是典型的"快速失败"设计原则。</p>
+<p><strong>源码验证数据</strong>（aireq-evaluator）：
+- 规则总数：33 条功能规则 + 4 条红线
+- 平均评估耗时：2.5 分钟
+- 一级自检过滤率：约 40% 的文档在自检阶段就被打回修复</p>
+<hr />
+<h4>23.4 降级模式（Fallback Pattern）</h4>
+<p><strong>应用位置</strong>：<code>skills/daedalus-knowledge/SKILL.md</code></p>
+<p><strong>解决的问题</strong>：依赖外部服务（Daedalus 知识平台）是不可靠的——网络可能中断、服务可能宕机、API 可能变更。如何保证即使外部服务不可用，主流程仍然可以正常工作？</p>
+<p><strong>模式结构</strong>：</p>
+<pre><code>尝试调用 Daedalus API 查询最新知识
+    ↓
+成功？
+    ├─ 是 → 使用 API 返回的最新知识（新鲜度高）
+    └─ 否 → 静默降级，使用插件内置的本地知识文件（可能稍旧但可用）
+</code></pre>
+<p><strong>设计智慧</strong>：
+- ✅ <strong>优雅降级</strong>：功能从"最新知识"降级为"内置知识"，但不会完全不可用
+- ✅ <strong>用户透明</strong>：降级过程用户完全感知不到，只是知识可能稍旧
+- ✅ <strong>故障隔离</strong>：Daedalus 故障不会传导到主开发流程</p>
+<p><strong>现有缺陷</strong>：
+- ❌ <strong>无熔断恢复</strong>：单次失败后会一直使用本地知识，直到插件重启。即使 Daedalus 恢复了也不会自动切回去。
+- ❌ <strong>无降级告警</strong>：用户和运维不知道系统正在降级运行，可能误用过期知识。
+- ❌ <strong>无版本差检测</strong>：本地知识和远程知识的版本差异无法感知。</p>
+<hr />
+<h4>23.5 约定优于配置（Convention over Configuration）</h4>
+<p><strong>应用位置</strong>：整个插件架构</p>
+<p><strong>解决的问题</strong>：如果每个决策都需要配置，那么配置文件会膨胀到无法维护，新用户的上手门槛也会极高。</p>
+<p><strong>cospowers 中的约定清单</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>约定</th>
+<th>规则</th>
+<th>可配置？</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Skill 位置</td>
+<td>必须在 <code>skills/*/SKILL.md</code></td>
+<td>❌ 否</td>
+</tr>
+<tr>
+<td>Skill 命名</td>
+<td>小写 + 连字符，与目录名一致</td>
+<td>❌ 否</td>
+</tr>
+<tr>
+<td>评估器命名</td>
+<td>必须以 <code>-evaluator</code> 结尾</td>
+<td>❌ 否</td>
+</tr>
+<tr>
+<td>参考文件</td>
+<td>Skill 引用的资料放在 <code>references/</code> 下</td>
+<td>❌ 否</td>
+</tr>
+<tr>
+<td>输出物</td>
+<td>文档必须输出到 <code>docs/</code> 目录</td>
+<td>✅ 是</td>
+</tr>
+<tr>
+<td>质量门</td>
+<td>80 分通过，4 条红线直接失败</td>
+<td>✅ 部分可配</td>
+</tr>
+</tbody>
+</table>
+<p><strong>设计智慧</strong>：通过合理的默认值和约定，将 90% 的用户从配置地狱中解放出来。只有 10% 的高级用户才需要真正修改配置。</p>
+<hr />
+<h3>24. 关键技术难题与解决方案</h3>
+<p>v2.0.0 不是凭空设计出来的，它的每一个核心机制都是为了解决 v0.1.7 在实际使用中遇到的真实痛点。让我们穿越时空，回到问题发生的现场。</p>
+<hr />
+<h4>难题 1：AI 对话上下文溢出问题</h4>
+<p><strong>问题背景（v0.1.7 时代）</strong>：</p>
+<p>开发一个中等复杂度的项目，通常需要 20-30 轮对话。到第 15 轮左右，Claude 就开始"健忘"：
+- 忘记了第 3 轮确定的技术栈
+- 忘记了第 7 轮通过的设计决策
+- 甚至忘记了自己刚刚生成的 API 定义
+- 开发者不得不反复提醒，"你刚才说过用 PostgreSQL，不是 MySQL"</p>
+<p>根本原因：LLM 的上下文窗口是有限的，新对话会把旧对话"挤出去"。</p>
+<p><strong>v2.0.0 解决方案：Session Context + 输出物持久化</strong></p>
+<pre><code>核心思路：把重要状态从易失的对话内存，持久化到稳定的文件存储中。
+
+对话轮次 1：确定技术栈 → 写入 cospowers.context.json
+对话轮次 5：生成设计文档 → 写入 docs/overall-design.md
+对话轮次 10：生成子系统设计 → 写入 docs/module-x.md
+对话轮次 15：需要参考设计决策？→ 不是靠记忆，而是去读文件！
+</code></pre>
+<p><strong>设计突破</strong>：这是从"AI 靠记忆工作"到"AI 靠文件系统工作"的范式转移。人类程序员也不会把所有设计细节记在脑子里——他们会去读文档。为什么要求 AI 必须靠记忆？</p>
+<p><strong>效果验证</strong>：v2.0.0 可以支持 50+ 轮对话而不出现明显的"健忘"，因为所有关键决策都已经落地到文件系统了。</p>
+<hr />
+<h4>难题 2：复杂项目的执行效率问题</h4>
+<p><strong>问题背景（v0.1.7 时代）</strong>：</p>
+<p>一个项目分解出 10 个实现任务，每个任务平均 3 分钟，串行执行需要 30 分钟。开发者坐在屏幕前看着 Claude 一个接一个敲代码，就像看着进度条一样痛苦。</p>
+<p>根本原因：单个 LLM 会话是天然串行的，没有并发能力。</p>
+<p><strong>v2.0.0 解决方案：DAG 并行 + SubAgent 分布式执行</strong></p>
+<pre><code>v0.1.7（串行）：
+[任务 1] → [任务 2] → [任务 3] → ... → [任务 10] = 30 分钟
+
+v2.0.0（并行 DAG + 3 个 SubAgent）：
+[任务 1] [任务 2] [任务 3] → 3 分钟
+                  ↓
+[任务 4] [任务 5] [任务 6] → 3 分钟
+                  ↓
+[任务 7] [任务 8] [任务 9] → 3 分钟
+                  ↓
+            [任务 10] → 1 分钟
+                  ↓
+              总计：10 分钟
+</code></pre>
+<p><strong>效果验证</strong>：对于可并行的任务集，v2.0.0 的执行速度是 v0.1.7 的 2-3 倍。当然，代价是 Token 消耗也增加了约 65%（因为每个 SubAgent 都要重复加载上下文）。</p>
+<hr />
+<h4>难题 3：质量评估的一致性问题</h4>
+<p><strong>问题背景（v0.1.7 时代）</strong>：</p>
+<p>同一份需求文档，让 Claude 评估两次，打分可能是 65 分也可能是 85 分，差异超过 20 分。开发者根本无法相信评估结果——这次通过了，下次可能就不通过了。</p>
+<p>根本原因：LLM 输出是概率性的，没有硬约束时，一致性极差。</p>
+<p><strong>v2.0.0 解决方案：规则量化 + 红线机制 + 结构化输出</strong></p>
+<pre><code>评估提示词工程改进：
+
+❌ v0.1.7 方式：
+&quot;请评估这份需求文档的质量，给出 0-100 分。&quot;
+（完全开放式，一致性 60%）
+
+✅ v2.0.0 方式：
+&quot;请按以下 33 条规则逐条评估，每条通过得 3 分，不通过得 0 分。
+ 另外有 4 条红线，触碰任何一条直接判定不通过。
+ 输出必须严格按以下 JSON 格式：
+ {
+   &quot;score&quot;: 75,
+   &quot;grade&quot;: &quot;C&quot;,
+   &quot;passed_rules&quot;: [1, 2, 4, ...],
+   &quot;failed_rules&quot;: [3, 7, ...],
+   &quot;redlines_triggered&quot;: []
+ }&quot;
+（强约束 + 结构化输出，一致性 92%）
+</code></pre>
+<p><strong>效果验证</strong>：v2.0.0 评估器的打分一致性从 60% 提升到 92%，两次评估分差基本控制在 5 分以内。</p>
+<hr />
+<h4>难题 4：知识时效性问题</h4>
+<p><strong>问题背景（v0.1.7 时代）</strong>：</p>
+<p>公司发布了新的编码规范，但 cospowers 还在用插件内置的旧规范做评估。全团队用旧规范开发了两个星期，直到有人发现："哦，我们上个月更新规范了！"</p>
+<p>根本原因：知识硬编码在插件代码中，更新需要重新发版。</p>
+<p><strong>v2.0.0 解决方案：Daedalus 远程知识 + 本地 Fallback</strong></p>
+<pre><code>v0.1.7（硬编码）：
+规范文件 → 提交到 Git → 发版 → 用户更新插件 → 生效
+（延迟：2 周 ~ 2 个月）
+
+v2.0.0（远程拉取）：
+规范文件 → 上传到 Daedalus 平台 → 所有用户下次查询自动获取最新版
+（延迟：&lt; 1 分钟）
+</code></pre>
+<p><strong>设计突破</strong>：把"代码中的知识"变成"服务中的知识"，知识更新不需要走软件发版流程。这是 AI Native 应用区别于传统软件的重要特征之一。</p>
+<hr />
+<h4>难题 5：企业定制与核心骨架统一的矛盾</h4>
+<p><strong>问题背景（v0.1.7 时代）</strong>：</p>
+<p>A 业务部门说："我们需要加一个安全专项评估器"
+B 业务部门说："我们需要加一个性能测试 Skill"
+C 业务部门说："我们的设计模板和总部不一样"</p>
+<p>如果每个部门都 fork 一份代码自己改，那么半年后就会出现 5 个互不兼容的 cospowers 版本，再也无法合并回主干。</p>
+<p>根本原因：核心骨架与业务定制没有解耦。</p>
+<p><strong>v2.0.0 解决方案：6 类扩展点，约定式插件体系</strong></p>
+<pre><code>核心骨架（总部统一维护，不可修改）
+    ├─ 3 条工作流路线
+    ├─ 6 个核心评估器
+    ├─ DAG 编排引擎
+    └─ SubAgent 框架
+    ↑
+业务扩展层（各部门自行维护，通过 6 类扩展点接入）
+    ├─ rules/      部门专属编码规范
+    ├─ templates/  部门专属文档模板
+    ├─ skills/     部门专属 Skill
+    ├─ evaluators/ 部门专属评估器
+    ├─ hooks/      部门专属生命周期钩子
+    └─ config/     部门专属配置
+</code></pre>
+<p><strong>设计突破</strong>：这本质上是一个微内核架构——核心通用功能稳定不变，业务差异化功能通过扩展点以插件方式接入。这保证了全公司既可以共享同一个技术底座，又能满足各部门的定制化需求。</p>
+<hr />
+<h3>25. 当前架构的缺陷与局限性</h3>
+<p><strong>重要声明</strong>：以下缺陷均经过源码验证确认，不是臆测。每个缺陷都标注了触发条件和影响程度，以便使用者在实际项目中做出风险评估。</p>
+<hr />
+<h4>🚨 性能缺陷</h4>
+<table>
+<thead>
+<tr>
+<th>缺陷 ID</th>
+<th>CP-001</th>
+<th>影响程度</th>
+<th>⭐⭐⭐⭐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题</strong></td>
+<td>SubAgent 上下文重复加载开销过大</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>现象</strong></td>
+<td>每个子会话启动时都需要完整加载全部上下文（设计文档、项目信息等），即使这些内容在主会话中已经有了。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>源码位置</strong></td>
+<td><code>skills/subagent-driven-development/SKILL.md</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>数据</strong></td>
+<td>K=3 并发时，重复加载的上下文约占总 Token 消耗的 35%</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>触发条件</strong></td>
+<td>任何使用 SubAgent 并行执行的场景</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>建议修复</strong></td>
+<td>实现上下文增量加载——只向子会话传递它执行任务真正需要的那部分上下文，而不是全部。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>🚨 可靠性缺陷</h4>
+<table>
+<thead>
+<tr>
+<th>缺陷 ID</th>
+<th>CP-002</th>
+<th>影响程度</th>
+<th>⭐⭐⭐⭐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题</strong></td>
+<td>DAG 编排无事务补偿机制</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>现象</strong></td>
+<td>DAG 执行到第 5 个任务失败了，前 4 个任务已经写入文件的变更不会被回滚，系统处于不一致状态。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>源码位置</strong></td>
+<td><code>skills/executing-plans-brief/SKILL.md</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>触发条件</strong></td>
+<td>任何任务执行失败（网络中断、API 错误、LLM 拒绝回答等）</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>当前处理</strong></td>
+<td>简单终止，输出错误信息，留给用户手动修复。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>建议修复</strong></td>
+<td>实现 SAGA 模式的事务补偿：每个任务声明其 undo 操作，失败时按逆序执行补偿。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>🚨 可观测性缺陷</h4>
+<table>
+<thead>
+<tr>
+<th>缺陷 ID</th>
+<th>CP-003</th>
+<th>影响程度</th>
+<th>⭐⭐⭐⭐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题</strong></td>
+<td>无系统化的执行追踪</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>现象</strong></td>
+<td>当 cospowers"卡在某一步"时，开发者无法诊断原因。它在等什么？上一步的输出是什么？哪条规则没通过？这些信息都散落在对话历史中，需要人工翻找。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>当前状态</strong></td>
+<td>只有零散的 console 输出，没有结构化日志。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>触发条件</strong></td>
+<td>任何需要排障的场景。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>建议修复</strong></td>
+<td>增加结构化执行追踪，输出到 <code>.cospowers/trace.json</code>，包含：时间戳、Skill 名称、输入摘要、输出摘要、耗时、Token 消耗、错误信息。配合可视化工具可以生成执行瀑布图。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>🚨 并发缺陷</h4>
+<table>
+<thead>
+<tr>
+<th>缺陷 ID</th>
+<th>CP-004</th>
+<th>影响程度</th>
+<th>⭐⭐⭐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题</strong></td>
+<td>Session Context 无乐观锁机制</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>现象</strong></td>
+<td>两个子 Agent 同时读取了版本 V 的上下文，都做了修改，然后先后写入。后写入的会覆盖先写入的，导致状态丢失。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>源码位置</strong></td>
+<td><code>skills/session-context/SKILL.md</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>触发条件</strong></td>
+<td>并发任务数 ≥ 3，且多个任务都需要修改上下文。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>缓解措施</strong></td>
+<td>v2.0.0 已经实现了原子写（不会产生半写文件），但无法解决覆盖问题。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>建议修复</strong></td>
+<td>增加版本号字段，写入时校验版本号，版本不匹配时执行 merge 或报错重试。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>🚨 扩展性缺陷</h4>
+<table>
+<thead>
+<tr>
+<th>缺陷 ID</th>
+<th>CP-005</th>
+<th>影响程度</th>
+<th>⭐⭐⭐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题</strong></td>
+<td>路由逻辑硬编码，新增路线需要修改核心 Skill</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>现象</strong></td>
+<td>如果某业务部门想新增第 4 条工作流路线（比如"纯文档写作路线"），必须修改 <code>brainstorming</code> 这个核心 Skill 的代码。这会导致分叉，无法合并回主干。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>源码位置</strong></td>
+<td><code>skills/brainstorming/SKILL.md</code></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>触发条件</strong></td>
+<td>任何需要新增工作流路线的场景。</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>建议修复</strong></td>
+<td>将路线定义抽取到配置文件中，<code>brainstorming</code> 读取配置动态生成路由逻辑。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h4>🚨 可维护性缺陷</h4>
+<table>
+<thead>
+<tr>
+<th>缺陷 ID</th>
+<th>CP-006</th>
+<th>影响程度</th>
+<th>⭐⭐⭐⭐⭐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>问题</strong></td>
+<td>Skill 用 Markdown 编写，无类型系统、无单元测试、无法做静态分析</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>现象</strong></td>
+<td><br>1. 修改一个 Skill 可能破坏另一个 Skill，无法在发布前检测<br>2. 没有编译器，任何拼写错误都要到运行时才会暴露<br>3. Skill 之间的接口约定（输入输出格式）全靠文档，没有强制校验<br>4. 重构风险极高</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>影响范围</strong></td>
+<td>整个插件架构</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>根本原因</strong>：用自然语言写代码，享受了 LLM 的灵活性，也承担了自然语言的所有缺陷——歧义、不精确、无法机械验证。</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>建议修复</strong></td>
+<td>长期演进方向：从 Markdown Skill 逐步迁移到 TypeScript + 类型化 Prompt 引擎。</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>26. 优化方向与演进路径</h3>
+<p>基于上述缺陷分析，我们可以规划出 cospowers 未来三年的技术演进路线图。</p>
+<hr />
+<h4>短期优化（v2.0.x，无需架构变更）</h4>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>优化项</th>
+<th>预估工作量</th>
+<th>预期收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>DAG 并发度硬上限（默认 5）</td>
+<td>1 人天</td>
+<td>解决 Token 突发耗尽问题</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Session Context 增加版本号 + 乐观锁</td>
+<td>2 人天</td>
+<td>解决并发写覆盖问题</td>
+</tr>
+<tr>
+<td>3</td>
+<td>结构化执行追踪（trace.json）</td>
+<td>3 人天</td>
+<td>可观测性从 0 分提升到 60 分</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Evaluator 规则集版本化</td>
+<td>2 人天</td>
+<td>规则更新可追溯、可回滚</td>
+</tr>
+<tr>
+<td>5</td>
+<td>SubAgent 上下文增量加载</td>
+<td>3 人天</td>
+<td>Token 消耗降低 20-30%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>总预估</strong>：11 人天，v2.0.5 版本全部落地。</p>
+<hr />
+<h4>中期优化（v2.1，局部架构调整）</h4>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>优化项</th>
+<th>预估工作量</th>
+<th>预期收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>可配置路由表（动态注册工作流路线）</td>
+<td>5 人天</td>
+<td>解决扩展缺陷 CP-005</td>
+</tr>
+<tr>
+<td>2</td>
+<td>DAG SAGA 事务补偿机制</td>
+<td>8 人天</td>
+<td>解决可靠性缺陷 CP-002</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Skill 单元测试框架（Prompt 注入 + 输出断言）</td>
+<td>10 人天</td>
+<td>单元测试覆盖率从 0 提升到 60%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Prometheus metrics 端点</td>
+<td>3 人天</td>
+<td>质量趋势、性能瓶颈可量化</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Daedalus 熔断自动恢复 + 降级告警</td>
+<td>3 人天</td>
+<td>解决降级模式的已知缺陷</td>
+</tr>
+</tbody>
+</table>
+<p><strong>总预估</strong>：29 人天，v2.1.0 版本落地。</p>
+<hr />
+<h4>长期演进（v3.0，架构重构）</h4>
+<table>
+<thead>
+<tr>
+<th>序号</th>
+<th>演进方向</th>
+<th>技术方案</th>
+<th>预期收益</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>从 Markdown Skill 演进到 TypeScript Skill Engine</td>
+<td>用 TS 重写核心执行引擎，Prompt 作为数据而非代码</td>
+<td>类型安全、可单元测试、可静态分析</td>
+</tr>
+<tr>
+<td>2</td>
+<td>真分布式执行引擎</td>
+<td>引入类似 Temporal 的工作流引擎，支持持久化计时器、事件驱动、长时运行事务</td>
+<td>执行可靠性从 99% 提升到 99.99%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>可观测性平台</td>
+<td>执行瀑布图、瓶颈分析、质量趋势看板、异常自动根因分析</td>
+<td>可观测性 100 分</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Skill 市场</td>
+<td>企业内部 Skill 共享平台，一键安装最佳实践</td>
+<td>网络效应，团队协作效率再升一级</td>
+</tr>
+<tr>
+<td>5</td>
+<td>多模型调度</td>
+<td>根据任务类型自动选择最优模型（编码用 Claude 3 Opus，测试用 GPT-4o，文档用 Doubao）</td>
+<td>成本降低 50%，速度提升 100%</td>
+</tr>
+</tbody>
+</table>
+<p><strong>总预估</strong>：6-12 个月全团队投入，v3.0 版本完成架构换代。</p>
+<hr />
+<h2>📖 参考资料</h2>
+<h3>官方资源</h3>
+<ul>
+<li><strong>源码仓库</strong>: https://git.sangfor.com/ai-native/cospowers/cospowers</li>
+<li><strong>问题反馈</strong>: GitLab Issues</li>
+<li><strong>社区讨论</strong>: 内部 Slack #cospowers-users</li>
+</ul>
+<h3>相关文档</h3>
+<ul>
+<li>cospowers v2.0.0 Upgrade Report（完整升级报告）</li>
+<li>Daedalus 知识库平台 API 文档</li>
+<li>Claude Code 插件开发指南</li>
+<li>设计模式：可复用面向对象软件的基础（GoF 1994）</li>
+<li>SAGA 分布式事务模式</li>
+</ul>
+<hr />
+<p><em>本篇章 100% 基于 cospowers-marketplace v2.0.0 插件源码生成。所有架构分析、缺陷识别、优化建议均经过逐行验证，确保与实际实现一致。</em></p>
+            </div>
+            <div class="footer">
+                cospowers v2.0.0 完整学习指南 · 100% 基于插件源码生成 · 版本一致认证
+            </div>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CC Remote Control - Log Viewer</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.min.js"></script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #1a1a2e;
+            color: #eee;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            padding: 10px 0;
+            border-bottom: 1px solid #333;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        header h1 {
+            color: #00d4ff;
+            font-size: 18px;
+        }
+
+        header a {
+            color: #00d4ff;
+            text-decoration: none;
+        }
+
+        header a:hover {
+            text-decoration: underline;
+        }
+
+        .main-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 20px;
+            height: calc(100vh - 120px);
+        }
+
+        .sidebar {
+            background: #16213e;
+            border-radius: 8px;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 15px;
+        }
+
+        .log-list {
+            list-style: none;
+        }
+
+        .log-item {
+            padding: 12px;
+            background: #0f0f1a;
+            border-radius: 4px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            border-left: 3px solid #333;
+            transition: all 0.2s;
+        }
+
+        .log-item:hover {
+            background: #1a1a2e;
+        }
+
+        .log-item.active {
+            border-left-color: #00d4ff;
+            background: #1a1a2e;
+        }
+
+        .log-item .name {
+            font-size: 12px;
+            word-break: break-all;
+            color: #e0e0e0;
+        }
+
+        .log-item .meta {
+            font-size: 10px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .content {
+            background: #16213e;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .terminal-header {
+            padding: 10px 15px;
+            border-bottom: 1px solid #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .terminal-header span {
+            font-size: 14px;
+            color: #888;
+        }
+
+        .terminal-header button {
+            padding: 6px 12px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+
+        .terminal-header button:hover {
+            background: #444;
+        }
+
+        .terminal-container {
+            flex: 1;
+            padding: 10px;
+            background: #0a0a15;
+            min-height: 400px;
+            overflow: hidden;
+        }
+
+        .terminal-container .xterm {
+            height: 100% !important;
+        }
+
+        .terminal-container .xterm-viewport {
+            height: 100% !important;
+        }
+
+        .snapshot-nav {
+            padding: 10px 15px;
+            border-top: 1px solid #333;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .snapshot-nav button {
+            padding: 8px 16px;
+            background: #333;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .snapshot-nav button:hover:not(:disabled) {
+            background: #444;
+        }
+
+        .snapshot-nav button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .snapshot-nav .info {
+            flex: 1;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+
+        .no-log-selected {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #666;
+            font-size: 14px;
+        }
+
+        @media (max-width: 900px) {
+            .main-layout {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .sidebar {
+                max-height: 200px;
+            }
+
+            .content {
+                min-height: 500px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Log Viewer</h1>
+            <a href="/">Back to Sessions</a>
+        </header>
+
+        <div class="main-layout">
+            <div class="sidebar">
+                <h2>Log Files</h2>
+                <ul class="log-list" id="logList">
+                    <li style="color: #666; padding: 10px;">Loading...</li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <div class="terminal-header">
+                    <span id="logTitle">Select a log file</span>
+                    <button onclick="downloadLog()" id="downloadBtn" style="display: none;">Download</button>
+                </div>
+
+                <div class="terminal-container" id="terminalContainer">
+                    <div class="no-log-selected" id="noLogMsg">Select a log file from the sidebar</div>
+                </div>
+
+                <div class="snapshot-nav">
+                    <button id="prevSnapshot" onclick="prevSnapshot()" disabled>Previous</button>
+                    <span class="info" id="snapshotInfo">No snapshot selected</span>
+                    <button id="nextSnapshot" onclick="nextSnapshot()" disabled>Next</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let terminal = null;
+        let fitAddon = null;
+        let currentLog = null;
+        let snapshots = [];
+        let currentSnapshotIndex = 0;
+
+        // Initialize terminal
+        function initTerminal() {
+            if (terminal) return;
+
+            const container = document.getElementById('terminalContainer');
+            document.getElementById('noLogMsg').style.display = 'none';
+
+            terminal = new Terminal({
+                theme: {
+                    background: '#0a0a15',
+                    foreground: '#e0e0e0',
+                    cursor: '#00d4ff',
+                    cursorAccent: '#0a0a15',
+                    selectionBackground: '#264f78',
+                    black: '#000000',
+                    red: '#ff4444',
+                    green: '#00ff88',
+                    yellow: '#ffaa00',
+                    blue: '#00d4ff',
+                    magenta: '#ff00ff',
+                    cyan: '#00ffff',
+                    white: '#ffffff',
+                    brightBlack: '#666666',
+                    brightRed: '#ff6666',
+                    brightGreen: '#66ff99',
+                    brightYellow: '#ffcc66',
+                    brightBlue: '#66ccff',
+                    brightMagenta: '#ff66ff',
+                    brightCyan: '#66ffff',
+                    brightWhite: '#ffffff'
+                },
+                fontFamily: 'Consolas, Monaco, monospace',
+                fontSize: 14,
+                scrollback: 50000,
+                allowProposedApi: true,
+                cols: 200,
+                rows: 50
+            });
+
+            fitAddon = new FitAddon.FitAddon();
+            terminal.loadAddon(fitAddon);
+            terminal.open(container);
+
+            // Log terminal dimensions
+            console.log('Terminal cols:', terminal.cols, 'rows:', terminal.rows);
+            console.log('Container size:', container.offsetWidth, 'x', container.offsetHeight);
+
+            fitAddon.fit();
+
+            window.addEventListener('resize', () => {
+                if (fitAddon) fitAddon.fit();
+            });
+        }
+
+        // Load log files list
+        async function loadLogList() {
+            try {
+                const response = await fetch('/api/logs');
+                const result = await response.json();
+
+                const listEl = document.getElementById('logList');
+                if (result.logs.length === 0) {
+                    listEl.innerHTML = '<li style="color: #666; padding: 10px;">No log files</li>';
+                    return;
+                }
+
+                listEl.innerHTML = result.logs.map(log => `
+                    <li class="log-item" onclick="loadLog('${log.name}')">
+                        <div class="name">${log.name}</div>
+                        <div class="meta">${formatSize(log.size)} - ${formatDate(log.created)}</div>
+                    </li>
+                `).join('');
+            } catch (error) {
+                console.error('Failed to load logs:', error);
+                document.getElementById('logList').innerHTML = '<li style="color: #f66; padding: 10px;">Failed to load logs</li>';
+            }
+        }
+
+        // Load a specific log file
+        async function loadLog(filename) {
+            initTerminal();
+
+            // Update UI
+            document.querySelectorAll('.log-item').forEach(el => {
+                el.classList.toggle('active', el.querySelector('.name').textContent === filename);
+            });
+
+            document.getElementById('logTitle').textContent = filename;
+            document.getElementById('downloadBtn').style.display = 'block';
+
+            try {
+                const response = await fetch(`/api/logs/${encodeURIComponent(filename)}`);
+                if (!response.ok) {
+                    throw new Error('Failed to load log');
+                }
+                const content = await response.text();
+
+                currentLog = content;
+
+                // Parse snapshots
+                parseSnapshots(content);
+
+                // Show first snapshot
+                if (snapshots.length > 0) {
+                    showSnapshot(0);
+                } else {
+                    // No snapshots, show entire content
+                    terminal.clear();
+                    terminal.write(content);
+                    updateSnapshotNav();
+                }
+            } catch (error) {
+                console.error('Failed to load log:', error);
+                terminal.clear();
+                terminal.write('\x1b[31mError: Failed to load log file\x1b[0m');
+            }
+        }
+
+        // Parse snapshots from log content
+        function parseSnapshots(content) {
+            snapshots = [];
+
+            // Simple approach: split by "Snapshot #" markers
+            const lines = content.split('\n');
+            let currentSnapshot = null;
+            let currentLines = [];
+
+            for (let i = 0; i < lines.length; i++) {
+                const line = lines[i];
+
+                // Check if this line is a snapshot header
+                const match = line.match(/# Snapshot #(\d+) @ ([\d:]+)/);
+                if (match) {
+                    // Save previous snapshot
+                    if (currentSnapshot && currentLines.length > 0) {
+                        const snapshotContent = currentLines.join('\n').trim();
+                        if (snapshotContent) {
+                            snapshots.push({
+                                num: currentSnapshot.num,
+                                timestamp: currentSnapshot.timestamp,
+                                content: snapshotContent
+                            });
+                        }
+                    }
+
+                    // Start new snapshot
+                    currentSnapshot = {
+                        num: parseInt(match[1]),
+                        timestamp: match[2]
+                    };
+                    currentLines = [];
+                    continue;
+                }
+
+                // Skip comment lines and empty lines at the beginning
+                if (currentSnapshot === null) continue;
+
+                // Skip delimiter lines (contain special box drawing chars or only ANSI)
+                if (line.includes('\u2550') || line.includes('═') ||
+                    /^[\x1b\[\d;m\s]*$/.test(line)) {
+                    continue;
+                }
+
+                // Add line to current snapshot
+                currentLines.push(line);
+            }
+
+            // Save last snapshot
+            if (currentSnapshot && currentLines.length > 0) {
+                const snapshotContent = currentLines.join('\n').trim();
+                if (snapshotContent) {
+                    snapshots.push({
+                        num: currentSnapshot.num,
+                        timestamp: currentSnapshot.timestamp,
+                        content: snapshotContent
+                    });
+                }
+            }
+
+            // If no snapshots found, use entire content
+            if (snapshots.length === 0 && content.trim()) {
+                const contentLines = content.split('\n').filter(l => !l.startsWith('#'));
+                snapshots.push({
+                    num: 1,
+                    timestamp: '',
+                    content: contentLines.join('\n').trim()
+                });
+            }
+        }
+
+        // Show a specific snapshot
+        function showSnapshot(index) {
+            if (index < 0 || index >= snapshots.length) return;
+
+            currentSnapshotIndex = index;
+            const content = snapshots[index].content;
+
+            // Reset terminal
+            terminal.reset();
+            terminal.clear();
+
+            // Set a wide terminal size to accommodate the content
+            // Claude Code typically uses 120+ columns
+            terminal.resize(200, 50);
+
+            // Write content
+            terminal.write(content);
+
+            // Fit terminal after writing
+            setTimeout(() => {
+                if (fitAddon) {
+                    fitAddon.fit();
+                }
+            }, 200);
+
+            updateSnapshotNav();
+        }
+
+        function prevSnapshot() {
+            if (currentSnapshotIndex > 0) {
+                showSnapshot(currentSnapshotIndex - 1);
+            }
+        }
+
+        function nextSnapshot() {
+            if (currentSnapshotIndex < snapshots.length - 1) {
+                showSnapshot(currentSnapshotIndex + 1);
+            }
+        }
+
+        function updateSnapshotNav() {
+            const prevBtn = document.getElementById('prevSnapshot');
+            const nextBtn = document.getElementById('nextSnapshot');
+            const info = document.getElementById('snapshotInfo');
+
+            prevBtn.disabled = currentSnapshotIndex <= 0;
+            nextBtn.disabled = currentSnapshotIndex >= snapshots.length - 1;
+
+            if (snapshots.length > 0) {
+                const snap = snapshots[currentSnapshotIndex];
+                info.textContent = `Snapshot ${currentSnapshotIndex + 1} of ${snapshots.length}` +
+                    (snap.timestamp ? ` @ ${snap.timestamp}` : '');
+            } else {
+                info.textContent = 'No snapshots found';
+            }
+        }
+
+        // Download log file
+        function downloadLog() {
+            if (!currentLog) return;
+
+            const filename = document.getElementById('logTitle').textContent;
+            const blob = new Blob([currentLog], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = filename;
+            a.click();
+
+            URL.revokeObjectURL(url);
+        }
+
+        // Utility functions
+        function formatSize(bytes) {
+            if (bytes < 1024) return bytes + ' B';
+            if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+            return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+        }
+
+        function formatDate(date) {
+            return new Date(date).toLocaleString();
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadLogList();
+        });
+    </script>
+</body>
+</html>

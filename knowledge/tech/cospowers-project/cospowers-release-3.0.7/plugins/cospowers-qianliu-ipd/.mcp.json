@@ -1,0 +1,9 @@
+{
+  "cosworkflow": {
+    "command": "npx",
+    "args": ["-y", "@costrict/cosworkflow@0.2.2"],
+    "env": {
+      "npm_config_registry": "http://npm.uedc.sangfor.com.cn/"
+    }
+  }
+}

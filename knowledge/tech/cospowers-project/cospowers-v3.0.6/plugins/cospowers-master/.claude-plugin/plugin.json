@@ -1,0 +1,14 @@
+{
+  "name": "cospowers-master",
+  "description": "CoSpowers 3.0 master pipeline: /cos-master 单命令完成立项与逐阶段推进（状态文件由上游生成，master 只消费）",
+  "version": "3.2.10",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "pipeline",
+    "orchestration",
+    "workflow"
+  ]
+}

@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NS6820 改制迭代 0 — 交换机 AI 测试方案</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+  }
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="tb-title">NS6820 改制迭代 0 · 交换机 AI 测试方案</span>
+  <span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span>
+  <button class="primary" onclick="exportHtml()" title="把当前编辑内容保存为新文件（Ctrl+S）">保存并导出 HTML</button>
+  <button onclick="window.print()">打印 / 存 PDF</button>
+  <button onclick="resetAll()">恢复初始内容</button>
+</div>
+<input type="file" id="fileInput" style="display:none">
+
+
+<nav class="side-nav" id="sideNav" aria-label="文档章节导航">
+  <div class="nav-title">方案导航</div>
+  <a href="#s1">一、背景与目标</a>
+  <div class="nav-sub"><a href="#s1-1">1.1 为什么做</a><a href="#s1-2">1.2 预期结果</a><a href="#s1-3">1.3 范围边界</a></div>
+  <a href="#s2">二、AI 探索测试主流程</a>
+  <div class="nav-sub"><a href="#s2-1">2.1 输入与准备</a><a href="#s2-2">2.2 Skill 接力</a><a href="#s2-3">2.3 产物与门禁</a><a href="#s2-4">2.4 执行与反馈</a><a href="#s2-5">2.5 八条工作线</a></div>
+  <a href="#s3">三、测试设计方法</a>
+  <div class="nav-sub"><a href="#s3-1">3.1 输入转因子</a><a href="#s3-2">3.2 六类设计维度</a><a href="#s3-3">3.3 拓扑与 Oracle</a><a href="#s3-4">3.4 原子用例</a></div>
+  <a href="#s4">四、质量保障</a>
+  <div class="nav-sub"><a href="#s4-1">4.1 设计复核</a><a href="#s4-2">4.2 执行证据</a><a href="#s4-3">4.3 TD 与回归</a></div>
+  <a href="#s5">五、当前效果</a><a href="#s6">六、优化点</a><a href="#s7">七、下一步计划</a><a href="#schedule">八、落地节奏</a>
+</nav>
+
+<div class="page">
+
+  <div class="doc-head">
+    <h1>NS6820 改制迭代 0 · 交换机 AI 测试方案</h1>
+    <p class="sub">以 AI 为主执行的八条工作线 —— 从需求细化到质量分析的全链路落地</p>
+  </div>
+
+  <div class="meta">
+    <span><b>适用产品</b>：NS6820 信创盒式交换机（Leaf）</span>
+    <span><b>软件基线</b>：SONiC Community 202605（含信锐魔改）</span>
+    <span><b>目标场景</b>：海外托管云数据中心 · Spine-Leaf Fabric</span>
+    <span><b>文档密级</b>：B 级（项目组内公开）</span>
+    <span><b>版本</b>：V1.1 · 2026-09-28</span>
+  </div>
+
+
+  <section id="s1">
+    <h2>一、背景与目标</h2>
+    <div class="lead"><b>目标不是增加 AI 生成的标题数量，而是把测试从“人凭经验组织、执行、判断”变成一条可追溯、可复核、可回归的探索链。</b> 人确定质量标准和风险边界，AI 负责把输入扩展成测试点、步骤、证据和反馈。</div>
+    <div class="block" id="s1-1">
+      <div class="bh"><div class="no">1</div><h3>1.1 为什么做</h3><span class="tag t-ai">背景</span></div>
+      <div class="bd">
+        <p>NS6820 改制迭代同时面对 SONiC 基线、信创平台差异、第三方自动化资产和真实托管云场景。单靠人工逐条写用例、跑命令和整理问题，难以覆盖字段边界、故障交互、迁移路径和长稳风险。</p>
+        <p>探索测试的价值是把“不确定性”变成可调查的实验：先提出假设，再选择拓扑、流量和状态探针，执行后区分产品问题、环境问题、采集问题和需求 GAP。</p>
+      </div>
+    </div>
+    <div class="block" id="s1-2">
+      <div class="bh"><div class="no">2</div><h3>1.2 预期结果</h3><span class="tag t-auto">可衡量</span></div>
+      <div class="bd">
+        <table><thead><tr><th>目标</th><th>预期形成的结果</th></tr></thead><tbody>
+          <tr><td>需求可追踪</td><td>每个重点行为有 REQ-ID、支持模式、排除项、Oracle 和决策人。</td></tr>
+          <tr><td>用例可执行</td><td>每条 Case 有具体拓扑、参数、步骤、每步预期、证据、停止条件、清理和恢复。</td></tr>
+          <tr><td>结果可复核</td><td>Run、版本、命令、返回码、状态快照、流量/pcap、资源和 cleanup 可回放。</td></tr>
+          <tr><td>问题可闭环</td><td>异常能形成最小复现、TD 候选、修复回归和知识沉淀。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="block" id="s1-3">
+      <div class="bh"><div class="no">3</div><h3>1.3 范围与边界</h3><span class="tag t-mix">先定边界</span></div>
+      <div class="bd">
+        <p>本方案覆盖 MCLAG、L2/L3、BGP/VRF、VXLAN/EVPN、ACL/镜像、FEC/ECN、SNMP、升级/重启、容量和稳定性等测试域。两台 DUT 只能证明双机行为；没有真实 fanout、独立 keepalive、流量仪表或 ASIC/抓包探针时，相关用例保持 GAP/BLOCKED。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>二、AI 探索测试主流程</h2>
+    <div class="visual-card">
+      <svg viewBox="0 0 920 150" role="img" aria-label="AI探索测试主流程">
+        <defs><marker id="flowArrow2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#71839d"/></marker></defs>
+        <g font-family="Microsoft YaHei, sans-serif" text-anchor="middle">
+          <rect x="15" y="37" width="105" height="52" rx="9" fill="#eef3fa" stroke="#abc4e5"/><text x="67" y="61" font-size="13" font-weight="700" fill="#1a4d8f">输入</text><text x="67" y="78" font-size="10" fill="#536273">需求/文档/源码</text>
+          <path d="M122 63 H143" stroke="#71839d" stroke-width="2" marker-end="url(#flowArrow2)"/>
+          <rect x="150" y="37" width="105" height="52" rx="9" fill="#eef3fa" stroke="#abc4e5"/><text x="202" y="61" font-size="13" font-weight="700" fill="#1a4d8f">REQ/字段</text><text x="202" y="78" font-size="10" fill="#536273">行为/边界/Oracle</text>
+          <path d="M257 63 H278" stroke="#71839d" stroke-width="2" marker-end="url(#flowArrow2)"/>
+          <rect x="285" y="37" width="105" height="52" rx="9" fill="#f3eefe" stroke="#cbb9f4"/><text x="337" y="61" font-size="13" font-weight="700" fill="#6d28d9">Case/Profile</text><text x="337" y="78" font-size="10" fill="#65527e">因子/步骤/预期</text>
+          <path d="M392 63 H413" stroke="#71839d" stroke-width="2" marker-end="url(#flowArrow2)"/>
+          <rect x="420" y="37" width="105" height="52" rx="9" fill="#fef3c7" stroke="#efc56d"/><text x="472" y="61" font-size="13" font-weight="700" fill="#9a5b08">独立复核</text><text x="472" y="78" font-size="10" fill="#80561f">hash/评分/放行</text>
+          <path d="M527 63 H548" stroke="#71839d" stroke-width="2" marker-end="url(#flowArrow2)"/>
+          <rect x="555" y="37" width="105" height="52" rx="9" fill="#e8f5e9" stroke="#acd6b0"/><text x="607" y="61" font-size="13" font-weight="700" fill="#2e7d32">Run/Evidence</text><text x="607" y="78" font-size="10" fill="#4f7252">流量/状态/资源</text>
+          <path d="M662 63 H683" stroke="#71839d" stroke-width="2" marker-end="url(#flowArrow2)"/>
+          <rect x="690" y="37" width="105" height="52" rx="9" fill="#fdecea" stroke="#efb3af"/><text x="742" y="61" font-size="13" font-weight="700" fill="#b3261e">TD/回归</text><text x="742" y="78" font-size="10" fill="#8f4e4a">修复/反馈/沉淀</text>
+          <path d="M797 63 H885" stroke="#71839d" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#flowArrow2)"/>
+          <text x="840" y="48" font-size="10" fill="#6b6b6b">反哺下一轮</text>
+        </g>
+      </svg>
+    </div>
+    <div class="block" id="s2-1">
+      <div class="bh"><div class="no">1</div><h3>2.1 输入与准备</h3><span class="tag t-ai">environment-readiness</span></div>
+      <div class="bd">
+        <p>environment-readiness 先建立环境事实：DUT/镜像/ASIC/SDK、端口和拓扑、peer-link/keepalive、OOB、电源、流量工具、DB/ASIC/抓包探针、资源租约和快照。事实不完整时，后续不是继续猜，而是输出 GAP/BLOCKED。</p>
+      </div>
+    </div>
+    <div class="block" id="s2-2">
+      <div class="bh"><div class="no">2</div><h3>2.2 Skill 接力</h3><span class="tag t-ai">角色化执行</span></div>
+      <div class="bd">
+        <table><thead><tr><th>Skill</th><th>核心工作</th><th>交接产物</th></tr></thead><tbody>
+          <tr><td>orchestrator</td><td>按依赖、门禁、资源和风险调度工作</td><td>队列、handoff、blocked queue、下一步假设</td></tr>
+          <tr><td>environment-readiness</td><td>确认平台事实和可测试性</td><td>environment_id、snapshot、能力矩阵</td></tr>
+          <tr><td>requirements-analyst</td><td>把需求/文档/源码/反例转成行为级需求</td><td>REQ-ID、字段、支持/排除、指标和 Oracle</td></tr>
+          <tr><td>test-designer</td><td>按功能、性能、稳定性、关联、可靠性和迁移生成 Case</td><td>Charter、因子矩阵、步骤、预期、清理</td></tr>
+          <tr><td>design-reviewer</td><td>独立检查覆盖、步骤、Oracle、证据和恢复</td><td>design hash、评分、REWORK/BLOCKED/APPROVE、proof</td></tr>
+          <tr><td>execution-operator</td><td>按批准的 profile 执行并留存不可变证据</td><td>Run、expected/actual、manifest、cleanup</td></tr>
+          <tr><td>observer-guardian</td><td>实时观察流量、状态、日志、资源和告警</td><td>alert、止损动作、恢复结果</td></tr>
+          <tr><td>execution-reviewer</td><td>复核 Run 与 Evidence 是否支持结论</td><td>证据结论、执行放行或返工</td></tr>
+          <tr><td>defect-triage</td><td>把异常分成产品缺陷、环境问题、采集失败或 GAP</td><td>最小复现、P0-P3、TD 候选、补采项</td></tr>
+          <tr><td>regression-curator</td><td>修复后创建新 Run，沉淀邻近变体和自动化</td><td>Retest、回归范围、知识和自动化候选</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="block" id="s2-3">
+      <div class="bh"><div class="no">3</div><h3>2.3 产物与门禁</h3><span class="tag t-mix">可审计</span></div>
+      <div class="bd">
+        <p>每一阶段都有明确交接：<code>Task → REQ/Field → Case/Profile → Design hash → Run → Evidence → Defect/TD → Retest</code>。缺少上游输入只能 BLOCKED；设计改动必须生成新 hash；执行结果和历史证据不能被后续返工覆盖。</p>
+        <div class="note warn"><b>放行顺序：</b>环境就绪 → 需求可追踪 → Case 可执行 → 独立设计复核 → 执行租约 → 观察和证据 → 独立结果复核。任何一步未完成，不能把计划行计为已验收覆盖。</div>
+      </div>
+    </div>
+    <div class="block" id="s2-4">
+      <div class="bh"><div class="no">4</div><h3>2.4 执行与反馈</h3><span class="tag t-auto">闭环</span></div>
+      <div class="bd">
+        <p>执行不是“跑命令看输出”：先保存基线，再按步骤改变一个主要因子，持续采集控制面和数据面，触发停止条件时留现场，结束后按对象清理并跑恢复 smoke。问题进入 defect-triage，修复后由 regression-curator 创建新的 Retest Run。</p>
+      </div>
+    </div>
+    <div class="block" id="s2-5">
+      <div class="bh"><div class="no">5</div><h3>2.5 八条工作线如何归位</h3><span class="tag t-mix">统一入口</span></div>
+      <div class="bd">
+        <table><thead><tr><th>工作线</th><th>在主流程中的位置</th></tr></thead><tbody>
+          <tr><td>AI 执行主链</td><td>贯穿需求、设计、复核、执行、证据、缺陷和回归，是总流程。</td></tr>
+          <tr><td>自动化</td><td>为 execution-operator 提供 sonic-mgmt、第三方厂商和 AI 生成的执行入口。</td></tr>
+          <tr><td>DFX / 场景 / 功能 / 性能</td><td>作为 test-designer 的因子和 Case 类型，复用同一套 Oracle、证据和复核门禁。</td></tr>
+          <tr><td>质量分析</td><td>消费 Run/Evidence/Defect，输出覆盖缺口、趋势和下一轮测试点。</td></tr>
+          <tr><td>监控</td><td>作为 observer-guardian 的持续探针，为长稳、故障和线上问题提供异常快照。</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>三、测试设计方法</h2>
+    <div class="block" id="s3-1">
+      <div class="bh"><div class="no">1</div><h3>3.1 输入转因子</h3><span class="tag t-ai">需求到变量</span></div>
+      <div class="bd">
+        <p>设计者先回答“测什么、为什么测、在什么能力范围测、怎么知道结果对不对”，再把输入转成因子。以 MCLAG 为例，domain-id、source/peer IP、peer-link、keepalive、Unique IP、聚合成员、MAC/ARP/ND、故障和迁移都是独立因子；旧路径→新路径、先加后删、故障中断和回滚是顺序因子。</p>
+      </div>
+    </div>
+    <div class="block" id="s3-2">
+      <div class="bh"><div class="no">2</div><h3>3.2 六类设计维度</h3><span class="tag t-ai">覆盖逻辑</span></div>
+      <div class="bd">
+        <table><thead><tr><th>维度</th><th>覆盖方式</th><th>输出</th></tr></thead><tbody>
+          <tr><td>功能枚举</td><td>CRUD、默认、合法/非法、最小/最大、重复和双端差异</td><td>基础功能 Case 与读回 Oracle</td></tr>
+          <tr><td>正交组合</td><td>端口角色、方向、IPv4/IPv6、VRF、邻居模式、热/冷变更</td><td>高信息量组合，避免无边界全排列</td></tr>
+          <tr><td>关联交互</td><td>MCLAG×LAG/VRF/BGP/ACL/STP/FEC/ECN/EVPN/VXLAN</td><td>跨组件、顺序和状态不同步问题</td></tr>
+          <tr><td>性能容量</td><td>MAC/FDB/ARP/ND/VLAN/成员阶梯、PPS、时延、资源和长稳</td><td>实测 baseline/envelope，不把假设当指标</td></tr>
+          <tr><td>可靠性恢复</td><td>flap、进程/容器/Redis、warm/fast/cold reboot、断电、回滚</td><td>恢复时间、黑洞、环路、泄漏、不可恢复状态</td></tr>
+          <tr><td>迁移</td><td>旧值/新值/中间态、顺序、回滚、MAC/地址/路径/协议联动</td><td>撤销、生效、同步和业务连续性</td></tr>
+        </tbody></table>
+      </div>
+    </div>
+    <div class="block" id="s3-3">
+      <div class="bh"><div class="no">3</div><h3>3.3 拓扑与四层 Oracle</h3><span class="tag t-mix">MCLAG 示例</span></div>
+      <div class="bd">
+        <p>双 DUT、独立 peer-link、独立 keepalive、双归端点、orphan 端点、OOB、电源、流量仪表和抓包点构成最小可解释 MCLAG 测试床。每条 Case 同时对账四层：CLI/配置意图、DB/进程、ASIC/FDB/邻居、真实数据包。</p>
+      </div>
+    </div>
+    <div class="block" id="s3-4">
+      <div class="bh"><div class="no">4</div><h3>3.4 原子用例：以 MCLAG-01 为例</h3><span class="tag t-auto">可验收</span></div>
+      <div class="bd">
+        <ol class="tight">
+          <li>准备：核对 DUT、Ethernet peer-link、独立 keepalive、双归端点、VLAN、聚合和 OOB，保存配置/状态/FDB 基线。</li>
+          <li>配置：两端相同 domain-id，source/peer IP 交叉配对，建立 peer-link、LACP 和业务聚合。</li>
+          <li>协商：逐秒采集 keepalive、info sync、PeerLink、Active/Standby 和 TCP/8888。</li>
+          <li>转发：双向固定包长/速率/时长业务流，核对 TX/RX、丢失、重复、FDB/LACP/ASIC/pcap。</li>
+          <li>收尾：停止流量，逆序回收本例对象，恢复快照并执行 smoke；任一证据缺失不得 PASS。</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>四、质量保障</h2>
+    <div class="block" id="s4-1">
+      <div class="bh"><div class="no">1</div><h3>4.1 设计复核</h3><span class="tag t-mix">独立门禁</span></div>
+      <div class="bd">
+        <p>design-reviewer 按 requirement、coverage、steps/oracles、evidence、environment/cleanup、risk 六个维度评分。设计分低于 85、存在硬缺口、拓扑未绑定、Oracle 不可判定或 reviewer 与作者相同，都不能 APPROVE。</p>
+      </div>
+    </div>
+    <div class="block" id="s4-2">
+      <div class="bh"><div class="no">2</div><h3>4.2 执行证据</h3><span class="tag t-auto">Evidence-first</span></div>
+      <div class="bd">
+        <p>每个 Run 绑定镜像/代码、目标设备、命令和返回码、UTC、配置/DB/ASIC、流量/pcap、资源、日志和 cleanup manifest。控制面正常而数据面失败时，结果不能写 PASS；采集失败单列 COLLECTION_ERROR。</p>
+      </div>
+    </div>
+    <div class="block" id="s4-3">
+      <div class="bh"><div class="no">3</div><h3>4.3 TD 与回归</h3><span class="tag t-mix">闭环</span></div>
+      <div class="bd">
+        <p>defect-triage 先区分产品问题、环境问题、采集问题和需求 GAP，再形成 TD 候选；修复后由 regression-curator 创建新 Run，验证修复和邻近风险，质量分析把结果反哺下一轮设计。</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>五、当前效果</h2>
+    <div class="metric-visual">
+      <div class="metric-card"><span class="mc-dot"></span><div class="mc-label">主矩阵规划</div><div class="mc-value">6,265</div><div class="mc-note">全域计划规模</div><div class="mc-line"><span style="width:100%"></span></div></div>
+      <div class="metric-card"><span class="mc-dot"></span><div class="mc-label">MCLAG 规划</div><div class="mc-value">546</div><div class="mc-note">字段/HLD/迁移/可靠性</div><div class="mc-line"><span style="width:72%"></span></div></div>
+      <div class="metric-card ok"><span class="mc-dot"></span><div class="mc-label">实际 Run</div><div class="mc-value">11</div><div class="mc-note">8 PASS · 3 FAIL</div><div class="mc-line"><span style="width:18%"></span></div></div>
+      <div class="metric-card warn"><span class="mc-dot"></span><div class="mc-label">TD 口径</div><div class="mc-value">14</div><div class="mc-note">项目统计口径</div><div class="mc-line"><span style="width:24%"></span></div></div>
+    </div>
+    <table><thead><tr><th>指标</th><th>当前口径</th></tr></thead><tbody>
+      <tr><td>实际执行</td><td>11 个 Run：SNMP 8 个，MCLAG/Klish 3 个；8 PASS、3 FAIL。</td></tr>
+      <tr><td>基本转发</td><td>MCLAG-01 基线仍未执行；计划用例不计入实际执行。</td></tr>
+      <tr><td>缺陷/TD</td><td>按项目口径计 14 个 TD；与 Run FAIL 数分开统计。</td></tr>
+      <tr><td>设计状态</td><td>大部分设计仍在 REWORK/PENDING/NO_RUN，尚未形成完整验收覆盖。</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="s6">
+    <h2>六、优化点</h2>
+    <table><thead><tr><th>缺口</th><th>影响</th><th>改进方向</th></tr></thead><tbody>
+      <tr><td>未对接 qianliu-TD 自动提 TD</td><td>证据、复现、缺陷字段仍需人工搬运</td><td>建设候选 TD 生成、附件上传、人工确认、状态回写链路。</td></tr>
+      <tr><td>缺少质量分析反馈 Skill</td><td>缺陷分布、趋势和薄弱覆盖不能自动反哺测试点</td><td>新增按需求/版本/组件/故障/平台聚类的分析与测试点生成 Skill。</td></tr>
+      <tr><td>评审测试点仍有模板化</td><td>步骤有了，参数、阈值、拓扑和 Oracle 仍需逐条语义检查</td><td>把具体参数、每步预期、停止条件和恢复作为硬检查。</td></tr>
+    </tbody></table>
+  </section>
+
+  <section id="s7">
+    <h2>七、下一步计划</h2>
+    <div class="block"><div class="bh"><div class="no">A</div><h3>搭建 fanout 测试床拓扑</h3><span class="tag t-auto">环境</span></div><div class="bd"><p>完成两台 DUT、fanout、双归/orphan、独立 peer-link/keepalive、OOB、电源和抓包点，并绑定 environment_id 和端口映射。</p></div></div>
+    <div class="block"><div class="bh"><div class="no">B</div><h3>对接 VMOS / Ixia</h3><span class="tag t-auto">执行</span></div><div class="bd"><p>VMOS 支撑协议邻居和场景控制，Ixia 支撑双归、MAC move、收敛、丢包、PPS、容量和长稳；统一 traffic profile、时间戳和证据。</p></div></div>
+    <div class="block"><div class="bh"><div class="no">C</div><h3>优化评审测试点</h3><span class="tag t-mix">门禁</span></div><div class="bd"><p>继续按批次审核种子/CLI、L1-L5、HLD、CFG、SYNC、REL、INT、INC、MIG；每条必须通过独立设计复核后才进入执行。</p></div></div>
+  </section>
+
+  <!-- ================= 落地节奏 ================= -->
+  <section>
+    <h2 id="schedule">落地节奏与依赖</h2>
+    <table>
+      <thead><tr><th style="width:120px">阶段</th><th style="width:130px">时间</th><th>关键交付</th></tr></thead>
+      <tbody>
+        <tr><td><b>M3 基建就绪</b></td><td>2026-09-30</td><td>AI 执行主链流程跑通；DFX / 探索测试手册就绪；场景用例库 v1.0；监控适配 SONiC 起步</td></tr>
+        <tr><td><b>M4 首轮测试</b></td><td>2026-11-15</td><td>场景 + DFX + 探索 + 功能 + 性能一轮完成，所有 P0 缺陷关闭，门禁首次评分</td></tr>
+        <tr><td><b>M5 Beta 准出</b></td><td>2026-12-30</td><td>数字门禁达标，Beta 交付</td></tr>
+      </tbody>
+    </table>
+
+    <h3>关键依赖</h3>
+    <ul class="tight">
+      <li><b>sonic-mgmt</b>（官方测试框架 + testbed）：mgmt 自动化的前提，必须就绪。</li>
+      <li><b>托管云四平台接口</b>：场景测试覆盖 自动化下发 / 鹰眼 / 拨测 / netclaw 的前提。</li>
+      <li><b>第三方厂商用例集（4000+）</b>：需先完成与迭代 0 需求的相关度排序，挑出高价值子集。</li>
+    </ul>
+
+    <h3>风险与对策</h3>
+    <table>
+      <thead><tr><th style="width:220px">风险</th><th>对策</th></tr></thead>
+      <tbody>
+        <tr><td>AI 误判问题、乱提 BUG，淹没真缺陷</td><td>AI 提交入「候选池」，人工确认后才进正式缺陷库；持续校准判定规则</td></tr>
+        <tr><td>AI 生成的自动化代码不稳定</td><td>小范围试跑 → 稳定后纳入回归；保留人工 review 环节</td></tr>
+        <tr><td>第三方 4000+ 用例执行成本失控</td><td>按核心需求相关度排序，只跑高价值子集</td></tr>
+        <tr><td>人力不足（1 全职测试 + 1 开发 review）</td><td>AI 承担执行与生成，人聚焦定标准、审结论、处理 AI 无法判定的边界</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    NS6820 改制迭代 0 · 交换机 AI 测试方案 V1.1 · 2026-09-28<br>
+    配套文档：《SONiC NS6820 版本测试方案 V2.0（找 BUG 路数）》及其 4 个子方案 · 《SONiC 软件质量保障整体方案》
+  </footer>
+
+</div>
+
+<div class="saved-flash" id="flash">已自动保存到本机浏览器</div>
+
+<script>
+const STORAGE_KEY = 'ns6820_ai_testplan_2026_09_v1';
+const ATTACH_KEY  = 'ns6820_ai_testplan_2026_09_atts_v1';
+const DEL_KEY     = 'ns6820_ai_testplan_2026_09_delrows_v1';
+const EXPORT_NAME = '05_NS6820改制迭代0_AI测试方案.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+</script>
+</body>
+</html>

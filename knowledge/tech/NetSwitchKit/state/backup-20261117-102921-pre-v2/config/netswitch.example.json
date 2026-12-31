@@ -1,0 +1,60 @@
+{
+  "version": 1,
+
+  "kit": {
+    "taskPrefix": "NetSwitch",
+    "legacyTasks": [],
+    "logMaxBytes": 1048576,
+    "logDir": "logs",
+    "stateDir": "state"
+  },
+
+  "peers": [],
+
+  "machines": {
+    "OFFICE-PC": {
+      "displayName": "示例：办公台式机（有线=上网，无线=内网，角色与 ThinkBook 相反）",
+      "role": "master",
+
+      "uplink": {
+        "description": "上网出口：板载有线网卡（接路由器 192.168.1.1）",
+        "match": {
+          "interfaceDescription": "Realtek.*Ethernet|Intel.*Ethernet"
+        },
+        "usability": {
+          "needAddress": true,
+          "needDefaultRoute": true,
+          "excludeIpPrefixes": ["169.254."]
+        }
+      },
+
+      "corporate": {
+        "description": "内网出口：无线网卡（连公司内网 AP）",
+        "match": {
+          "mediaType": "802\\.11",
+          "interfaceDescription": "Wi-Fi|Wireless"
+        },
+        "addressPrefix": "10.10.20.",
+        "gateway": "10.10.20.1",
+        "interfaceMetric": 20,
+        "forbidDefaultRoute": true,
+        "takeover": {
+          "enabled": true,
+          "graceMinutes": 5
+        },
+        "routes": [
+          "172.16.0.0/12",
+          "10.30.0.0/16"
+        ]
+      },
+
+      "inputSharing": {
+        "tool": "none"
+      },
+
+      "powerHardening": {
+        "enabled": false
+      }
+    }
+  }
+}

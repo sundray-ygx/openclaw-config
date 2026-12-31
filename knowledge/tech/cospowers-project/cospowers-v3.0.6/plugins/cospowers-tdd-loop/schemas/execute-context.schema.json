@@ -1,0 +1,66 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Dynamically injected PEV Execute context",
+  "type": "object",
+  "required": ["protocolVersion", "workflowRunId", "runId", "round", "level", "taskType", "capability", "artifactRoot", "resultPath", "capabilityResultPath", "sourceIdentity", "inputs"],
+  "additionalProperties": false,
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "workflowRunId": {"type": "string", "minLength": 1},
+    "runId": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "level": {"enum": ["L1", "L2"]},
+    "taskType": {"enum": ["coding", "testing"]},
+    "capability": {"type": "string", "pattern": "^[a-z0-9][a-z0-9:-]*$"},
+    "artifactRoot": {"type": "string", "minLength": 1},
+    "resultPath": {"type": "string", "minLength": 1},
+    "capabilityResultPath": {"type": "string", "minLength": 1},
+    "sourceIdentity": {"type": "string", "minLength": 1},
+    "framework": {"enum": ["mcp", "rf", "claw"]},
+    "skills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9:-]*$"}
+    },
+    "capabilitiesRoot": {"type": "string", "minLength": 1},
+    "inputs": {
+      "type": "object",
+      "required": ["tasks", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "tasks": {"type": "string", "minLength": 1},
+        "source": {"type": "string", "minLength": 1},
+        "previousFragments": {"type": "string", "minLength": 1},
+        "previousAnalysis": {"type": "string", "minLength": 1},
+        "testConfig": {"type": "string", "minLength": 1},
+        "gate": {"type": "string", "minLength": 1},
+        "identity": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"taskType": {"const": "coding"}}},
+      "then": {
+        "properties": {
+          "capability": {"const": "cos-tdd-coding"},
+          "inputs": {
+            "required": ["tasks", "source", "gate", "identity"],
+            "not": {"required": ["testConfig"]}
+          }
+        },
+        "not": {"anyOf": [{"required": ["framework"]}, {"required": ["skills"]}, {"required": ["capabilitiesRoot"]}]}
+      }
+    },
+    {
+      "if": {"properties": {"taskType": {"const": "testing"}}},
+      "then": {
+        "required": ["skills", "capabilitiesRoot"],
+        "properties": {
+          "capability": {"type": "string", "pattern": "^[a-z0-9][a-z0-9:-]*$"},
+          "inputs": {"required": ["tasks", "source"]}
+        }
+      }
+    }
+  ]
+}

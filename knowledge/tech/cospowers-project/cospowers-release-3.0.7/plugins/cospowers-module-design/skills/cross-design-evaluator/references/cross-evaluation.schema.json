@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "enum": ["passed", "failed", "blocked"]
+    },
+    "requiredModules": {
+      "$ref": "#/$defs/strings"
+    },
+    "evaluatedModules": {
+      "$ref": "#/$defs/strings"
+    },
+    "completedChecks": {
+      "type": "array",
+      "maxItems": 8,
+      "uniqueItems": true,
+      "items": {
+        "enum": [
+          "CROSS-01",
+          "CROSS-02",
+          "CROSS-03",
+          "CROSS-04",
+          "CROSS-05",
+          "CROSS-06",
+          "CROSS-07",
+          "CROSS-08"
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    },
+    "blockers": {
+      "$ref": "#/$defs/strings"
+    },
+    "inspectedScope": {
+      "$ref": "#/$defs/strings"
+    }
+  },
+  "oneOf": [
+    {
+      "required": ["requiredModules", "evaluatedModules", "completedChecks", "findings"],
+      "properties": {
+        "status": {"const": "passed"},
+        "completedChecks": {"minItems": 8, "maxItems": 8},
+        "findings": {"maxItems": 0}
+      },
+      "not": {"anyOf": [{"required": ["blockers"]}, {"required": ["inspectedScope"]}]}
+    },
+    {
+      "required": ["requiredModules", "evaluatedModules", "completedChecks", "findings"],
+      "properties": {
+        "status": {"const": "failed"},
+        "completedChecks": {"minItems": 8, "maxItems": 8},
+        "findings": {"minItems": 1}
+      },
+      "not": {"anyOf": [{"required": ["blockers"]}, {"required": ["inspectedScope"]}]}
+    },
+    {
+      "required": ["blockers", "inspectedScope"],
+      "properties": {
+        "status": {"const": "blocked"},
+        "blockers": {"minItems": 1}
+      },
+      "not": {
+        "anyOf": [
+          {"required": ["requiredModules"]},
+          {"required": ["evaluatedModules"]},
+          {"required": ["completedChecks"]},
+          {"required": ["findings"]}
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "strings": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "severity",
+        "topic",
+        "locations",
+        "problem",
+        "evidence",
+        "repairOwners",
+        "upstreamRefs",
+        "route"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "severity": {"enum": ["Critical", "Error", "Warning"]},
+        "topic": {"type": "string"},
+        "locations": {"$ref": "#/$defs/strings"},
+        "problem": {"type": "string"},
+        "evidence": {"type": "string"},
+        "repairOwners": {"$ref": "#/$defs/strings"},
+        "upstreamRefs": {"$ref": "#/$defs/strings"},
+        "route": {"enum": ["execute_repair", "user_decision"]}
+      }
+    }
+  }
+}

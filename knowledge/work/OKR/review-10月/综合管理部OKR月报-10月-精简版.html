@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合管理部OKR月报 - 2026年10月（v1.2）</title>
+<style>
+  :root {
+    --primary: #366AB5;
+    --primary-dark: #184199;
+    --bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6a85;
+    --border: #e1e8f0;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --green-bg: #ecfdf5;
+    --yellow-bg: #fffbeb;
+    --red-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "微软雅黑", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    padding: 40px;
+  }
+  h1 {
+    color: var(--primary-dark);
+    font-size: 28px;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    color: var(--primary-dark);
+    font-size: 22px;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+  }
+  h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  h4 {
+    color: var(--text);
+    font-size: 16px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  p { margin-bottom: 12px; }
+  blockquote {
+    background: #f0f4ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    color: var(--text-secondary);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:nth-child(even) { background: #f9fbfd; }
+  tr:hover { background: #f0f4ff; }
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+  ul, ol { margin: 8px 0 12px 24px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--primary-dark); }
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  @media (max-width: 768px) {
+    .container { padding: 20px; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+    table { font-size: 12px; display: block; overflow-x: auto; }
+    th, td { padding: 6px 8px; white-space: nowrap; }
+  }
+
+<style>
+/* layout with sidebar */
+body { display:flex; margin:0; }
+#sidebar { width:250px; flex-shrink:0; background:linear-gradient(180deg,var(--primary-dark),#0f2f6e); color:#fff;
+  position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 0 30px; box-sizing:border-box; }
+#sidebar .brand { padding:0 20px 14px; font-size:15px; font-weight:bold; border-bottom:1px solid rgba(255,255,255,.15); margin-bottom:10px; }
+#sidebar .brand small { display:block; font-weight:normal; font-size:11px; opacity:.7; margin-top:4px; }
+#sidebar a { display:block; color:rgba(255,255,255,.75); text-decoration:none; padding:6px 20px; font-size:12.5px; border-left:3px solid transparent; }
+#sidebar a.nav-h2 { font-weight:600; color:#fff; margin-top:6px; }
+#sidebar a.nav-h3 { padding-left:34px; font-size:12px; }
+#sidebar a.nav-h4 { padding-left:48px; font-size:11.5px; opacity:.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#sidebar a:hover { background:rgba(255,255,255,.08); color:#fff; }
+#sidebar a.active { border-left-color:#7fb0ff; background:rgba(255,255,255,.12); color:#fff; }
+#main { flex:1; min-width:0; padding:0 36px; box-sizing:border-box; }
+#sidebar { box-shadow:2px 0 12px rgba(0,0,0,.08); }
+#main .container { max-width:980px; margin:0 auto; }
+#menu-toggle { display:none; }
+@media (max-width:1024px) {
+  body { display:block; }
+  #sidebar { position:fixed; left:-260px; transition:left .25s; z-index:99; height:100vh; }
+  #sidebar.open { left:0; }
+  #menu-toggle { display:block; position:fixed; top:12px; left:12px; z-index:100; background:var(--primary-dark); color:#fff;
+    border:none; border-radius:6px; padding:8px 12px; font-size:16px; cursor:pointer; }
+}
+/* h4 kr title */
+h4.kr-title { color:var(--primary); font-size:15px; margin:22px 0 8px; padding-left:10px; border-left:4px solid var(--primary); }
+</style>
+<style>/* layout with sidebar */
+body { display:flex; margin:0; }
+#sidebar { width:250px; flex-shrink:0; background:linear-gradient(180deg,var(--primary-dark),#0f2f6e); color:#fff;
+  position:sticky; top:0; height:100vh; overflow-y:auto; padding:20px 0 30px; box-sizing:border-box; }
+#sidebar .brand { padding:0 20px 14px; font-size:15px; font-weight:bold; border-bottom:1px solid rgba(255,255,255,.15); margin-bottom:10px; }
+#sidebar .brand small { display:block; font-weight:normal; font-size:11px; opacity:.7; margin-top:4px; }
+#sidebar a { display:block; color:rgba(255,255,255,.75); text-decoration:none; padding:6px 20px; font-size:12.5px; border-left:3px solid transparent; }
+#sidebar a.nav-h2 { font-weight:600; color:#fff; margin-top:6px; }
+#sidebar a.nav-h3 { padding-left:34px; font-size:12px; }
+#sidebar a.nav-h4 { padding-left:48px; font-size:11.5px; opacity:.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#sidebar a:hover { background:rgba(255,255,255,.08); color:#fff; }
+#sidebar a.active { border-left-color:#7fb0ff; background:rgba(255,255,255,.12); color:#fff; }
+#main { flex:1; min-width:0; padding:0 36px; box-sizing:border-box; }
+#sidebar { box-shadow:2px 0 12px rgba(0,0,0,.08); }
+#main .container { max-width:980px; margin:0 auto; }
+#menu-toggle { display:none; }
+@media (max-width:1024px) {
+  body { display:block; }
+  #sidebar { position:fixed; left:-260px; transition:left .25s; z-index:99; height:100vh; }
+  #sidebar.open { left:0; }
+  #menu-toggle { display:block; position:fixed; top:12px; left:12px; z-index:100; background:var(--primary-dark); color:#fff;
+    border:none; border-radius:6px; padding:8px 12px; font-size:16px; cursor:pointer; }
+}
+/* h4 kr title */
+h4.kr-title { color:var(--primary); font-size:15px; margin:22px 0 8px; padding-left:10px; border-left:4px solid var(--primary); }
+</style>
+</head>
+<body>
+<button id="menu-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰ 目录</button>
+<nav id="sidebar"><div class="brand">📋 综合管理部OKR月报<small>2026年10月 · v1.2</small></div><a href="#sec-1" class="nav-h2" data-t="sec-1">综合管理部OKR月报·精简版（2026年10月）</a><a href="#sec-2" class="nav-h2" data-t="sec-2">一、本月核心盘面</a><a href="#sec-3" class="nav-h3" data-t="sec-3">AI-Native（孙若淮）🟡</a><a href="#sec-4" class="nav-h3" data-t="sec-4">质量运营（李进）🟢</a><a href="#sec-5" class="nav-h3" data-t="sec-5">IPD与项目管理（严国贤）🟢</a><a href="#sec-6" class="nav-h3" data-t="sec-6">测试中心（张鹏）🟢</a><a href="#sec-7" class="nav-h2" data-t="sec-7">二、本月亮点 Top3</a><a href="#sec-8" class="nav-h2" data-t="sec-8">三、本月风险 Top2</a><a href="#sec-9" class="nav-h2" data-t="sec-9">四、关键卡点一览</a><a href="#sec-10" class="nav-h2" data-t="sec-10">五、各O核心进展</a><a href="#sec-11" class="nav-h3" data-t="sec-11">O1 AI-Native组织能力 — 孙若淮 ｜ 🟡</a><a href="#sec-12" class="nav-h4" data-t="sec-12">KR1 六维成熟度评估与赋能（权重40%）🟡</a><a href="#sec-13" class="nav-h4" data-t="sec-13">KR2 AI工程化底座（权重35%）🟢</a><a href="#sec-14" class="nav-h4" data-t="sec-14">KR3 AI激励机制（权重25%）🟢</a><a href="#sec-15" class="nav-h3" data-t="sec-15">O2 质量运营 — 李进 ｜ 🟢</a><a href="#sec-16" class="nav-h4" data-t="sec-16">KR1 质量运营与兜底管理（权重40%）🟢</a><a href="#sec-17" class="nav-h4" data-t="sec-17">KR2 排障工具与知识运营（权重35%）🟢</a><a href="#sec-18" class="nav-h4" data-t="sec-18">KR3 外部质量感知（权重25%）🟢</a><a href="#sec-19" class="nav-h3" data-t="sec-19">O3 IPD+项目管理+OneTrack — 严国贤 ｜ 🟢</a><a href="#sec-20" class="nav-h4" data-t="sec-20">KR1 IPD流程与OneTrack治理（权重40%）🟢</a><a href="#sec-21" class="nav-h4" data-t="sec-21">KR2 项目管理赋能（权重35%）🟢</a><a href="#sec-22" class="nav-h4" data-t="sec-22">KR3 QCC持续改进（权重25%）🟢</a><a href="#sec-23" class="nav-h3" data-t="sec-23">O4 DFX+AI测试+质量卡点 — 张鹏 ｜ 🟢</a><a href="#sec-24" class="nav-h4" data-t="sec-24">KR1 无线DFX与场景建设（权重30%）🟡</a><a href="#sec-25" class="nav-h4" data-t="sec-25">KR2 AI测试与专项落地（权重45%）🟢</a><a href="#sec-26" class="nav-h4" data-t="sec-26">KR3 质量卡点攻坚（权重25%）🟡</a><a href="#sec-27" class="nav-h2" data-t="sec-27">六、待决策事项</a><a href="#sec-28" class="nav-h2" data-t="sec-28">七、11月关键里程碑</a><a href="#sec-29" class="nav-h2" data-t="sec-29">八、Q4季度主线视角</a></nav>
+<div id="main">
+<div class="container">
+<h1 id="sec-1">综合管理部OKR月报·精简版（2026年10月）</h1>
+
+<p><strong>月份：</strong> 2026年10月 ｜ <strong>日期：</strong> 2026-10-28 ｜ <strong>整体评分：</strong> 🟢 正常推进</p>
+
+<blockquote><strong>三句话看本月</strong>：①四大领域关键收口——NMC自动化收官（1073用例）、双奖申报落地（20+17）、内网模型迁移20人；②质量数据新高——兜底闭环率87%、大客户运营扩至10家；③三大卡点——SONIC海外模型稳定性待观测（月末已恢复）、成熟度三周无升档、一体化方案节点顺延至11/13。</blockquote>
+
+<hr>
+
+<h2 id="sec-2">一、本月核心盘面</h2>
+
+<h3 id="sec-3">AI-Native（孙若淮）🟡</h3>
+
+<ul><li>✅ 【模型安全】内网模型安全迁移 → 已迁20人，11月全员计划</li><li>✅ 【激励双奖】双奖集中申报 → 个人奖20+团队奖17进入初评</li><li>✅ 【工程底座】AI工程平台收口 → UI Demo/纪元v1.2.1转运维；CodeReview 40→15min</li><li>✅ 【工程底座】NMC CI/CD流水线贯通 → 90模块最小编译+300多项单测入流水线</li><li>🟡 【工程底座】度量看板建设 → 23指标对接10个，看板开发中</li><li>⚠️ 【成熟度】成熟度推进乏力 → 三周无升档；SONIC海外模型月中不稳定、月末已恢复（持续观测）</li></ul>
+
+<h3 id="sec-4">质量运营（李进）🟢</h3>
+
+<ul><li>✅ 【兜底运营】兜底问题闭环运营 → 45个闭环39个（<strong>87%</strong>，环比+1pct）；共性18个/决策率88.9%</li><li>✅ 【兜底运营】保隆板卡重启根因定位 → 定位MSI三条件触发内核bug，软件兜底方案待验证</li><li>✅ 【大客户】NAC-6300H主动修复发起 → 5版本修复包已发，31家KA客户11/30前完成</li><li>✅ 【大客户】大客户运营扩容 → 2→10家；Q4累计131条（严重4个）</li><li>✅ 【回访系统】回访系统建设 → <strong>10-30开发完成，预计11月初上线</strong></li><li>⚠️ 【工具排障】工具运营优化 → acheck已发布；11月跟进页面效果与巡检报告内容优化</li><li>⚠️ 【兜底运营】TS框flash高风险修复 → 修复率64%未达预期，攻坚推进中</li></ul>
+
+<h3 id="sec-5">IPD与项目管理（严国贤）🟢</h3>
+
+<ul><li>✅ 【IPD流程】硬件审计流程融合 → 软件IPD流程补入硬件审计项并发布</li><li>✅ 【激励双奖】双奖首次集中申报 → 申报完成，进入初筛评审</li><li>✅ 【OneTrack】OneTrack分支治理 → 四产线方案评估完成（A/A/B+个别核实），备案最晚11-30</li><li>✅ 【项目管理】角色工作坊赋能 → 无线DCP2-1+交换机首次IPD工作坊落地</li><li>✅ 【IPD流程】IPD看板定制 → 人力+指标概览看板定制完成并开通权限</li><li>⚠️ 【IPD流程】智算交换机立项超期 → 超期1个月，需督办</li></ul>
+
+<h3 id="sec-6">测试中心（张鹏）🟢</h3>
+
+<ul><li>✅ 【AI测试】NMC无损自动化收官 → <strong>1073用例100% / TD 70个（34.44%）/ 20个每天</strong></li><li>✅ 【AI测试】AI自动化门禁工程化 → 标准初版+aihub上架（nmc-testcase），实跑验证中</li><li>✅ 【AI测试】SONIC测试落地 → mlag 540条（30+问题）；BGP案例2000+全审核</li><li>✅ 【无线提效】WTP场景基建 → 场景控制+AI编排两版本发布，复现7成2</li><li>✅ 【DFX】NMC DFX沉淀 → 110+插件转月度运营，累计19个有效TD</li><li>⚠️ 【质量卡点】自愈效率未达标 → 未达20个/人天；一体化方案586条完成67%（剩277条，节点11/13）</li><li>⚠️ 【AI测试】客户场景库运营 → 累计入库24个/转WTP场景8个/固化30个；本月产6个（1项目组发布期未投入）</li></ul>
+
+<hr>
+
+<h2 id="sec-7">二、本月亮点 Top3</h2>
+
+<table><tr><th>#</th><th>亮点</th><th>关键数据</th><th>所属</th></tr><tr><td>1</td><td>【AI测试】NMC配置无损版本AI自动化收官</td><td>1073用例100%（目标50%）、TD 70个占34.44%、效率20个/天</td><td>O4/KR2</td></tr><tr><td>2</td><td>【激励双奖】双奖申报落地+【模型安全】内网迁移启动</td><td>个人奖20+团队17进入初评；已迁20人、11月全员</td><td>O1/KR3+KR1</td></tr><tr><td>3</td><td>【大客户】运营扩容2→10家+NAC-6300H主动修复发起</td><td>周报首发31条；5版本修复包已发、KA客户31家</td><td>O2/KR1</td></tr></table>
+
+<h2 id="sec-8">三、本月风险 Top2</h2>
+
+<table><tr><th>#</th><th>风险</th><th>关键事实</th><th>所属</th></tr><tr><td>1</td><td>【工程底座】🟡 SONIC海外模型稳定性待观测</td><td>月中不稳定阻塞，月末已恢复（工作日基本可用）；已续订¥1500/月</td><td>O1/KR2</td></tr><tr><td>2</td><td>【成熟度】🟡 AI-Native成熟度三周无升档</td><td>交换机L3、NMC/无线L2维持；根因=布道师被项目牵制（SW/AP/IPSIP三线）</td><td>O1/KR1</td></tr></table>
+
+<h2 id="sec-9">四、关键卡点一览</h2>
+
+<table><tr><th>#</th><th>卡点</th><th>根因</th><th>对策</th></tr><tr><td>1</td><td>【质量卡点】自愈效率未达20个/人天</td><td>环境搭建+工具生成</td><td>流程优化+工具预上架调度平台双线（需决策）</td></tr><tr><td>2</td><td>【AI测试】一体化方案剩277条（11/13）</td><td>11/6目标顺延一周</td><td>调度平台加速工具调用</td></tr><tr><td>3</td><td>【IPD流程】智算交换机立项超期</td><td>新项目流程启动滞后</td><td>专项督办（已列入待决策）</td></tr><tr><td>4</td><td>【OneTrack】个别产线方案待完善</td><td>现状自评缺数据佐证</td><td>11月第1周专项核验；备案最晚11-30</td></tr></table>
+
+<hr>
+
+<h2 id="sec-10">五、各O核心进展</h2>
+
+<h3 id="sec-11">O1 AI-Native组织能力 — 孙若淮 ｜ 🟡</h3>
+
+<blockquote>O级一句话：安全收口与激励落地双兑现，但成熟度推进乏力+SONIC海外模型稳定性待观测（月末已恢复），意愿层与底座出现新堵点。</blockquote>
+
+<h4 id="sec-12">KR1 六维成熟度评估与赋能（权重40%）🟡</h4>
+
+<blockquote>KR一句话：复核常态化但无升档；模型安全迁移与布道师机制有实质进展。</blockquote>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>六维成熟度周期复核</td><td>交换机L3、NMC/无线L2维持；根因=SW落SONiC/AP换人/IPSIP赶进度/NMC投知识库（后台92.5%/融合88.7%）</td><td>🟡 升档停滞</td></tr><tr><td>2</td><td>布道师队伍与赋能</td><td>集团考核宣讲一次；AP更换布道师（刘一帆）</td><td>🟢 到位</td></tr><tr><td>3</td><td>内网模型安全迁移</td><td>已迁20人；海外口径确立；SDL v3.0孵化集成中</td><td>🟢 启动</td></tr><tr><td>4</td><td>NMC知识库前后端融合</td><td>后台准确率92.5%，融合后整体88.7%</td><td>✅ 完成</td></tr></table>
+
+<h4 id="sec-13">KR2 AI工程化底座（权重35%）🟢</h4>
+
+<blockquote>KR一句话：CodeReview提速+三平台收口+NMC流水线贯通是本月最实产出；SONIC海外模型为唯一🔴。</blockquote>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>cospowers全链路工作流</td><td>全产线进入日常研发流程；NMC/IPSIP接3.0</td><td>🟢 运转</td></tr><tr><td>2</td><td>知识库体系建设</td><td>排障知识库&quot;现象-判别-证据-根因&quot;分层运营</td><td>🟢 运营</td></tr><tr><td>3</td><td>CI/CD千流平台</td><td>CodeReview 40→15min；复杂度指标入流水线；NMC 90模块+300单测、AP打包✅、SW未续投</td><td>🟢 NMC落地</td></tr><tr><td>4</td><td>UI Demo平台</td><td>atrust外网发布，转运维</td><td>✅ 转运维</td></tr><tr><td>5</td><td>纪元平台运维工具</td><td>v1.2.1正式发布上线</td><td>✅ 转运维</td></tr><tr><td>6</td><td>效能度量平台</td><td>IPD/TD/GitLab打通；23指标对接10个</td><td>🟡 开发中</td></tr><tr><td>7</td><td>SONIC海外模型</td><td>复盘9月用量并续订¥1500/月；月中不稳定、月末已恢复持续观测</td><td>🟡 观测中</td></tr></table>
+
+<h4 id="sec-14">KR3 AI激励机制（权重25%）🟢</h4>
+
+<blockquote>KR一句话：双奖首次申报兑现，比武筹备启动。</blockquote>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>AI-Native最佳实践奖</td><td>HR全体系宣贯；个人20+团队17进入初评</td><td>🟡 初评中</td></tr><tr><td>2</td><td>AI比武比赛</td><td>主题+题库输出（含开放题）；拟与双奖同类申报转化</td><td>🟡 章程待定</td></tr></table>
+
+<p><strong>→ O1下月</strong>：内网全员迁移；看板13指标补齐；双奖初评+二次评审；SONIC模型策略决策</p>
+
+<h3 id="sec-15">O2 质量运营 — 李进 ｜ 🟢</h3>
+
+<blockquote>O级一句话：数据新高+主动修复发起，运营半径从兜底扩到大客户。</blockquote>
+
+<h4 id="sec-16">KR1 质量运营与兜底管理（权重40%）🟢</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>兜底问题闭环</td><td>45闭环39（87%环比+1pct）；未闭环6（5高1低）</td><td>🟢 高位</td></tr><tr><td>2</td><td>共性问题运营</td><td>18个/决策率88.9%/完结2+产品侧1</td><td>🟢 高位</td></tr><tr><td>3</td><td>保隆板卡根因定位</td><td>MSI三条件→内核bug→CPU死锁→CPLD复位；软件兜底待验证</td><td>🟡 待验证</td></tr><tr><td>4</td><td>NAC-6300H主动修复</td><td>5版本修复包已发；31家KA客户11/30前</td><td>🟢 推进</td></tr><tr><td>5</td><td>大客户运营扩容</td><td>2→10家；周报首发31条（严重4）</td><td>🟢 常态化</td></tr><tr><td>6</td><td>TS框flash专项</td><td>高风险修复率64%未达预期，协同技服攻坚</td><td>🟡 攻坚</td></tr></table>
+
+<h4 id="sec-17">KR2 排障工具与知识运营（权重35%）🟢</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>排障工具升级</td><td>巡检集成acheck正式发布；网页排障切模型提速</td><td>✅ 发布</td></tr><tr><td>2</td><td>排障agent建设</td><td>NMC知识库&quot;现象-判别-证据-根因&quot;分层重构</td><td>🟢 重构</td></tr></table>
+
+<h4 id="sec-18">KR3 外部质量感知（权重25%）🟢</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>回访系统建设</td><td>调研题评审完成；<strong>10-30开发完成，预计11月初上线</strong></td><td>✅ 待上线</td></tr></table>
+
+<p><strong>→ O2下月</strong>：TS框flash高风险攻坚；NAC KA修复推进；保隆方案验证；9月质量运营会27条待办闭环；回访系统11月初上线；acheck页面与巡检报告优化</p>
+
+<h3 id="sec-19">O3 IPD+项目管理+OneTrack — 严国贤 ｜ 🟢</h3>
+
+<blockquote>O级一句话：流程稳态+激励落地+OneTrack治理三线并进；智算立项超期为唯一督办项。</blockquote>
+
+<h4 id="sec-20">KR1 IPD流程与OneTrack治理（权重40%）🟢</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>IPD系统全产线运行</td><td>全项目录入+流程管理；硬件审计项补入并发布</td><td>🟢 稳态</td></tr><tr><td>2</td><td>流程审计与交付物验证</td><td>7项目审计；集群/智恒星/NAP正常；智算立项超期🟡</td><td>🟡 智算督办</td></tr><tr><td>3</td><td>IPD看板与数据运营</td><td>人力看板+指标概览定制完成+权限开通</td><td>✅ 完成</td></tr><tr><td>4</td><td>OneTrack分支治理</td><td>四产线评估（A/A/B+个别核实）；部门目标方案收集完成；每周核对</td><td>🟡 反馈跟踪</td></tr></table>
+
+<h4 id="sec-21">KR2 项目管理赋能（权重35%）🟢</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>&quot;1+3+N&quot;实战工作坊</td><td>无线DCP2-1+交换机首次工作坊落地</td><td>🟢 两产线</td></tr><tr><td>2</td><td>双奖集中申报与评审</td><td>第一次集中申报完成（项目类少，截止延长）</td><td>🟡 初筛中</td></tr><tr><td>3</td><td>灯塔项目健康度评估</td><td>集群1.0 β 46客户/11问题可控；智恒星4客户验收正向</td><td>🟢 常态化</td></tr></table>
+
+<h4 id="sec-22">KR3 QCC持续改进（权重25%）🟢</h4>
+
+<blockquote>KR一句话：按机制常态运行，无新增卡点。</blockquote>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>QCC课题推进</td><td>常态运行，无新增卡点</td><td>🟢 常态</td></tr></table>
+
+<p><strong>→ O3下月</strong>：智算立项督办闭环；OneTrack反馈+备案收齐+核验；双奖初筛评审；工作坊推广</p>
+
+<h3 id="sec-23">O4 DFX+AI测试+质量卡点 — 张鹏 ｜ 🟢</h3>
+
+<blockquote>O级一句话：NMC自动化收官+SONIC测试落地是主战绩；自愈效率与场景库产出是两块短板。</blockquote>
+
+<h4 id="sec-24">KR1 无线DFX与场景建设（权重30%）🟡</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>WTP场景基建</td><td>场景控制+AI编排两版本发布；中台对接完成；复现7成2</td><td>🟢 落地</td></tr><tr><td>2</td><td>NMC DFX沉淀</td><td>110+插件转月度运营；累计19个有效TD</td><td>🟢 常态</td></tr><tr><td>3</td><td>客户场景库运营</td><td>累计故障库24入库、转WTP场景8个、固化30个；本月2项目组产6个、1组发布期未投入；下月1组×3场景对齐目标</td><td>🟡 运营中</td></tr></table>
+
+<h4 id="sec-25">KR2 AI测试与专项落地（权重45%）🟢</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>NMC无损自动化</td><td>1073用例100%、TD 70（34.44%）、20个/天；bcf 300份全完成</td><td>✅ 收官</td></tr><tr><td>2</td><td>AI自动化门禁</td><td>标准初版+aihub上架（nmc-testcase）；实跑1015=25过23</td><td>🟡 实跑中</td></tr><tr><td>3</td><td>AI案例设计生成</td><td>初版完成；集群/无损提效50%+；11月投用验证</td><td>🟡 验证中</td></tr><tr><td>4</td><td>SONIC测试</td><td>mlag 540条（30+问题）；BGP生成2000+全审核、执行500</td><td>🟢 落地</td></tr><tr><td>5</td><td>无线提效</td><td>新硬件案例自动化67%</td><td>🟢 推进</td></tr></table>
+
+<h4 id="sec-26">KR3 质量卡点攻坚（权重25%）🟡</h4>
+
+<table><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr><tr><td>1</td><td>一体化方案冲刺</td><td>586条+26工具完成67%，剩277条目标11/13；调度平台加速</td><td>🟡 冲刺</td></tr><tr><td>2</td><td>自愈效率优化</td><td>未达20个/人天（卡环境+工具生成）；双线优化</td><td>🟡 需决策</td></tr></table>
+
+<p><strong>→ O4下月</strong>：一体化方案11/13收口；SONIC迭代0全模块（11/30）；自愈效率优化；场景库目标对齐</p>
+
+<hr>
+
+<h2 id="sec-27">六、待决策事项</h2>
+
+<table><tr><th>#</th><th>事项</th><th>建议方案</th><th>决策时间</th></tr><tr><td>1</td><td>【IPD流程】智算交换机立项超期督办</td><td>立项策略流程超期，专项督办定责任人与节点</td><td>11-01</td></tr><tr><td>2</td><td>【工程底座】SONIC海外模型应对</td><td>维持海外+容错 / 探索内网或国产模型替代</td><td>11-05</td></tr><tr><td>3</td><td>【质量卡点】自愈效率未达标对策</td><td>流程优化+工具配套双线，Q4验收节点重对齐</td><td>11-05</td></tr></table>
+
+<blockquote>红黑事件：三红三黑候选已提取，待决策后纳入。</blockquote>
+
+<h2 id="sec-28">七、11月关键里程碑</h2>
+
+<table><tr><th>O</th><th>KR</th><th>里程碑</th><th>时间</th></tr><tr><td>O1</td><td>KR1</td><td>内网模型数通研发全员迁移</td><td>11月底</td></tr><tr><td>O1</td><td>KR2</td><td>信锐看板13指标补齐+可视化</td><td>11月底</td></tr><tr><td>O1</td><td>KR3</td><td>双奖初评+二次评审</td><td>11月中</td></tr><tr><td>O2</td><td>KR1</td><td>TS框flash高风险修复攻坚+NAC KA修复推进</td><td>11月底</td></tr><tr><td>O2</td><td>KR3</td><td>回访系统上线</td><td>11月初</td></tr><tr><td>O3</td><td>KR1</td><td>智算督办闭环；OneTrack反馈+备案+核验</td><td>11月</td></tr><tr><td>O3</td><td>KR2</td><td>双奖初筛评审落地</td><td>11月中</td></tr><tr><td>O4</td><td>KR2</td><td>一体化方案收口（11/13）+SONIC全模块（11/30）</td><td>11月</td></tr><tr><td>O4</td><td>KR3</td><td>自愈效率双线优化节点重对齐</td><td>11月底</td></tr></table>
+
+<h2 id="sec-29">八、Q4季度主线视角</h2>
+
+<table><tr><th>维度</th><th>9月（打样度量）</th><th>10月（规模复制启动）</th><th>11月方向（卡点破局+数据沉淀）</th></tr><tr><td>AI-Native</td><td>度量闭环：门禁954次、成熟度L3、采纳率日更</td><td>安全收口+激励落地：迁移20人、双奖20+17、三平台转运维</td><td>全员迁移、双奖发放、看板补齐、SONIC策略</td></tr><tr><td>IPD</td><td>规格基线920、看板亮灯、赋能四级闭环</td><td>硬件审计发布、双奖申报、两产线工作坊、OneTrack评估分级</td><td>督办、OneTrack备案核验、工作坊推广</td></tr><tr><td>质量运营</td><td>兜底86%、工具批量交付</td><td>兜底87%、大客户10家、NAC-6300H发起、保隆定位</td><td>flash清零、NAC推进、保隆验证、看板搭建</td></tr><tr><td>测试中心</td><td>TD占比31.6%、门禁50%、无线攻坚重启</td><td>1073收官、门禁上架aihub、SONIC落地</td><td>一体化收口、SONIC全模块、自愈优化、场景库对齐</td></tr></table>
+
+<p><strong>季度经验教训</strong>：①软性事项进周报硬跟踪→10月兑现，机制有效；②单点模型依赖成新风险源，关键项目需模型冗余路径；③产线人力被挤占时需正式取舍，避免重点事项静默降级</p>
+
+<hr>
+
+<p><em>精简版 v1.2 ｜ 2026-10-28 ｜ 数据与完整版一致，细节见《综合管理部OKR月报-10月》完整版</em></p>
+
+<p><em>文档版本：v1.2</em> <em>编制时间：2026年10月28日</em></p>
+</div>
+</div>
+<script>
+// 8月版可能自带脚本占位；当前高亮逻辑
+const links=[...document.querySelectorAll('#sidebar a')];
+const secs=links.map(a=>document.getElementById(a.dataset.t)).filter(Boolean);
+const obs=new IntersectionObserver(es=>{
+  es.forEach(e=>{ if(e.isIntersecting){
+    links.forEach(a=>a.classList.toggle('active',a.dataset.t===e.target.id));
+  }});
+},{rootMargin:'-80px 0px -70% 0px'});
+secs.forEach(s=>obs.observe(s));
+// mobile: close after click
+links.forEach(a=>a.addEventListener('click',()=>document.getElementById('sidebar').classList.remove('open')));
+
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>中秋亲子游 · 东莞迎宾馆 3天2晚 · 行程规划 v3 图文版</title>
+<style>
+  :root{ --blue:#1E5AA8; --deep:#123C73; --light:#EAF2FB; --accent:#E67E22; --green:#27AE60; --gray:#7F8C8D; --gold:#C08A3E; }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:#2C3E50;background:#F5F7FA;line-height:1.7;}
+  .container{max-width:960px;margin:0 auto;padding:20px;}
+  header{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;padding:36px 30px;border-radius:0 0 20px 20px;}
+  header h1{font-size:28px;margin-bottom:8px;}
+  header p{opacity:.9;font-size:15px;}
+  .badge{display:inline-block;background:rgba(255,255,255,.2);padding:3px 12px;border-radius:12px;font-size:13px;margin-right:8px;margin-top:12px;}
+  h2{color:var(--deep);font-size:22px;margin:34px 0 14px;padding-left:12px;border-left:5px solid var(--blue);}
+  .card{background:#fff;border-radius:14px;padding:22px;margin-bottom:16px;box-shadow:0 2px 8px rgba(0,0,0,.06);}
+  .day-head{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+  .day-num{background:var(--blue);color:#fff;width:52px;height:52px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:bold;flex-shrink:0;}
+  .day-num small{font-size:11px;font-weight:normal;}
+  .day-num span{font-size:20px;}
+  .day-title{font-size:19px;font-weight:bold;color:var(--deep);}
+  .day-sub{font-size:13px;color:var(--gray);}
+  .timeline{border-left:2px dashed #BFD4EC;margin-left:24px;padding-left:22px;}
+  .tl-item{position:relative;margin-bottom:16px;}
+  .tl-item::before{content:"";position:absolute;left:-29px;top:8px;width:10px;height:10px;border-radius:50%;background:var(--blue);}
+  .tl-item.hl::before{background:var(--gold);}
+  .tl-time{font-weight:bold;color:var(--blue);font-size:14px;}
+  .tl-body{font-size:14.5px;}
+  .facts{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;}
+  .fact{font-size:12.5px;color:var(--gray);background:var(--light);border-radius:6px;padding:2px 10px;}
+  .fact b{color:var(--blue);}
+  .tip{background:#FFF8E7;border-left:4px solid var(--accent);padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin-top:6px;}
+  .warn{border-left:3px solid var(--gold);background:#FDF6EA;padding:10px 14px;border-radius:0 8px 8px 0;font-size:13.5px;margin-top:6px;}
+  table{width:100%;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.06);font-size:14px;}
+  th{background:var(--blue);color:#fff;padding:10px 12px;text-align:left;}
+  td{padding:9px 12px;border-bottom:1px solid #EEF2F7;}
+  tr:last-child td{border-bottom:none;}
+  .good{color:var(--green);font-weight:bold;}
+  .bad{color:#C0392B;font-weight:bold;}
+  .total{background:linear-gradient(135deg,var(--deep),var(--blue));color:#fff;border-radius:14px;padding:22px;margin-top:10px;}
+  .total-row{display:flex;justify-content:space-between;padding:5px 0;font-size:15px;}
+  .total-row.sum{border-top:1px solid rgba(255,255,255,.3);margin-top:8px;padding-top:12px;font-size:19px;font-weight:bold;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
+  @media(max-width:640px){.grid2,.grid3{grid-template-columns:1fr;}}
+  .icon-big{font-size:30px;margin-bottom:4px;}
+  .note{font-size:12.5px;color:var(--gray);margin-top:6px;}
+  .src{font-size:12px;color:var(--gray);}
+  .src a{color:var(--blue);}
+  .check li{list-style:none;padding-left:24px;position:relative;margin:4px 0;font-size:14px;}
+  .check li::before{content:"☐";position:absolute;left:0;color:var(--gold);}
+  footer{text-align:center;color:var(--gray);font-size:12.5px;margin:30px 0 10px;}
+
+  /* v3 图片与打印 */
+  .hero{position:relative;border-radius:14px;overflow:hidden;margin-bottom:16px;box-shadow:0 2px 10px rgba(0,0,0,.12);}
+  .hero img{width:100%;height:340px;object-fit:cover;display:block;}
+  .hero .cap{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(transparent,rgba(18,60,115,.85));color:#fff;padding:26px 18px 12px;font-size:13px;}
+  .figure{margin:14px 0;}
+  .figure img{width:100%;height:230px;object-fit:cover;border-radius:10px;display:block;}
+  .figure figcaption{font-size:12px;color:var(--gray);margin-top:5px;text-align:center;}
+  @media print{
+    body{background:#fff;}
+    .card,.total{box-shadow:none;border:1px solid #E3EAF2;break-inside:avoid;}
+    .day-card{break-inside:avoid;}
+    h2{break-after:avoid;}
+    img{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    header{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>🏔️ 中秋亲子游 · 东莞迎宾馆 <small style="font-size:14px;opacity:.8">v3 图文版</small></h1>
+  <p>3天2晚 · 全家自驾（2大1小）· 玩水避晒休闲 · 娃自带餐（电煮锅方案）</p>
+  <div>
+    <span class="badge">📅 2026.9.25（五）— 9.27（日）</span>
+    <span class="badge">🚗 深圳自驾 · 莞深高速 约90km/1h20m</span>
+    <span class="badge">👶 娃不满3岁</span>
+    <span class="badge">💰 预算 ≈ ¥3,300–3,800</span>
+  </div>
+</header>
+
+<div class="container">
+
+<div class="hero">
+  <img src="https://dimg04.c-ctrip.com/images/1mc3312000c3cobiaD229_W_1280_853_R5_Q70.jpg" alt="东莞迎宾馆实景">
+  <div class="cap">🏞️ 迎宾馆实景 · 25万㎡生态园林，湖光山色（图源：携程官方图库）</div>
+</div>
+
+<h2>🧾 v2 相对元宝版的关键更新（本次联网核实）</h2>
+<div class="card">
+  <ul style="margin-left:20px;">
+    <li><b>房价修正：</b>元宝版按 ¥1,126/晚直订价估算。实测 OTA 有 <b>旗峰楼山景房 2晚套餐 ¥999（含双早、可拆分、周末不加价），中秋补差 ¥200/间夜</b> → 2晚约 <b>¥1,399</b>，比原估算省 ~¥850。</li>
+    <li><b>亲子设施官方证实：</b>城堡乐园、游园小火车、欢笑世界、孔雀/黑天鹅均为酒店官方配套（东实集团新闻源）。</li>
+    <li><b>早餐口碑：</b>携程 2549 条点评 4.8 分，「临湖早餐」是招牌，1.2m 以下娃免费。</li>
+    <li><b>餐饮策略修正：</b>住客普遍反馈「正餐贵」→ 大人餐改为「外卖/出园简餐为主 + 中秋正餐一顿」。</li>
+    <li><b>房紧预警：</b>官方数据节假日出租率近 90%、首日常满房 → <b>建议 24 小时内锁定可免费取消房型</b>。</li>
+    <li><b>天气：</b>9月下旬暂无可靠逐日预报（超出预报期），按气候特征「26–32℃、多云有阵雨」规划，行程已做雨天冗余（室内泳池+波波池+房内煮食不受影响）。<b>出发前 2 天复核预报。</b></li>
+  </ul>
+</div>
+
+<h2>💡 娃的餐食方案（冰箱 + 电煮锅）</h2>
+<div class="card">
+  <div class="grid2">
+    <div>
+      <b>✅ 房内确实有的</b>（旗峰楼实测）
+      <ul style="margin:8px 0 0 20px;font-size:14px;">
+        <li><b>小冰箱</b> — 每间客房都有，存辅食/母乳/冻品够用</li>
+        <li><b>电热水壶</b> — 冲奶/泡米粉备用热源</li>
+        <li><b>免费婴儿床</b> — 订房时备注</li>
+        <li>吹风机 / 浴缸 / 保险箱</li>
+      </ul>
+    </div>
+    <div>
+      <b>❌ 没有的</b>
+      <ul style="margin:8px 0 0 20px;font-size:14px;">
+        <li>无电磁炉/微波炉/厨房</li>
+        <li>无明火、无抽油烟</li>
+        <li>一次性洗漱用品已不主动提供</li>
+      </ul>
+    </div>
+  </div>
+  <div class="warn" style="margin-top:12px;">
+    ⚠️ <b>电煮锅属大功率电器，必须先报备。</b>入住当天第一时间问前台/客房部能否在房内使用。若不允许 → 退回「电热水壶开水冲泡」方案（冻干粥/即食米粉），照样能吃上热的。<b>订房后致电酒店时一并确认这三件事：①电煮锅政策 ②婴儿床 ③延迟退房可能性。</b>
+  </div>
+  <div class="grid3" style="margin-top:12px;">
+    <div style="background:var(--light);border-radius:10px;padding:12px;">
+      <b>A · 可煮菜单</b><br><span style="font-size:13.5px;">宝宝面+冻干汤料 · 即食燕麦/小米粥 · 速冻小馄饨（冰箱冷冻层）· 水煮蛋/玉米 · 常温奶</span>
+    </div>
+    <div style="background:var(--light);border-radius:10px;padding:12px;">
+      <b>B · 冲泡备选</b><br><span style="font-size:13.5px;">冻干粥/汤 · 拌饭料+米饭 · 肉泥菜泥辅食罐 · 泡腾米糊 · 果泥吸吸袋</span>
+    </div>
+    <div style="background:var(--light);border-radius:10px;padding:12px;">
+      <b>C · 必带器具</b><br><span style="font-size:13.5px;">便携电煮锅(1.0–1.2L) · 折叠碗+娃餐具+围兜 · 洗碗布/小毛巾 · 保鲜袋 · 湿巾+消毒湿巾</span>
+    </div>
+  </div>
+</div>
+
+<h2>🗓️ 逐日行程</h2>
+
+<div class="card">
+  <div class="day-head">
+    <div class="day-num"><small>DAY 1</small><span>9.25</span></div>
+    <div><div class="day-title">抵达 · 泳池初体验</div><div class="day-sub">周五 · 落地日，只排一项玩水</div></div>
+  </div>
+  <figure class="figure"><img src="https://dimg04.c-ctrip.com/images/1mc3712000c3co0z31F61_W_1280_853_R5_Q70.jpg" alt="迎宾馆实景"><figcaption>抵达日 · 低密度园林建筑群（图源：携程官方图库）</figcaption></figure>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">09:00</div><div class="tl-body">🚗 深圳出发，导航「东莞迎宾馆 主入口」，莞深高速转东莞大道<div class="facts"><span class="fact"><b>车程</b>约1h20m</span><span class="fact"><b>里程</b>约90km</span><span class="fact"><b>油费</b>≈¥55</span><span class="fact"><b>过路</b>≈¥35</span></div><div class="tip">💡 车上尽量别让娃睡着——把午觉留到中午。堵车备选环莞快速。</div></div></div>
+    <div class="tl-item"><div class="tl-time">10:30</div><div class="tl-body">🏨 到店。14:00 前一般无法入住：先在<b>莞臻园中餐厅</b>吃午饭（落地窗看映月湖；荔枝木烧鹅、蒸水蛋，人均约¥80），同时办理行李寄存、<b>报备电煮锅</b>、确认婴儿床</div></div>
+    <div class="tl-item hl"><div class="tl-time">12:00</div><div class="tl-body">😴 <b>娃午睡——全天分水岭</b>。房间好了直接入住，没好就在大堂休息区陪躺。宁可少玩一个项目，不砍这觉<div class="facts"><span class="fact"><b>建议</b>1.5–2h</span><span class="fact"><b>房型</b>旗峰楼山景房 40㎡</span><span class="fact"><b>婴儿床</b>免费</span></div></div></div>
+    <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-body">🏊 <b>室内恒温泳池</b>（康体楼，住客免费，08:00–22:00，恒温全年）。自带宝宝泳圈、泳帽、替换衣物 2 套；<b>3岁娃玩水别超 1 小时</b>，注意耳朵进水</div></div>
+    <div class="tl-item"><div class="tl-time">17:00</div><div class="tl-body">🚂 <b>粉色小火车</b>绕园一圈（住客免费可多次坐；雨天/检修停运）→ 回房给娃煮面；大人外卖或餐厅简餐<div class="facts"><span class="fact"><b>娃餐</b>房内煮面</span><span class="fact"><b>大人</b>≈¥60–80</span></div></div></div>
+    <div class="tl-item"><div class="tl-time">20:00</div><div class="tl-body">🌙 娃睡前程序，21:00 前入睡</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="day-head">
+    <div class="day-num"><small>DAY 2</small><span>9.26</span></div>
+    <div><div class="day-title">玩水日 · 桨板 · 乐园 · 中秋月</div><div class="day-sub">周六 · 户外严格压在 9:30 前 / 16:30 后</div></div>
+  </div>
+  <figure class="figure"><img src="https://dimg04.c-ctrip.com/images/1mc5o12000exqyds3420F_W_1280_853_R5_Q70.jpg" alt="迎宾馆实景"><figcaption>玩水日 · 湖畔生态（图源：携程官方图库）</figcaption></figure>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">07:30</div><div class="tl-body">🍳 <b>湖畔西餐厅自助早餐</b>（落地窗正对湖面，现做肠粉/粥；<b>1.2m 以下娃免费</b>，8 点前到不用等位）。先给娃盛好软食再自取</div></div>
+    <div class="tl-item hl"><div class="tl-time">09:30</div><div class="tl-body">🛶 <b>映月湖桨板</b>（住客免费 1h，开放约 09:30–12:00）。<b>不满 3 岁能否上板需现场确认</b>（可能要求大人同板）；大风雷雨停开 → 直接改刷泳池，体验不受损</div></div>
+    <div class="tl-item"><div class="tl-time">11:00</div><div class="tl-body">🏰 <b>城堡乐园挖沙</b>（沙坑+滑梯，园区电瓶车招手即停；自带挖沙工具，玩完有冲洗池）。11 点前收，赶在最晒之前回房</div></div>
+    <div class="tl-item"><div class="tl-time">12:00</div><div class="tl-body">🍜 娃房内煮面 + 午睡 1.5–2h。大人简餐/外卖（≈¥30/人）</div></div>
+    <div class="tl-item"><div class="tl-time">15:00</div><div class="tl-body">🏊 二选一：<b>A</b> 再刷室内恒温泳池；<b>B</b> <b>欢笑世界波波池</b>（旗峰楼 3 楼，14 岁以下，有空调，全天最凉快）。别都排，留体力给傍晚</div></div>
+    <div class="tl-item"><div class="tl-time">16:30</div><div class="tl-body">🦢 环湖散步：孔雀、黑天鹅、小鸭子。光线柔和树荫多，最适合亲子照。带无盐面包喂天鹅（禁饼干），抱娃保持安全距离——天鹅护崽会啄人</div></div>
+    <div class="tl-item"><div class="tl-time">18:00</div><div class="tl-body">🍲 中秋正餐：二选一——<b>小涮锅海鲜自助</b>（2 大可免费带 1 名 1.2m 以下娃，17:30 前到）或莞臻园点菜。娃已吃自备面，别勉强坐 90 分钟</div></div>
+    <div class="tl-item hl"><div class="tl-time">19:30</div><div class="tl-body">🌕 <b>中秋赏月</b>：草坪/湖边，带小月饼。生态资源好、光污染低，月亮很清楚——本次行程的情绪高点</div></div>
+    <div class="tl-item"><div class="tl-time">21:00</div><div class="tl-body">🌙 娃入睡</div></div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="day-head">
+    <div class="day-num"><small>DAY 3</small><span>9.27</span></div>
+    <div><div class="day-title">植物园 · 返程</div><div class="day-sub">周日 · 不赶不晒好收尾</div></div>
+  </div>
+  <figure class="figure"><img src="https://dimg04.c-ctrip.com/images/02009120009prwsly0945_W_1280_853_R5_Q70.jpg" alt="迎宾馆实景"><figcaption>收尾日 · 与植物园一路之隔（图源：携程官方图库）</figcaption></figure>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-time">07:30</div><div class="tl-body">🍳 早餐后退房前给娃煮最后一顿面，清理冰箱。正常 12:00 前退房，可申请延迟（视房态）</div></div>
+    <div class="tl-item hl"><div class="tl-time">09:00</div><div class="tl-body">🌿 <b>东莞植物园</b>——与酒店一路之隔（约 500 米步行）。沙生植物区、荔枝园低龄娃最爱；电瓶车 ¥15/人往返、1.2m 以下免费。树荫覆盖率高但<b>蚊虫多：驱蚊液必喷</b>；园内无室内避雨点，遇阵雨就近撤。<b>11:30 前必须撤</b></div></div>
+    <div class="tl-item"><div class="tl-time">11:30</div><div class="tl-body">🍽️ 午餐：园区外/附近简餐（人均≈¥40），检查泳具玩具有无遗漏；湿泳衣装袋别塞进行李</div></div>
+    <div class="tl-item"><div class="tl-time">13:00</div><div class="tl-body">🚗 返深，避开 15:00 后返程高峰，约 14:20 到家。娃大概率车上午睡——小枕头小毯子提前放好</div></div>
+  </div>
+</div>
+
+<h2>💰 费用明细（2大1小 · 3天2晚 · 中秋档）</h2>
+<table>
+  <tr><th>项目</th><th>明细</th><th>金额</th></tr>
+  <tr><td>🏨 住宿 2晚</td><td>旗峰楼山景房 2晚套餐 ¥999 含双早 + 中秋补差 ¥200×2 <span class="src">（来源：<a href="https://www.smzdm.com/p/122215240/">什么值得买/飞猪</a>，历史爆料价，需现查当期套餐）</span></td><td><b>≈¥1,400</b></td></tr>
+  <tr><td>🍚 大人餐食</td><td>中秋正餐自助/点菜 1 顿 + 外卖简餐 3 顿（「正餐贵」→ 外卖为主）</td><td>≈¥650</td></tr>
+  <tr><td>🚗 交通</td><td>往返 180km：油费≈¥110 + 过路≈¥70；停车免费</td><td>≈¥180</td></tr>
+  <tr><td>🍜 娃自带食材</td><td>面条/冻干/辅食/常温奶/水果，3 天量</td><td>≈¥120</td></tr>
+  <tr><td>🏊 玩水游乐</td><td>泳池·桨板·小火车·波波池·城堡乐园 <b>全部住客免费</b></td><td>¥0</td></tr>
+  <tr><td>🛒 杂项</td><td>驱蚊液/泳具耗材/ snack</td><td>≈¥100</td></tr>
+</table>
+<figure class="figure"><img src="https://dimg04.c-ctrip.com/images/1mc4c12000dmngvge797B_W_1280_853_R5_Q70.jpg" alt="迎宾馆实景"><figcaption>🌿 湖畔风光（图源：携程官方图库）</figcaption></figure>
+<div class="total">
+  <div class="total-row"><span>按 OTA 套餐价（推荐）</span><span>≈ ¥3,300</span></div>
+  <div class="total-row"><span>按直订价（¥1,126/晚）</span><span>≈ ¥4,150</span></div>
+  <div class="total-row sum"><span>预算上限</span><span>¥4,200</span></div>
+</div>
+<p class="note">⚠️ 娃若已超 1.2m：自助餐 +¥118、早餐需补差 → 预算 +¥240 左右。999 套餐为历史爆料价，下单前在飞猪/携程/美团三平台比价，<b>优先「过期退/随时退」囤货型套餐</b>。</p>
+
+<h2>⚖️ 南昆山 vs 东莞迎宾馆（维持原结论）</h2>
+<table>
+  <tr><th>维度</th><th>东莞迎宾馆</th><th>南昆山（十字水等）</th></tr>
+  <tr><td>🚗 车程</td><td class="good">90km/1h20m 全程高速</td><td class="bad">120–150km/2.5–3h 末段山路</td></tr>
+  <tr><td>🏊 玩水</td><td class="good">室内恒温泳池+桨板，稳定可控</td><td>温泉/溪水偏凉，&lt;3岁需谨慎</td></tr>
+  <tr><td>💰 中秋房价</td><td class="good">套餐折后 ≈¥700/晚</td><td class="bad">十字水 ¥2,000–3,000+/晚（中秋一价全包套餐 ≈¥2,999/晚起）</td></tr>
+  <tr><td>👶 &lt;3岁友好</td><td class="good">平地园林+恒温+婴儿床，省心</td><td>山路颠簸+温差大</td></tr>
+  <tr><td>🎯 结论</td><td class="good"><b>本次选它</b></td><td>娃 4–5 岁后再去，才值回票价</td></tr>
+</table>
+
+<h2>✅ 行动清单</h2>
+<div class="card">
+  <div class="grid2">
+    <div>
+      <b>立刻做（今天）</b>
+      <ul class="check" style="margin-top:8px;">
+        <li>飞猪/携程/美团三平台比价，<b>锁定可免费取消房型或囤货套餐</b>（节假日出租率近90%）</li>
+        <li>致电酒店（订房后）：①电煮锅报备 ②婴儿床 ③9.27 延迟退房</li>
+      </ul>
+      <b>出发前 2 天</b>
+      <ul class="check" style="margin-top:8px;">
+        <li>复核东莞 9/25–27 天气预报（当前超预报期）</li>
+        <li>按 C 清单采购娃食材与器具</li>
+      </ul>
+    </div>
+    <div>
+      <b>必带打包（除常规外）</b>
+      <ul class="check" style="margin-top:8px;">
+        <li>宝宝泳圈、臂圈、泳帽、浴巾、换洗 2–3 套</li>
+        <li>挖沙工具、驱蚊液（重点！）</li>
+        <li>电煮锅+餐具+洗碗布+保鲜袋</li>
+        <li>退烧贴、常用药、体温计</li>
+        <li>无盐面包（喂天鹅）、小月饼（赏月）</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>2026-09-23 生成 · v3 图文版（含官方实景图） · 小群 📨 · 价格以预订平台实时报价为准</footer>
+</div>
+</body>
+</html>

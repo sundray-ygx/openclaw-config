@@ -1,0 +1,5 @@
+interface:
+  display_name: "Ferret"
+  short_description: "Help with Ferret tasks and workflows"
+policy:
+  allow_implicit_invocation: false

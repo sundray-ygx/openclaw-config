@@ -1,0 +1,37 @@
+{
+  "taskId": "R1-SYS-CONSISTENCY-01",
+  "reviewId": 1,
+  "round": 1,
+  "checkId": "SYS-CONSISTENCY-01",
+  "unitId": "SYS-CONSISTENCY-01",
+  "taskKind": "check",
+  "inputHash": "sha256:...",
+  "scannedRuleIds": [],
+  "check": {
+    "id": "SYS-CONSISTENCY-01",
+    "passed": false,
+    "details": "<本项未通过的原因摘要>",
+    "evidenceRefs": ["<实际检查的文件路径及章节锚点>"]
+  },
+  "findings": [
+    {
+      "checkId": "SYS-CONSISTENCY-01",
+      "ruleId": "SYS-CONSISTENCY-01",
+      "ruleRefs": [],
+      "severity": "Error",
+      "blocking": true,
+      "owner": "execute",
+      "file": "<问题文件路径>",
+      "location": "<问题章节或锚点>",
+      "excerpt": "<问题位置的最小原文>",
+      "problem": "<当前不满足要求的具体内容>",
+      "evidence": "<判断依据及对应位置>",
+      "dimension": "architecture_quality",
+      "repair": "<关闭问题所需的修正要求>",
+      "affectedReqs": [],
+      "authorityRefs": [],
+      "artifactRefs": ["<已确认需处理的正式文件及位置>"]
+    }
+  ],
+  "unverified": []
+}

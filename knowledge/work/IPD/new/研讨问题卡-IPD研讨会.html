@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPD研讨会 · 研讨问题卡</title>
+<style>
+:root {
+  --primary: #366AB5;
+  --primary-dark: #184199;
+  --primary-light: #5B91E2;
+  --primary-bg: #F0F6FF;
+  --accent: #E8743B;
+  --accent-bg: #FFF7F0;
+  --text: #1A1A2E;
+  --text-2: #4A4A6A;
+  --text-3: #6B7280;
+  --border: #D8E3F2;
+  --green: #10B981;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+  background: #EEF2F8;
+  color: var(--text);
+  line-height: 1.75;
+  padding: 24px 16px;
+}
+.container { max-width: 960px; margin: 0 auto; }
+
+/* 封面头 */
+.hero {
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+  border-radius: 16px;
+  padding: 40px 44px;
+  color: #fff;
+  margin-bottom: 20px;
+}
+.hero h1 { font-size: 30px; margin-bottom: 8px; }
+.hero .sub { font-size: 16px; color: #CFDCF0; margin-bottom: 18px; }
+.hero .meta { display: flex; gap: 24px; flex-wrap: wrap; }
+.hero .meta span { font-size: 14px; color: #B0C4E8; }
+.hero .meta b { color: #fff; font-weight: 600; }
+
+/* 使用说明 */
+.usage {
+  background: #fff; border-radius: 12px; padding: 24px 28px;
+  border: 1px solid var(--border); margin-bottom: 20px;
+}
+.usage h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 12px; }
+.usage table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.usage th, .usage td { padding: 8px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+.usage th { color: var(--primary-dark); background: var(--primary-bg); }
+.usage .prep {
+  margin-top: 12px; padding: 12px 16px; background: var(--primary-bg);
+  border-radius: 8px; font-size: 14px; color: var(--text-2);
+}
+.usage .prep b { color: var(--primary-dark); }
+
+/* 问题卡 */
+.qcard {
+  background: #fff; border-radius: 16px; overflow: hidden;
+  border: 1px solid var(--border); margin-bottom: 28px;
+  box-shadow: 0 2px 8px rgba(24,65,153,0.06);
+}
+.qcard .qhead {
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+  padding: 22px 32px; color: #fff;
+}
+.qcard .qtag { font-size: 13px; color: #CFDCF0; letter-spacing: 2px; margin-bottom: 4px; }
+.qcard h2 { font-size: 22px; font-weight: 700; }
+.qcard .qbody { padding: 24px 32px 28px; }
+
+.sec { margin-bottom: 20px; }
+.sec .sec-title {
+  font-size: 16px; font-weight: 700; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sec.phen .sec-title { color: var(--text-2); }
+.sec.intent .sec-title { color: var(--accent); }
+.sec.qs .sec-title { color: var(--primary-dark); }
+.sec.cons .sec-title { color: var(--green); }
+
+.sec.phen p { font-size: 14.5px; color: var(--text-2); background: #F8FAFD; padding: 14px 18px; border-radius: 10px; border-left: 4px solid var(--border); }
+
+.intent-box {
+  background: var(--accent-bg); border: 1.5px solid var(--accent);
+  border-radius: 12px; padding: 18px 22px; font-size: 15px; color: #7C4A1E;
+}
+.intent-box b { font-size: 16.5px; }
+.intent-box p { margin: 8px 0; }
+
+.qlist { list-style: none; counter-reset: q; }
+.qlist li {
+  counter-increment: q; position: relative;
+  background: var(--primary-bg); border-radius: 10px;
+  padding: 12px 16px 12px 56px; margin-bottom: 10px;
+  font-size: 14.5px; font-weight: 500; color: var(--text);
+}
+.qlist li::before {
+  content: counter(q, decimal-leading-zero);
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; line-height: 32px; text-align: center;
+  background: var(--primary-dark); color: #fff; border-radius: 50%;
+  font-size: 13px; font-weight: 700;
+}
+
+.cons-list { list-style: none; }
+.cons-list li {
+  position: relative; padding: 10px 16px 10px 40px; margin-bottom: 8px;
+  font-size: 14.5px; color: var(--text-2);
+  background: #F0FDF7; border-radius: 8px; border: 1px solid #BBF0D8;
+}
+.cons-list li::before {
+  content: "✓"; position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  width: 18px; height: 18px; line-height: 18px; text-align: center;
+  background: var(--green); color: #fff; border-radius: 50%; font-size: 12px; font-weight: 700;
+}
+
+/* 附录 */
+.appendix {
+  background: #fff; border-radius: 12px; padding: 24px 28px;
+  border: 1px solid var(--border); margin-bottom: 20px;
+}
+.appendix h3 { font-size: 17px; color: var(--primary-dark); margin-bottom: 12px; }
+.appendix .flow {
+  background: var(--primary-dark); color: #fff; border-radius: 10px;
+  padding: 16px 20px; font-size: 15px; font-weight: 600; text-align: center; margin-bottom: 12px;
+}
+.appendix p { font-size: 14px; color: var(--text-2); }
+
+.footer { text-align: center; font-size: 12.5px; color: var(--text-3); padding: 12px 0 32px; }
+
+@media print {
+  body { background: #fff; padding: 0; }
+  .qcard { box-shadow: none; page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="hero">
+    <h1>IPD研讨会 · 研讨问题卡</h1>
+    <div class="sub">基于IPD流程的项目管理组织能力建设研讨会</div>
+    <div class="meta">
+      <span>👥 <b>参会对象</b>：各产线主管</span>
+      <span>⏱ <b>预计时长</b>：2小时</span>
+      <span>📋 <b>用途</b>：会前预读材料</span>
+    </div>
+  </div>
+
+  <div class="usage">
+    <h3>📖 使用说明</h3>
+    <table>
+      <tr><th>部分</th><th>作用</th></tr>
+      <tr><td>📌 现象</td><td>当前各产线普遍存在的问题表现</td></tr>
+      <tr><td>🎯 我们的意图</td><td>这个问题研讨要达成的目标（先对齐意图，再讨论做法）</td></tr>
+      <tr><td>💬 研讨问题</td><td>各产线围绕这些问题分享本产线的真实做法和效果</td></tr>
+      <tr><td>✅ 预期共识</td><td>研讨结束后希望达成的共识方向</td></tr>
+    </table>
+    <div class="prep"><b>会前准备：</b>请每个产线针对4个问题的研讨问题逐一自查，梳理现状数据和真实做法，会上用实践说话。</div>
+  </div>
+
+  <!-- 问题一 -->
+  <div class="qcard">
+    <div class="qhead">
+      <div class="qtag">研讨问题 01</div>
+      <h2>质量版本 —— 历史遗留问题处理策略</h2>
+    </div>
+    <div class="qbody">
+      <div class="sec phen">
+        <div class="sec-title">📌 现象</div>
+        <p>各产线都积累了大量历史遗留缺陷，每个新版本都优先做新价值，历史问题持续累积。当问题爆发影响客户口碑时，才被动启动「质量版本」集中救火。质量版本成了「补丁式治理」，没有形成常态机制。</p>
+      </div>
+      <div class="sec intent">
+        <div class="sec-title">🎯 我们的意图</div>
+        <div class="intent-box">
+          <b>建立缺陷动态清零机制</b>
+          <p>核心不是"要不要设质量版本"，而是<b>让存量缺陷有节奏地收敛、不再持续累积</b>。</p>
+          <p>无论是单设质量版本集中消化，还是将质量问题融入每个版本常态处理，最终目标都是：<b>历史债务有计划地消减，新的质量问题不累积，客户感知持续改善。</b></p>
+        </div>
+      </div>
+      <div class="sec qs">
+        <div class="sec-title">💬 研讨问题</div>
+        <ol class="qlist">
+          <li>你们产线历史遗留问题量级多大？主要集中在哪些类型？目前有没有消减计划？</li>
+          <li>你们是怎么做的——集中质量版本还是每个版本常态处理？效果如何？</li>
+          <li>TR5-A前15天网上问题合入规则，执行情况怎么样？有没有打折扣？</li>
+          <li>DI值管控有没有真正发挥作用？还是走过场？</li>
+          <li>如果将历史问题纳入版本DI值考核（比例红线），你们产线能接受吗？阻力在哪？</li>
+          <li>缺陷挂起的决策机制，执行中有没有问题？P1挂起的修改计划有没有真正闭环？</li>
+        </ol>
+      </div>
+      <div class="sec cons">
+        <div class="sec-title">✅ 预期共识</div>
+        <ul class="cons-list">
+          <li>历史问题清零是必答题，不是选择题</li>
+          <li>每个版本必须消化一定量历史问题，不能只做新价值</li>
+          <li>DI值要纳入历史问题，用数据倒逼治理</li>
+          <li>缺陷挂起必须有修改计划和闭环跟踪，不能一挂了之</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 问题二 -->
+  <div class="qcard">
+    <div class="qhead">
+      <div class="qtag">研讨问题 02</div>
+      <h2>版本发布 —— 分支与主线治理体系</h2>
+    </div>
+    <div class="qbody">
+      <div class="sec phen">
+        <div class="sec-title">📌 现象</div>
+        <p>各产线版本类型多、分支多——稳态版本、敏态版本、协作版本、定制版本、SP补丁、R版本……新硬件、新特性、定制合入、网上问题、历史遗留，各种诉求从不同路径进入版本。结果是：分支林立、合入冲突、重复测试、人力分散，效率和质量双输。</p>
+      </div>
+      <div class="sec intent">
+        <div class="sec-title">🎯 我们的意图</div>
+        <div class="intent-box">
+          <b>构建版本树型治理体系（One Track）</b>
+          <p>核心是<b>减少重复劳动、减少浪费、提升效能</b>。</p>
+          <p>通过明确哪些工作走主线、哪些拉分支、分支如何回灌主线，让所有研发投入最终都沉淀到主线上，每一份人力都产生最大价值。不是为了"管版本"而管版本，而是为了<b>释放人力做更有价值的事</b>。</p>
+        </div>
+      </div>
+      <div class="sec qs">
+        <div class="sec-title">💬 研讨问题</div>
+        <ol class="qlist">
+          <li>你们产线目前有多少条并行版本线？分别是什么类型？维护成本有多高？</li>
+          <li>定制需求是走分支还是合主线？比例大概多少？什么情况下会走分支？</li>
+          <li>支线版本合回主线时，有没有严格的质量门槛？还是"能跑通就合"？</li>
+          <li>One Track推进的最大阻力是什么？（业务压力？客户定制？组织协调？）</li>
+          <li>如果要求"定制最多差一个版本必须合入主线"，你们产线能做到吗？</li>
+          <li>SP补丁和R版本的发起和规划，目前是被动响应还是主动规划？</li>
+        </ol>
+      </div>
+      <div class="sec cons">
+        <div class="sec-title">✅ 预期共识</div>
+        <ul class="cons-list">
+          <li>One Track是方向，所有工作尽可能收敛到主线</li>
+          <li>定制需求能合主线就合，分支版本限时回灌（最多差一个版本）</li>
+          <li>支线合主线必须过质量门槛，不能"带病合入"</li>
+          <li>版本类型和策略在DCP2立项时就明确，不做着变着</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 问题三 -->
+  <div class="qcard">
+    <div class="qhead">
+      <div class="qtag">研讨问题 03</div>
+      <h2>资源投入 —— 质量资源前置锁定机制</h2>
+    </div>
+    <div class="qbody">
+      <div class="sec phen">
+        <div class="sec-title">📌 现象</div>
+        <p>每个版本立项时，价值需求排得满满当当，质量需求（历史遗留问题、技术债务、规格基线差距等）要么没识别，要么识别了也没资源。做着做着，质量就给价值让路了。结果是每个版本都说"下个版本再补质量"，永远补不上。</p>
+      </div>
+      <div class="sec intent">
+        <div class="sec-title">🎯 我们的意图</div>
+        <div class="intent-box">
+          <b>质量资源前置锁定机制</b>
+          <p>核心是<b>确保每个版本都有确定的质量投入，稳住并持续提升产品质量</b>。</p>
+          <p>在立项阶段（DCP2）就把质量需求和资源锁定下来，明确质量投入的比例和范围，让质量不再是"有空再做"的事情，而是版本的刚性组成部分。</p>
+          <p>本质上是一个<b>算账逻辑</b>——质量投入不是成本，而是减少后续技术支持、现场值守、客户安抚等隐性成本的投资。不修bug的代价远大于修bug的代价。</p>
+        </div>
+      </div>
+      <div class="sec qs">
+        <div class="sec-title">💬 研讨问题</div>
+        <ol class="qlist">
+          <li>你们产线DCP2立项时，质量需求有没有系统梳理？还是拍脑袋带几个？</li>
+          <li>研发代表和规划代表的质量输入，有没有真正做起来？还是走过场？</li>
+          <li>每个版本中，质量类需求大致占多少比例？你们觉得合理的比例应该是多少？</li>
+          <li>规格基线（安全、海外、信创等）的差距项，有没有纳入版本范围并确保解决？</li>
+          <li>质量需求和价值需求冲突时，通常是谁让谁？决策依据是什么？</li>
+          <li>"质量投入是投资不是成本"这个算账逻辑，你们产线主管认同吗？怎么让他认同？</li>
+        </ol>
+      </div>
+      <div class="sec cons">
+        <div class="sec-title">✅ 预期共识</div>
+        <ul class="cons-list">
+          <li>DCP2立项必须有完整的质量输入，研发代表和规划代表双维度输入</li>
+          <li>质量需求是版本范围的刚性组成，不是可选项</li>
+          <li>基线是底线，安全基线必须解决，其他基线按规则落地</li>
+          <li>质量投入要用算账逻辑争取资源，让业务主管看到隐性成本</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 问题四 -->
+  <div class="qcard">
+    <div class="qhead">
+      <div class="qtag">研讨问题 04</div>
+      <h2>质量运营 —— 上市放量的节奏管控</h2>
+    </div>
+    <div class="qbody">
+      <div class="sec phen">
+        <div class="sec-title">📌 现象</div>
+        <p>版本从Beta发布到正式发布到默认发货，切换时机靠感觉、靠压力。要么太激进——批量质量问题冲击客户，口碑崩盘；要么太保守——迟迟不敢放量，价值兑现慢，业务有意见。缺乏分阶段、数据驱动的放量决策机制。</p>
+      </div>
+      <div class="sec intent">
+        <div class="sec-title">🎯 我们的意图</div>
+        <div class="intent-box">
+          <b>上市放量的节奏管控</b>
+          <p>核心是<b>分阶段放量发货、控制风险</b>。</p>
+          <p>从预发布（DCP4）到上市发布（DCP5）再到默认发货（DCP6），每个阶段有明确的质量门槛、客户规模、运营指标，用数据驱动决策，而不是靠感觉和压力。</p>
+          <p>目标是在保障质量的前提下，以最快速度实现价值兑现——既不冒进，也不保守。</p>
+        </div>
+      </div>
+      <div class="sec qs">
+        <div class="sec-title">💬 研讨问题</div>
+        <ol class="qlist">
+          <li>你们产线Beta→正式发布→默认发货，每个阶段的切换有明确标准吗？还是靠感觉？</li>
+          <li>质量运营策略是谁在做？E2E PM、质量代表还是其他人？有没有系统方法？</li>
+          <li>Beta阶段通常有多少客户？有没有分阶段放量？还是一上来就大面积放？</li>
+          <li>运营数据（icare问题率、VOC反馈等）有没有真正驱动决策？还是决策做了再找数据？</li>
+          <li>AF8.0.95的做法（场景反推、分阶段放量、VOC双验证、专人运营），哪些值得借鉴？哪些不适用？</li>
+          <li>运营人力是怎么安排的？版本发布后团队是不是就撤了，没人管运营？</li>
+        </ol>
+      </div>
+      <div class="sec cons">
+        <div class="sec-title">✅ 预期共识</div>
+        <ul class="cons-list">
+          <li>上市放量必须分阶段，不能一步到位</li>
+          <li>每个阶段有明确的质量门槛和数据指标，用数据驱动决策</li>
+          <li>质量运营不是"顺便做"，需要专人专职、有策略、有节奏</li>
+          <li>VOC和客户回访是质量度量的必要补充，不能只看内部数据</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- 附录 -->
+  <div class="appendix">
+    <h3>🔗 四个问题的关系</h3>
+    <div class="flow">立项时锁资源（问题三）→ 开发中清缺陷（问题一）→ 全流程管版本（问题二）→ 上市时控节奏（问题四）</div>
+    <p>四个卡口环环相扣，共同构成IPD流程中质量闭环的完整体系。本次研讨会将依次研讨，最后以IPD流程的标准做法给出解决方案及落地执行举措。</p>
+  </div>
+
+  <div class="footer">基于《IPD研讨会材料-基于IPD流程的项目管理组织能力建设》整理 · 供会前预读</div>
+
+</div>
+</body>
+</html>

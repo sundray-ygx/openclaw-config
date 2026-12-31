@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="424" viewBox="10 60 920 424" font-family="Helvetica,Arial,sans-serif">
+<marker id="arrow-000000" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000000"/></marker>
+<path d="M190 125 L280 125" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="245" y="119" font-size="11" fill="#333">提问</text>
+<path d="M500 114.5 L660 114.5" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="590" y="108.5" font-size="11" fill="#333">MCP 调用</text>
+<path d="M660 135.5 L500 135.5" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="590" y="129.5" font-size="11" fill="#333">证据返回</text>
+<path d="M804 160 L804 270" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="814" y="209" font-size="11" fill="#333">驱动分析</text>
+<path d="M688.8 270 L688.8 160" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-000000)"/>
+<text x="698.8" y="209" font-size="11" fill="#333">证据 · 置信度</text>
+<path d="M660 315 L530 315" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="605" y="309" font-size="11" fill="#333">读取分析</text>
+<rect x="40" y="90" width="150" height="70" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+<text x="115" y="123" font-size="13" fill="#000" text-anchor="middle">AI 对话</text>
+<text x="115" y="139" font-size="13" fill="#000" text-anchor="middle">提问题 · 定边界</text>
+<rect x="280" y="90" width="220" height="70" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+<text x="390" y="123" font-size="13" fill="#000" text-anchor="middle">AI 编码助手</text>
+<text x="390" y="139" font-size="13" fill="#000" text-anchor="middle">Claude Code · Codex · csc</text>
+<rect x="660" y="90" width="240" height="70" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+<text x="780" y="123" font-size="13" fill="#000" text-anchor="middle">REA 调度层</text>
+<text x="780" y="139" font-size="13" fill="#000" text-anchor="middle">MCP 协议 · 同源 CLI</text>
+<rect x="660" y="270" width="240" height="90" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="780" y="313" font-size="13" fill="#000" text-anchor="middle">深度分析引擎</text>
+<text x="780" y="329" font-size="13" fill="#000" text-anchor="middle">Ghidra · Hopper · IDA · 浏览器</text>
+<rect x="250" y="270" width="280" height="90" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="2"/>
+<text x="390" y="313" font-size="13" fill="#000" text-anchor="middle">目标软件</text>
+<text x="390" y="329" font-size="13" fill="#000" text-anchor="middle">ELF · Mach-O · PE · JS/Electron · APK</text>
+<rect x="40" y="400" width="860" height="54" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="2"/>
+<text x="470" y="433" font-size="13" fill="#000" text-anchor="middle">全程本地处理：分析在本机完成，被分析文件不上传</text>
+</svg>

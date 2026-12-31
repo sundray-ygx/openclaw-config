@@ -1,0 +1,16 @@
+{
+  "name": "cospowers-tdd-loop",
+  "description": "CoSpowers multi-level TDD workflow. Public skills initialize project gates/checkers and run frozen tasks through isolated evidence gates.",
+  "version": "3.3.11",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "tdd",
+    "coding",
+    "pev",
+    "workflow",
+    "multi-level"
+  ]
+}

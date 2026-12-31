@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>决策逻辑框架 — 怎么做好决策</title>
+<style>
+  :root{--primary:#366AB5;--deep:#184199;--bg:#f5f7fa;--line:#d8e0ea;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:#2c3e50;line-height:1.7;font-size:15px;}
+  .page{max-width:1000px;margin:0 auto;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);}
+  header{background:linear-gradient(135deg,var(--deep),var(--primary));color:#fff;padding:36px 48px;}
+  header h1{font-size:26px;margin-bottom:8px;}
+  header p{opacity:.85;font-size:14px;}
+  section{padding:28px 48px;border-bottom:1px solid var(--line);}
+  h2{color:var(--deep);font-size:20px;border-left:5px solid var(--primary);padding-left:12px;margin-bottom:16px;}
+  h3{color:var(--primary);font-size:16px;margin:14px 0 8px;}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:13.5px;}
+  th{background:var(--primary);color:#fff;padding:9px 10px;text-align:left;font-weight:600;}
+  td{border:1px solid var(--line);padding:8px 10px;vertical-align:top;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .flow{display:flex;align-items:stretch;gap:0;margin:16px 0;flex-wrap:wrap;}
+  .flow .step{flex:1;min-width:200px;background:#eef4fb;border:1px solid var(--primary);padding:14px 16px;position:relative;}
+  .flow .step b{color:var(--deep);display:block;margin-bottom:4px;font-size:15px;}
+  .flow .step span{font-size:12.5px;color:#5a6b7d;}
+  .flow .arrow{display:flex;align-items:center;padding:0 8px;color:var(--primary);font-size:22px;font-weight:bold;}
+  .layers{counter-reset:layer;}
+  .layer{border:1px solid var(--line);border-left:6px solid var(--primary);border-radius:0 6px 6px 0;padding:16px 20px;margin:12px 0;background:#fbfcfe;}
+  .layer h3{margin:0 0 6px;font-size:17px;}
+  .layer .q{color:var(--deep);font-weight:600;}
+  .layer p{font-size:13.5px;margin:6px 0;}
+  .principles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;}
+  .p-item{background:#eef4fb;border:1px solid var(--line);border-radius:6px;padding:8px 12px;font-size:13.5px;}
+  .p-item b{color:var(--primary);}
+  .note{background:#fff8e6;border-left:4px solid #f0b429;padding:10px 14px;font-size:13px;margin:12px 0;border-radius:0 4px 4px 0;}
+  .consensus{background:#e8f6ee;border:1px solid var(--ok,#1e8449);border-radius:6px;padding:14px 18px;margin:12px 0;}
+  .consensus b{color:#1e8449;}
+  ul{padding-left:22px;margin:8px 0;}
+  li{margin:4px 0;}
+  .footer{padding:20px 48px;font-size:12px;color:#8a99ab;text-align:center;}
+  @media print{body{background:#fff}.page{box-shadow:none}}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header>
+  <h1>决策逻辑框架</h1>
+  <p>「怎么做好决策」的部门答案 · 综合管理部 · 2026-09 · 基于上半年及近月真实决策案例沉淀</p>
+</header>
+
+<section>
+  <h2>逻辑主线</h2>
+  <div class="flow">
+    <div class="step"><b>我们在哪</b><span>15 类决策事项实证盘点</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>为什么会这样</b><span>3 个根因实证诊断</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>好决策长什么样</b><span>4 层框架 + 8 项原则</span></div>
+    <div class="arrow">→</div>
+    <div class="step"><b>怎么落到机制</b><span>决策地图 v0 + 4 个动作</span></div>
+  </div>
+  <div class="note">核心目标：把上半年的"个案正确"，沉淀为"机制保证"。</div>
+</section>
+
+<section>
+  <h2>四层决策框架</h2>
+
+  <div class="layer">
+    <h3>第一层 · 决策权 <span class="q">—— 谁有权定？</span></h3>
+    <p><b>权责对等 + 分层决策</b>：谁对业务成功负责，谁做决策；体系审批是监督不是替代。</p>
+    <table>
+      <tr><th style="width:110px">层级</th><th>决策类型</th><th>决策者</th><th>实证案例</th></tr>
+      <tr><td>执行层</td><td>日常执行决策</td><td>主管/个人自主</td><td>方案取舍、采购时机</td></tr>
+      <tr><td>协调层</td><td>跨部门协同决策</td><td>多方对齐后共同决定</td><td>兜底标准、转单标准</td></tr>
+      <tr><td>战略层</td><td>战略级决策</td><td>上升至最高层</td><td>供应危机应对、立项审批</td></tr>
+    </table>
+  </div>
+
+  <div class="layer">
+    <h3>第二层 · 决策原则 <span class="q">—— 按什么定？</span></h3>
+    <div class="principles">
+      <div class="p-item"><b>① 权责对等</b>：谁负责谁决策</div>
+      <div class="p-item"><b>② 分层决策</b>：日常/协同/战略三级</div>
+      <div class="p-item"><b>③ 后果导向</b>："不做影响什么"先于"好不好"</div>
+      <div class="p-item"><b>④ 流程为纲</b>：嵌入流程，可追溯</div>
+      <div class="p-item"><b>⑤ 集体共担</b>：评审小组共议，不压个人</div>
+      <div class="p-item"><b>⑥ 数据支撑</b>：事实说话，结论配动作</div>
+      <div class="p-item"><b>⑦ 先固化再优化</b>：先定下来，复盘校准</div>
+      <div class="p-item"><b>⑧ 多方交叉校验</b>：多角色验证后再定</div>
+    </div>
+  </div>
+
+  <div class="layer">
+    <h3>第三层 · 决策过程 <span class="q">—— 怎么定？</span></h3>
+    <ul>
+      <li><b>有载体</b>：charter / DCP / 评审会 / 书面确认，不留"口头默认"空间</li>
+      <li><b>有共议</b>：重要决策评审小组一起——但共议不等于无时限，到点必须拍板</li>
+      <li><b>有依据</b>：数据、事实、多方校验的信息进会场</li>
+    </ul>
+  </div>
+
+  <div class="layer">
+    <h3>第四层 · 决策质量 <span class="q">—— 定对了没？</span></h3>
+    <ul>
+      <li><b>闭环跟踪</b>：每个重大决策必备两项——决策截止时间 + 决策后跟踪责任人</li>
+      <li><b>复盘校准</b>：四要素留痕（谁/定了什么/依据/预期结果），定期对照预期复盘</li>
+    </ul>
+    <p style="color:#5a6b7d">决策质量不追求每次都对，追求错误能被发现、经验能被复用。</p>
+  </div>
+</section>
+
+<section>
+  <h2>机制落地：会后四个动作</h2>
+  <table>
+    <tr><th>#</th><th>动作</th><th>内容</th><th>责任</th><th style="width:150px">时限</th></tr>
+    <tr><td>1</td><td><b>《部门决策地图 v0》</b></td><td>每类决策：谁定 / 何时定 / 依据标准 / 上升路径</td><td>综管部牵头，各主管认领</td><td>会后一周成稿</td></tr>
+    <tr><td>2</td><td><b>决策闭环入规矩</b></td><td>重大决策必须有截止时间 + 跟踪责任人</td><td>全体管理者</td><td>即刻执行</td></tr>
+    <tr><td>3</td><td><b>统一上升路径</b></td><td>按决策类型明确上升对象（主管→综管部→体系→集团）</td><td>综管部起草</td><td>会后一周征求意见</td></tr>
+    <tr><td>4</td><td><b>决策可见性</b></td><td>四要素记录进周报/看板，全团队可查</td><td>各主管</td><td>下周起执行</td></tr>
+  </table>
+  <div class="consensus">
+    <b>今日共识确认：</b>① 八项原则逐条举手确认 → ② 决策地图分工现场认领 → ③ 两条铁规矩（闭环+留痕）即刻生效。
+  </div>
+  <div class="note">记不住八条原则，就记四个问句：<b>谁有权定？按什么定？怎么定？定对了没？</b></div>
+</section>
+
+<div class="footer">综合管理部 · 决策逻辑框架 · 2026-09 · 配套材料：周会主讲发言稿 / 会前思考提纲 / 决策周会引导材料</div>
+</div>
+</div>
+</body>
+</html>

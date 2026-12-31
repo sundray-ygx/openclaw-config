@@ -1,0 +1,5 @@
+interface:
+  display_name: "代码规范修复"
+  short_description: "依据规范检查报告修复全部可复现问题并完成全量代码规范复查"
+policy:
+  allow_implicit_invocation: false

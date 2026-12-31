@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg0" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#101A2E"/>
+    </linearGradient>
+    <marker id="arBlue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5B7CFA"/>
+    </marker>
+    <marker id="arGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5FD79E"/>
+    </marker>
+    <marker id="arAmber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#F59E0B"/>
+    </marker>
+  </defs>
+
+  <rect width="1080" height="1440" fill="url(#bg0)"/>
+
+  <text x="80" y="118" fill="#5B7CFA" font-size="28" letter-spacing="4">00 · 场景</text>
+  <text x="78" y="206" fill="#FFFFFF" font-size="70" font-weight="700">我的工位长这样</text>
+  <text x="80" y="278" fill="#8FA6D6" font-size="30">一台笔记本 + 一台内网机，共用一套键鼠</text>
+
+  <!-- 外网 -->
+  <rect x="88" y="372" width="300" height="130" rx="18" fill="#151F34" stroke="#2F4C86" stroke-width="2"/>
+  <text x="238" y="432" fill="#EDF2FF" font-size="30" font-weight="700" text-anchor="middle">外网 · 互联网</text>
+  <text x="238" y="472" fill="#8FA6D6" font-size="23" text-anchor="middle">Wi-Fi 能到的地方</text>
+
+  <!-- 单位内网 -->
+  <rect x="88" y="560" width="300" height="140" rx="18" fill="#151F34" stroke="#2F6B52" stroke-width="2"/>
+  <text x="238" y="618" fill="#EDF2FF" font-size="30" font-weight="700" text-anchor="middle">单位内网</text>
+  <text x="238" y="660" fill="#8FA6D6" font-size="23" text-anchor="middle">10.10.20.0/24</text>
+
+  <!-- 笔记本 -->
+  <rect x="596" y="400" width="396" height="190" rx="20" fill="#151F34" stroke="#2F4C86" stroke-width="2"/>
+  <text x="628" y="458" fill="#FFFFFF" font-size="30" font-weight="700">笔记本（主控）</text>
+  <text x="628" y="500" fill="#9DB4DE" font-size="22">Wi-Fi 上外网 · USB 接内网</text>
+  <text x="628" y="540" fill="#9DB4DE" font-size="22">开会、出差，拔了就走</text>
+
+  <!-- 内网台式机 -->
+  <rect x="596" y="700" width="396" height="170" rx="20" fill="#151F34" stroke="#2F6B52" stroke-width="2"/>
+  <text x="628" y="758" fill="#FFFFFF" font-size="30" font-weight="700">内网台式机（固定端）</text>
+  <text x="628" y="800" fill="#9DB4DE" font-size="22">内网系统 / 内网工具都在这</text>
+  <text x="628" y="840" fill="#9DB4DE" font-size="22">它不动，笔记本去连它</text>
+
+  <!-- 外网 → 笔记本：Wi-Fi -->
+  <line x1="392" y1="437" x2="590" y2="437" stroke="#5B7CFA" stroke-width="3" marker-end="url(#arBlue)"/>
+  <text x="404" y="418" fill="#7C9BFF" font-size="22">Wi-Fi</text>
+
+  <!-- 单位内网 → 笔记本：USB 转网口 -->
+  <path d="M392,588 H540 V520 H590" fill="none" stroke="#5FD79E" stroke-width="3" marker-end="url(#arGreen)"/>
+  <text x="398" y="568" fill="#5FD79E" font-size="22">USB 转网口</text>
+
+  <!-- 单位内网 ↔ 内网台式机：网线 -->
+  <path d="M392,660 H460 V785 H590" fill="none" stroke="#5FD79E" stroke-width="3"
+        marker-start="url(#arGreen)" marker-end="url(#arGreen)"/>
+  <text x="404" y="645" fill="#5FD79E" font-size="22">网线</text>
+
+  <!-- 笔记本 ⇄ 内网台式机：MWB -->
+  <line x1="770" y1="590" x2="770" y2="700" stroke="#F59E0B" stroke-width="3" stroke-dasharray="8 7"
+        marker-start="url(#arAmber)" marker-end="url(#arAmber)"/>
+  <text x="756" y="634" fill="#FFCE7A" font-size="22" text-anchor="end">共用键鼠</text>
+  <text x="756" y="664" fill="#FFCE7A" font-size="22" text-anchor="end">MWB · 15101</text>
+
+  <line x1="80" y1="920" x2="1000" y2="920" stroke="#24304A" stroke-width="2"/>
+
+  <text x="80" y="986" fill="#DCE6F8" font-size="34" font-weight="700">三个角色，缺一个这套就不成立</text>
+
+  <circle cx="106" cy="1052" r="8" fill="#5B7CFA"/>
+  <text x="136" y="1062" fill="#CFDCF5" font-size="26">笔记本 = 主控：能拔了就走，所以外网只能靠 Wi-Fi</text>
+  <circle cx="106" cy="1110" r="8" fill="#5FD79E"/>
+  <text x="136" y="1120" fill="#CFDCF5" font-size="26">内网台式机 = 固定端：内网系统和工具都在它上面</text>
+  <circle cx="106" cy="1168" r="8" fill="#F59E0B"/>
+  <text x="136" y="1178" fill="#CFDCF5" font-size="26">键鼠共用：那条会话也跑在同一根 USB 网线上</text>
+
+  <rect x="0" y="1290" width="1080" height="90" fill="#0E1729"/>
+  <text x="540" y="1346" fill="#C9D8FF" font-size="28" text-anchor="middle">三个毛病，都长在同一根 USB 网线上</text>
+  <text x="80" y="1404" fill="#4A5C7E" font-size="24">笔记本在移动，内网机在固定，中间只有这一根线</text>
+</svg>

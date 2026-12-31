@@ -1,0 +1,27 @@
+repairGroupId: RG-001
+findingIds: [<本组 finding ID，去重>]
+sharedCause: <本组问题的共同原因；无共同原因时说明仅按同一文件归组>
+ownedPath: <唯一正式文件的绝对路径>
+filesAndLocations:
+  - file: <与 ownedPath 相同>
+    locations: [<本组修复位置的汇总>]
+affectedReqs: []
+repairAction: <本组各 item 的动作摘要>
+repairItems:
+  - repairItemId: RI-001
+    findingId: <原 finding ID>
+    problem: <原 finding.problem>
+    excerpt: <原 finding.excerpt；未提供时为空字符串>
+    ruleId: <原 finding.ruleId；未提供时为空字符串>
+    ruleRefs: [] # 原 finding.ruleRefs；每项为 {path: 规则绝对路径, section: 章节或条目锚点}
+    locations: [<当前 finding 在该文件内的位置>]
+    authorityRefs: []
+    evidenceIds: []
+    repairAction: <当前文件和位置需要执行的单一修正动作>
+    completion: <如何确认该问题已在当前位置关闭>
+dependencyInputs: []
+runtimeBindings:
+  trdPath: <原样转交输入 trdPath>
+  briefPath: <原样转交输入 briefPath>
+  evidenceRegistryPath: <原样转交输入 registryPath>
+  rulePaths: [] # 仅汇总本组 repairItems.ruleRefs 的 path 并去重；无需规则时为空

@@ -1,0 +1,4 @@
+interface:
+  display_name: "千流 TP 测试平台"
+  short_description: "查询、搜索、修改 TP 测试用例，查看执行进度与按人分布"
+  default_prompt: "Use $qianliu-tp to query or update TP test cases and execution statistics."

@@ -1,0 +1,679 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Awesome-Selfhosted 深度研究报告</title><style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+  }
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style></head><body><div class="toolbar"><span class="tb-title">Awesome-Selfhosted 深度研究报告</span><span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span><button class="primary" onclick="exportHtml()" title="保存当前编辑内容为新文件（Ctrl+S）">保存并导出 HTML</button><button onclick="window.print()">打印 / 存 PDF</button><button onclick="resetAll()">恢复初始内容</button></div><input type="file" id="fileInput" style="display:none"><div id="flash" style="display:none"></div><nav class="side-nav" id="sideNav"><div class="nav-title">文档导航</div><a href="#s1">1. 项目概况</a><a href="#s2">2. 解决什么问题</a><a href="#s3">3. 数据画像（实装统计，1360 条全量）</a><a href="#s4">4. 技术实现原理（带源码证据）</a><div class="nav-sub"><a href="#h-4">4.1 双仓库架构：数据与呈现分离</a><a href="#h-5">4.2 构建管线：hecat</a><a href="#h-6">4.3 质量门禁：三条每日 CI（`.github/workflows/`，每天 22:22 UTC）</a><a href="#h-7">4.4 入选门槛（CONTRIBUTING.md）</a><a href="#s5">5. 应用场景</a><a href="#s6">6. 应该如何应用（落地方案，按决策分档）</a><a href="#s7">7. 限制与合规</a><a href="#s8">8. 实装验证记录（本次真实执行）</a></nav><div class="page"><div class="meta"><span><b>文档</b>：awesome-selfhosted-research-20261112</span><span><b>生成日期</b>：2026-11-12</span><span><b>生成器</b>：Hermes md2html</span></div><div class="doc-head"><h1>Awesome-Selfhosted 深度研究报告</h1></div><h1>Awesome-Selfhosted 深度研究报告</h1>
+<div class="lead">调研日期：2026-11-12 ｜ 方法：README 全量解析 + 数据仓库实装（拉取 1360 条 YAML 实跑筛选）+ CI/构建管线取证</div>
+<div class="lead">数据快照：awesome-selfhosted-data @ master（2026-11-10 tarball），主仓库 336,214 star</div>
+<hr>
+<section id="s1"><h2>1. 项目概况</h2>
+<table><thead><tr><th>维度</th><th>事实</th></tr></thead><tbody>
+<tr><td>定位</td><td><strong>不是软件，是清单</strong>：可自托管的自由软件网络服务/Web 应用精选目录（awesome 系列）</td></tr>
+<tr><td>体量</td><td>GitHub 336,214 star（全站 Top 级）；<strong>1360 个软件条目</strong>、84 个有效分类、95 个 tag 定义</td></tr>
+<tr><td>自述</td><td>"Self-hosting is the practice of hosting and managing applications on your own server(s) instead of consuming from SaaSS providers."</td></tr>
+<tr><td>官网</td><td>https://awesome-selfhosted.net（HTML 版，推荐）；GitHub README 为 Markdown 版（legacy）</td></tr>
+<tr><td>协议</td><td>清单内容 CC-BY-SA-3.0；收录软件须为自由/开源许可证</td></tr>
+<tr><td>更新</td><td>每日活跃：三条 CI 定时跑（死链检测/失维护检测/元数据更新），bot 自动提交</td></tr>
+</tbody></table>
+<section id="s2"><h2>2. 解决什么问题</h2>
+<ol>
+<li><strong>自托管选型信息分散</strong>：自托管生态数千个项目散落 GitHub，质量参差、死项目多。该清单提供人工策展 + 自动化质检的统一目录，解决「找什么、信不信」的问题。</li>
+<li><strong>SaaS 依赖与数据主权焦虑</strong>：把数据从第三方 SaaS 收回到自己服务器，清单是「替代方案地图」——每条都是某个商业服务的开源自托管替代（如 Vaultwarden↔1Password、Frigate↔云监控）。</li>
+<li><strong>许可证混乱</strong>：强制标注 SPDX 许可证，非自由软件隔离到 non-free.md，专有依赖标 <code>⚠</code> 反特征——一眼可判「能不能用、商用有没有坑」。</li>
+<li><strong>清单本身会腐烂</strong>：项目用工程化手段对抗腐烂（见 §4），这是它比一般 awesome 清单强 336k star 的根本原因。</li>
+</ol>
+<section id="s3"><h2>3. 数据画像（实装统计，1360 条全量）</h2>
+<ul>
+<li><strong>分类 Top5</strong>：Miscellaneous 77 / CMS 48 / 自定义通信系统 46 / 项目管理 44 / 记账理财 42</li>
+<li><strong>平台分布</strong>：Docker 766（56%）≫ PHP 247 &gt; Nodejs 226 &gt; Python 169 &gt; Go 152 &gt; deb 107 &gt; K8S 81</li>
+<li><strong>许可证 Top5</strong>：MIT 369 / AGPL-3.0 319 / GPL-3.0 232 / Apache-2.0 144 / GPL-2.0 108</li>
+<li><strong>活跃度元数据</strong>（每条 YAML 自带，每日 bot 更新）：1162 条有 star 数；<strong>822/1360（60%）近 90 天有正式发布</strong>；0 条已归档（archived 会被清出）</li>
+<li><strong>Star Top10</strong>：n8n 210k、Ollama 186k、Dify 161k、Open-WebUI 158k、Immich 119k、Stirling-PDF 96k、Home Assistant 92k、Syncthing 90k、LobeHub 85k、Hoppscotch 81k</li>
+<li>11 个分类（含 Backup、Monitoring、VPN）是<strong>空重定向类</strong>，直接指到姊妹清单 awesome-sysadmin 对应章节——运维基建类不重复造目录。</li>
+</ul>
+<section id="s4"><h2>4. 技术实现原理（带源码证据）</h2>
+<h3 id="h-4">4.1 双仓库架构：数据与呈现分离</h3>
+<ul>
+<li>主仓库 <code>awesome-selfhosted</code>（336k star）是<strong>构建产物</strong>；真实数据源在 <code>awesome-selfhosted-data</code>。</li>
+<li>数据仓库每条软件一个 YAML 文件（<code>software/&lt;slug&gt;.yml</code>，1360 个），schema 分两类：<strong>人工只填 7 个必填键</strong>（name / website_url / source_code_url / description / licenses / platforms / tags，1360/1360 全覆盖），<strong>机器补全元数据键</strong>（stargazers_count 1162 / updated_at / archived / commit_history 近12个月逐月提交数 1135 / current_release 1037）——可选键 icon_url 668、demo_url 402。</li>
+<li>tag 定义在 <code>tags/*.yml</code>（含 description、related_tags、redirect 外链）；许可证白名单在 <code>licenses.yml</code> / <code>licenses-nonfree.yml</code>。</li>
+</ul>
+<h3 id="h-5">4.2 构建管线：hecat</h3>
+<p><code>hecat</code>（nodiscc/hecat v1.8.0，Python）是声明式数据管线引擎，<code>Makefile</code> 串起全流程：</p>
+<pre><code>import.yml          → 把旧 README.md 导入为 YAML（一次性迁移）
+update-metadata.yml → 从 GitHub/GitLab API 拉 star、发布、逐月 commit 数
+awesome-lint(.strict).yml → 按入选规范校验数据
+url-check.yml       → 全量 URL 健康检查
+export-markdown.yml → 导出单页 README.md（排除 ⊘ Proprietary 等非自由许可证）
+export-html.yml     → 导出官网 HTML 站点</code></pre>
+<p>本质是「<strong>YAML 单一事实源 → 多格式导出</strong>」的经典静态发布架构，任何条目改动 git 可审、CI 可验。两个精巧设计：</p>
+<ul>
+<li><strong>许可证是导出路由开关</strong>：同一数据源靠 <code>exclude_licenses</code> / <code>include_licenses</code> 白黑名单，同时产出「纯 FOSS 主列表」和「非自由附录 non-free.md」（14 种专有类许可证被路由到附录，含 BUSL/SSPL/CC-BY-NC 等）；</li>
+<li><strong>url_check 带 ~50 条误报豁免白名单</strong>（DDoS 防护页 403、CI 环境超时等），<code>errors_are_fatal: True</code> 保证真死链必拦。</li>
+</ul>
+<h3 id="h-6">4.3 质量门禁：三条每日 CI（<code>.github/workflows/</code>，每天 22:22 UTC）</h3>
+<table><thead><tr><th>workflow</th><th>机制</th></tr></thead><tbody>
+<tr><td><code>check-dead-links.yml</code></td><td><code>make url_check</code>，逐条 HTTP 探测所有官网/源码/演示链接，坏链自动汇总到常设 issue（README 顶部 badge 直链，作为问题看板）</td></tr>
+<tr><td><code>check-unmaintained-projects.yml</code></td><td><code>make awesome_lint_strict</code>：<code>last_updated_error_days: 365 / warn_days: 186</code>——项目 &gt;186 天没更新警告、&gt;365 天报错（简单静态项目有白名单豁免，见 awesome-lint-strict.yml <code>last_updated_skip</code>，约 14 项注释"simple/no maintenance required"）</td></tr>
+<tr><td><code>daily-update-metadata.yml</code></td><td>bot 拉 API 刷新 star/release/commit_history，自动 commit+push（<code>[bot] update projects metadata</code>）→ 下载图标 → 触发 build 重建导出物。即<strong>每天一次「刷新元数据→重建站点」完整闭环</strong></td></tr>
+</tbody></table>
+<h3 id="h-7">4.4 入选门槛（CONTRIBUTING.md）</h3>
+<ul>
+<li>首次发布 &gt;4 个月、活跃维护、安装说明可用、未被重复收录；</li>
+<li>必须自由/开源许可证（SPDX 标识，白名单制）；专有外部依赖标 <code>⚠</code>；</li>
+<li>6-12 个月无开发、无活跃社区、持续严重安全问题的会被移除；</li>
+<li>每个 tag 至少 3 个项目引用，防分类碎片化。</li>
+<li>有趣细节：CONTRIBUTING.md 开头有专门的 <strong>"AI AGENTS" 禁令段</strong>——禁止 AI 代替人类提交 Issue/PR/代写条目，只允许解释规则和核查客观条件（2026 年开源社区对 AI 灌水的典型防御）。</li>
+</ul>
+<section id="s5"><h2>5. 应用场景</h2>
+<ol>
+<li><strong>NAS/家庭服务器选型地图</strong>（对你最相关）：按分类直接找「某类需求有哪些成熟自托管方案」，活跃度元数据（近90天发布率、commit 曲线）辅助判断项目健康度。</li>
+<li><strong>SaaS 替代检索</strong>：找商业产品的开源自托管替代（密码管理、网盘、笔记、监控、AI 应用栈等）。</li>
+<li><strong>企业内部工具引进评估</strong>：许可证字段直接可判商用合规（AGPL 对 SaaS 化分发的限制等）。</li>
+<li><strong>技术雷达/选型报告素材</strong>：结构化 YAML 可直接程序化消费（本次实装即证明），比爬网页可靠。</li>
+<li><strong>工程方法论参考</strong>：「策展型开源项目如何用 CI 反腐活」本身就是一套可借鉴的工程实践。</li>
+</ol>
+<section id="s6"><h2>6. 应该如何应用（落地方案，按决策分档）</h2>
+<p><strong>选型工作流（方法论）</strong>：</p>
+<p>① 明确需求关键词 → ② 在官网按分类检索 → ③ 读条目三要素：许可证（商用/修改限制）、platforms（你的 NAS 能不能跑，Docker 优先）、反特征 <code>⚠</code>（是否依赖外部专有服务）→ ④ 看健康度元数据：GitHub star + 近期 release + commit_history → ⑤ 装镜像实跑验证。</p>
+<p><strong>推荐短名单</strong>（本次实跑筛选：NAS 场景 × Docker 可部署 × 开源许可证，真实命中）：</p>
+<table><thead><tr><th>你的场景</th><th>清单内命中</th><th>备注</th></tr></thead><tbody>
+<tr><td>密码管理</td><td>Vaultwarden、Passbolt、AliasVault</td><td>Vaultwarden 你已在用，验证清单口径与你的实践一致</td></tr>
+<tr><td>监控录像/摄像头 AI</td><td>Frigate（MIT）、Viseron、motionEye</td><td>Frigate 本地 AI 检测，可评估替代/增强现有 surveillance 管线</td></tr>
+<tr><td>文档管理</td><td>Stirling-PDF（Apache-2.0）、PdfDing、Signature PDF</td><td>PDF 工具箱，可补 office-doc 处理链</td></tr>
+<tr><td>知识管理</td><td>SiYuan（思源笔记，AGPL）、NoteDiscovery（MCP 集成）</td><td>与 Notion 本地化备份体系互补</td></tr>
+<tr><td>远程访问</td><td>ShellHub、Termix、Warpgate</td><td>Web 端 SSH 网关，评估是否优于现有 frp 方案</td></tr>
+<tr><td>视频流</td><td>Tube Archivist、Restreamer、SRS</td><td>YouTube 归档/推流</td></tr>
+</tbody></table>
+<p><strong>决策分档</strong>：</p>
+<ul>
+<li><strong>A 档（建议做）</strong>：把本报告落库为知识库索引文档；选型方法论固化为工作习惯（遇到「想自托管 X」先查清单再问搜索引擎）。</li>
+<li><strong>B 档（可选）</strong>：Frigate、Stirling-PDF 两个与现有 NAS 体系有明确交集的项目，列为候选，需要时再单独深研实装。</li>
+<li><strong>C 档（不建议）</strong>：不需要为清单本身搭本地镜像——官网 + GitHub 已够用，本地维护成本 &gt; 收益。</li>
+</ul>
+<section id="s7"><h2>7. 限制与合规</h2>
+<ul>
+<li>清单本身 CC-BY-SA-3.0，引用须署名+同方式共享；收录软件许可证各异，<strong>用之前逐条看许可证</strong>（尤其 AGPL-3.0 占比 23%，对外提供网络服务需开源修改）。</li>
+<li>清单是「入选时合格」，非实时担保——部署前仍应自查项目当前状态（好在元数据每日刷新，腐烂率低）。</li>
+<li>76 条含专有/Commons-Clause 类许可证条目（多在导出时被排除或进 non-free），商用需谨慎。</li>
+</ul>
+<section id="s8"><h2>8. 实装验证记录（本次真实执行）</h2>
+<ul>
+<li>拉取 data 仓库 tarball（5.4MB，codeload 直连成功）→ 解出 1360 个条目 YAML；</li>
+<li>NAS python 3.8 无 pyyaml，自写轻量解析器完成全量统计（分类/平台/许可证/star/release 活跃度）；</li>
+<li>实跑「场景×Docker×许可证」结构化筛选，产出 §6 短名单（真实命中数：文档管理 17、远程访问 11、视频流 8、密码管理 5、摄像头监控 5）；</li>
+<li>取证文件：<code>/tmp/awesome-research/data/</code>（Makefile、.hecat/<em>.yml、.github/workflows/</em>、CONTRIBUTING.md）。</li>
+</ul>
+</section></section></section></section></section></section></section></section><footer>md2html · 生成于 2026-11-12</footer></div><script>
+
+const STORAGE_KEY = 'hermes_doc_awesome-selfhosted-research-20261112';
+const ATTACH_KEY  = 'hermes_doc_awesome-selfhosted-research-20261112_atts';
+const DEL_KEY     = 'hermes_doc_awesome-selfhosted-research-20261112_del';
+const EXPORT_NAME = 'awesome-selfhosted-research-20261112.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+
+</script></body></html>

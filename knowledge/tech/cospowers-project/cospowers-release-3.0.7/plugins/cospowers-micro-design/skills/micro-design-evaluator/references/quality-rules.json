@@ -1,0 +1,51 @@
+{
+  "_version": "1.0.0",
+  "requiredRuleCount": 18,
+  "severityDeduction": { "Critical": 40, "Error": 20, "Warning": 8 },
+  "grades": [
+    { "grade": "A", "min": 95, "max": 100 },
+    { "grade": "B", "min": 80, "max": 94 },
+    { "grade": "C", "min": 65, "max": 79 },
+    { "grade": "D", "min": 0, "max": 64 }
+  ],
+  "pass": {
+    "minScore": 80,
+    "allowedGrades": ["A", "B"],
+    "noRedlines": true,
+    "noOpenCritical": true,
+    "noOpenError": true
+  },
+  "dimensions": [
+    { "key": "changeDetailPrecision", "name": "改动明细精确性", "weight": 0.3 },
+    { "key": "impactCompleteness", "name": "关联影响完整性", "weight": 0.25 },
+    { "key": "testCaseExecutability", "name": "测试用例可执行性", "weight": 0.25 },
+    { "key": "anchorConservation", "name": "锚点守恒", "weight": 0.15 },
+    { "key": "aiNativeDocQuality", "name": "AI-Native 文档质量", "weight": 0.05 }
+  ],
+  "redlines": [
+    { "id": "R1", "name": "改动类型路径未落实", "check": "change_type 与 §3.1/§3.2 填写路径一致且选定路径主表非空" },
+    { "id": "R2", "name": "关联分析或 DFX 未闭合", "check": "§4 存在且 §4.2 七个 DFX 维度均有结论与依据" },
+    { "id": "R3", "name": "占位符或需求语义未关闭", "check": "正文无 TODO/TBD/待补充/模板占位符/模板示例行/需求语义 [待确认]" },
+    { "id": "R4", "name": "锚点守恒破裂", "check": "无孤儿需求、无幻影设计、落点可定位、用例均关联锚点" }
+  ],
+  "rules": [
+    { "id": "MD-RULE-01", "dimension": "anchorConservation", "kind": "mechanical", "name": "模板一级章节齐全且编号连续" },
+    { "id": "MD-RULE-02", "dimension": "anchorConservation", "kind": "mechanical", "name": "§1.4 存在且非空，锚点格式匹配 ^MD-[0-9]{3,}$ 且唯一" },
+    { "id": "MD-RULE-03", "dimension": "anchorConservation", "kind": "mechanical", "name": "账本全部 target 锚点在 §1.4 出现，无孤儿需求" },
+    { "id": "MD-RULE-04", "dimension": "anchorConservation", "kind": "mechanical", "name": "§1.4 正文落点章节号在正文中可定位，验证用例编号在 §5 存在" },
+    { "id": "MD-RULE-05", "dimension": "anchorConservation", "kind": "mechanical", "name": "§3 无法回指锚点的改动为幻影设计" },
+    { "id": "MD-RULE-06", "dimension": "anchorConservation", "kind": "mechanical", "name": "§5 每个用例关联列回指真实锚点" },
+    { "id": "MD-RULE-07", "dimension": "changeDetailPrecision", "kind": "mechanical", "name": "change_type 与 §3.1/§3.2 填写路径一致" },
+    { "id": "MD-RULE-08", "dimension": "impactCompleteness", "kind": "mechanical", "name": "§4.2 DFX 七行齐全且结论列非空" },
+    { "id": "MD-RULE-09", "dimension": "aiNativeDocQuality", "kind": "mechanical", "name": "全文占位符与模板示例行扫描" },
+    { "id": "MD-RULE-10", "dimension": "changeDetailPrecision", "kind": "review", "name": "§3.1 修改位置精确到模块、文件与函数名" },
+    { "id": "MD-RULE-11", "dimension": "changeDetailPrecision", "kind": "review", "name": "§3.2.1 接口变更明确向后兼容性与迁移方式" },
+    { "id": "MD-RULE-12", "dimension": "changeDetailPrecision", "kind": "review", "name": "§3.2.3.1 数据库变更提供回滚脚本且 COMMENT 完整" },
+    { "id": "MD-RULE-13", "dimension": "changeDetailPrecision", "kind": "review", "name": "§3.2.2 流程图含正常流程与异常分支，步骤表区分内部与外部调用" },
+    { "id": "MD-RULE-14", "dimension": "impactCompleteness", "kind": "review", "name": "§4.1 逐项给出分析过程，无影响项亦写明依据" },
+    { "id": "MD-RULE-15", "dimension": "impactCompleteness", "kind": "review", "name": "§4.1 标记需回归的影响项在 §5.2 有对应用例" },
+    { "id": "MD-RULE-16", "dimension": "testCaseExecutability", "kind": "review", "name": "§5 每个用例四要素齐备且预期结果可判定" },
+    { "id": "MD-RULE-17", "dimension": "testCaseExecutability", "kind": "review", "name": "§3.2.4 每个异常场景在 §5.3 有对应用例" },
+    { "id": "MD-RULE-18", "dimension": "aiNativeDocQuality", "kind": "review", "name": "无伪精确数值与无依据的已确认、已通过断言" }
+  ]
+}

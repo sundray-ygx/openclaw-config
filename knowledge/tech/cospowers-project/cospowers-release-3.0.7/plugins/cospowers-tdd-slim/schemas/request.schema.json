@@ -1,0 +1,24 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tdd-slim step request",
+  "type": "object",
+  "required": ["protocol", "run", "task", "round", "phase", "step", "source", "writeScope", "changedFiles", "artifactDir", "reportPath"],
+  "properties": {
+    "protocol": { "const": "tdd-slim/1" },
+    "run": { "type": "string" },
+    "task": { "type": "string" },
+    "round": { "type": "integer", "minimum": 0 },
+    "phase": { "enum": ["before", "after", "finally"] },
+    "step": { "type": "string" },
+    "source": { "type": "string", "description": "项目根绝对路径" },
+    "writeScope": { "type": "array", "items": { "type": "string" } },
+    "testPaths": { "type": "array", "items": { "type": "string" } },
+    "changedFiles": { "type": "array", "items": { "type": "string" } },
+    "coderChangedFiles": {"type": "array", "items": {"type": "string"}, "description": "由 coder / 写测试 step 产生的改动，围栏检查使用"},
+    "humanChangedFiles": {"type": "array", "items": {"type": "string"}, "description": "本 task 人工交接期间的改动，单独记账，不扩 writeScope"},
+    "artifactDir": { "type": "string" },
+    "reportPath": { "type": "string" },
+    "briefPath": { "type": "string" },
+    "reports": { "type": "object", "additionalProperties": { "type": "string" }, "description": "本阶段前面已出过 report 的 step → reportPath" }
+  }
+}

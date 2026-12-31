@@ -1,0 +1,29 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Post-Lx extension result",
+  "type": "object",
+  "required": ["workflowRunId", "level", "runId", "round", "actionId", "outcome"],
+  "additionalProperties": false,
+  "properties": {
+    "workflowRunId": {"type": "string", "minLength": 1},
+    "level": {"enum": ["L1", "L2"]},
+    "runId": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "actionId": {"type": "string", "minLength": 1},
+    "outcome": {"enum": ["completed", "waiting_user", "technical_failed"]},
+    "analysisPath": {"type": "string", "minLength": 1},
+    "nextExecute": {
+      "description": "legacy：Post 只做失败分析，不再决定下一轮 Execute 类型（决策④）。若提供，taskType 必须等于该 Level 的 terminal 类型（L2=testing）；否则不做决策来源。",
+      "type": "object",
+      "required": ["taskType"],
+      "additionalProperties": false,
+      "properties": {"taskType": {"enum": ["coding", "testing"]}}
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"outcome": {"enum": ["waiting_user", "technical_failed"]}}},
+      "then": {"not": {"required": ["nextExecute"]}}
+    }
+  ]
+}

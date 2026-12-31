@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hermes Agent 升级报告 v0.18.0 → v0.19.0</title>
+<style>
+body { font-family: -apple-system, "Microsoft YaHei", "PingFang SC", sans-serif; max-width: 900px; margin: 0 auto; padding: 40px 20px; line-height: 1.7; color: #1a1a1a; background: #fafafa; }
+h1 { font-size: 1.8em; border-bottom: 3px solid #366AB5; padding-bottom: 12px; color: #184199; }
+h2 { font-size: 1.4em; margin-top: 1.5em; border-left: 4px solid #366AB5; padding-left: 12px; color: #184199; }
+h3 { font-size: 1.15em; margin-top: 1.2em; color: #2c5aa0; }
+table { border-collapse: collapse; width: 100%; margin: 1em 0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,0.08); border-radius: 6px; overflow: hidden; }
+th { background: #366AB5; color: #fff; padding: 10px 14px; text-align: left; font-weight: 600; }
+td { padding: 10px 14px; border-bottom: 1px solid #e8e8e8; }
+tr:nth-child(even) { background: #f6f8fc; }
+code { background: #eef3fb; padding: 2px 6px; border-radius: 4px; font-size: 0.9em; color: #c41a16; }
+pre { background: #1e293b; color: #e2e8f0; padding: 16px; border-radius: 8px; overflow-x: auto; font-size: 0.85em; }
+pre code { background: none; color: inherit; padding: 0; }
+blockquote { border-left: 4px solid #f59e0b; margin: 1em 0; padding: 8px 16px; background: #fffbeb; border-radius: 0 6px 6px 0; }
+hr { border: none; border-top: 1px solid #e0e0e0; margin: 2em 0; }
+.green { color: #16a34a; }
+.red { color: #dc2626; }
+.yellow { color: #f59e0b; }
+</style>
+</head>
+<body>
+<h1 id="hermes-agent-v0180-v0190">Hermes Agent 升级报告 v0.18.0 → v0.19.0</h1>
+<blockquote>
+<p><strong>升级日期</strong>: 2026-08-13
+<strong>升级前版本</strong>: v0.18.0 (2026.7.1)
+<strong>升级后版本</strong>: v0.19.0 (2026.7.20) — <em>The Quicksilver Release</em>
+<strong>升级方式</strong>: pip install hermes-agent==0.19.0
+<strong>耗时</strong>: ~5 分钟（含配置迁移 + gateway 重启）</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、升级过程记录</h2>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>操作</th>
+<th>状态</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>备份 config.yaml + state.db + skills</td>
+<td>✅</td>
+<td>pre-v0191.backup</td>
+</tr>
+<tr>
+<td>2</td>
+<td>清理 Playwright + npm 缓存</td>
+<td>✅</td>
+<td>释放 ~880MB</td>
+</tr>
+<tr>
+<td>3</td>
+<td>pip install hermes-agent==0.19.0</td>
+<td>✅</td>
+<td>同时升级 Pillow 到 12.2.0</td>
+</tr>
+<tr>
+<td>4</td>
+<td>hermes config migrate</td>
+<td>✅</td>
+<td>v27 → v33</td>
+</tr>
+<tr>
+<td>5</td>
+<td>重启 gateway</td>
+<td>✅</td>
+<td>⚠️ 遇到飞书兼容性问题</td>
+</tr>
+<tr>
+<td>6</td>
+<td>升级 lark-oapi 1.5.3 → 1.7.2</td>
+<td>✅</td>
+<td>修复 <code>extra_ua_tags</code> 参数错误</td>
+</tr>
+<tr>
+<td>7</td>
+<td>二次重启 gateway</td>
+<td>✅</td>
+<td>飞书连接成功</td>
+</tr>
+<tr>
+<td>8</td>
+<td>冒烟测试</td>
+<td>✅</td>
+<td>版本/配置/进程全部正常</td>
+</tr>
+<tr>
+<td>9</td>
+<td>state.db VACUUM</td>
+<td>✅</td>
+<td>释放 1.2MB（数据量大，碎片少）</td>
+</tr>
+<tr>
+<td>10</td>
+<td>新增月度巡检 cron</td>
+<td>✅</td>
+<td>每月1日 09:00，飞书推送</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_2">⚠️ 已知问题与修复</h3>
+<p><strong>问题</strong>：v0.19.0 飞书适配器使用了 <code>extra_ua_tags</code> 参数，但随附的 lark-oapi 1.5.3 版本不支持该参数，导致飞书 WebSocket 连接失败。</p>
+<p><strong>根因</strong>：hermes-agent 包的 <code>install_requires</code> 没有锁定 lark-oapi 的最低版本。</p>
+<p><strong>修复</strong>：手动 <code>pip install --upgrade lark-oapi</code> 升级到 1.7.2，问题解决。</p>
+<hr />
+<h2 id="_3">二、新版本核心特性</h2>
+<h3 id="1-80">🚀 1. 响应速度提升 ~80%（最重要）</h3>
+<p><strong>是什么</strong>：冷启动初始化时间从 ~4.3 秒降到 ~0.9 秒，首 token 速度提升约 80%。</p>
+<p><strong>应用场景</strong>：
+- 飞书对话响应更快，不再"等半天"
+- cron 任务启动更快，延迟更低
+- TUI 里切换对话、新开会话更顺滑</p>
+<p><strong>使用方式</strong>：无需任何操作，自动生效。</p>
+<hr />
+<h3 id="2">💭 2. 推理过程实时流式展示</h3>
+<p><strong>是什么</strong>：使用推理模型（如 deepseek-R1、o3）时，思考过程不再转圈圈等结果，而是逐 token 流式展示。</p>
+<p><strong>应用场景</strong>：
+- 复杂代码调试、方案设计时，可以看到推理过程，提前判断方向对不对
+- 长任务不再"黑盒等待"</p>
+<p><strong>使用方式</strong>：无需操作，自动生效。TUI 中可以看到思考过程的折叠/展开。</p>
+<hr />
+<h3 id="3-smart-approvals">🔐 3. 智能审批（Smart Approvals）</h3>
+<p><strong>是什么</strong>：默认开启，Hermes 会自动判断 flagged 命令的风险等级，低风险自动放行，高风险才会拦住问你。</p>
+<p><strong>应用场景</strong>：
+- 日常运维命令不再反复确认，提升效率
+- 真正危险的操作（删库、批量修改）仍会拦截</p>
+<p><strong>使用方式</strong>：</p>
+<pre><code class="language-bash"># 查看审批配置
+hermes config get agent.smart_approvals
+# 关闭（不推荐）
+hermes config set agent.smart_approvals false
+</code></pre>
+<hr />
+<h3 id="4-bitwarden-1password">🔑 4. 密码管理器集成（Bitwarden / 1Password）</h3>
+<p><strong>是什么</strong>：可以直接从 Bitwarden 或 1Password 读取密钥，不用把 API key 明文存在配置文件里。</p>
+<p><strong>应用场景</strong>：
+- 更安全地管理多个平台的 API key
+- 密钥集中管理，轮换方便</p>
+<p><strong>使用方式</strong>：</p>
+<pre><code class="language-bash"># Bitwarden
+hermes config set secrets.provider bitwarden
+# 1Password
+hermes config set secrets.provider 1password
+</code></pre>
+<blockquote>
+<p>🔴 注意：当前 NAS 上没有安装 Bitwarden/1Password CLI，此功能暂不可用。需要时再部署。</p>
+</blockquote>
+<hr />
+<h3 id="5-live-subagent-view">👁️ 5. 子代理实时观察（Live Subagent View）</h3>
+<p><strong>是什么</strong>：用 <code>delegate_task</code> 派生子代理时，可以实时看到子代理的工作进度，不用等最后结果。</p>
+<p><strong>应用场景</strong>：
+- 并行跑多个任务时，实时了解每个子任务进展
+- 调试长任务时，不用等到全部完成才发现走偏了</p>
+<p><strong>使用方式</strong>：使用 <code>delegate_task</code> 工具时自动生效，TUI/桌面端会显示子代理实时输出。</p>
+<hr />
+<h3 id="6-durable-delivery-ledger">📦 6. 可靠消息投递（Durable Delivery Ledger）</h3>
+<p><strong>是什么</strong>：gateway 崩溃也不会丢失已生成的回复，重启后会把没发出去的消息补发。</p>
+<p><strong>应用场景</strong>：
+- 升级、重启 gateway 时，正在进行的飞书对话不会丢消息
+- 系统异常恢复后，cron 任务的推送结果不会丢失</p>
+<p><strong>使用方式</strong>：自动生效，无需配置。</p>
+<hr />
+<h3 id="7-subscription-topup">💻 7. 订阅管理命令（/subscription + /topup）</h3>
+<p><strong>是什么</strong>：可以直接在 CLI 里管理 Nous 订阅和充值，不用跳网页。</p>
+<p><strong>应用场景</strong>：
+- 查用量、续费、加额度</p>
+<p><strong>使用方式</strong>：</p>
+<pre><code class="language-bash"># 查看订阅状态
+hermes /subscription
+# 充值
+hermes /topup
+</code></pre>
+<blockquote>
+<p>🔵 说明：当前使用的是火山引擎（volcengine）自有 API，不走 Nous 订阅，此功能不适用。</p>
+</blockquote>
+<hr />
+<h3 id="8-cli">🛠️ 8. CLI 新增命令</h3>
+<table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>!</code></td>
+<td>直接进入 shell 模式（不用每次加 terminal 前缀）</td>
+</tr>
+<tr>
+<td><code>/init</code></td>
+<td>初始化新项目</td>
+</tr>
+<tr>
+<td><code>/diff</code></td>
+<td>查看当前变更差异</td>
+</tr>
+<tr>
+<td><code>/context</code></td>
+<td>管理上下文</td>
+</tr>
+<tr>
+<td><code>/focus</code></td>
+<td>聚焦特定文件/目录</td>
+</tr>
+</tbody>
+</table>
+<p><strong>使用方式</strong>：在 TUI 交互模式下输入 <code>/</code> 查看全部命令。</p>
+<hr />
+<h2 id="_4">三、配置变更</h2>
+<h3 id="_5">配置版本</h3>
+<ul>
+<li>升级前：v27</li>
+<li>升级后：v33</li>
+<li>迁移工具自动处理，无需手动修改</li>
+</ul>
+<h3 id="_6">新增配置项（部分）</h3>
+<ul>
+<li><code>agent.smart_approvals</code> — 智能审批开关</li>
+<li><code>secrets.provider</code> — 密码管理器提供商</li>
+<li>大量新增 platform/provider 环境变量（191 个可选，大部分未配置属正常）</li>
+</ul>
+<hr />
+<h2 id="_7">四、对当前业务的影响</h2>
+<table>
+<thead>
+<tr>
+<th>业务</th>
+<th>影响</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>飞书对话</td>
+<td>✅ 正向</td>
+<td>响应更快，消息不丢</td>
+</tr>
+<tr>
+<td>定时任务（9个cron）</td>
+<td>✅ 正向</td>
+<td>启动更快，投递更可靠</td>
+</tr>
+<tr>
+<td>飞书推送</td>
+<td>✅ 正常</td>
+<td>lark-oapi 升级后恢复正常</td>
+</tr>
+<tr>
+<td>知识库/技能</td>
+<td>✅ 无影响</td>
+<td>数据结构未变</td>
+</tr>
+<tr>
+<td>现有脚本</td>
+<td>✅ 兼容</td>
+<td>API 向后兼容</td>
+</tr>
+<tr>
+<td>TUI 使用</td>
+<td>✅ 正向</td>
+<td>流式渲染更顺滑</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_8">五、备份与回滚方案</h2>
+<h3 id="_9">备份文件</h3>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>路径</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>配置文件</td>
+<td><code>~/.hermes/config.yaml.pre-v0191.backup</code></td>
+</tr>
+<tr>
+<td>状态数据库</td>
+<td><code>~/.hermes/state.db.pre-v0191.backup</code></td>
+</tr>
+<tr>
+<td>技能目录</td>
+<td><code>~/.hermes/skills.pre-v0191.backup.tar.gz</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="_10">回滚命令</h3>
+<pre><code class="language-bash"># 1. 停 gateway
+kill &lt;gateway_pid&gt;
+
+# 2. 回滚版本
+/usr/local/lib/hermes-agent-0.16/venv/bin/pip install hermes-agent==0.18.0
+
+# 3. 恢复配置
+cp ~/.hermes/config.yaml.pre-v0191.backup ~/.hermes/config.yaml
+
+# 4. 重启 gateway
+hermes gateway run
+</code></pre>
+<blockquote>
+<p>回滚预计耗时 ~3 分钟。</p>
+</blockquote>
+<hr />
+<h2 id="_11">六、后续建议</h2>
+<ol>
+<li><strong>观察 1-2 周</strong>：确认 v0.19.0 稳定性，特别是飞书推送和 cron 任务</li>
+<li><strong>v0.20.0 评估</strong>：v0.20.0 主打语音功能，NAS 场景价值不大，建议等 v0.20.x 稳定版再考虑</li>
+<li><strong>lark-oapi 版本锁定</strong>：下次升级 hermes-agent 后，检查 lark-oapi 是否需要同步升级</li>
+<li><strong>试试新功能</strong>：<code>/diff</code> 和 <code>/context</code> 在日常开发中挺实用的</li>
+</ol>
+<hr />
+<p><em>升级报告生成于 2026-08-13</em></p>
+</body>
+</html>

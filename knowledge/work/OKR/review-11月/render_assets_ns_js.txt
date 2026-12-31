@@ -1,0 +1,360 @@
+
+const STORAGE_KEY = 'ns6820_ai_testplan_2026_09_v1';
+const ATTACH_KEY  = 'ns6820_ai_testplan_2026_09_atts_v1';
+const DEL_KEY     = 'ns6820_ai_testplan_2026_09_delrows_v1';
+const EXPORT_NAME = '05_NS6820改制迭代0_AI测试方案.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  /* O级分组折叠：点 O 名 = 折叠/展开（若需跳转按住 Ctrl/Cmd 或点 caret） */
+  nav.querySelectorAll('.nav-o').forEach(o=>{
+    o.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey)return;
+      e.preventDefault();
+      o.closest('.nav-group').classList.toggle('collapsed');
+    });
+  });
+  /* 折叠时如 active 项被隐藏，自动展开所在组 */
+  const revealActive=()=>{
+    const act=nav.querySelector('a.active.nav-kr');
+    if(act&&act.offsetParent===null)act.closest('.nav-group').classList.remove('collapsed');
+  };
+  new MutationObserver(revealActive).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+

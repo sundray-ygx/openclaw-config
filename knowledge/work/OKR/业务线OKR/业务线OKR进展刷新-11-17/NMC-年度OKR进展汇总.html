@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NMC 年度OKR进展汇总</title>
+<style>
+:root{--ink:#1a2233;--ink2:#4a5568;--paper:#f7f4ee;--card:#fffdf8;--green:#1a7f4f;--green-bg:#e6f4ec;--yellow:#b07d10;--yellow-bg:#fdf3dd;--red:#b42318;--red-bg:#fde8e5;--gray:#8a94a6;--blue:#1e5fa8;--accent:#0f4c81}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:14.5px}
+.layout{display:flex;max-width:1360px;margin:0 auto;gap:26px;padding:30px 22px}
+nav{width:240px;flex-shrink:0;position:sticky;top:30px;align-self:flex-start;background:var(--card);border:1px solid #e5e0d5;border-radius:10px;padding:16px 14px;max-height:calc(100vh - 60px);overflow-y:auto}
+nav h3{font-size:11.5px;color:var(--gray);letter-spacing:2px;margin:10px 0 8px}
+nav a{display:block;color:var(--ink2);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px}
+nav a:hover{background:#efe9dd;color:var(--accent)}
+nav .nav-sub{margin:2px 0 6px;padding-left:16px;border-left:2px solid #e5e0d5;margin-left:8px}
+nav .nav-sub a{font-size:12px;color:var(--gray);padding:2px 8px}
+nav .nav-sub a:hover{color:var(--accent)}
+h3{scroll-margin-top:16px}
+main{flex:1;min-width:0}
+header.hero{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:30px 34px;margin-bottom:24px}
+.hero h1{font-size:25px;letter-spacing:1px;margin-bottom:8px}
+.hero .sub{color:var(--ink2);font-size:13px}
+section.card{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:28px 32px;margin-bottom:24px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:14px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+h4{font-size:13.5px;margin:14px 0 6px}
+p{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+th{background:#efe9dd;text-align:left;padding:7px 9px;border:1px solid #e0dacb;font-weight:600}
+td{padding:7px 9px;border:1px solid #e8e2d4;vertical-align:top}
+tr:nth-child(even) td{background:#fbf8f1}
+blockquote{border-left:4px solid var(--accent);background:#e3edf8;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0;font-size:13px;color:var(--ink2)}
+blockquote p{margin:0}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+code{background:#efe9dd;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{color:var(--gray);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:900px){.layout{flex-direction:column}nav{position:static;width:auto;max-height:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="nav-title" style="font-weight:700;font-size:13px;margin-bottom:8px">文档导航</div>
+<a href="#sec-1">一、总体判断</a>
+<a href="#sec-2">二、O1 质量：消除Top质量问题，提升排查效率，显著提升质量感受</a>
+<div class="nav-sub"><a href="#sec-2-1">目标回顾</a><a href="#sec-2-2">关键进展（截至11-17）</a><a href="#sec-2-3">可衡量指标面板</a><a href="#sec-2-4">差距判断 + 年底前关键举措</a><a href="#sec-2-5">端到端闭环链路</a></div>
+<a href="#sec-3">三、O2 AI转身：完成AI Native转身，打造AI业务创新孵化池</a>
+<div class="nav-sub"><a href="#sec-3-1">目标回顾</a><a href="#sec-3-2">关键进展（截至11-17）</a><a href="#sec-3-3">可衡量指标面板</a><a href="#sec-3-4">差距判断 + 年底前关键举措</a><a href="#sec-3-5">端到端闭环链路</a></div>
+<a href="#sec-4">四、O3 价值：零中断、零管理、高安全统一运维管理平台</a>
+<div class="nav-sub"><a href="#sec-4-1">目标回顾</a><a href="#sec-4-2">关键进展（截至11-17）</a><a href="#sec-4-3">可衡量指标面板</a><a href="#sec-4-4">差距判断 + 年底前关键举措</a><a href="#sec-4-5">端到端闭环链路</a></div>
+<a href="#sec-5">五、组织建设：构建贴近客户、攻坚克难的骨干班子</a>
+<div class="nav-sub"><a href="#sec-5-1">目标回顾</a><a href="#sec-5-2">关键进展（截至11-17）</a><a href="#sec-5-3">可衡量指标面板</a><a href="#sec-5-4">差距判断 + 年底前关键举措</a></div>
+<a href="#sec-6">六、跨O共性问题与年底收官提示</a>
+</nav>
+<main>
+<header class="hero"><h1>NMC 年度OKR进展汇总</h1><div class="sub">年度 OKR 进展汇总 · 基准：2026 H2 OKR · 数据截至刷新材料</div></header>
+<blockquote><p>数据截至：2026-11-17（业务线OKR进展刷新材料） ｜ 汇报口径：H2 OKR为唯一基准，红绿灯+指标三元组为客观证据呈现</p><p>责任人索引：质量O1 郑泽滨 ｜ AI转身O2 朱辉 ｜ 价值O3 王毅 ｜ 组织建设 曹奕</p></blockquote>
+<section class="card" id="sec-1"><h2>一、总体判断</h2>
+<table><tr><th>维度</th><th>O目标（责任人）</th><th>状态</th><th>一句话结论</th></tr><tr><td>质量</td><td>O1 消除业务中断、认证共性问题，提升Top问题排查效率（郑泽滨）</td><td>🟢 在轨</td><td>存量业务中断与认证共性问题已消除，内部举措落地85%，年底可100%；排障Agent已发布试点，提效数据11月底产出</td></tr><tr><td>AI转身</td><td>O2 完成AI Native转身，打造AI创新孵化池（朱辉）</td><td>🟢 在轨</td><td>小项目减负46.3%，无损大版本提效50.6%，用例缺陷比22:1、改动引发率仅0.47%，高质量提效已兑现；专利7篇在库、年底可达成10篇</td></tr><tr><td>价值</td><td>O3 零中断、零管理、高安全统一运维平台价值（王毅）</td><td>🟡 部分在轨</td><td>集群1.0落地60家Beta客户、控制器无损按期发布、Atrust 2家KA试点；AI Native技术预研延期2个月，无损价值运营待12月客户升级后兑现</td></tr><tr><td>组织建设</td><td>构建贴近客户、攻坚克难的骨干班子（曹奕）</td><td>🟡 待补</td><td>关键岗位后备体系已建立（1:2方向达成），但骨干走进客户的人次偏少，能力赋能到团队不足</td></tr></table>
+</section>
+<section class="card" id="sec-2"><h2>二、O1 质量：消除Top质量问题，提升排查效率，显著提升质量感受</h2>
+<h3 id="sec-2-1">目标回顾</h3>
+<ul><li><strong>O1：消除业务中断、认证共性问题，提升Top问题排查效率，显著提升质量感受</strong>（责任人：郑泽滨）</li><li>KR1【消除严重BUG】全网业务中断问题100%解决，解决认证异常共性问题（责任人：韩文龙）</li><li>KR2【易用性】改善"问题排查复杂、配置管理不便、状态查看缺失"3大IT管理员运维场景易用性痛点（责任人：郑泽滨）</li><li>KR3【排障效率】构建排障Agent并在NMC/交换机/无线全线落地，页面化排障比例80%，总部400排障效率提升50%（责任人：韩文龙）</li></ul>
+<h3 id="sec-2-2">关键进展（截至11-17）</h3>
+<ul><li><strong>存量共性问题已消除</strong>：共性补丁包（磁盘、终端识别、wal文件、定时脚本泄露）完成灰度上线；NAC-6300H已修复37个客户且无反馈问题，主动回访3个出问题客户均未复发；3.17.0高版本已合入SP包严重问题。</li><li><strong>认证共性问题100%解决</strong>：终端识别、重复认证、LDAP/AD域三类问题版本均已解决，存量设备SP包可覆盖80%场景（终端识别）。</li><li><strong>自动化兜底初见成效</strong>：DFX自动化（循环重启、wal占用、磁盘清理、双机切换、配置下发）已落地，发现TD 14个；发布项自动化实现727个案例、覆盖率83%（目标70%，已超额），发现TD 7个。</li><li><strong>排障Agent已发布试点</strong>：V1（9.5）反馈不佳（排查步骤缺数据采集命令；SOP 过于依靠 AI 总结、缺有经验的人审核），V2（10.30）已发布，正在收集提效数据，预计11月底产出第一版数据。</li></ul>
+<h3 id="sec-2-3">可衡量指标面板</h3>
+<table><tr><th>KR</th><th>指标</th><th>基准目标值</th><th>当前实测值</th><th>红绿灯</th></tr><tr><td>KR1</td><td>整网业务中断举措内部落地率</td><td>年底100%</td><td>85%（年底预计100%）</td><td>🟢</td></tr><tr><td>KR1</td><td>认证共性问题（终端识别/重复认证/LDAP）</td><td>100%解决</td><td>版本侧100%解决</td><td>🟢</td></tr><tr><td>KR1</td><td>严重共性问题专项</td><td>完成</td><td>100%（脚本泄露客户20+已处理）</td><td>🟢</td></tr><tr><td>KR1</td><td>KA客户修复</td><td>31个Q4完成</td><td>已修复5个，剩26个</td><td>🟡</td></tr><tr><td>KR1</td><td>普通客户修复</td><td>320个1月完成</td><td>已修复32个，剩288个</td><td>🟡</td></tr><tr><td>KR1</td><td>DFX缺陷发现</td><td>全年TOPN缺陷100+</td><td>DFX已发现14个TD+发布项7个TD</td><td>🟡</td></tr><tr><td>KR1</td><td>发布项自动化覆盖率</td><td>≥70%</td><td>83%（727条案例）</td><td>🟢</td></tr><tr><td>KR2</td><td>易用性需求改进点梳理</td><td>—</td><td>17类场景/96个需求点：状态查看5类场景49点、配置管理5类24点、问题排查7类23点</td><td>🟢</td></tr><tr><td>KR2</td><td>"状态查看缺失"专题开发</td><td>Q4完成49个需求点</td><td>开发中，按资源Q4可完成</td><td>🟡</td></tr><tr><td>KR3</td><td>排障Agent提效数据</td><td>年底提升排障效率30%</td><td>V2已发布，数据11月底产出</td><td>🟡</td></tr><tr><td>KR3</td><td>一键信息收集（含日志抓取）</td><td>Q4完成100%</td><td>已完成50%，Q4可完成</td><td>🟡</td></tr><tr><td>KR3</td><td>远程抓包</td><td>原计划年底</td><td>年底无法落地，顺延AI-agent版本</td><td>🔴</td></tr></table>
+<h3 id="sec-2-4">差距判断 + 年底前关键举措</h3>
+<ul><li><strong>① 已达标收口</strong>：认证共性问题、严重共性问题专项、发布项自动化覆盖率（83%&gt;70%）。</li><li><strong>② 年底可收口</strong>：业务中断举措年底100%（SP包11-23灰度升级、12-11全面推广预计修复客户1w+）；"状态查看缺失"49个需求点Q4完成；一键信息收集Q4完成100%；排障Agent自进化机制11-25完成、采集-排查-根因流程与内置浏览器11-30完成（hsk），年底冲刺排障效率提升30%。</li><li><strong>③ 收不了（降级/顺延）</strong>：远程抓包年底无法落地——需AP/SW跨产品线资源投入，已明确顺延至AI-agent版本作为基础探测收集功能落地；普通客户修复（剩288个）预计顺延至明年1月。</li></ul>
+<h3 id="sec-2-5">端到端闭环链路</h3>
+<p><code>问题识别 → 版本修复 → 补丁包/SP包/融合包 → 母盘 → 巡检工具 → 客户侧修复验证（信息收集上报）</code>：链条头部（版本/补丁侧）已走通，当前瓶颈在<strong>链条尾部</strong>——存量客户（KA剩26个、普通剩288个）的修复触达与修复验证闭环依赖技服协同运营，12月SP包全面推广是关键收口节点。</p>
+</section>
+<section class="card" id="sec-3"><h2>三、O2 AI转身：完成AI Native转身，打造AI业务创新孵化池</h2>
+<h3 id="sec-3-1">目标回顾</h3>
+<ul><li><strong>O2：完成AI Native转身，打造AI业务创新孵化池，大幅提升部门效能、创新能力</strong>（责任人：朱辉）</li><li>KR1【提效】AI Native全流程改造，测开效能提升100%、周期缩短40%（责任人：商书畅）</li><li>KR2【质量】AI提效同时多环节设定质量目标，识别质量风险并推动解决（责任人：朱辉）</li><li>KR3【创新】全年不少于10项AI创新、不少于10篇AI专利（责任人：朱辉）</li></ul>
+<h3 id="sec-3-2">关键进展（截至11-17）</h3>
+<ul><li><strong>项目级提效已兑现</strong>：atrust、无线终端识别、磁盘可靠性、云图授权四个小项目工作量平均减少46.3%；atrust交付周期从3~4周缩短至2周。</li><li><strong>无损大版本高质量交付</strong>：编码+测试工作量从1541人天降至1023人天（减33.6%、提效50.6%），项目按期发布；设计提效39%（200→144人天）、编码提效62.7%（410→252人天）。</li><li><strong>自动化全链路打通</strong>：无损项目自动化覆盖率50%（1000+案例），转测前左移400+；自动化效率从6~7个/天提升到20个/天（3倍）；发布项用例770条自动化+TSE流程用例全量自动化，执行工作量预计35人/天→6人/天。</li><li><strong>质量红线守住</strong>：用例缺陷比22:1（含历史遗留14:1）、单测覆盖率超90%、改动引发率仅0.47%、TD处理效率1.5→2个/天（提效33%）。</li><li><strong>定制提效</strong>：定制人力从6人精简至4人，前后端及测试全栈融合试点跑通。</li><li><strong>专利</strong>：已完成7篇，另有4篇技术交底书修改中（11月底提交），年底达成10篇目标。</li></ul>
+<h3 id="sec-3-3">可衡量指标面板</h3>
+<table><tr><th>KR</th><th>指标</th><th>基准目标值</th><th>当前实测值</th><th>红绿灯</th></tr><tr><td>KR1</td><td>测开效能提升</td><td>+100%</td><td>无损版编码+测试提效50.6%；自动化效率提升3倍</td><td>🟡</td></tr><tr><td>KR1</td><td>周期缩短</td><td>40%</td><td>小项目交付周期缩短33%~50%</td><td>🟡</td></tr><tr><td>KR1</td><td>发布项自动化执行工作量</td><td>35人/天→6人/天</td><td>770条用例自动化已完成，待验收兑现</td><td>🟢</td></tr><tr><td>KR1</td><td>TD修复效率</td><td>提效100%（新TD 3个/天）</td><td>无损版1.5→2个/天（提效33%）</td><td>🟡</td></tr><tr><td>KR2</td><td>用例缺陷比</td><td>15:1</td><td>22:1（含历史遗留14:1）</td><td>🟢</td></tr><tr><td>KR2</td><td>单测覆盖率</td><td>≥90%</td><td>90%以上</td><td>🟢</td></tr><tr><td>KR2</td><td>改动引发率</td><td>&lt;2%</td><td>0.47%</td><td>🟢</td></tr><tr><td>KR3</td><td>AI专利</td><td>≥10篇</td><td>已完成7篇+4篇修改中（年底10篇）</td><td>🟡</td></tr></table>
+<h3 id="sec-3-4">差距判断 + 年底前关键举措</h3>
+<ul><li><strong>① 已达标收口</strong>：KR2质量指标全线超额（缺陷比22:1&gt;15:1、改动引发0.47%&lt;2%、覆盖率&gt;90%）。</li><li><strong>② 年底可收口</strong>：4篇专利交底书11月底提交，10篇专利年底达成；人类深度参与节点效率年底提升40%；发布项/TSE流程事项自动化落地兑现35→6人/天。</li><li><strong>③ 收不了（结构性差距）</strong>：TDD未适配自动化平台、开发自测仍手工——测试左移与自愈自动化方案推进中，年底难完全收口；度量体系细化（skill粒度量化基建健康度）为明年基建项；TD修复验证仍依赖人工，是当前瓶颈。</li></ul>
+<h3 id="sec-3-5">端到端闭环链路</h3>
+<p><code>需求(cospec) → 设计(cospower) → 编码+单测(TDD loop) → 自动化 → TD修复 → 发布项</code>：链条已在无损大版本首次全程走通并按期发布；当前<strong>断点在TDD闭环</strong>（开发自测执行手工、TD修复验证人工）——年底通过自愈自动化+UI灵测方案左移补齐。</p>
+</section>
+<section class="card" id="sec-4"><h2>四、O3 价值：零中断、零管理、高安全统一运维管理平台</h2>
+<h3 id="sec-4-1">目标回顾</h3>
+<ul><li><strong>O3：面向制造业、医疗行业的新建场景，持续构建零中断、零管理、高安全的统一运维管理平台价值</strong>（责任人：王毅）</li><li>KR1 AI Native赋能痛点运维场景，≥3个客户价值验证，找到价值推广路径并与市场对齐（责任人：韩文龙）</li><li>KR2 集群1.0与控制器无损发布、3家制造业试点、TOP3 Beta无整网中断落地（责任人：朱辉）</li><li>KR3 Atrust Oauth快速落地，≥2家融合标杆，探索零信任价值路径（责任人：王毅）</li><li>KR4 持续探索SMG安全组网融合价值，推动多分支安全组网方案规划落地（责任人：王毅）</li></ul>
+<h3 id="sec-4-2">关键进展（截至11-17）</h3>
+<ul><li><strong>集群1.0</strong>：60家Beta客户在用；价值运营：34个客户认可高低版本兼容、16个认可接口开放、4个认可解决IOS弹portal慢，<strong>三个控制器易用性效果不认可</strong>；质量运营共5个问题（4个版本引入、1个历史遗留），已全部闭环。</li><li><strong>控制器无损</strong>：实际10-23发布（提前1天），2个客户预约12月升级，价值/质量运营待升级后开展。</li><li><strong>Atrust Oauth</strong>：2家集团KA客户完成试点并产出宣传案例，1家测试准备中；价值传递与市场培训已完成；内网安全方案对齐完成，待零信任立项后投入开发。</li><li><strong>EDR/SMG融合</strong>：EDR端侧接口已开放（信锐侧投入可控），融合方案已获项目采纳、进入联合推广阶段，但<strong>端到端演示场景尚未跑通</strong>；行业总部完成销售培训，11-20北京渠道客户沙龙联合深信服定向传递；SMG融合思路达成共识，现有项目接受单点登录方案；安全融合洞察已完成，年底可出相关BP。</li><li><strong>AI Native</strong>：关键技术风险已消除，DCP2立项通过；Beta客户初筛完成4家，demo价值验证预计11月底完成；迭代1（MVP：智能拓扑、告警降噪、根因分析）目标27年1月底开发测试完成不变。</li><li><strong>客户调研</strong>：完成17家客户调研（目标10家），转入高价值客户Demo验证阶段。</li></ul>
+<h3 id="sec-4-3">可衡量指标面板</h3>
+<table><tr><th>KR</th><th>指标</th><th>基准目标值</th><th>当前实测值</th><th>红绿灯</th></tr><tr><td>KR1</td><td>客户调研</td><td>≥10家</td><td>17家（实际完成）</td><td>🟢</td></tr><tr><td>KR1</td><td>AI Native Beta客户锁定</td><td>≥3家</td><td>初筛4家，待demo价值验证（11月底）</td><td>🟡</td></tr><tr><td>KR1</td><td>技术风险消除/立项</td><td>DCP2通过</td><td>已消除，DCP2立项通过</td><td>🟢</td></tr><tr><td>KR1</td><td>迭代1（MVP）开发</td><td>27-1-28</td><td>目标不变，智能拓扑11月初开发中</td><td>🟡</td></tr><tr><td>KR2</td><td>集群1.0 Beta落地</td><td>发布+客户认可</td><td>60家在用，价值认可面广</td><td>🟢</td></tr><tr><td>KR2</td><td>TOP3 Beta无整网中断</td><td>平稳落地</td><td>待无损客户12月升级后兑现</td><td>🟡</td></tr><tr><td>KR2</td><td>制造业试点</td><td>3家</td><td>2家锁定（合力叉车、应流），受Q4生产旺季限制</td><td>🟡</td></tr><tr><td>KR3</td><td>Atrust融合标杆</td><td>≥2家</td><td>2家KA试点完成+产出案例，标杆影响力未形成</td><td>🟡</td></tr><tr><td>KR4</td><td>EDR联合</td><td>跑通联合场景</td><td>接口已开，未跑通端到端演示</td><td>🟡</td></tr><tr><td>KR4</td><td>SMG融合规划</td><td>进入排期</td><td>价值点梳理完成，未进SASE产线排期</td><td>🔴</td></tr></table>
+<h3 id="sec-4-4">差距判断 + 年底前关键举措</h3>
+<ul><li><strong>① 已达标收口</strong>：集群1.0发布+60家Beta+质量闭环；控制器无损按期发布；AI Native技术风险消除与立项。</li><li><strong>② 年底可收口</strong>：demo完成3个客户价值验证（11-30前），Beta客户二次确认锁定至少3家；架构师整理技术洞察与技术预研规划，按IPD预研流程管理；SMG安全融合BP年底完成；EDR种子客户梳理+一线价值传递，形成首个联合案例；4篇专利外的Atrust内网安全需求输出至Atrust产品线（已同步zhouqi）。</li><li><strong>③ 收不了（降级/顺延）</strong>：AI Native技术预研延期2个月（根因：预研未前置+需求定义路线错误+方案多轮调整），迭代1里程碑顺延至27年1月底；制造业试点受Q4旺季/变更冻结限制，切换切入方式——从60家存量客户中找新建厂区/新产线/扩容项目场景；SMG融合无法进入SASE产线排期，需上升管理层协调。</li></ul>
+<h3 id="sec-4-5">端到端闭环链路</h3>
+<p><code>价值主张 → Beta客户锁定 → 版本发布 → 客户升级 → 价值运营/质量运营 → 标杆案例 → 市场推广</code>：集群1.0已走通至"客户价值认可"环节；<strong>断点在Atrust标杆</strong>（试点完成但标杆案例影响力未形成）和<strong>无损价值兑现</strong>（发布到客户升级间隔过长导致储备客户流失，Beta只做口头沟通未锁定资源）——无损从60家集群客户筛选验证对象是年底关键纠偏。</p>
+</section>
+<section class="card" id="sec-5"><h2>五、组织建设：构建贴近客户、攻坚克难的骨干班子</h2>
+<h3 id="sec-5-1">目标回顾</h3>
+<ul><li>构建贴近客户、攻坚克难的骨干班子，建立配比合理的关键人才储备（责任人：曹奕）</li><li>KR1 打造走进客户的研发骨干团队，每季度核心骨干探访客户（责任人：朱辉）</li><li>KR2 关键岗位每半年攻坚≥1项关键难题并纳入考核（责任人：韩文龙）</li><li>KR3 关键岗位1:2后备，年轻人员核心任务贡献比例大幅提升（责任人：朱辉）</li></ul>
+<h3 id="sec-5-2">关键进展（截至11-17）</h3>
+<ul><li><strong>KR1</strong>：基于华勤、保隆两家客户升级上门保障，完成行业画像（拓扑/场景/关注点），作为测试场景设计输入。</li><li><strong>KR2 关键岗位攻坚全面开花</strong>：架构师——AI-agent根因分析框架预研基本完成（业务领先）、磁盘写放大优化完成（运维数据写入减一倍）、数据面抓包性能优化完成；项目主管——控制器无损/N合一/AI智能体均上IPD系统、onetrack标准对齐；测试主管——AI案例设计agent无损试点（测试步骤提效100%、测试点生成准确率70%）、AI自动化自愈全链路跑通（发布项自动化用例1000+）；产线疑难——内核报文吞吐提升5-10倍预研完成（设计11-13完成）、6300H硬件故障排查完成。</li><li><strong>KR3 后备体系成形</strong>：项目主管后备（郑泽滨）、测试经理后备（许剑华）、TL后备（张浩、刘威）、架构师后备（黄宇成）、TSE后备（陈硕鑫在N合一实践）；交换机业务伍连启胜任，后备李辉、马垣德提升中；非核心业务（APP/云管家/小信云）排查指导已整理，简单问题可兜底。</li></ul>
+<h3 id="sec-5-3">可衡量指标面板</h3>
+<table><tr><th>KR</th><th>指标</th><th>基准目标值</th><th>当前实测值</th><th>红绿灯</th></tr><tr><td>KR1</td><td>每季度骨干探访客户</td><td>每季度</td><td>Q3四名骨干客户侧保障/交流；Q4缺beta交付机会，仅华勤/保隆画像</td><td>🟡</td></tr><tr><td>KR2</td><td>关键岗位半年攻坚≥1项</td><td>每人≥1项</td><td>架构师/项目主管/测试主管均有2-3项落地</td><td>🟢</td></tr><tr><td>KR2</td><td>产线疑难：内核吞吐提升</td><td>5-10倍</td><td>预研完成，设计11-13完成</td><td>🟡</td></tr><tr><td>KR3</td><td>关键岗位1:2后备</td><td>1:2</td><td>核心岗位后备均已安排并按计划培养</td><td>🟢</td></tr><tr><td>KR3</td><td>非核心业务后备</td><td>覆盖</td><td>小信云/云管家可排查简单问题（机会偏少）</td><td>🟡</td></tr></table>
+<h3 id="sec-5-4">差距判断 + 年底前关键举措</h3>
+<ul><li><strong>① 已达标收口</strong>：KR2关键岗位攻坚（超额）；KR3核心岗位1:2后备框架。</li><li><strong>② 年底可收口</strong>：制造业行业画像在AI-Native运维管理智能体团队内部对齐（11月底）；质量团队共性/严重问题复盘分享11月、12月各一次；前后端/开发测试融合上手资料专家汇总（11月底）；去本机吞吐优化11月完成编码自测、设备管理性能12月设计完。</li><li><strong>③ 收不了（结构性差距）</strong>：骨干走进客户人次偏少、Q4缺beta交付机会，团队级客户场景赋能不足——通过画像内部分享与复盘分享机制间接补齐；控制器升级业务不中断顺延至2027Q1（黄宇成）。</li></ul>
+</section>
+<section class="card" id="sec-6"><h2>六、跨O共性问题与年底收官提示</h2>
+<ol><li><strong>提效数据滞后于功能发布</strong>（排障Agent V2已发布、提效数据11月底才产出；无损价值运营待12月客户升级）——年底报告需明确标注"证据时点"，避免度量悬空。</li><li><strong>跨产线依赖成为收口瓶颈</strong>：远程抓包（AP/SW配合）、SMG进SASE排期、零信任立项——均需上升协调，建议列入明年Q1跨线对齐议题。</li><li><strong>客户资源锁定机制缺失</strong>：无损Beta储备客户流失（发布→可升级间隔过长、仅口头沟通）——年底从60家集群客户重筛，并建立升级窗口预锁机制。</li><li><strong>质量红线全面守住是本年度最大确定性成果</strong>：改动引发率0.47%、缺陷比22:1，为明年AI Native版本规模化提效提供了质量基座。</li></ol>
+</section>
+<footer>生成于 Hermes · 数据以各线分册 md 为准</footer>
+</main>
+</div>
+</body>
+</html>

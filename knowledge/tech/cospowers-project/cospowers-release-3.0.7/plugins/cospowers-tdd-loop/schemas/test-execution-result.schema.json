@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Pure test execution result",
+  "type": "object",
+  "required": ["protocolVersion", "runId", "round", "taskType", "capability", "status", "sourceIdentity", "summary", "artifacts"],
+  "additionalProperties": false,
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "runId": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "taskType": {"const": "testing"},
+    "capability": {"type": "string", "pattern": "^[a-z0-9][a-z0-9:-]*$"},
+    "status": {"enum": ["completed", "technical_failed"]},
+    "framework": {"enum": ["mcp", "rf", "claw"]},
+    "sourceIdentity": {"type": "string", "minLength": 1},
+    "summary": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "skipped"],
+      "additionalProperties": false,
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0}
+      }
+    },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1},
+      "properties": {
+        "caseStatus": {"type": "string", "minLength": 1},
+        "evidenceRoot": {"type": "string", "minLength": 1},
+        "rawReport": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "completed"}}},
+      "then": {"properties": {"artifacts": {"required": ["caseStatus"]}}}
+    }
+  ]
+}

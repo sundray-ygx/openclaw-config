@@ -61,3 +61,9 @@ agents/coding/
 *.key
 id_rsa*
 *.bundle
+
+# 密钥载体（2026-12-31 事故处置）：dreams 语料含会话密钥，禁止入 git
+memory/.dreams/
+# vaultwarden 完整导出与旧 home 备份包含明文凭据
+knowledge/productivity/personal/vaultwarden/vw_items_full_*.json
+knowledge/tech/hermes/backup/*.tar.gz

@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "evaluation.schema.json",
+  "title": "TR1 requirements evaluation report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "score",
+    "grade",
+    "reviewRounds",
+    "semanticGate",
+    "scan",
+    "redlines",
+    "dimensions",
+    "findings"
+  ],
+  "properties": {
+    "status": {"enum": ["passed", "failed"]},
+    "score": {"type": "number", "minimum": 0, "maximum": 100},
+    "grade": {"enum": ["A", "B", "C", "D", "F"]},
+    "reviewRounds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/reviewRound"}
+    },
+    "semanticGate": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/semanticCheck"},
+      "allOf": [
+        {"contains": {"properties": {"id": {"const": "SEM-01"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "SEM-02"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "SEM-03"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "SEM-04"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1}
+      ],
+      "uniqueItems": true
+    },
+    "scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredRuleCount", "completedRuleIds"],
+      "properties": {
+        "requiredRuleCount": {"const": 34},
+        "completedRuleIds": {
+          "type": "array",
+          "minItems": 34,
+          "maxItems": 34,
+          "uniqueItems": true,
+          "items": {"type": "string", "pattern": "^REQ-AI-(0[1-9]|[12][0-9]|3[0-4])$"}
+        }
+      }
+    },
+    "redlines": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {"$ref": "#/$defs/redlineCheck"},
+      "allOf": [
+        {"contains": {"properties": {"id": {"const": "R1"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "R2"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "R3"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1},
+        {"contains": {"properties": {"id": {"const": "R4"}}, "required": ["id"]}, "minContains": 1, "maxContains": 1}
+      ],
+      "uniqueItems": true
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structure", "dfx", "quality-standard", "requirements", "strategy", "handoff", "ai-native"],
+      "properties": {
+        "structure": {"$ref": "#/$defs/dimensionScore"},
+        "dfx": {"$ref": "#/$defs/dimensionScore"},
+        "quality-standard": {"$ref": "#/$defs/dimensionScore"},
+        "requirements": {"$ref": "#/$defs/dimensionScore"},
+        "strategy": {"$ref": "#/$defs/dimensionScore"},
+        "handoff": {"$ref": "#/$defs/dimensionScore"},
+        "ai-native": {"$ref": "#/$defs/dimensionScore"}
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    }
+  },
+  "$defs": {
+    "reviewRound": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["round", "mode", "scope", "verdict"],
+      "properties": {
+        "round": {"type": "integer", "minimum": 1},
+        "mode": {"const": "full"},
+        "scope": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "verdict": {"enum": ["passed", "failed"]}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "ruleId", "severity", "route", "status", "location", "quotation", "description", "evidence", "impact", "affectedRqs", "affectedStories", "decisionRefs", "affectedArtifacts", "suggestedAction"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^ISSUE-[0-9]{3,}$"},
+        "ruleId": {"type": "string", "pattern": "^(REQ-AI-(0[1-9]|[12][0-9]|3[0-4])|R[1-4]|SEM-0[1-4])$"},
+        "severity": {"enum": ["critical", "error", "warning"]},
+        "route": {"enum": ["execute_repair", "user_decision"]},
+        "status": {"enum": ["open", "addressed"]},
+        "location": {"type": "string", "minLength": 1},
+        "quotation": {"type": "string", "minLength": 1},
+        "description": {"type": "string", "minLength": 1},
+        "evidence": {"type": "string", "minLength": 1},
+        "impact": {"type": "string", "minLength": 1},
+        "affectedRqs": {"type": "array", "items": {"type": "string", "pattern": "^RQ-[0-9]{4,}$"}, "uniqueItems": true},
+        "affectedStories": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "decisionRefs": {"type": "array", "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "affectedArtifacts": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "suggestedAction": {"type": "string", "minLength": 1},
+        "decisionOptions": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}, "uniqueItems": true},
+        "recommendation": {"type": "string", "minLength": 1},
+        "choiceImpact": {"type": "string", "minLength": 1}
+      },
+      "allOf": [
+        {
+          "if": {"properties": {"route": {"const": "user_decision"}}, "required": ["route"]},
+          "then": {"required": ["decisionOptions", "recommendation", "choiceImpact"]}
+        }
+      ]
+    },
+    "semanticCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed"],
+      "properties": {
+        "id": {"enum": ["SEM-01", "SEM-02", "SEM-03", "SEM-04"]},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "redlineCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed"],
+      "properties": {
+        "id": {"enum": ["R1", "R2", "R3", "R4"]},
+        "passed": {"type": "boolean"}
+      }
+    },
+    "dimensionScore": {"type": "number", "minimum": 0, "maximum": 100}
+  }
+}

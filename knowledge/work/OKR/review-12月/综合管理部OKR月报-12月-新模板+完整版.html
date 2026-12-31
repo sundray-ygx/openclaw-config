@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>综合管理部OKR月报 · 2026年12月（完整版）</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+    max-height:calc(100vh - 112px);overflow-y:auto;overscroll-behavior:contain;
+  }
+  .side-nav::-webkit-scrollbar{width:5px}
+  .side-nav::-webkit-scrollbar-thumb{background:#c9d6e8;border-radius:3px}
+  .side-nav{scrollbar-width:thin;scrollbar-color:#c9d6e8 transparent}
+  .side-nav .nav-o{display:flex;align-items:center;font-weight:700;color:var(--ink);cursor:pointer}
+  .side-nav .nav-o .caret{display:inline-block;margin-left:auto;font-size:10px;color:var(--ink-3);transition:transform .18s}
+  .side-nav .nav-group.collapsed .caret{transform:rotate(-90deg)}
+  .side-nav .nav-group.collapsed .nav-kr-wrap{display:none}
+  .side-nav .nav-kr-wrap{overflow:hidden}
+  .side-nav .nav-kr{font-size:11.5px;padding:3px 7px 3px 20px;margin:1px 0;color:var(--ink-3);position:relative}
+  .side-nav .nav-kr::before{content:'';position:absolute;left:10px;top:50%;width:6px;height:1px;background:#d8e1ee}
+  .side-nav .nav-kr.active{background:var(--accent-bg);color:var(--accent);font-weight:600}
+  .side-nav a.nav-o.active{background:var(--accent);color:#fff}
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="tb-title">综合管理部OKR月报 · 2026年12月（完整版）</span>
+  <span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span>
+  <button class="primary" onclick="exportHtml()" title="保存当前编辑内容为新文件（Ctrl+S）">保存并导出 HTML</button>
+  <button onclick="window.print()">打印 / 存 PDF</button>
+  <button onclick="resetAll()">恢复初始内容</button>
+</div>
+<input type="file" id="fileInput" style="display:none">
+<nav class="side-nav" id="sideNav"><div class="nav-title">月报导航</div><a class="nav-ch" href="#s1">一、部门业务经营现状</a><div class="nav-sub"><a href="#s1-1">1.1 部门定位与价值</a></div><div class="nav-sub"><a href="#s1-2">1.2 本月经营态势</a></div><div class="nav-sub"><a href="#s1-3">1.3 经营指标大盘</a></div><a class="nav-ch" href="#s2">二、OKR总览</a><div class="nav-sub"><a href="#s2-1">2.1 O级进展红绿灯</a></div><div class="nav-sub"><a href="#s2-2">2.2 本月3个核心成果亮点</a></div><div class="nav-sub"><a href="#s2-3">2.3 本月重大风险/需决策事项</a></div><div class="nav-sub"><a href="#s2-4">2.4 工作模式运行：以IPD流程为主线的多维度协同</a></div><div class="nav-sub"><a href="#s2-5">2.5 关键事项差距总览</a></div><a class="nav-ch" href="#s3">三、各O进展详情</a><div class="nav-group"><a class="nav-o" href="#s3-1"><span>O1：AI-Native组织能力（杨三角闭环）— 责</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s3-2">KR1：6维成熟度评估与赋能体系</a><a class="nav-kr" href="#s3-4">KR2：AI工程化底座建设</a><a class="nav-kr" href="#s3-6">KR3：变革运营与激励文化</a></div></div><div class="nav-group"><a class="nav-o" href="#s3-8"><span>O2：质量运营体系 — 责任人：李进</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s3-9">KR1：兜底/共性/大客户问题运营</a><a class="nav-kr" href="#s3-11">KR2：质量运营会议+工具运营</a><a class="nav-kr" href="#s3-13">KR3：外部感知+举措效果跟踪</a></div></div><div class="nav-group"><a class="nav-o" href="#s3-15"><span>O3：IPD流程+项目管理赋能+QCC — 责任人：</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s3-16">KR1：IPD流程与线上审计</a><a class="nav-kr" href="#s3-18">KR2：项目管理赋能体系落地</a><a class="nav-kr" href="#s3-20">KR3：QCC持续改进</a></div></div><div class="nav-group"><a class="nav-o" href="#s3-22"><span>O4：全链路质量防护与AI驱动测试体系（测试中心OK</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s3-23">KR1：稳定性测试与质量主动暴露</a><a class="nav-kr" href="#s3-25">KR2：AI驱动测试提效（案例设计+全链路自动化）</a><a class="nav-kr" href="#s3-27">KR3：DFX测试体系补齐+AI Native质量卡</a></div></div><a class="nav-ch" href="#s4">四、跨域协同事项</a><div class="nav-sub"><a href="#s4-1">4.1 需其他组支持事项</a></div><div class="nav-sub"><a href="#s4-2">4.2 待决策事项</a></div><div class="nav-sub"><a href="#s4-3">4.3 综管部主线工作机制（IPD流程为主线）</a></div><a class="nav-ch" href="#s5">五、文化牵引（红黑事件）</a><div class="nav-sub"><a href="#s5-1">5.1 文化建设推进计划</a></div><a class="nav-ch" href="#s6">六、下月（1月）关键里程碑预览</a><a class="nav-ch" href="#s7">七、Q4季度主线视角（月度→季度演进）</a></nav>
+<div class="page">
+<div class="meta"><span><b>报告月份</b>：2026年12月</span><span><b>文档版本</b>：v1.0</span><span><b>编制日期</b>：2026-12-21</span></div>
+<div class="doc-head"><h1>综合管理部OKR月报（2026年12月）</h1></div>
+<p><strong>文档版本：</strong> v1.0</p>
+<p><strong>报告月份：</strong> 2026年12月</p>
+<p><strong>报告日期：</strong> 2026-12-21</p>
+<p><strong>整体评分：</strong> 🟢 正常推进</p>
+<div class="lead">Q4收官月，&quot;收口+评审&quot;主题推进（<strong>基准周已更新至W1221</strong>）：AI-Native进入&quot;成熟度破局兑现&quot;阶段（<strong>SW已达L3+NMC复核通过L3（W1221，两线达成✅）</strong>、AP所有指标达L2复核冲刺+架构梳理完成缺口待列计划；最佳实践奖Q4名单确定待发文；<strong>代码合规口径刷新：原则禁海外模型/A类仓国内公网模型/B类仓集团内模型+效能组统一管控审计</strong>；CI/CD 100%超额+AI版CI/CD蓝图输出+LOOP&amp;RSI门禁对齐启动；Cospowers 4产线3.0+REA SW所有Demo验收通过；度量AI维度未结项但<strong>采纳率/TD修复率数据清洗完成</strong>；提效瓶颈定调在需求设计审核阶段）；质量运营数据高位+工具落地兑现（兜底92%维持、共性<strong>决策率100%</strong>、<strong>NAC KA修复率82%→元旦前93%预期大幅收敛</strong>、<strong>大客户回访收官67份有效调研已交付产品线</strong>、<strong>巡检V2.0.9发布+纪元平台集成</strong>、<strong>数通排障工具三合一融合进试点</strong>、华勤收窄至1问题+山东财大watchdog根因方案）；IPD线复盘落地+激励评审+审计扩容（四模板定版+软硬件融合+需求0→1+23项目全量+差距三维转2027；华勤复盘4产线整改输出、优秀项目奖发布+体系奖初评完成、<strong>智算交换机进TR2需求评审</strong>、<strong>智恒星40→45家加速</strong>、N会议周度机制建立）；测试中心冲刺+效能实证（<strong>SONIC 5800+条/220bug</strong>（LACP 517/27+聚合覆盖率73%）、灵测UI 811/1311条+<strong>skill已发布</strong>、<strong>AI案例设计效率实锤84-91条/天=2.4-2.6倍</strong>、发布项基线800+条/<strong>TD 18个</strong>、自愈35→6人/天、<strong>AP培训完成验收调至1月中旬</strong>）；关注点收敛为三项：<strong>AP插件验收1月中旬+发布项转换未开始</strong>、<strong>SONIC 7000条目标缺口约1200条承压</strong>、<strong>灵测剩余500条+3.17.0B2执行结果待统计</strong>。</div>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+<section id="s1"><h2>一、部门业务经营现状</h2>
+<div class="visual-card"><figcaption>O 级红绿灯总览（2026年12月）</figcaption>
+<svg viewBox="0 0 884 100" role="img" aria-label="O级红绿灯总览"><g font-family="Microsoft YaHei, sans-serif"><rect x="20" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="120" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O1 AI-Native组织能力</text><text x="120" y="66" font-size="11" fill="#536273" text-anchor="middle">孙若淮 · 🟢</text><rect x="236" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="336" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O2 质量运营体系</text><text x="336" y="66" font-size="11" fill="#536273" text-anchor="middle">李进 · 🟢</text><rect x="452" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="552" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O3 IPD流程+项目管理赋能+</text><text x="552" y="66" font-size="11" fill="#536273" text-anchor="middle">严国贤 · 🟢</text><rect x="668" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="768" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O4 全链路质量防护与AI驱动测</text><text x="768" y="66" font-size="11" fill="#536273" text-anchor="middle">张鹏 · 🟢</text></g></svg></div>
+
+<div class="block" id="s1-1"><div class="bh"><div class="no">1</div><h3>1.1 部门定位与价值</h3><span class="tag t-auto">节</span></div><div class="bd">
+<p>综合管理部作为研发体系的组织能力建设部门，以IPD流程为主线，串联<strong>AI-Native、质量运营、项目管理、测试中心</strong>四大领域，通过流程落地、工具赋能、文化牵引，推动研发体系从&quot;经验驱动&quot;向&quot;数据驱动+AI驱动&quot;转型，最终实现质量可控、效率提升、组织能力持续升级。</p>
+</div></div>
+<div class="block" id="s1-2"><div class="bh"><div class="no">2</div><h3>1.2 本月经营态势</h3><span class="tag t-auto">节</span></div><div class="bd">
+<p>12月是Q4&quot;收口+评审&quot;主题的落地月，四大领域均按收口节奏推进：</p>
+<p><strong>AI-Native域（按 AI-Native 小组 H2 复盘口径增量修订）：</strong> 激励线收口中——<strong>AI-Native最佳实践奖申报奖项7个（研发体系奖2/团队体系奖4/个人体系奖1），Q4获奖名单已确定、待正式发文</strong>，结合公司&amp;研发体系奖项申报情况实时调整获奖项目、错开避免重复获奖。成熟度升档：<strong>SW 产线已达 L3（代表项目：HCI价值联动版本）；NMC 拟定 L3、计划 12-28 完成复核（代表项目：无损版本、AI-Agent版本）；AP 当前 L2 冲刺中（环境问题与 AI 基建处理中）</strong>。代码安全合规：白名单放开（csc限内网/csc_codex、csc_dsh可申请外网）维持常态化监测；<strong>已输出《AI代码合规治理规范》并落地 GitLab 源IP管控、权限/凭证审计与扫码登录，三产线研发已全量迁移内网模型</strong>。工程化底座：<strong>Cospowers 4条产线全面接入3.0、每产线有适配业务扩展包，在研项目全量接入 IPD 流程</strong>；<strong>CI/CD 接入率 100%（目标≥80%超额）、编码→自测→集成测试全流程打通，各产线流水线模板就绪</strong>（截至12-14累计 954 次 AI Review / 287 问题 / 80 解决；AI Skill 累计调用 13,236 次 / 815 个 Skill / 覆盖4条产线）；知识库回写与 AI 自修复闭环走通（NMC 前后端融合准确率 88.7%、后台 92.5%）；<strong>UI Demo 2.0 外网发布</strong>（承接 AI 园区网智能体版本、无线体验优化价值版本及4个定制需求）；<strong>REA逆向扩面至三产线并输出《REA逆向最佳实践》向各产线主管推广</strong>——SW 华为 AI ECN 复刻完成进验证收尾、元脉 ICE 预研收官、新增 IPSIP 对接、AP 漫游三维度可优化点待实测。<strong>度量真实缺口：项目维度度量看板已每日自动采集 ✅；AI-Native 维度度量未结项——AI 代码采纳率（硅基含量）计算规则有问题未解决、测试维度和质量运营维度度量均未实现</strong>。<strong>小组复盘定调：各产线 AI-Native 项目复盘显示，项目研发流程提效的瓶颈主要在需求设计审核阶段</strong>。<strong>风险项：AP用例转换skill内网模型退化，插件验收因产线人力不足延后（应对路径已切换：采用AP已有测试点转自然语言用例AI流程取材≥50个跨模块用例，批量转换验证自愈效果目标转换率80%）</strong>。</p>
+<p><strong>质量运营域：</strong> 运营数据高位+收官兑现：<strong>兜底51个闭环47个（92%维持，W1221）</strong>、共性19个/<strong>决策率100%</strong>；<strong>信誉楼百货兜底闭环获客户满意</strong>；华勤遗留收窄至1个无线网优问题（12-28出包）+<strong>山东财大兜底根因锁定（BMC日志→系统卡死致硬狗饿死、客户处部署watchdog规避）</strong>；<strong>NAC-6300H KA修复率82%、元旦前修复26台→93%预期（大幅收敛，W1221）</strong>。工具落地兑现：<strong>巡检统一V2.0.9发布（12-25，解决技服反馈+新增巡检扣分/交换机巡检方案）+已集成深信服纪元平台、可扩大技服范围</strong>；<strong>数通统一排障工具三合一融合完成（12-26通知远程服务中心技服试点）+atrust发布申请中</strong>。外部感知：工单回访报告双期输出（11-04~12-21）5产品线；<strong>大客户回访收官——103家圈定/剔除21份无效/回收67份有效（58家三产品同购）、12-23已交付产品线</strong>；质量运营会议累计9次/待办259个+11月会已组织（待办18个）、下阶段巡检纳入标准化交付环节；华勤复盘4产线整改跟踪（每月质量运营会议讲述落实情况）；豪迈元旦升级方案再对齐、元旦前核对终版。</p>
+<p><strong>IPD与项目管理域（按 IPD 流程落地复盘-12月口径增量修订）：</strong> 复盘落地+激励发布+审计扩容：<strong>华勤定制问题复盘4条产品线整改内容全部输出，持续跟踪落地进展（重点推进大客户定制质量改进方案落地）</strong>；<strong>正式完成项目优秀项目奖励评选及研发体系宣贯发布；研发项目体系奖励申报收集完成，下周完成体系项目奖励评选</strong>；<strong>IPD流程落地差距分析完成（三维：流程建设完善度/流程运行成熟度/组织支持引导力度）；四个标准化项目交付流程模板定版（信锐盒子瀑布产品开发/信锐R版本/信锐硬件开发/信锐硬件R版本，覆盖所有类型研发项目）；软硬件流程融合发布使用（软件IPD流程嵌入硬件关键质量节点）；所有项目通过IPD系统标准化管理（主线版本7个+R版本16个=23个），端到端项目管理闭环；需求管理0→1（超8个项目进入IPD立项及需求阶段）；推动深信服开通IPD指标概览看板+公开项目数据看板辅助PMO过程质量风险管控</strong>。<strong>复盘差距三要点：①硬件PCN流程未发布→硬件质量问题无法通过IPD精细化管理和识别；②Beta运营缺规范化监督决策机制、流程本地化不足（照搬深信服模板）；③激励偏端到端结果导向→产品线流程改进产出不足、申请积极性不高——均转2027承接</strong>。灯塔项目持续加速：<strong>智恒星36→40家客户（Beta18/转交付2/交付20），本周期新增4家（邯郸制药股份、湖州创世纪、康强电子、许继电器）</strong>，累计服务客户30+、未因交付质量问题致客户满意度下降，硬件侧生产工艺整改与检测能力建设分开推进。流程审计扩容：<strong>新增AP新硬件适配项目（ap-5937-sr-R版本）进入发布审计流程阶段、核心干系人发布资料审核</strong>；<strong>完成智算交换机项目沙盘设计和评审</strong>；AI Native园区网络TR3-2评审评级B；Q4 N合一NAC3.17.0B预发布13客户申请升级包（含3客户申请3.16.10分支无损加集群）；集群-控制器无损5个β客户维持2027Q1升级预期；无线体验改进Beta第6周持续运营无严重问题、需扩大客户落地运营范围。组织赋能：角色认知工作坊每产品线1-2次、累计参与20+人次，初步梳理各阶段角色责任划分；OneTrack各部门完成首次进展更新、4产品线均完成可落地里程碑目标制定。数据治理：新硬件周期统计无线延期待补齐；数据统计看板数据准确性获确认。</p>
+<p><strong>测试中心域：</strong> 冲刺+效能实证（W1221）：<strong>SONIC累计5800+案例（目标7000条）/发现bug 220个</strong>；模块明细：mclag 540/30+、BGP 2600/30+、VRF 200/14、ACL 1300/50+、端口属性300/39、ECMP 300/25、<strong>LACP执行517条/27问题（另一环境聚合覆盖率488/668=73%、teamd一轮覆盖率56.32%、聚合CLI覆盖率90%、TD累计26个）</strong>，下周设计ROCE/CLI/二三层用例（150/500/300）；<strong>NMC发布项基线800+条、自愈35→6人/天、TD累计18个</strong>，调度平台成无线复制标准方案；<strong>AI案例设计效率实锤：智能拓扑84条/天（传统2.4倍/准确率约60%）、告警降噪91条/天（2.6倍/准确率约65%）</strong>；<strong>灵测UI完成811/1311条、skill已发布、3.17.0B2一轮执行中</strong>；无线提效：AP测试团队培训周四完成、验收调整至1月中旬，API全量转换代码已提交产线审核。</p>
+<p><strong>核心判断：</strong> 年末收官+破局兑现——<strong>成熟度两线达成（SW已达L3+NMC复核通过L3，W1221）</strong>、双奖名单确定待发文、<strong>大客户回访收官交付（67份有效）</strong>、<strong>NAC KA大幅收敛（82%→93%预期）</strong>；12月剩余堵点均有明确时间锚——<strong>AP插件验收调至1月中旬（培训已完成）、SONIC 7000条缺口约1200条（ROCE/CLI/二三层接续）、灵测剩余500条1月中</strong>；<strong>结构项延续：度量AI维度未结项（数据清洗完成）、提效瓶颈在需求设计审核阶段——均转入2027 OKR承接</strong>。</p>
+</div></div>
+<div class="block" id="s1-3"><div class="bh"><div class="no">3</div><h3>1.3 经营指标大盘</h3><span class="tag t-auto">节</span></div><div class="bd">
+<table><thead><tr><th>指标维度</th><th>本月状态</th><th>环比</th><th>说明</th></tr></thead><tbody><tr><td><strong>IPD流程运行</strong></td><td>🟢 正常</td><td>↑ 复盘落地</td><td>华勤复盘4产线整改输出；优秀项目奖发布+体系奖初评完成；智算沙盘评审+<strong>智算进TR2需求评审</strong>；<strong>智恒星45家加速（40→45）</strong>；AP新硬件适配进入发布审计；新硬件周期统计无线延期</td></tr><tr><td><strong>质量大盘（现网问题）</strong></td><td>🟢 正常</td><td>↑ 高位</td><td>兜底51个闭环47个（92%维持、信誉楼闭环获客户满意）；共性19个/<strong>决策率100%</strong>；TS框75%/76%；<strong>NAC KA修复率82%→元旦前93%预期（大幅收敛）</strong></td></tr><tr><td><strong>外部质量感知</strong></td><td>🟢 正常</td><td>✅ 回访收官</td><td><strong>大客户回访收官（103家圈定/67份有效、12-23已交付产品线）</strong>；工单回访报告双期输出；<strong>数通排障工具三合一融合进试点</strong>；<strong>巡检V2.0.9发布+纪元平台集成</strong></td></tr><tr><td><strong>测试能力（自动化）</strong></td><td>🟢 正常</td><td>↑ 冲刺</td><td>SONIC 5800+条/220bug（LACP 517/27问题+覆盖率73%）；灵测UI 811/1311条+skill已发布；<strong>AI案例设计效率实锤84-91条/天（2.4-2.6倍）</strong>；发布项基线800+条/TD 18个；自愈35→6人/天</td></tr><tr><td><strong>AI-Native成熟度</strong></td><td>🟢 破局达成</td><td>✅ 升档兑现</td><td><strong>SW已达L3+NMC复核通过L3（两线达成）</strong>；AP L2复核冲刺（架构梳理完成、缺口待列计划）</td></tr><tr><td><strong>AI代码安全合规</strong></td><td>🟢 常态化</td><td>→ 收口</td><td>白名单放开（csc内网/csc_codex、csc_dsh外网申请）；常态化监测；算力正常</td></tr><tr><td><strong>激励与文化</strong></td><td>🟡 收尾</td><td>→ 推进</td><td>双奖申报7奖项、Q4获奖名单已确定待正式发文（错开公司&amp;研发体系奖项去重）；黑客松方案与集团HR/IT推进</td></tr><tr><td><strong>人力与资源投入</strong></td><td>🟡 关注</td><td>—</td><td>SONIC执行人力被AI Native会议/复盘/TD复现/培训部分占用；新硬件周期统计无线延期</td></tr></tbody></table>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+  </section>
+<section id="s2"><h2>二、OKR总览</h2>
+
+<div class="block" id="s2-1"><div class="bh"><div class="no">1</div><h3>2.1 O级进展红绿灯</h3><span class="tag t-auto">节</span></div><div class="bd">
+<table><thead><tr><th>O</th><th>目标</th><th>权重</th><th>进展评分</th><th>一句话状态</th></tr></thead><tbody><tr><td><strong>O1</strong></td><td>AI-Native组织能力（杨三角闭环）</td><td>30%</td><td>🟢 破局达成</td><td><strong>双奖名单确定待发文+SW/NMC两线L3达成（W1221）+AP所有指标L2复核冲刺</strong>+CI/CD 100%超额+Cospowers 4产线3.0+REA SW Demo全验收；<strong>合规口径刷新（禁海外模型/A/B仓分级）</strong>；度量AI维度未结项（数据清洗完成）、AP验收调至1月中旬</td></tr><tr><td><strong>O2</strong></td><td>数据驱动质量运营体系</td><td>20%</td><td>🟢 收官兑现</td><td>兜底92%维持、共性决策率100%、<strong>NAC KA 82%→93%预期大幅收敛</strong>、<strong>大客户回访收官（67份有效交付）</strong>、巡检V2.0.9发布+纪元集成、排障工具三合一进试点</td></tr><tr><td><strong>O3</strong></td><td>IPD流程+项目管理赋能+QCC</td><td>30%</td><td>🟢 正常推进</td><td><strong>四模板定版（全类型覆盖）+软硬件融合发布+需求管理0→1（超8项目）+23项目全量（主线7/R16）</strong>；华勤复盘4产线落地、优秀项目奖发布+<strong>体系奖初评完成</strong>、<strong>智算进TR2需求评审</strong>、<strong>智恒星45家加速（40→45）</strong>、AP新硬件适配进入发布审计+<strong>NMC共享SP包发布+N会议周度机制</strong>；<strong>差距三维（PCN未发布/Beta机制缺失+本地化不足/激励偏结果导向）转2027</strong>；新硬件统计无线延期</td></tr><tr><td><strong>O4</strong></td><td>DFX质量防护+AI测试+质量卡点</td><td>20%</td><td>🟢 正常推进</td><td><strong>SONIC 5800+/220bug（LACP 517/27+覆盖率73%）+AI案例效率实锤84-91条/天（2.4-2.6倍）+灵测skill已发布+发布项800+/TD 18个+自愈35→6人/天</strong>；7000条缺口约1200条与AP验收1月中旬为执行变量</td></tr></tbody></table>
+<div class="lead">🟢 正常推进 / 🟡 需要关注 / 🔴 存在风险</div>
+</div></div>
+<div class="block" id="s2-2"><div class="bh"><div class="no">2</div><h3>2.2 本月3个核心成果亮点</h3><span class="tag t-auto">节</span></div><div class="bd">
+<ul class="tight"><li><strong>双奖评选进入发文收口</strong> — 所属O1/KR3；关键数据：申报奖项7个（研发体系奖2/团队体系奖4/个人体系奖1）、Q4获奖名单已确定待正式发文、结合公司&amp;研发体系申报情况错开去重——限期决策机制兑现落地</li><li><strong>成熟度破局兑现+底座超额</strong> — 所属O1/KR1+KR2；关键数据：<strong>SW已达L3+NMC复核通过L3（W1221两线达成）</strong>；CI/CD接入率100%超额+<strong>AI版CI/CD愿景蓝图输出+LOOP&amp;RSI门禁对齐启动</strong>、Cospowers 4产线3.0；REA SW所有Demo验收通过✅+最佳实践文档推广、UI Demo 2.0外网发布；<strong>合规口径刷新（禁海外模型/A/B仓分级管控）</strong></li><li><strong>测试冲刺+效能实证+工具落地兑现</strong> — 所属O4/KR2+O2/KR2；关键数据：SONIC累计5800+条/220bug（LACP 517/27+聚合覆盖率73%）、<strong>AI案例设计效率实锤84-91条/天（2.4-2.6倍）</strong>、灵测UI完成811条+<strong>skill已发布</strong>、发布项基线800+条/TD 18个、自愈35→6人/天；<strong>大客户回访收官（67份有效）</strong>、巡检V2.0.9发布、排障工具三合一进试点、兜底92%维持</li></ul>
+</div></div>
+<div class="block" id="s2-3"><div class="bh"><div class="no">3</div><h3>2.3 本月重大风险/需决策事项</h3><span class="tag t-auto">节</span></div><div class="bd">
+<ul class="tight"><li><strong>NAC-6300H KA元旦修复窗口收口</strong> — 所属O2/KR1；影响程度：🟡中-低（<strong>W1221修复率82%、大幅收敛</strong>）；<strong>预计元旦前修复26台设备→93%</strong>；建议措施：按修复计划冲刺元旦窗口、收口后复核风险等级</li><li><strong>AP用例转换skill内网模型退化+插件验收延后</strong> — 所属O1/KR2；影响程度：🟡中（对冲路径已落地）；内网deepseek-v4.1-flash生成能力退化延续；ap-testcase-plugin因产线人力不足验收时间延后（时间待定）、API全量转换代码已提交产线审核；应对进展：新转换路径落地——采用AP测试团队已有的测试点转自然语言用例AI流程取材（至少50个跨模块用例）、大批量转换验证用例自愈效果（目标转换率80%）</li><li><strong>SONIC 7000条目标冲刺承压</strong> — 所属O4/KR2；影响程度：🟡低-中；总数5800+条/220bug/目标7000条（缺口约1200条），LACP执行517条/27问题+聚合覆盖率73%；建议措施：<strong>下周设计ROCE/CLI/二三层模块用例（预估150/500/300）</strong>+聚合覆盖率补齐+提前回归AI探索TD</li></ul>
+</div></div>
+<div class="block" id="s2-4"><div class="bh"><div class="no">4</div><h3>2.4 工作模式运行：以IPD流程为主线的多维度协同（第五个月）</h3><span class="tag t-auto">节</span></div><div class="bd">
+<p>周报机制持续稳定运行：本期已到三份周报（W1130/W1207/W1214），均按&quot;上周计划→完成复盘→本周计划&quot;闭环输出，周报同步各产线（主管/规划/架构师/项目主管/测试经理）。第四周周报补充后将对本月报做增量修订。</p>
+</div></div>
+<div class="block" id="s2-5"><div class="bh"><div class="no">5</div><h3>2.5 关键事项差距总览</h3><span class="tag t-auto">节</span></div><div class="bd">
+<div class="lead">浓缩呈现本月Top 8关键事项的目标、进展与差距，便于快速定位核心卡点。</div>
+<table><thead><tr><th>#</th><th>关键事项</th><th>所属O</th><th>目标</th><th>当前进展</th><th>差距</th><th>根因/核心障碍</th></tr></thead><tbody><tr><td>1</td><td>NAC-6300H KA客户修复</td><td>O2/KR1</td><td>11/30前KA完成</td><td><strong>修复率82%（W1221刷新）、预计元旦前修复26台→93%</strong></td><td>大幅收敛🟢</td><td>修复计划全覆盖推进、元旦窗口冲刺</td></tr><tr><td>2</td><td>TS框flash高风险修复</td><td>O2/KR1</td><td>持续攻坚</td><td><strong>客户75%/设备76%（81客户/165台，W1221）</strong></td><td>持续推进</td><td>剩余客户按修复计划推进</td></tr><tr><td>3</td><td>AP用例转换skill</td><td>O1/KR2</td><td>首次转换成功率80%</td><td><strong>验收调整至1月中旬、AP测试团队培训周四完成（W1221）</strong>；新路径取材≥50跨模块用例批量验证；下阶段四项计划（验收闭环对接蔡佳润/自然语言→自动化边界/business关键字映射/流水线回填）</td><td>🟡 1月中旬验收</td><td>培训已完成；发布项案例自动化未开始转换</td></tr><tr><td>4</td><td>SONIC迭代0冲刺</td><td>O4/KR2</td><td>7000条</td><td><strong>5800+条/bug220个；LACP执行517条/27问题+聚合覆盖率73%</strong></td><td>缺口约1200条</td><td>下周ROCE/CLI/二三层接续（150/500/300）</td></tr><tr><td>5</td><td>灵测UI自动化</td><td>O4/KR2</td><td>完成1050条+目标</td><td>总计1311条/完成811条；<strong>skill已发布、3.17.0B2一轮执行中</strong></td><td>剩余500条</td><td>1月中完成；B2执行结果待统计</td></tr><tr><td>6</td><td>无线AI全流程提效</td><td>O4/KR2</td><td>发布项80%/新硬件90%</td><td>新硬件67%、整体进度30%</td><td>距目标有差距</td><td>WebAPI转python skill效果不佳、逐节点优化中</td></tr><tr><td>7</td><td>NMC AI-agent自动化效率</td><td>O4/KR2</td><td>12月稳定25个/天</td><td>自动化方案设计阶段</td><td>待方案落地</td><td>工具调度平台已就绪（可供无线复制）</td></tr><tr><td>8</td><td>新硬件研发周期统计</td><td>O3/KR1</td><td>12月完成统计</td><td>交换机完成、硬件/计划确定完成</td><td>无线延期</td><td>待无线补齐统计</td></tr></tbody></table>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+  </section>
+<section id="s3"><h2>三、各O进展详情</h2>
+
+<div class="block" id="s3-1"><div class="bh"><div class="no">1</div><h3>O1：AI-Native组织能力（杨三角闭环）— 责任人：孙若淮</h3><span class="tag t-auto">节</span></div><div class="bd">
+<p><strong>O级综述（按 AI-Native 小组 H2 复盘口径增量修订）：</strong> 12月主线&quot;激励收口+升档复核&quot;：最佳实践奖Q4获奖名单已确定、待正式发文（7奖项：研发体系奖2/团队体系奖4/个人体系奖1，错开公司&amp;研发体系奖项去重）；<strong>成熟度——SW 产线已达 L3（HCI价值联动版本为代表项目）、NMC 拟定 L3（12-28 完成复核）、AP 当前 L2 冲刺（环境问题与 AI 基建处理中）</strong>；代码合规白名单常态化监测+《AI代码合规治理规范》输出；REA逆向扩面三产线（SW ECN复刻完成/ICE预研收官/IPSIP加入）并输出《REA逆向最佳实践》推广；Cospowers 4产线全面接入3.0；CI/CD 接入率 100% 超额、全流程打通。<strong>单点风险：AP用例转换skill内网模型退化+插件验收延后</strong>（新转换路径应对中）；<strong>度量缺口：AI-Native 维度度量未结项（采纳率计算规则待定、测试/质量运营维度未实现）</strong>；<strong>小组复盘定调：提效瓶颈主要在需求设计审核阶段</strong>。</p>
+<p><strong>月度评分：</strong> 🟢 正常推进</p>
+</div></div>
+<div class="block" id="s3-2"><div class="bh"><div class="no">2</div><h3>KR1：6维成熟度评估与赋能体系（权重40%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进</td></tr></tbody></table>
+<p> <strong>本月里程碑完成情况</strong> | • 成熟度升档：🟢 <strong>SW 产线已达 L3</strong>（代表项目：HCI价值联动版本）；<strong>NMC 复核通过、AI-Native 成熟度达到 L3 ✅（W1221）</strong>——复核中系统性梳理 SW/NMC 整个 AI-Native 架构，当前已满足 90% 主要业务、剩余缺口已找出待列计划；<strong>AP 当前 L2 冲刺中</strong>（所有指标达 L2；环境问题与 AI 基建处理中；本周完成 AP 复核对齐进展与差距、系统性梳理 AP AI-Native 架构，协助解决项目协同障碍）；布道师已完成成熟度全景图/CI-CD全景图/合规与成本治理/复盘/最佳实践等多次赋能，实践落地于 HCI、无损、智恒星等版本<br>• 代码安全合规：🟢 白名单放开（csc限内网/csc_codex、csc_dsh可申请外网）维持常态化监测；<strong>合规口径刷新（W1221）：原则上不允许使用海外模型；A类代码仓允许使用国内公网模型、B类代码仓只允许使用集团内模型；AI效能组统一管控和审计任何AI模型；公共账号权限收缩和审计</strong>；<strong>《AI代码合规治理规范》已输出，GitLab 源IP管控/权限凭证审计/扫码登录落地</strong> |</p>
+<table><thead><tr><th><strong>下月重点</strong></th><th>AP 复核冲刺 L3（对齐进展差距+解环境+AI基建障碍+协同障碍）；SW/NMC 架构梳理缺口列计划补齐；合规新口径落地监测</th></tr></thead><tbody></tbody></table>
+</div></div>
+<div class="block" id="s3-3"><div class="bh"><div class="no">3</div><h3>KR1 关键举措一览（截至2026年12月18日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>6维成熟度评估体系建设</td><td>孙若淮</td><td><strong>SW已达L3（HCI价值联动版本）；NMC复核通过、成熟度达到L3 ✅（W1221）</strong>——系统性梳理SW/NMC AI-Native架构、已满足90%主要业务、剩余缺口待列计划；<strong>AP所有指标达L2、复核冲刺中</strong>（本周完成AP复核对齐进展与差距+架构梳理；环境问题与AI基建处理中）；布道师完成成熟度全景图/CI-CD全景图/合规与成本治理等多次赋能，实践落地HCI/无损/智恒星</td><td>🟢 SW/NMC达成<br>🟡 AP冲刺</td><td>风险：AP环境问题+AI基建障碍<br>应对：AP复核差距对齐+协助解决协同障碍</td></tr><tr><td>2</td><td>AI代码安全合规</td><td>孙若淮</td><td><strong>白名单已放开：使用csc限制只能用内网模型，使用csc_codex/csc_dsh可申请使用外网模型</strong>；进入常态化监测；<strong>合规口径刷新（W1221）：原则上不允许使用海外模型——A类代码仓允许使用国内公网模型、B类代码仓只允许使用集团内模型；AI效能组统一管控和审计任何AI模型；公共账号权限收缩和审计</strong>；<strong>《AI代码合规治理规范》已输出；GitLab源IP管控、权限/凭证审计与扫码登录落地</strong>；三产线研发全量迁移内网模型</td><td>🟢 常态化<br>🟢 口径刷新</td><td>风险：新口径落地边界管理<br>应对：效能组统一管控+审计</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-4"><div class="bh"><div class="no">4</div><h3>KR2：AI工程化底座建设（权重35%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进（AP用例skill单项🟡）</td></tr><tr><td><strong>本月里程碑完成情况（按小组 H2 复盘口径增量修订）</strong></td><td>• 度量指标体系：🟡 <strong>项目维度看板已每日自动采集 ✅；AI-Native 维度未结项——AI 代码采纳率（硅基含量）计算规则有问题未解决、测试维度和质量运营维度度量均未实现</strong>；下一步拉通产线输出标准化计算规则<br>• REA逆向分析：🟢 <strong>扩面三产线并输出《REA逆向最佳实践》向各产线主管推广——SW AI ECN 复刻完成进验证收尾、元脉ICE预研收官、新增IPSIP对接；AP漫游三维度可优化点+LM/TPC测量方式分析</strong><br>• CI/CD标准化：🟢 <strong>接入率100%（目标≥80%超额）、编码→自测→集成测试全流程打通，各产线流水线模板就绪</strong>（截至12-14累计954次AI Review/287问题/80解决；SDL扫描v3.0孵化中）<br>• Cospowers工作流：🟢 <strong>4条产线全面接入3.0、每产线适配业务扩展包、在研项目全量接入IPD流程</strong>；知识库回写与AI自修复闭环走通（NMC前后端融合准确率88.7%/后台92.5%），产线知识库仍在打磨<br>• UI Demo平台：🟢 <strong>UI Demo 2.0 外网发布</strong>（承接AI园区网智能体版本、无线体验优化价值版本及4个定制需求）<br>• AI Skill 累计：13,236次调用/815个Skill/覆盖4条产线<br>• AP测试赋能：🟡 关键字skill完工+插件数据采集功能新增；<strong>插件验收因产线人力不足延后；用例skill退化切换新转换路径（取材≥50跨模块用例验证80%转换率）</strong></td></tr><tr><td><strong>下月重点</strong></td><td>AP新转换路径批量验证（转换率80%目标）；插件验收+产线交接；<strong>采纳率计算规则标准化+测试/质量运营度量维度补齐</strong>；REA按优先级实测验证优化点（AP漫游三维度）；主流业务AI工作流已固定、定制/特殊业务AI工作流适配</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-5"><div class="bh"><div class="no">5</div><h3>KR2 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>效能度量平台</td><td>邓丽文</td><td><strong>项目维度度量看板已完成、每天自动采集刷新 ✅；AI-Native维度度量未结项——AI代码采纳率（硅基含量）计算规则有问题未解决、测试维度和质量运营维度度量均未实现</strong>；<strong>AI代码采纳率、AI TD修复率数据清洗已完成（W1221）</strong>；链路度量打通进行中（项目阶段周期→AI代码采纳率→AI TD→代码质量）；再次在项目主管会上强调度量数据的正确性</td><td>🟡 项目维度✅<br>AI维度未结项</td><td>风险：AI维度指标口径未定<br>应对：标准化计算规则拉通产出</td></tr><tr><td>2</td><td>REA逆向分析</td><td>孙若淮</td><td><strong>输出《REA逆向最佳实践》向各产线主管推广</strong>；<strong>SW产线：已完成所有Demo落地并通过验收 ✅</strong>；<strong>元脉ICE对接智算交换机协议已验收通过、预研结束</strong>；<strong>新增IPSIP产线：对接逆向需求、提出前期准备工作</strong>；<strong>AP产线：部分分析点已通过Demo落地验证 ✅、其余分析点仍需效果验证佐证</strong>（LM/TPC测量方式实测对比验证进行中）；<strong>综管：分析SW/AP已落地验证部分、总结经验，目标梳理出可标准化的工作流</strong></td><td>🟢 SW验收通过<br>🟢 AP部分验证</td><td>风险：AP其余分析点效果验证<br>应对：标准化工作流梳理+跟进AP落地</td></tr><tr><td>3</td><td>CI/CD标准化流水线</td><td>孙若淮</td><td><strong>接入率100%（目标≥80%超额达成）</strong>；<strong>编码→自测→集成测试全流程CICD打通，各阶段设准入门禁（覆盖率&lt;90%或通过率&lt;95%阻断流程、误报率&lt;5%）</strong>；<strong>每个产线均有自己的流水线模板、新项目复制即用</strong>（截至12-14累计954次AI Review/287问题/80解决）；<strong>AI版CI/CD愿景与蓝图已输出，各产线输出适配计划和改造周期、协助共建（W1221）</strong>；<strong>AI Coding质量门禁：与集团熊架对齐、学习掌握LOOP&amp;RSI机制，分析信锐现状与对接障碍、输出计划（W1221）</strong>；与集团SDL安全部门对齐扫描架构全景图、v3.0版本孵化中下一步集成各产线</td><td>✅ 100%超额<br>🟢 门禁蓝图输出</td><td>风险：SDL v3.0集成节奏、LOOP&amp;RSI对接障碍<br>应对：孵化推进+现状分析计划输出</td></tr><tr><td>4</td><td>cospowers工作流</td><td>孙若淮</td><td><strong>4条产线全面接入3.0、每产线有适配自己业务的扩展包；所有在研项目已接入IPD流程</strong>；<strong>参与cospowers 3.0内部试点、掌握流程原理并分析各产线集成成本（W1221）</strong>；知识库回写与AI自修复闭环走通（NMC前后端融合准确率88.7%/后台92.5%；知识库2期支持多分支部署）；AI工作空间各产线推广、工代空间适配搭建；AI Skill累计调用13,236次/815个Skill/覆盖4条产线；<strong>各产线知识库仍在打磨</strong>（SW在需求设计阶段补全、需协调人力集中完善+评测集提高准确率）；主流业务AI工作流已固定、定制/特殊业务仍需适配</td><td>🟢 4产线3.0<br>🟡 知识库打磨</td><td>风险：产线知识库人力协调<br>应对：协调产线集中时间补全</td></tr><tr><td>5</td><td>AP测试赋能（《无线自动化提升方案》）</td><td>孙若淮</td><td><strong>ap-testcase-plugin新增数据采集功能</strong>（满足自动化测试度量需求）；<strong>插件验收时间调整至1月中旬（W1221），周四已完成AP测试团队培训、为1月验收/接手做准备</strong>；<strong>下阶段计划（1月中旬）：验收与问题清单闭环（对接蔡佳润）、打通自然语言用例→自动化用例生成边界、business关键字映射扩充覆盖AP常用参数路径提升首次转换率、接入产线流水线回填报告</strong>；全量转换API接口代码已提交、待产线审核；<strong>⚠️用例转换skill内网模型退化延续——切换新转换路径：用AP测试团队已有的测试点转自然语言用例AI流程取材（至少50个跨模块用例）、大批量转换验证用例自愈效果（目标转换率80%）</strong></td><td>🟡 验收调整1月中旬</td><td>风险：验收延期+内网模型退化影响交付<br>应对：培训已完成、四项下阶段计划推进；需AP测试团队辅助推动上游</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-6"><div class="bh"><div class="no">6</div><h3>KR3：变革运营与激励文化（权重25%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟡 需要关注（终核收尾中）</td></tr><tr><td><strong>本月里程碑完成情况（按小组 H2 复盘口径增量修订）</strong></td><td>• 最佳实践奖评选：🟡 <strong>Q4 获奖名单已确定、待正式发文</strong>（申报奖项7个：研发体系奖2/团队体系奖4/个人体系奖1；结合公司&amp;研发体系奖项申报情况实时调整获奖项目、错开避免重复获奖）<br>• 文化建设：🟡 与集团变革组沟通方案与进展、与集团HR/IT讨论黑客松AI比赛方案；变革运营（周会/月度对齐/看板）已常态化</td></tr><tr><td><strong>下月重点</strong></td><td>最佳实践奖正式发文；黑客松方案细化落地</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-7"><div class="bh"><div class="no">7</div><h3>KR3 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>AI-Native最佳实践奖评选</td><td>孙若淮</td><td><strong>申报奖项7个：研发体系奖2个、团队体系奖4个、个人体系奖1个；Q4获奖名单已确定、待正式发文</strong>；<strong>结合公司&amp;研发体系奖项申报情况实时调整获奖项目、错开申报奖项保证不重复获奖</strong></td><td>🟡 待发文</td><td>风险：发文节奏与奖项去重<br>应对：错开申报后正式发文收口</td></tr><tr><td>2</td><td>AI-Native文化建设</td><td>孙若淮</td><td>与集团AI-Native变革组沟通文化建设方案与进展；与集团HR、IT部讨论黑客松AI比赛方案的初衷与愿景</td><td>🟡 筹备中</td><td>风险：与双奖并行增加产线负担<br>应对：合并申报路径延续</td></tr></tbody></table>
+<p><strong>→ O1下月</strong>：NMC 复核 12-28 定档 L3；AP 冲刺 L3；最佳实践奖正式发文；AP新转换路径批量验证+插件验收交接；采纳率计算规则标准化+测试/质量运营度量维度补齐；黑客松方案落地</p>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+<div class="block" id="s3-8"><div class="bh"><div class="no">8</div><h3>O2：质量运营体系 — 责任人：李进</h3><span class="tag t-auto">节</span></div><div class="bd">
+<p><strong>O级综述：</strong> 12月运营收官+工具落地兑现：兜底闭环率<strong>92%维持</strong>（<strong>51个/闭环47个，W1221</strong>）、<strong>信誉楼兜底闭环获客户满意认可</strong>、共性19个/<strong>决策率100%</strong>；<strong>NAC KA修复率82%、元旦前→93%预期（大幅收敛）</strong>；<strong>大客户回访收官——103家圈定/剔除21份无效/回收67份有效、12-23已交付产品线</strong>；<strong>巡检统一V2.0.9发布（12-25）+纪元平台集成、可扩大技服范围</strong>；<strong>数通排障工具三合一融合完成（12-26通知远程服务中心技服试点）+atrust发布申请中</strong>；华勤收窄至1问题+山东财大watchdog规避方案；豪迈元旦升级方案元旦前核对终版。</p>
+<p><strong>月度评分：</strong> 🟢 正常推进</p>
+</div></div>
+<div class="block" id="s3-9"><div class="bh"><div class="no">9</div><h3>KR1：兜底/共性/大客户问题运营（权重35%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进（NAC KA单项🟡）</td></tr><tr><td><strong>本月里程碑完成情况（按 W1221 周报增量修订）</strong></td><td>• 兜底周运营：✅ <strong>兜底51个/闭环47个/92%维持（W1221）</strong>；<strong>信誉楼百货兜底闭环、客户线上会议明确表示满意</strong>；<strong>保隆汽车兜底内5个关键问题（交换机3+无线2）跟踪中</strong>；华勤3.16.0升级后反馈问题已兜底+新增上海华勤总部无线卡顿已出包验证<br>• 华勤遗留排查：🟢 收窄至1个无线网优问题（预计12-28出包）；<strong>山东财经大学兜底问题根因锁定——BMC日志分析确认系统卡死致硬狗饿死/启动卡死，客户处部署watchdog规避方案</strong><br>• 共性双周运营：✅ <strong>19个/决策率100%（W1221刷新）</strong>；<strong>TS框flash 75%/76%（81客户/165台）</strong>；<strong>NAC-6300H KA修复率82%、预计元旦前修复26台→93%（W1221刷新，大幅收敛）</strong>；WIFI7 AP flash 75%/76%<br>• 大客户运营：✅ 华勤复盘4产线整改跟踪（每月质量运营会议讲述落实情况）；<strong>豪迈GKA元旦升级方案再对齐（无线升级/交换机不升级）、元旦前核对终版</strong></td></tr><tr><td><strong>下月重点</strong></td><td>NAC KA元旦前修复收口（93%）；TS框持续攻坚；华勤无线网优出包验证；豪迈升级方案终版核对+升级保障；山东财大watchdog规避方案落地验证</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-10"><div class="bh"><div class="no">10</div><h3>KR1 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>兜底问题透明化运营</td><td>李进</td><td><strong>兜底51个/闭环47个/闭环率92%维持（W1221）</strong>；未闭环4个（2高风险+2低风险）；华勤遗留收窄至1个无线网优问题（预计12-28出包）+新增上海华勤总部无线卡顿已出包验证；<strong>山东财经大学兜底问题根因锁定——BMC日志分析确认系统卡死致硬狗饿死/启动卡死，客户处部署watchdog规避方案</strong>；<strong>信誉楼百货兜底问题处理闭环，组织客户线上会议、客户对本次处理和闭环明确表示满意</strong>；<strong>保隆汽车兜底内5个关键问题（交换机3+无线2）跟踪</strong></td><td>🟢 高位稳定<br>✅ 信誉楼闭环</td><td>风险：高风险未闭环问题<br>应对：周度跟踪逐个闭环</td></tr><tr><td>2</td><td>共性问题主动修复</td><td>李进</td><td>共性19个/<strong>决策率100%（W1221刷新）</strong>/完结2+产品侧1/纳入推动7个；高风险3个：<strong>TS框flash优化（客户75%/设备76%——81客户/165台）</strong>；<strong>NAC-6300H KA修复率82%、预计元旦前修复26台设备→93%（W1221刷新，大幅收敛）</strong>；<strong>WIFI7系列AP flash（客户75%/设备76%）</strong></td><td>🟢 NAC KA 82%→93%预期<br>🟢 TS框缓升</td><td>风险：元旦修复窗口达成<br>应对：按修复计划冲刺+周度核查</td></tr><tr><td>3</td><td>大客户问题运营</td><td>李进</td><td><strong>大客户运营范围已扩展至10家（W1221落地：招行/华勤/保隆/普阳钢铁/德塔森特/汉朔/保伦电子/亚朵/交信集团/南方电网/星巴克）</strong>；华勤复盘4产线整改跟踪推进（每月质量运营会议讲述落实情况）；<strong>豪迈集团GKA客户元旦升级保障：无线需升级、交换机本次不升级，已再次组织无线/NMC研发对齐升级方案（含定制迁移功能）、元旦前核对终版</strong></td><td>🟢 扩至10家<br>🟡 豪迈升级保障</td><td>风险：元旦升级窗口紧<br>应对：终版核对后跟踪落地</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-11"><div class="bh"><div class="no">11</div><h3>KR2：质量运营会议+工具运营（权重35%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进</td></tr><tr><td><strong>本月里程碑完成情况</strong></td><td>• 质量运营会议：✅ <strong>累计9次/待办259个；11月会议已组织（4产品线+硬件研发部、产出纪要待办18个）</strong>；下阶段巡检纳入标准化交付环节<br>• 巡检工具统一：✅ <strong>V2.0.9发布（12-25）——解决技服反馈+新增巡检扣分/交换机巡检方案；已集成深信服纪元平台、可扩大技服使用范围</strong>；下一步二维码认证适配3.17.B<br>• 排障工具：🟢 <strong>三合一融合完成、12-26已通知远程服务中心技服试点；atrust对外发布申请中</strong><br>• 典型问题月报：🟢 与交付中心主管对齐推进</td></tr><tr><td><strong>下月重点</strong></td><td>巡检V2.0.9扩大技服范围+二维码认证；排障工具试点跟进+atrust发布；质量运营待办跟踪+巡检数据闭环</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-12"><div class="bh"><div class="no">12</div><h3>KR2 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>月度质量运营会议</td><td>李进</td><td><strong>累计组织9次（W1221；累计待办259个持续跟进）</strong>；<strong>11月质量运营会议已组织（4产品线+硬件研发部）、产出纪要待办18个</strong>——NMC与交换机刷新TOPN、无线聚焦缩短排障周期、硬件筛选TOPN、IPSIP对齐举措效果；<strong>下阶段：巡检工具纳入标准化交付环节、打通交付工单与巡检数据实现数据闭环</strong></td><td>🟢 11月会议已组织</td><td>风险：待办闭环跟踪需持续用力<br>应对：台账月度更新闭环率</td></tr><tr><td>2</td><td>巡检工具统一运营</td><td>李进</td><td><strong>信锐运维工具V2.0.9已发布（2026-12-25，W1221）</strong>——解决技服反馈问题、新增巡检扣分与交换机巡检方案等优化项；<strong>无线巡检+交换机巡检已集成到深信服纪元平台（全量+轻量版高级功能-基础工具已发布），技服试运行中收集页面效果与巡检报告反馈</strong>；<strong>试点用户已用起来、可扩大技服使用范围</strong>；NMC巡检工具已通过工具发现9个问题客户；<strong>下一步升级二维码认证功能、适配3.17.B版本</strong></td><td>✅ V2.0.9发布<br>🟢 纪元平台集成</td><td>风险：试点反馈问题响应节奏<br>应对：跟进线上技服使用反馈及时修复</td></tr><tr><td>3</td><td>排障工具与agent建设</td><td>李进</td><td><strong>数通产品线统一排障工具完成三合一融合（W1221落地：无线控制器+AP+交换机）</strong>；<strong>2026-12-26已通知推广给远程服务中心技服试点使用</strong>；内部beta试点中、收集试点用户反馈问题并及时修复；<strong>申请atrust对外发布应用、设备资源已申请、权限申请中</strong>；交换机AI排障工具推广卡点收集与迭代优化</td><td>🟢 三合一融合<br>🟡 试点启动</td><td>风险：试点效果+发布审批节奏<br>应对：跟进试点进度排发布计划</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-13"><div class="bh"><div class="no">13</div><h3>KR3：外部感知+举措效果跟踪（权重30%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进</td></tr><tr><td><strong>本月里程碑完成情况</strong></td><td>• 回访报告：✅ 工单回访稳定性与功能感知报告已输出5个产品线（低分加权算法）<br>• 大客户回访：🟢 <strong>设备型号明细→产品线归属映射完成，下周汇总2026全年大客户回访调研结果给5个产品线</strong><br>• 典型问题月报：🟡 与交付中心主管沟通、月底共同对方案</td></tr><tr><td><strong>下月重点</strong></td><td>2026全年大客户回访结果按产品线汇总输出；回访数据月度反馈机制延续；典型问题月报月底对齐</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-14"><div class="bh"><div class="no">14</div><h3>KR3 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>回访系统运营</td><td>李进</td><td><strong>已输出2026-11-04至12-21工单回访稳定性与功能感知报告给5个产品线（W1221：在11-04~12-07报告基础上补充12-07~12-21结果并增加同期数据对比）</strong>；产品稳定性评分=平均分-(7分以下评分数量/10)×10（低分权重占比高）；<strong>回访题目调整：当前只收集不满足的需求，下周增加&quot;哪些功能有帮助&quot;正向收集</strong></td><td>✅ 月度报告双期</td><td>风险：评分口径解读<br>应对：算法口径随报告说明</td></tr><tr><td>2</td><td>大客户调研与回访执行</td><td>李进</td><td><strong>2026全年大客户回访收官 ✅（W1221）</strong>——技服与销售共同圈定103个重点服务大客户、15个存在满意度问题暂不回访、剔除21份无效样本后<strong>回收有效调研数据67份</strong>（其中58家同时采购控制器/AP/交换机）；<strong>2026-12-23已将产品使用体验、功能感知需求与质量趋势汇总分析交付产品线</strong>；<strong>重点一线技服定期沟通机制11月已建立、打通一线外部质量感知渠道</strong></td><td>✅ 67份有效收官</td><td>风险：—<br>应对：—</td></tr></tbody></table>
+<p><strong>→ O2下月</strong>：NAC KA元旦前修复收口（93%预期）；巡检V2.0.9扩大技服范围+二维码认证排版；数通统一排障工具试点跟进+atrust发布；工单回访正向题目增加；典型问题月报推进 |</p>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+<div class="block" id="s3-15"><div class="bh"><div class="no">15</div><h3>O3：IPD流程+项目管理赋能+QCC — 责任人：严国贤</h3><span class="tag t-auto">节</span></div><div class="bd">
+<p><strong>O级综述（按 IPD 流程落地复盘-12月口径增量修订）：</strong> 12月复盘落地+激励发布+审计扩容：华勤复盘4产线整改跟踪推进、<strong>优秀项目奖宣贯发布+研发项目体系奖励申报收集完成</strong>；<strong>IPD流程落地差距分析完成（三维：流程建设完善度/流程运行成熟度/组织支持引导力度）</strong>；<strong>四个标准化项目交付流程模板定版（信锐盒子瀑布产品开发/信锐R版本/信锐硬件开发/信锐硬件R版本），覆盖所有类型研发项目；软硬件流程融合发布使用（软件IPD流程嵌入硬件关键质量节点）</strong>；<strong>所有项目通过IPD系统标准化管理：主线版本7个+R版本16个=23个，端到端项目管理闭环（硬件→上市运营全流程跟踪）</strong>；<strong>需求管理0→1：超8个项目进入IPD立项及需求阶段</strong>；<strong>完成智算交换机项目沙盘设计和评审</strong>；灯塔项目智恒星36→<strong>40家</strong>持续加速（新增4家；累计服务客户30+，未因交付质量问题致客户满意度下降）；流程审计扩容——<strong>新增AP新硬件适配（ap-5937-sr-R）进入发布审计</strong>、TR3-2评B、NAC3.17.0B预发布13客户+3.16.10（集群）3客户申请；新硬件周期统计无线延期。<strong>复盘差距三要点：①硬件PCN流程未发布→硬件质量问题无法通过IPD精细化管理和识别；②Beta运营缺规范化监督决策机制、流程本地化不足（照搬深信服模板）；③激励偏端到端结果导向→产品线流程改进产出不足、申请积极性不高（转2027承接）</strong>。</p>
+<p><strong>月度评分：</strong> 🟢 正常推进</p>
+</div></div>
+<div class="block" id="s3-16"><div class="bh"><div class="no">16</div><h3>KR1：IPD流程与线上审计（权重30%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进（统计延期单项🟡）</td></tr><tr><td><strong>本月里程碑完成情况（按 IPD 落地复盘口径增量修订）</strong></td><td>• 流程审计：🟢 TR3-2评审评级B、<strong>AP新硬件适配进入发布审计</strong>、NAC3.17.0B预发布13客户+3.16.10集群3客户申请<br>• IPD建设：🟢 <strong>差距分析完成（三维：建设完善度/运行成熟度/组织支持引导）；四个标准化项目交付流程模板定版（盒子瀑布/R版本/硬件开发/硬件R版本，覆盖全类型）；软硬件流程融合发布使用；需求管理0→1（超8项目进入立项及需求阶段）</strong>；智算交换机项目沙盘设计和评审完成<br>• 项目全覆盖：🟢 <strong>主线版本7个+R版本16个=23个全量IPD系统管理，端到端闭环（硬件→上市运营）</strong><br>• 华勤复盘：🟢 4产线整改跟踪、大客户定制质量改进方案落地推进<br>• 灯塔项目：🟢 智恒星40家（新增4家；累计服务30+客户，交付质量零满意度下降）<br>• 数据统计：🟡 无线延期待补齐</td></tr><tr><td><strong>下月重点</strong></td><td>大客户定制质量改进方案落地；<strong>IPD差距三维改进方向（硬件PCN推动/Beta运营标准化机制/流程本地化/激励引导机制）</strong>；AP新硬件发布审计推进；N合一进度风险沟通协调；新硬件统计无线补齐</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-17"><div class="bh"><div class="no">17</div><h3>KR1 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>IPD流程建设与审计</td><td>严国贤</td><td><strong>所有项目IPD平台录入（主线7个+R版本16个=23个）并通过IPD平台流程管理持续，端到端闭环（硬件→上市运营全流程跟踪）</strong>；<strong>四个标准化项目交付流程模板定版：信锐盒子瀑布产品开发/信锐R版本/信锐硬件开发/信锐硬件R版本，覆盖所有类型研发项目</strong>；<strong>软硬件流程融合：软件IPD流程嵌入硬件关键质量节点，已发布使用</strong>；<strong>需求管理0→1：超8个项目进入IPD立项及需求阶段，规范化治理流程建设完成</strong>；<strong>IPD流程落地差距分析完成（三维：建设完善度/运行成熟度/组织支持引导力度）</strong>；<strong>推动深信服开通IPD指标概览看板（全项目流程状态+资源投入）</strong>；<strong>公开项目数据看板辅助PMO过程质量风险管控与结果可视化</strong>；<strong>完成智算交换机项目沙盘设计和评审</strong>；数据统计看板数据准确性获确认</td><td>🟢 差距分析完成<br>🟢 四模板定版</td><td>风险：硬件PCN未发布→硬件质量问题无法IPD精细化管理；Beta运营缺监督决策机制；流程本地化不足（照搬深信服模板）；激励偏结果导向→产品线流程改进产出少<br>应对：差距三维逐项转2027改进方向（PCN跨部门推动/Beta标准化机制/本地化改造/激励引导机制）</td></tr><tr><td>2</td><td>流程阶段审计</td><td>严国贤</td><td><strong>新增AP新硬件适配项目（ap-5937-sr-R版本）：进入发布审计流程阶段、核心干系人进行发布资料审核</strong>；AI Native园区网络：TR3-2评审评级B；<strong>智算交换机项目：进入立项阶段TR2-系统需求评审（会前意见收集中，W1221）</strong>；<strong>NMC共享问题SP包发布完成（灰度测试+发布流程完成）</strong>；<strong>N会议固定沟通机制建立（每周一上午例会沟通进度及风险，W1221）</strong>；<strong>Q4 N合一：NAC3.17.0B预发布本周新增5客户（W1221累计18个：智恒星10/工业网关2/分支无损加集群3/澎湃框12C板卡2/SW新硬件纳管1/高低版本兼容1/NS6320管理1/开放接口服务1）</strong>；无线体验改进：Beta第6周持续运营无影响运营的严重问题、需扩大客户落地运营范围数量；集群-控制器无损：5个β客户维持2027Q1升级预期；三槽框：Beta运营跟踪持续；智恒星：正式发布运营（见灯塔行）</td><td>🟢 审计扩容<br>🟢 智算进TR2</td><td>风险：AP新硬件发布审计节奏、智恒星运营时长<br>应对：核心干系人资料审核推进；N会议周度风险沟通</td></tr><tr><td>3</td><td>华勤定制问题复盘落地</td><td>严国贤</td><td>各产品线华勤复盘4条产品线整改内容输出；<strong>持续跟踪定制改进落地进展，尤其推进大客户定制质量改进方案落地</strong>；举措过程可视（责任人/截止时间/交付物为准出标准）</td><td>🟢 落地推进</td><td>风险：改进方案落地节奏<br>应对：按准出标准逐条核查</td></tr><tr><td>4</td><td>灯塔项目健康度运营</td><td>严国贤</td><td><strong>智恒星45家客户（本周新增5家，W1221；21家已在新版本、3家仍在旧版本、其余测试结束或未进场）</strong>；PD8屏蔽罩虚焊整改已由工艺分析转入设备实物处理阶段、进度符合预期；当前主要障碍：硬件侧生产工艺整改与检测能力建设正在进行、分开推进</td><td>🟢 持续加速（40→45）</td><td>风险：批量交付期整体运营时长<br>应对：注意运营时长、及时做下一步计划决策</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-18"><div class="bh"><div class="no">18</div><h3>KR2：项目管理赋能体系落地（权重35%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进</td></tr><tr><td><strong>本月里程碑完成情况（按 IPD 落地复盘口径增量修订）</strong></td><td>• 项目激励：✅ <strong>正式完成项目优秀项目奖励评选及研发体系宣贯发布</strong><br>• 申报收集：🟢 <strong>研发项目体系奖励申报收集完成，下周完成体系项目奖励评选</strong><br>• 组织赋能：🟢 <strong>角色认知工作坊每产品线1-2次、累计参与20+人次，初步梳理各阶段角色责任划分</strong><br>• OneTrack：🟢 <strong>各部门完成第一次进展更新，4产品线均完成可落地里程碑目标制定</strong></td></tr><tr><td><strong>下月重点</strong></td><td>体系项目奖励评选完成；<strong>激励引导机制建设（产品线流程改进产出激励，转2027承接）</strong>；项目数据统计准确性持续推进</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-19"><div class="bh"><div class="no">19</div><h3>KR2 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>项目激励评选</td><td>严国贤</td><td><strong>正式完成项目优秀项目奖励评选及研发体系宣贯发布</strong>（11月评审→12月发布收口）；<strong>复盘定调：激励偏端到端结果导向，产品线拿不出优势产出→申请积极性不高，流程改进类激励需引导机制建设（转2027）</strong></td><td>✅ 发布完成<br>🟡 引导机制待建</td><td>风险：激励导向与过程改进脱节<br>应对：2027 激励引导机制建设（落 O4-KR1）</td></tr><tr><td>2</td><td>研发体系项目申报收集</td><td>严国贤</td><td><strong>研发项目体系奖励申报收集完成</strong>；<strong>体系奖初步评审已完成（W1221）</strong>，后续根据公司奖励结果及第三方人员评审结果确定最终奖励结果</td><td>🟢 初评完成<br>🟡 终评待出</td><td>风险：评选节奏<br>应对：公司奖励结果后收口</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-20"><div class="bh"><div class="no">20</div><h3>KR3：QCC持续改进（权重35%）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟡 需要关注</td></tr><tr><td><strong>本月里程碑完成情况</strong></td><td>• QCC课题：🟡 常态跟进（本期周报无新增记载）<br>• 新硬件效能课题：🟡 硬件确定及计划确定完成、交换机完成统计、无线延期</td></tr><tr><td><strong>下月重点</strong></td><td>新硬件周期统计无线补齐；各产线QCC聚焦开发周期提效</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-21"><div class="bh"><div class="no">21</div><h3>KR3 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>各产线QCC活动跟进</td><td>严国贤</td><td>持续跟进各产线QCC运营现状，聚焦开发周期提效方向；本期周报无新增记载</td><td>🟡 常态跟进</td><td>风险：课题缺系统目标<br>应对：结合日常项目管理深入产线辅导</td></tr><tr><td>2</td><td>新硬件引入全流程效能课题</td><td>严国贤</td><td><strong>新硬件项目流程周期提效跟踪统计：硬件确定及计划确定完成；交换机已完成一个项目数据统计；无线延期未完成</strong></td><td>🟡 部分延期</td><td>风险：无线统计延期影响全景结论<br>应对：跟踪无线补齐统计</td></tr></tbody></table>
+<p><strong>→ O3下月</strong>：大客户定制质量改进方案落地；体系项目奖励评选完成；IPD落地问题系统复盘；AP新硬件发布审计；新硬件统计无线补齐；智恒星运营时长决策关注</p>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+<div class="block" id="s3-22"><div class="bh"><div class="no">22</div><h3>O4：全链路质量防护与AI驱动测试体系（测试中心OKR）— 责任人：张鹏</h3><span class="tag t-auto">节</span></div><div class="bd">
+<p><strong>O目标（xls官方结构）：</strong> 面相关键质量矛盾，构建全链路质量改进举措及DFX质量防护体系，实现全年客户侧无严重可靠性质量事故；构建全链路AI驱动的测试技术体系与组织能力，实现测试效能与质量双提升。</p>
+<p><strong>O级综述：</strong> 12月冲刺+效能实证（W1221）：①AI测试线——<strong>SONIC累计5800+案例/发现bug220个（LACP执行517条/27问题+聚合覆盖率73%/teamd 56.32%/CLI 90%）</strong>、NMC发布项基线800+条+<strong>自愈35→6人/天+TD累计18个</strong>、<strong>AI案例设计效率实锤：智能拓扑84条/天（2.4倍）、告警降噪91条/天（2.6倍）</strong>、<strong>灵测UI完成811条+skill已发布+3.17.0B2一轮执行中</strong>；②稳定性线——智恒星45家批量交付期质量验证持续（40→45加速）；③门禁线——本期周报未列示新增进展。</p>
+<p><strong>月度评分：</strong> 🟢 正常推进（冲刺承压单项🟡）</p>
+</div></div>
+<div class="block" id="s3-23"><div class="bh"><div class="no">23</div><h3>KR1：稳定性测试与质量主动暴露（对应xls测试中心O1/KR1+KR2）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进</td></tr><tr><td><strong>本月里程碑完成情况</strong></td><td>• 交付端质量验证：🟢 智恒星40家客户批量交付期价值运营持续、无严重质量问题反馈新增<br>• 稳定性专项（故障库/TOP问题/复现）：🟡 本期三期周报未列示，维持11月收口口径（24/8/30、月均4、复现7成2），待末周周报补充刷新</td></tr><tr><td><strong>下月重点</strong></td><td>末周周报补充稳定性专项数据；智恒星批量交付质量跟踪</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-24"><div class="bh"><div class="no">24</div><h3>KR1 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>交付端质量验证</td><td>张鹏</td><td><strong>智恒星40家客户（Beta18/转交付2/交付20）批量交付期价值运营持续，无严重质量问题反馈新增</strong>；与O3灯塔项目运营联动</td><td>🟢 持续</td><td>风险：批量交付期质量跟踪压力<br>应对：与O3联动跟踪</td></tr><tr><td>2</td><td>稳定性专项运营</td><td>张鹏</td><td>本期三期周报未列示该域专项进展；基线（11月收口口径）：故障库24入库/转WTP场景8个/固化30个、TOP问题月均4个、复现7成2</td><td>🟡 待刷新</td><td>风险：口径滞后<br>应对：末周周报补充后增量修订</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-25"><div class="bh"><div class="no">25</div><h3>KR2：AI驱动测试提效（案例设计+全链路自动化）（对应xls测试中心O2/KR1）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟢 正常推进（冲刺承压单项🟡）</td></tr><tr><td><strong>本月里程碑完成情况</strong></td><td>• SONIC：🟢 <strong>累计5800+条（目标7000）/bug 220个</strong>；<strong>LACP执行517条/27问题+聚合覆盖率73%（teamd 56.32%/CLI 90%）</strong>，下周设计ROCE/CLI/二三层（150/500/300）<br>• NMC一体化：🟢 <strong>发布项基线800+条、自愈35→6人/天、TD累计18个</strong>、调度平台成无线复制标准方案<br>• AI案例设计：🟢 <strong>效率实锤——智能拓扑84条/天（2.4倍/准确率约60%）、告警降噪91条/天（2.6倍/约65%）</strong><br>• 灵测UI：🟢 <strong>完成811/1311条；skill已发布、3.17.0B2一轮执行中</strong><br>• 无线提效：🟡 <strong>AP培训周四完成、验收调至1月中旬（下阶段四项计划）；发布项案例自动化未开始转换</strong></td></tr><tr><td><strong>下月重点</strong></td><td>SONIC 7000条收口（ROCE/CLI/二三层+覆盖率补齐）；灵测剩余500条+3.17.0B2执行结果统计；AP插件验收1月中旬（四项计划推进）+发布项转换启动</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-26"><div class="bh"><div class="no">26</div><h3>KR2 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>NMC一体化测试方案</td><td>张鹏</td><td><strong>发布项自动化基线800+条</strong>；<strong>端到端自愈方案完成：整体工作量从历史35人/天降至约6人/天，累计发现TD 18个（W1221：发布项基线18个TD）</strong>；<strong>工具调度平台完成、成为标准方案可供无线复制落地</strong>；<strong>AI-agent试点：智能拓扑/告警降噪平均可达40+个/天（W1221）</strong></td><td>🟢 效能实证<br>🟢 AI-agent 40+个/天</td><td>风险：25个/天效率稳定性验证<br>应对：试点持续探索提效措施</td></tr><tr><td>2</td><td>灵测UI自动化</td><td>张鹏</td><td><strong>总计1311条、已完成811条</strong>（剩余500条优先级调低、预计1月中完成）；<strong>灵测skill已发布 ✅（W1221）</strong>、后续按实际项目试用微调；<strong>3.17.0B2一轮UI自动化执行中、待跑完统计执行结果</strong>；从基线数据看UI自动化效率可达40个/天、套用灵测框架后人工仅需审核报告成本</td><td>🟢 skill已发布<br>🟡 B2执行中</td><td>风险：剩余500条进度<br>应对：跑完统计执行情况</td></tr><tr><td>3</td><td>SONIC测试AI案例执行</td><td>张鹏</td><td><strong>累计完成5800+案例（目标7000条）、发现bug 220个（W1221刷新）</strong>；模块明细：mclag 540条（30+问题）、BGP 2600条（30+问题）、VRF 200条（14问题）、ACL 1300条（50+问题）、端口属性300条（39问题）、ECMP 300条（25问题）、<strong>LACP执行517条/发现27个问题</strong>；<strong>另一环境聚合覆盖率运行488/668=73%（teamd 6300行一轮覆盖率56.32%、聚合CLI覆盖率90%）、TD累计26个</strong></td><td>🟢 冲刺推进<br>🟡 7000条承压</td><td>风险：目标缺口约1200条<br>应对：<strong>下周设计ROCE/CLI/二三层模块用例（150/500/300）+聚合覆盖率补齐+提前回归AI探索TD</strong></td></tr><tr><td>4</td><td>AI案例设计（NMC）</td><td>张鹏</td><td><strong>试点2模块效率实锤（W1221）：智能拓扑84条/天（传统35个/天的2.4倍）、AI生成步骤准确率约60%；告警降噪91条/天（2.6倍）、准确率约65%</strong>；AI-agent项目试点落地使用中，封装插件化便于融合cospowers流程</td><td>🟢 效率2.4-2.6倍实证</td><td>风险：准确率60-65%待提升<br>应对：持续探索提效措施</td></tr><tr><td>5</td><td>无线AI辅助全流程提效</td><td>张鹏</td><td><strong>周四已完成AP测试团队培训、验收时间调整至1月中旬（W1221）</strong>；全量转换API接口代码已提交、待产线审核；<strong>新转换路径：用AP测试团队已有的测试点转自然语言用例AI流程取材（至少50个不同模块用例）、大批量转换验证用例自愈效果（目标转换率80%）</strong>；<strong>发布项案例自动化：未开始转换</strong>；新硬件案例自动化67%</td><td>🟡 验收1月中旬</td><td>风险：发布项未开始+验收顺延<br>应对：培训后按四项下阶段计划推进（验收闭环/打通生成边界/关键字映射扩充/接入流水线）</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-27"><div class="bh"><div class="no">27</div><h3>KR3：DFX测试体系补齐+AI Native质量卡点规范（对应xls测试中心O1/KR3+O2/KR2）</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>评分</strong></td><td>🟡 需要关注</td></tr><tr><td><strong>本月里程碑完成情况</strong></td><td>• DFX测试体系：🟡 本期周报未列示新增数据（基线：插件110+个/19有效TD）<br>• 门禁建设：🟡 本期周报未列示新增进展（基线：门禁50%+计划重制）<br>• 自愈效率：🟢 效能实证数据见KR2（35→6人/天）</td></tr><tr><td><strong>下月重点</strong></td><td>末两周周报补充DFX/门禁数据；自愈效率数据驱动优化延续</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s3-28"><div class="bh"><div class="no">28</div><h3>KR3 关键举措一览（截至2026年12月11日）</h3><span class="tag t-auto">点</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>责任人</th><th>核心产出</th><th>进度状态</th><th>风险与应对</th></tr></thead><tbody><tr><td>1</td><td>DFX测试体系建设与运营</td><td>张鹏</td><td>本期三期周报未列示新增数据；基线（11月）：控制器无损版本DFX插件110+个、发现19个有效TD、质量运营持续收集</td><td>🟡 待刷新</td><td>风险：口径滞后<br>应对：末周周报补充后增量修订</td></tr><tr><td>2</td><td>AI Native测试质量卡点规范</td><td>张鹏</td><td>本期三期周报未列示新增进展；基线（11月）：初版门禁标准✅、质量门禁50%、人员回调后计划重制中</td><td>🟡 待刷新</td><td>风险：计划重制节奏<br>应对：重制计划重对齐节点</td></tr><tr><td>3</td><td>自愈效率</td><td>张鹏</td><td>通过自动化构建平台自动收集自愈流程执行数据；<strong>效能实证见KR2：端到端自愈方案完成、35→6人/天</strong></td><td>🟢 效能实证</td><td>风险：—<br>应对：数据驱动优化延续</td></tr></tbody></table>
+<p><strong>→ O4下月</strong>：SONIC 7000条收口（mac/arp接续）；灵测UI试点数据（月底）+3.17.0B2整轮验证；AI-agent 25个/天效率验证；稳定性专项/DFX/门禁数据末周刷新</p>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+  </section>
+<section id="s4"><h2>四、跨域协同事项</h2>
+
+<div class="block" id="s4-1"><div class="bh"><div class="no">1</div><h3>4.1 需其他组支持事项</h3><span class="tag t-auto">节</span></div><div class="bd">
+<table><thead><tr><th>序号</th><th>事项</th><th>提出方</th><th>需支持方</th><th>期望完成时间</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>NAC-6300H KA修复跨部门推动（区域主管协同+市场体系主管推动、深粤12-15修复计划）</td><td>O2 李进</td><td>技服+区域主管+市场体系主管</td><td>12月</td><td>升级推动中</td></tr><tr><td>2</td><td>巡检统一V2.0.9扩大技服使用范围+二维码认证适配3.17.B</td><td>O2 李进</td><td>技服</td><td>1月</td><td>V2.0.9已发布</td></tr><tr><td>3</td><td>数通统一排障工具三合一试点跟进+atrust对外发布</td><td>O2 李进</td><td>远程服务中心技服</td><td>1月</td><td>已通知试点</td></tr><tr><td>4</td><td>AP插件验收推动（产线人力不足延后）+AP测试团队辅助上游（WebAPI文档/自然语言用例/数据度量）</td><td>O1 孙若淮</td><td>AP测试团队+UED</td><td>12月-1月</td><td>协调中</td></tr><tr><td>5</td><td>智恒星硬件侧生产工艺整改与检测能力建设</td><td>O3 严国贤</td><td>硬件侧</td><td>分开推进</td><td>推进中（40家交付中）</td></tr><tr><td>6</td><td>集群-控制器无损β客户升级窗口协调（5个制造业多分支客户需断网升级）</td><td>O3 严国贤</td><td>技服+客户侧</td><td>2027Q1</td><td>维持2027Q1预期</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s4-2"><div class="bh"><div class="no">2</div><h3>4.2 待决策事项</h3><span class="tag t-auto">节</span></div><div class="bd">
+<table><thead><tr><th>序号</th><th>事项</th><th>影响范围</th><th>建议方案</th><th>期望决策时间</th></tr></thead><tbody><tr><td>—</td><td>本期（W1130/W1207）无新增待决策事项；11月三项处置结果：双奖评选已破局（初评+申报7奖项+终核收尾）、智算立项已闭环、集群β已明确2027Q1预期</td><td>—</td><td>—</td><td>—</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s4-3"><div class="bh"><div class="no">3</div><h3>4.3 综管部主线工作机制（IPD流程为主线）</h3><span class="tag t-auto">节</span></div><div class="bd">
+<div class="lead">12月为周报机制第五个月，运转稳定。</div>
+<table><thead><tr><th>项目</th><th>内容</th></tr></thead><tbody><tr><td><strong>主线定位</strong></td><td>以IPD流程各阶段（概念→计划→开发→验证→发布）为主轴，各维度工作围绕主线节点展开</td></tr><tr><td><strong>覆盖维度</strong></td><td>AI-Native / 质量运营 / 项目管理 / 测试中心</td></tr><tr><td><strong>本月运行情况</strong></td><td>已到3份周报（W1130/W1207/W1214）均按&quot;上周计划→完成复盘→本周计划&quot;闭环输出；任务调整均有归因说明</td></tr><tr><td><strong>数据口径</strong></td><td>基准周制（取W1214最新值、过程演进标月初→月末）；第四周周报补充后增量修订</td></tr><tr><td><strong>同步范围</strong></td><td>各产线主管、规划人员、架构师、项目主管、测试经理</td></tr></tbody></table>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+  </section>
+<section id="s5"><h2>五、文化牵引（红黑事件）</h2>
+<div class="lead">三期周报（W1130/W1207/W1214）&quot;红黑事件&quot;栏目均无新增条目（三周均&quot;本周无&quot;）。红黑事件候选已从周报运营细节中提取并单独呈报，<strong>需Boss逐条决策后方可正式纳入月报</strong>。</div>
+<div class="block" id="s5-1"><div class="bh"><div class="no">1</div><h3>5.1 文化建设推进计划</h3><span class="tag t-auto">节</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>事项</th><th>时间</th><th>说明</th></tr></thead><tbody><tr><td>1</td><td>最佳实践奖正式发文</td><td>12月底</td><td>Q4获奖名单已确定（申报7奖项、错开公司&amp;研发体系奖项去重），正式发文收口</td></tr><tr><td>2</td><td>黑客松AI比赛方案细化</td><td>12月</td><td>与集团HR/IT方案推进</td></tr><tr><td>3</td><td>红黑事件章程制定</td><td>持续</td><td>评选标准、推荐流程、评审机制、表彰/改进闭环</td></tr></tbody></table>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+  </section>
+<section id="s6"><h2>六、下月（1月）关键里程碑预览</h2>
+<table><thead><tr><th>O</th><th>KR</th><th>里程碑</th><th>计划完成时间</th><th>责任人</th></tr></thead><tbody><tr><td>O1</td><td>KR1</td><td>NMC 复核 12-28 完成定档 L3；AP 冲刺 L3（环境+AI基建障碍解决）</td><td>12月底-1月</td><td>孙若淮</td></tr><tr><td>O1</td><td>KR3</td><td>最佳实践奖正式发文</td><td>12月底</td><td>孙若淮</td></tr><tr><td>O1</td><td>KR2</td><td>AP插件验收（1月中旬、四项下阶段计划）；<strong>采纳率计算规则标准化+测试/质量运营度量维度补齐</strong></td><td>12月-1月</td><td>孙若淮/邓丽文</td></tr><tr><td>O2</td><td>KR1</td><td>NAC KA元旦前收口（93%预期）；豪迈元旦升级保障（终版核对）</td><td>12月-1月</td><td>李进</td></tr><tr><td>O2</td><td>KR2</td><td>巡检V2.0.9扩大技服范围+二维码认证；排障工具试点跟进+atrust发布</td><td>1月</td><td>李进</td></tr><tr><td>O2</td><td>KR3</td><td>✅ 已收官（67份有效、12-23交付）；2027转常态化回访机制</td><td>—</td><td>李进</td></tr><tr><td>O3</td><td>KR1</td><td>大客户定制质量改进方案落地；体系项目奖励评选完成；AP新硬件发布审计；智恒星运营时长决策关注</td><td>12月底-1月</td><td>严国贤</td></tr><tr><td>O3</td><td>KR3</td><td>新硬件周期统计无线补齐</td><td>12月-1月</td><td>严国贤</td></tr><tr><td>O4</td><td>KR2</td><td>SONIC 7000条收口（mac/arp接续）；灵测UI月底试点数据+3.17.0B2整轮验证</td><td>12月-1月</td><td>张鹏</td></tr><tr><td>O4</td><td>KR2</td><td>AI-agent自动化效率稳定25个/天验证</td><td>12月</td><td>张鹏</td></tr></tbody></table>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+  </section>
+<section id="s7"><h2>七、Q4季度主线视角（月度→季度演进）</h2>
+<div class="lead">供12月月度例会使用：Q4三个月主线演进。</div>
+<table><thead><tr><th>维度</th><th>9月（打样度量）</th><th>10月（规模复制启动）</th><th>11月（卡点破局+数据沉淀）</th><th>12月（收口+评审）</th></tr></thead><tbody><tr><td><strong>AI-Native</strong></td><td>度量闭环：门禁954次Review、成熟度L3、采纳率日更</td><td>安全收口+激励申报：内网迁移20人、双奖申报20+17、三平台转运维</td><td>迁移实质落地（无线/交换机全量+集团发文管控）、REA逆向、CI/CD标准化、看板差2指标</td><td><strong>激励收口+升档复核</strong>：双奖申报7奖项+去重签字晾晒、NMC进入L3复核、白名单常态化、REA三产线扩面（SW ECN复刻完成/ICE预研收官/IPSIP加入）</td></tr><tr><td><strong>IPD</strong></td><td>深化：规格基线920、看板亮灯、赋能四级闭环</td><td>稳态+激励申报：硬件审计发布、双奖申报、两产线工作坊、看板定制、OneTrack评估分级</td><td>数据看板发布、OneTrack首轮跟踪、11月激励评审、智恒星批量交付、TP治理启动</td><td><strong>复盘落地+激励发布+审计扩容</strong>：<strong>四模板定版+软硬件融合+需求0→1+23项目全量（主线7/R16）+差距三维</strong>、华勤复盘4产线、优秀项目奖发布+申报收集完成、智算沙盘评审完成、智恒星40家、AP新硬件适配进审计、<strong>差距三要点转2027（PCN/Beta机制+本地化/激励引导）</strong></td></tr><tr><td><strong>质量运营</strong></td><td>数据健康：兜底86%、工具批量交付</td><td>数据新高+扩容：兜底87%、大客户10家、NAC发起、保隆定位</td><td>兜底87%稳定、回访系统上线、大客户233条、纪元巡检UI完成、agent三能力升级</td><td><strong>收官兑现</strong>：兜底92%维持、共性决策率100%、<strong>NAC KA 82%大幅收敛</strong>、<strong>大客户回访67份收官交付</strong>、巡检V2.0.9发布+纪元集成、排障工具三合一进试点</td></tr><tr><td><strong>测试中心</strong></td><td>TD占比31.6%超目标、门禁50%+人员回调计划重制、无线攻坚重启</td><td>NMC收官：1073用例/TD 70、门禁上架aihub</td><td>一体化700条收口、灵测UI破零303条、SONIC ACL 1000条/4套环境、DFX插件110+/19个TD、TOP问题月均4个稳定、复现7成2</td><td><strong>冲刺+效能实证</strong>：SONIC 5800+/220bug（覆盖率73%）、<strong>AI案例效率84-91条/天（2.4-2.6倍）</strong>、灵测skill已发布、发布项基线800+/TD 18个、自愈35→6人/天</td></tr></tbody></table>
+<p><strong>季度级经验教训（延续+新增）：</strong></p>
+<ul class="tight"><li>（机制验证）&quot;硬跟踪必须配硬节点+限期决策&quot;——11月双奖三周延期触发限期决策后，12月即破局（初评完成+申报7奖项+终核收尾），机制有效性双向验证</li><li>（新增）模型切换必须配效果回归验证：AP用例转换skill换用内网deepseek-v4.1-flash后生成能力退化进度落后——与11月SONIC内网模型切换（上下文优化+扩容闭环）同源，<strong>切换后需立即跑基线回归对比，不能默认能力无损</strong></li><li>（延续+深化）修复攻坚执行障碍需分层干预并给修复计划锚点：NAC KA修复从&quot;三类技服执行障碍&quot;到&quot;全部KA填写修复日期、按指定计划推进&quot;的改善，验证分层干预（宣贯/区域主管/市场体系主管）+逐客户修复日期登记的组合有效——干预后必须落到可核查的计划锚点</li></ul>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+<p>*文档版本：v1.3（按 W1221 周报增量修订，2026-12-29——NMC复核通过L3、智恒星45家、NAC KA 82%、共性决策率100%、SONIC 5800+/220、AI案例效率实锤、大客户回访收官、巡检V2.0.9、排障工具三合一、合规口径刷新、AP验收调至1月中旬）*</p>
+<p>*编制时间：2026年12月21日（v1.0）/ 2026年12月23日（v1.1）/ 2026年12月29日（v1.2 小组复盘两件 / v1.3 W1221周报）*</p>
+<p>*数据口径：<strong>W1130/W1207/W1214/W1221四期周报（基准周W1221）</strong>+11月月报基线；O1 领域按 AI-Native 小组 H2 复盘、O3 领域按 IPD流程落地复盘-12月（综管部内部收集）增量修订*</p>
+  </section>
+<footer>
+  综合管理部OKR月报 · 2026年12月（完整版） · 文档版本 v1.0 · 编制时间 2026-12-21
+</footer>
+</div>
+<div class="saved-flash" id="flash">已自动保存到本机浏览器</div>
+<script>
+
+const STORAGE_KEY = 'okr_report_2026_12_full';
+const ATTACH_KEY  = 'okr_report_2026_12_full_atts';
+const DEL_KEY     = 'okr_report_2026_12_full_del';
+const EXPORT_NAME = '综合管理部OKR月报-12月-新模板+完整版.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  /* O级分组折叠：点 O 名 = 折叠/展开（若需跳转按住 Ctrl/Cmd 或点 caret） */
+  nav.querySelectorAll('.nav-o').forEach(o=>{
+    o.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey)return;
+      e.preventDefault();
+      o.closest('.nav-group').classList.toggle('collapsed');
+    });
+  });
+  /* 折叠时如 active 项被隐藏，自动展开所在组 */
+  const revealActive=()=>{
+    const act=nav.querySelector('a.active.nav-kr');
+    if(act&&act.offsetParent===null)act.closest('.nav-group').classList.remove('collapsed');
+  };
+  new MutationObserver(revealActive).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+
+</script>
+</body>
+</html>

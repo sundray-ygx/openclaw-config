@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tdd-slim step report（外壳 + CTRF）",
+  "type": "object",
+  "required": ["step"],
+  "oneOf": [
+    {"required": ["pass"], "properties": {"waiting": {"const": false}, "async": {"const": false}}},
+    {"required": ["waiting"], "properties": {"waiting": {"const": true}}, "not": {"anyOf": [{"required": ["pass"]}, {"properties": {"async": {"const": true}}, "required": ["async"]}]}},
+    {"required": ["async"], "properties": {"async": {"const": true}, "waiting": {"const": false}}, "not": {"required": ["pass"]}}
+  ],
+  "properties": {
+    "step": { "type": "string" },
+    "pass": { "type": "boolean" },
+    "waiting": {"type": "boolean", "description": "command step 请求人工交接；不带 pass/async，manager 等待显式放行"},
+    "async": { "type": "boolean", "description": "true 表示结果未就绪，manager 轮询直到 pass 出现" },
+    "durationMs": { "type": "integer", "minimum": 0 },
+    "summary": { "type": "string" },
+    "ctrf": {
+      "type": "object",
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "object",
+          "required": ["tool", "summary", "tests"],
+          "properties": {
+            "tool": { "type": "object", "required": ["name"], "properties": { "name": { "type": "string" } } },
+            "summary": { "type": "object", "required": ["tests", "passed", "failed", "pending", "skipped", "other", "start", "stop"] },
+            "tests": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["name", "status", "duration"],
+                "properties": {
+                  "name": { "type": "string" },
+                  "status": { "enum": ["passed", "failed", "skipped", "pending", "other"] },
+                  "duration": { "type": "number" },
+                  "message": { "type": "string" },
+                  "trace": { "type": "string" },
+                  "filePath": { "type": "string" },
+                  "line": { "type": "integer" },
+                  "extra": { "type": "object", "properties": { "kind": { "enum": ["assert", "build", "env", "timeout", "scope", "scope-outside", "review"] } } }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Frozen TDD task set",
+  "type": "object",
+  "required": ["protocolVersion", "immutable", "tasks"],
+  "additionalProperties": true,
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "immutable": {"const": true},
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "objective", "outputs", "dependencies"],
+        "additionalProperties": true,
+        "properties": {
+          "id": {"type": "string", "pattern": "^TASK-[0-9]{3}$"},
+          "objective": {"type": "string", "minLength": 1},
+          "verificationMode": {"enum": ["development", "revalidation"], "description": "Frozen task intent. Omitted means development with RED requirements determined by the frozen testScope; revalidation verifies unchanged existing implementation with fresh baseline and independent tests."},
+          "l2Requirements": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^(acceptance|testRequirements)\\[[0-9]+\\]$"}, "description": "Explicit frozen requirement references owned by L2; all other requirements are checked at L1."},
+          "outputs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "dependencies": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^TASK-[0-9]{3}$"}},
+          "acceptance": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "testRequirements": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "designRefs": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+          "writeScope": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+        }
+      }
+    }
+  }
+}

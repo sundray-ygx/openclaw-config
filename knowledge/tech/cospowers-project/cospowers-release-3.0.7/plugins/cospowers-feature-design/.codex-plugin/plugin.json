@@ -1,0 +1,32 @@
+{
+  "name": "cospowers-feature-design",
+  "version": "3.2.4",
+  "description": "CoSpowers 3.0 feature design workflow for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "feature-design",
+    "design",
+    "fmea",
+    "openapi",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Feature Design",
+    "shortDescription": "Create and evaluate feature designs",
+    "longDescription": "Run one feature design from the confirmed system requirements, including scheme selection, OpenAPI, FMEA, and checklist-driven quality gates, without separate overall or module design stages.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create the feature design from the confirmed system requirements.",
+      "Evaluate the current feature design."
+    ]
+  }
+}

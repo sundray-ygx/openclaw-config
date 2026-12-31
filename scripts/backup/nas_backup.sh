@@ -206,6 +206,9 @@ for f in AGENTS.md SOUL.md USER.md TOOLS.md HEARTBEAT.md IDENTITY.md MEMORY.md; 
 done
 
 # 5. OpenClaw完整配置
+# v5.2 (2026-12-31): 排除 peer-sync 镜像自 NAS 的大体积可再生内容（PPT/PDF/HTML/字体/tar/exe）。
+#   这些是工作资料而非 ECS 配置，NAS 有正本且独立备份链；12-31 事故中它们把包从 105M 顶到 672M
+#   导致 5 次上传全超时。排除后包回落到配置备份应有的 ~140M。
 log "备份: OpenClaw完整配置"
 tar -czf "$LOCAL_BACKUP_DIR/05-openclaw-config/openclaw-workspace.tar.gz" \
     -C /root/.openclaw \
@@ -214,6 +217,13 @@ tar -czf "$LOCAL_BACKUP_DIR/05-openclaw-config/openclaw-workspace.tar.gz" \
     --exclude='*.pyc' \
     --exclude='node_modules' \
     --exclude='.venv' \
+    --exclude='*.pptx' \
+    --exclude='*.pdf' \
+    --exclude='*.html' \
+    --exclude='*.ttc' \
+    --exclude='*.tar.gz' \
+    --exclude='*.tgz' \
+    --exclude='*.exe' \
     workspace/
 
 # 6. 安全脚本
@@ -304,8 +314,8 @@ mkdir -p "$LOCAL_BACKUP_DIR/11b-ecs-misc"
 tar -czf "$LOCAL_BACKUP_DIR/11b-ecs-misc/etc-cron-d.tar.gz" -C /etc cron.d 2>/dev/null || log "⚠️ /etc/cron.d 备份失败"
 cp /etc/nginx/nginx.conf "$LOCAL_BACKUP_DIR/11b-ecs-misc/" 2>/dev/null || true
 cp /etc/docker/daemon.json "$LOCAL_BACKUP_DIR/11b-ecs-misc/" 2>/dev/null || true
-tar -czf "$LOCAL_BACKUP_DIR/11b-ecs-misc/acme.sh.tar.gz" -C /root .acme.sh 2>/dev/null \
-    --exclude='.acme.sh/http.header' || log "⚠️ acme 备份失败"
+tar -czf "$LOCAL_BACKUP_DIR/11b-ecs-misc/acme.sh.tar.gz" -C /root \
+    --exclude='.acme.sh/http.header' .acme.sh 2>/dev/null || log "⚠️ acme 备份失败"
 tar -czf "$LOCAL_BACKUP_DIR/11b-ecs-misc/ssh.tar.gz" -C /root .ssh 2>/dev/null || log "⚠️ .ssh 备份失败"
 docker images --format '{{.Repository}}:{{.Tag}}\t{{.Digest}}\t{{.ID}}\t{{.Size}}' > "$LOCAL_BACKUP_DIR/11b-ecs-misc/docker-images.txt" 2>/dev/null || true
 for C in sing-box new-api; do
@@ -339,7 +349,24 @@ EOF
 log "打包备份..."
 tar -czf "$ARCHIVE_FILE" -C "$LOCAL_BACKUP_DIR" .
 ARCHIVE_SIZE=$(du -h "$ARCHIVE_FILE" | awk '{print $1}')
+ARCHIVE_BYTES=$(stat -c%s "$ARCHIVE_FILE")
 log "备份包大小: $ARCHIVE_SIZE"
+
+# v5.2 体积护栏（2026-12-31 事故）：包比上次成功备份大 2 倍以上即判定范围异常，
+#   跳过上传（在 429KB/s 回环链路上传必超时，5 次重试白烧 50 分钟还压着磁盘）。
+#   基准落 /var/lib/nas-backup/last-good-size，仅在验证成功后更新；首次无基准不拦。
+STATE_DIR=/var/lib/nas-backup
+LAST_SIZE_FILE="$STATE_DIR/last-good-size"
+mkdir -p "$STATE_DIR"
+SKIP_UPLOAD=""
+if [ -s "$LAST_SIZE_FILE" ]; then
+    LAST_GOOD=$(cat "$LAST_SIZE_FILE" 2>/dev/null | tr -dc '0-9')
+    if [ -n "$LAST_GOOD" ] && [ "$LAST_GOOD" -gt 0 ] 2>/dev/null \
+       && [ "$ARCHIVE_BYTES" -gt $((LAST_GOOD * 2)) ]; then
+        SKIP_UPLOAD=1
+        log "🔴 体积护栏触发: 本次 $((ARCHIVE_BYTES/1048576))M > 上次成功 $((LAST_GOOD/1048576))M 的2倍，跳过上传"
+    fi
+fi
 
 # ==================== 上传到 NAS (WebDAV) ====================
 REMOTE_DIR="$WEBDAV_BASE/$BACKUP_DATE"
@@ -352,6 +379,7 @@ curl -s -o /dev/null -w "%{http_code}" -X MKCOL -u "$WEBDAV_USER:$WEBDAV_PASS" "
 curl -s -o /dev/null -w "%{http_code}" -X MKCOL -u "$WEBDAV_USER:$WEBDAV_PASS" "$WEBDAV_URL$REMOTE_DIR/" 2>/dev/null
 
 for i in $(seq 1 $MAX_RETRIES); do
+    [ -n "$SKIP_UPLOAD" ] && { log "已跳过上传重试循环（体积护栏）"; break; }
     log "上传备份 (第 ${i} 次，超时 ${UPLOAD_TIMEOUT} 秒)..."
     UPLOAD_RESULT=$(curl -s -o /dev/null -w "%{http_code}" --max-time $UPLOAD_TIMEOUT --connect-timeout 30 -H "Expect:" -T "$ARCHIVE_FILE" -u "$WEBDAV_USER:$WEBDAV_PASS" "$WEBDAV_URL$REMOTE_DIR/server-backup-$BACKUP_DATE.tar.gz")
 
@@ -368,6 +396,9 @@ for i in $(seq 1 $MAX_RETRIES); do
         sleep $RETRY_DELAY
     fi
 done
+if [ -n "$SKIP_UPLOAD" ]; then
+    UPLOAD_DETAIL="体积护栏拦截: 包异常增大(>2x)，已跳过上传。请人工核查备份范围，排除镜像大文件后补跑"
+fi
 
 # ==================== 验证备份 ====================
 VERIFY_STATUS="未验证"
@@ -379,6 +410,8 @@ if [ "$UPLOAD_STATUS" = "成功" ]; then
         REMOTE_SIZE=$(curl -s -I --connect-timeout 10 -u "$WEBDAV_USER:$WEBDAV_PASS" "$WEBDAV_URL$REMOTE_DIR/server-backup-$BACKUP_DATE.tar.gz" 2>/dev/null | grep -i "Content-Length" | awk '{print $2}' | tr -d '\r')
         log "✅ 远程验证成功 (HTTP $VERIFY_CODE, 大小: ${REMOTE_SIZE} bytes)"
         VERIFY_STATUS="✅ 已验证"
+        # v5.2: 仅验证通过才更新体积护栏基准
+        echo "$ARCHIVE_BYTES" > "$LAST_SIZE_FILE"
     else
         log "⚠️ 远程验证失败: HTTP $VERIFY_CODE"
         VERIFY_STATUS="⚠️ 验证失败"

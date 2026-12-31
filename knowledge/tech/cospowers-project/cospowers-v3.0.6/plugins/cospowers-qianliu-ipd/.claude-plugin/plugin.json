@@ -1,0 +1,15 @@
+{
+  "name": "cospowers-qianliu-ipd",
+  "description": "千流 IPD 工作项与交付物管理（内置 cosworkflow MCP）：查询 Epic/Feature/Story/Tech/Task 清单与详情，创建子任务、推进状态、改派负责人、上传/下载交付物与附件、按需求 ID 下载正文 Markdown",
+  "version": "3.0.7",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "mcp",
+    "ipd",
+    "qianliu",
+    "requirements",
+    "product-management"
+  ]
+}

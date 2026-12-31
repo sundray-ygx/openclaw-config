@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.45" y2="1">
+      <stop offset="0" stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#16213A"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.88" cy="0.08" r="0.62">
+      <stop offset="0" stop-color="#5B7CFA" stop-opacity="0.38"/>
+      <stop offset="1" stop-color="#5B7CFA" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1080" height="1440" fill="url(#bg)"/>
+  <rect width="1080" height="1440" fill="url(#glow)"/>
+
+  <text x="92" y="170" fill="#7C93C9" font-size="30" letter-spacing="6">个人效率工具 · WINDOWS</text>
+
+  <text x="86" y="432" fill="#FFFFFF" font-size="148" font-weight="700">锁屏回来</text>
+  <text x="86" y="602" fill="#FFFFFF" font-size="148" font-weight="700">网又断了</text>
+
+  <rect x="92" y="672" width="124" height="9" rx="4" fill="#5B7CFA"/>
+
+  <text x="92" y="800" fill="#9DB4DE" font-size="52">不是 Wi-Fi 的错</text>
+  <text x="92" y="872" fill="#6F86B3" font-size="34">是第二块网卡，偷偷把自己设成了上网出口</text>
+
+  <line x1="92" y1="950" x2="988" y2="950" stroke="#24304A" stroke-width="2"/>
+
+  <g>
+    <rect x="92" y="1010" width="272" height="96" rx="18" fill="#141E33" stroke="#25314C" stroke-width="2"/>
+    <text x="228" y="1070" fill="#CFDCF5" font-size="34" text-anchor="middle">双网卡分工</text>
+
+    <rect x="404" y="1010" width="272" height="96" rx="18" fill="#141E33" stroke="#25314C" stroke-width="2"/>
+    <text x="540" y="1070" fill="#CFDCF5" font-size="34" text-anchor="middle">每分钟自检</text>
+
+    <rect x="716" y="1010" width="272" height="96" rx="18" fill="#141E33" stroke="#25314C" stroke-width="2"/>
+    <text x="852" y="1070" fill="#CFDCF5" font-size="34" text-anchor="middle">掉线自愈</text>
+  </g>
+
+  <text x="92" y="1222" fill="#22C55E" font-size="46" font-weight="700">18 项体检全 OK</text>
+  <text x="440" y="1222" fill="#4C5F84" font-size="46">·</text>
+  <text x="480" y="1222" fill="#22C55E" font-size="46" font-weight="700">0 项告警</text>
+
+  <text x="92" y="1310" fill="#6F86B3" font-size="28">换台电脑只改一个 JSON 文件，脚本一行不动</text>
+
+  <rect x="0" y="1352" width="1080" height="88" fill="#0E1729"/>
+  <text x="92" y="1406" fill="#8FA6D6" font-size="30">评论区 / 私信「模板」　领配置模板 + 15 个踩坑清单</text>
+</svg>

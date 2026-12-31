@@ -1,0 +1,2814 @@
+Message-ID: <403025954.1576.1795062719116.JavaMail.confluence3@ubuntu>
+Subject: Exported From Confluence
+MIME-Version: 1.0
+Content-Type: multipart/related; 
+	boundary="----=_Part_1575_976665010.1795062719115"
+
+------=_Part_1575_976665010.1795062719115
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///C:/exported.html
+
+<html xmlns:o=3D'urn:schemas-microsoft-com:office:office'
+      xmlns:w=3D'urn:schemas-microsoft-com:office:word'
+      xmlns:v=3D'urn:schemas-microsoft-com:vml'
+      xmlns=3D'urn:w3-org-ns:HTML'>
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+    <title>2026=E5=B9=B4OKR-11=E6=9C=88</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:TargetScreenSize>1024x640</o:TargetScreenSize>
+            <o:PixelsPerInch>72</o:PixelsPerInch>
+            <o:AllowPNG/>
+        </o:OfficeDocumentSettings>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+                <!--
+        @page Section1 {
+            size: 8.5in 11.0in;
+            margin: 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+        }
+
+        table {
+            border: solid 1px;
+            border-collapse: collapse;
+        }
+
+        table td, table th {
+            border: solid 1px;
+            padding: 5px;
+        }
+
+        td {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-after: avoid;
+        }
+
+        div.Section1 {
+            page: Section1;
+        }
+
+        /* Confluence print stylesheet. Common to all themes for print medi=
+a */
+/* Full of !important until we improve batching for print CSS */
+
+@media print {
+    #main {
+        padding-bottom: 1em !important; /* The default padding of 6em is to=
+o much for printouts */
+    }
+
+    body {
+        font-family: Arial, Helvetica, FreeSans, sans-serif;
+        font-size: 10pt;
+        line-height: 1.2;
+    }
+
+    body, #full-height-container, #main, #page, #content, .has-personal-sid=
+ebar #content {
+        background: #fff !important;
+        color: #000 !important;
+        border: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    a, a:link, a:visited, a:focus, a:hover, a:active {
+        color: #000;
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content h5,
+    #content h6 {
+        font-family: Arial, Helvetica, FreeSans, sans-serif;
+        page-break-after: avoid;
+    }
+
+    pre {
+        font-family: Monaco, "Courier New", monospace;
+    }
+
+    #header,
+    .aui-header-inner,
+    #navigation,
+    #sidebar,
+    .sidebar,
+    #personal-info-sidebar,
+    .ia-fixed-sidebar,
+    .page-actions,
+    .navmenu,
+    .ajs-menu-bar,
+    .noprint,
+    .inline-control-link,
+    .inline-control-link a,
+    a.show-labels-editor,
+    .global-comment-actions,
+    .comment-actions,
+    .quick-comment-container,
+    #addcomment {
+        display: none !important;
+    }
+
+    /* CONF-28544 cannot print multiple pages in IE */
+    #splitter-content {
+        position: relative !important;
+    }
+
+    .comment .date::before {
+        content: none !important; /* remove middot for print view */
+    }
+
+    h1.pagetitle img {
+        height: auto;
+        width: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    #footer {
+        position: relative !important; /* CONF-17506 Place the footer at en=
+d of the content */
+        margin: 0;
+        padding: 0;
+        background: none;
+        clear: both;
+    }
+
+    #poweredby {
+        border-top: none;
+        background: none;
+    }
+
+    #poweredby li.print-only {
+        display: list-item;
+        font-style: italic;
+    }
+
+    #poweredby li.noprint {
+        display: none;
+    }
+
+    /* no width controls in print */
+    .wiki-content .table-wrap,
+    .wiki-content p,
+    .panel .codeContent,
+    .panel .codeContent pre,
+    .image-wrap {
+        overflow: visible !important;
+    }
+
+    /* TODO - should this work? */
+    #children-section,
+    #comments-section .comment,
+    #comments-section .comment .comment-body,
+    #comments-section .comment .comment-content,
+    #comments-section .comment p {
+        page-break-inside: avoid;
+    }
+
+    #page-children a {
+        text-decoration: none;
+    }
+
+    /**
+     hide twixies
+
+     the specificity here is a hack because print styles
+     are getting loaded before the base styles. */
+    #comments-section.pageSection .section-header,
+    #comments-section.pageSection .section-title,
+    #children-section.pageSection .section-header,
+    #children-section.pageSection .section-title,
+    .children-show-hide {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .children-show-hide.icon {
+        display: none;
+    }
+
+    /* personal sidebar */
+    .has-personal-sidebar #content {
+        margin-right: 0px;
+    }
+
+    .has-personal-sidebar #content .pageSection {
+        margin-right: 0px;
+    }
+
+    .no-print, .no-print * {
+        display: none !important;
+    }
+}
+-->
+    </style>
+</head>
+<body>
+    <h1>2026=E5=B9=B4OKR-11=E6=9C=88</h1>
+    <div class=3D"Section1">
+        <h1 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-/*<![CDATA[*/div.rbtoc179=
+5062719035{padding:0px;}div.rbtoc1795062719035ul{list-style:disc;margin-lef=
+t:0px;}div.rbtoc1795062719035li{margin-left:0px;padding-left:0px;}/*]]>*/#i=
+d-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A0=E4=BA=A7=E5=93=81=E8=B4=A8=E9=87=
+=8F#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A0=E4=BA=A7=E5=93=81=E8=B4=A8=E9=
+=87=8F=E4=B8=80=E3=80=81=E6=A0=B8=E5=BF=83=E7=BB=93=E8=AE=BA#id-2026=E5=B9=
+=B4OKR-11=E6=9C=88"><style type=3D"text/css">/*<![CDATA[*/
+div.rbtoc1795062719035 {padding: 0px;}
+div.rbtoc1795062719035 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1795062719035 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style>
+<div class=3D"toc-macro rbtoc1795062719035">=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-"></a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A0=E4=BA=A7=E5=93=81=
+=E8=B4=A8=E9=87=8F">=E2=91=A0 =E4=BA=A7=E5=93=81=E8=B4=A8=E9=87=8F</a>=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=80=E3=80=81=E6=A0=B8=
+=E5=BF=83=E7=BB=93=E8=AE=BA">=E4=B8=80=E3=80=81=E6=A0=B8=E5=BF=83=E7=BB=93=
+=E8=AE=BA</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=BA=8C=E3=80=81KR=E8=BF=
+=9B=E5=B1=95">=E4=BA=8C=E3=80=81KR=E8=BF=9B=E5=B1=95</a>=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-KR1=EF=BC=9A=E6=9E=84=E5=BB=
+=BA=E4=B8=80=E7=BA=BF=E5=92=8C=E6=B8=A0=E9=81=93=E5=8F=AF=E4=BD=BF=E7=94=A8=
+=E7=9A=84=E6=95=85=E9=9A=9C=E7=95=8C=E5=AE=9A=E6=89=8B=E6=AE=B5=E7=9F=A5=E8=
+=AF=86=E5=BA=93=EF=BC=8C=E8=81=9A=E7=84=A6=E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=
+=AE=E9=A2=98=E5=BF=AB=E9=80=9F=E7=95=8C=E5=AE=9A=E6=95=85=E9=9A=9C=E5=8F=91=
+=E7=94=9F=E5=9C=A8=E4=B8=8A=E4=B8=8B=E6=B8=B8=E5=93=AA=E4=B8=AA=E7=8E=AF=E8=
+=8A=82=EF=BC=8C=E8=A6=86=E7=9B=96TOP3=E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=AE=
+=E9=A2=98=E3=80=82=E5=90=8E=E9=9D=A2=E6=8C=81=E7=BB=AD=E6=89=A9=E5=85=85=E5=
+=88=B0=E6=96=AD=E7=BD=91=E7=B1=BB=E9=97=AE=E9=A2=98=E6=8E=92=E9=9A=9C=E7=9F=
+=A5=E8=AF=86=E5=BA=93">KR1=EF=BC=9A=E6=9E=84=E5=BB=BA=E4=B8=80=E7=BA=BF=E5=
+=92=8C=E6=B8=A0=E9=81=93=E5=8F=AF=E4=BD=BF=E7=94=A8=E7=9A=84=E6=95=85=E9=9A=
+=9C=E7=95=8C=E5=AE=9A=E6=89=8B=E6=AE=B5=E7=9F=A5=E8=AF=86=E5=BA=93=EF=BC=8C=
+=E8=81=9A=E7=84=A6=E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=AE=E9=A2=98=E5=BF=AB=E9=
+=80=9F=E7=95=8C=E5=AE=9A=E6=95=85=E9=9A=9C=E5=8F=91=E7=94=9F=E5=9C=A8=E4=B8=
+=8A=E4=B8=8B=E6=B8=B8=E5=93=AA=E4=B8=AA=E7=8E=AF=E8=8A=82=EF=BC=8C=E8=A6=86=
+=E7=9B=96 TOP3 =E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=AE=E9=A2=98=E3=80=82=E5=90=
+=8E=E9=9D=A2=E6=8C=81=E7=BB=AD=E6=89=A9=E5=85=85=E5=88=B0=E6=96=AD=E7=BD=91=
+=E7=B1=BB=E9=97=AE=E9=A2=98=E6=8E=92=E9=9A=9C=E7=9F=A5=E8=AF=86=E5=BA=93</a=
+></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-KR2=EF=BC=9A=E6=A0=87=E5=87=
+=86=E5=8C=96=E4=BA=A4=E4=BB=98=E6=96=87=E6=A1=A3=EF=BC=8C=E9=94=99=E9=85=8D=
+=E6=BC=8F=E9=85=8D=E9=97=AE=E9=A2=98=E5=87=8F=E5=B0=9120%">KR2=EF=BC=9A=E6=
+=A0=87=E5=87=86=E5=8C=96=E4=BA=A4=E4=BB=98=E6=96=87=E6=A1=A3=EF=BC=8C=E9=94=
+=99=E9=85=8D=E6=BC=8F=E9=85=8D=E9=97=AE=E9=A2=98=E5=87=8F=E5=B0=91 20%</a><=
+/li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-KR3=EF=BC=9A=E8=BF=AD=E4=BB=
+=A3=E8=B4=A8=E9=87=8F=E5=9F=BA=E7=BA=BF=E7=89=88=E6=9C=AC=EF=BC=8C=E8=A7=A3=
+=E5=86=B3top3=E8=BD=AF=E7=A1=AC=E7=BB=93=E5=90=88=E7=B1=BB=E6=95=85=E9=9A=
+=9C=E4=B8=8E=E5=86=97=E4=BD=99=E5=81=A5=E5=A3=AE=E6=80=A7=E9=97=AE=E9=A2=98=
+">KR3=EF=BC=9A=E8=BF=AD=E4=BB=A3=E8=B4=A8=E9=87=8F=E5=9F=BA=E7=BA=BF=E7=89=
+=88=E6=9C=AC=EF=BC=8C=E8=A7=A3=E5=86=B3 top3 =E8=BD=AF=E7=A1=AC=E7=BB=93=E5=
+=90=88=E7=B1=BB=E6=95=85=E9=9A=9C=E4=B8=8E=E5=86=97=E4=BD=99=E5=81=A5=E5=A3=
+=AE=E6=80=A7=E9=97=AE=E9=A2=98</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-KR5=EF=BC=9A=E8=B7=9F=E6=8A=
+=80=E6=9C=8D=E4=BD=93=E7=B3=BB=E7=A0=94=E8=AE=A8=E5=AE=9A=E4=B9=89=E5=A5=BD=
+=E5=AE=A2=E6=88=B7=E5=8F=AF=E6=84=9F=E7=9F=A5=E7=9A=84=E6=BB=A1=E6=84=8F=E5=
+=BA=A6=E6=A0=87=E5=87=86=E6=98=AF=E4=BB=80=E4=B9=88=EF=BC=8C=E6=80=8E=E4=B9=
+=88=E8=A1=A1=E9=87=8F=EF=BC=9F=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89=E4=B8=BE=
+=E6=8E=AA&amp;=E8=BF=9B=E5=B1=95">KR5=EF=BC=9A=E8=B7=9F=E6=8A=80=E6=9C=8D=
+=E4=BD=93=E7=B3=BB=E7=A0=94=E8=AE=A8=E5=AE=9A=E4=B9=89=E5=A5=BD=E5=AE=A2=E6=
+=88=B7=E5=8F=AF=E6=84=9F=E7=9F=A5=E7=9A=84=E6=BB=A1=E6=84=8F=E5=BA=A6=E6=A0=
+=87=E5=87=86=E6=98=AF=E4=BB=80=E4=B9=88=EF=BC=8C=E6=80=8E=E4=B9=88=E8=A1=A1=
+=E9=87=8F=EF=BC=9F=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89 =E4=B8=BE=E6=8E=AA&a=
+mp;=E8=BF=9B=E5=B1=95</a></li>=20
+</ul> </li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=89=E3=80=81=E5=A4=96=
+=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5">=E4=B8=89=E3=80=81=E5=A4=96=
+=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5</a>=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E6=88=AA=E6=AD=A27=E6=9C=
+=88=E7=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5">=E6=88=
+=AA=E6=AD=A27=E6=9C=88=E7=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=
+=9F=E7=9F=A5</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E6=88=AA=E6=AD=A211=E6=9C=
+=88=E7=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5">=E6=88=
+=AA=E6=AD=A211=E6=9C=88=E7=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=
+=9F=E7=9F=A5</a></li>=20
+</ul> </li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A1=E6=88=98=E7=95=A5=
+=E6=8A=95=E8=B5=84=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89">=E2=91=A1 =E6=88=98=
+=E7=95=A5=E6=8A=95=E8=B5=84=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=80=E3=80=81=E7=BB=93=
+=E8=AE=BA">=E4=B8=80=E3=80=81=E7=BB=93=E8=AE=BA</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=BA=8C=E3=80=81=E9=87=8C=
+=E7=A8=8B=E7=A2=91">=E4=BA=8C=E3=80=81=E9=87=8C=E7=A8=8B=E7=A2=91</a></li>=
+=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=89=E3=80=81=E9=A3=8E=
+=E9=99=A9=E4=B8=8E=E5=BA=94=E5=AF=B9">=E4=B8=89=E3=80=81=E9=A3=8E=E9=99=A9=
+=E4=B8=8E=E5=BA=94=E5=AF=B9</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E5=9B=9B=E3=80=81=E8=83=8C=
+=E6=99=AF=E4=B8=8E=E8=BF=87=E7=A8=8B=E8=AE=B0=E5=BD=95">=E5=9B=9B=E3=80=81=
+=E8=83=8C=E6=99=AF=E4=B8=8E=E8=BF=87=E7=A8=8B=E8=AE=B0=E5=BD=95</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A2=E4=B8=9A=E7=BB=A9=
+=E6=94=AF=E6=92=91=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89">=E2=91=A2 =E4=B8=9A=
+=E7=BB=A9=E6=94=AF=E6=92=91=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A3AI-Native=E8=BD=AC=
+=E5=9E=8B">=E2=91=A3 AI-Native =E8=BD=AC=E5=9E=8B</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=80=EF=BC=9A=E5=9F=BA=
+=E7=A1=80=E5=BB=BA=E8=AE=BE=E9=83=A8=E5=88=86=E2=80=94=E2=80=94=E8=AE=A9AI=
+=E6=88=90=E4=B8=BA=E5=8F=AF=E4=BE=9D=E8=B5=96=E7=9A=84=E7=94=9F=E4=BA=A7=E5=
+=B7=A5=E5=85=B7">=E4=B8=80=EF=BC=9A=E5=9F=BA=E7=A1=80=E5=BB=BA=E8=AE=BE=E9=
+=83=A8=E5=88=86=E2=80=94=E2=80=94=E8=AE=A9 AI =E6=88=90=E4=B8=BA=E5=8F=AF=
+=E4=BE=9D=E8=B5=96=E7=9A=84=E7=94=9F=E4=BA=A7=E5=B7=A5=E5=85=B7</a>=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-1.1=E7=A0=94=E5=8F=91=E5=9F=
+=BA=E5=BB=BA=EF=BC=9ACICD=E6=B5=81=E6=B0=B4=E7=BA=BF+=E7=99=BD=E7=9B=92=E5=
+=8D=95=E6=B5=8B">1.1 =E7=A0=94=E5=8F=91=E5=9F=BA=E5=BB=BA=EF=BC=9ACICD =E6=
+=B5=81=E6=B0=B4=E7=BA=BF + =E7=99=BD=E7=9B=92=E5=8D=95=E6=B5=8B</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-1.2=E6=B5=81=E7=A8=8B=E5=8C=
+=96=EF=BC=9A=E4=B8=9A=E5=8A=A1=E6=B5=81=E7=9A=84=E6=B2=89=E6=B7=80=E3=80=81=
+=E5=A4=8D=E7=94=A8=E4=B8=8E=E5=8F=91=E5=B8=83">1.2 =E6=B5=81=E7=A8=8B=E5=8C=
+=96=EF=BC=9A=E4=B8=9A=E5=8A=A1=E6=B5=81=E7=9A=84=E6=B2=89=E6=B7=80=E3=80=81=
+=E5=A4=8D=E7=94=A8=E4=B8=8E=E5=8F=91=E5=B8=83</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-1.3=E5=A4=8D=E7=94=A8=E6=8E=
+=A8=E5=B9=BF=EF=BC=9A=E8=87=AA=E5=8A=A8=E5=8C=96=E6=A1=88=E4=BE=8B=E8=B5=84=
+=E4=BA=A7=E5=8C=96">1.3 =E5=A4=8D=E7=94=A8=E6=8E=A8=E5=B9=BF=EF=BC=9A=E8=87=
+=AA=E5=8A=A8=E5=8C=96=E6=A1=88=E4=BE=8B=E8=B5=84=E4=BA=A7=E5=8C=96</a></li>=
+=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-1.4=E8=B4=A8=E9=87=8F=E5=85=
+=9C=E5=BA=95=E6=9C=BA=E5=88=B6">1.4 =E8=B4=A8=E9=87=8F=E5=85=9C=E5=BA=95=E6=
+=9C=BA=E5=88=B6</a></li>=20
+</ul> </li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=BA=8C=EF=BC=9A=E7=AB=AF=
+=E5=88=B0=E7=AB=AF=E9=A1=B9=E7=9B=AE=E6=8F=90=E6=95=88=E2=80=94=E2=80=94=E5=
+=9F=BA=E7=A1=80=E5=BB=BA=E8=AE=BE=E5=9C=A8=E7=9C=9F=E5=AE=9E=E9=A1=B9=E7=9B=
+=AE=E4=B8=8A=E7=9A=84=E5=9B=9E=E6=8A=A5">=E4=BA=8C=EF=BC=9A=E7=AB=AF=E5=88=
+=B0=E7=AB=AF=E9=A1=B9=E7=9B=AE=E6=8F=90=E6=95=88=E2=80=94=E2=80=94=E5=9F=BA=
+=E7=A1=80=E5=BB=BA=E8=AE=BE=E5=9C=A8=E7=9C=9F=E5=AE=9E=E9=A1=B9=E7=9B=AE=E4=
+=B8=8A=E7=9A=84=E5=9B=9E=E6=8A=A5</a>=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-2.1HCI=E4=BB=B7=E5=80=BC=E8=
+=81=94=E5=8A=A8=E7=89=88=E6=9C=AC=EF=BC=88=E4=B8=9A=E5=8A=A1=E5=8A=9F=E8=83=
+=BD=E7=B1=BB=E9=A1=B9=E7=9B=AE=E6=A0=87=E6=9D=86=EF=BC=89">2.1 HCI =E4=BB=
+=B7=E5=80=BC=E8=81=94=E5=8A=A8=E7=89=88=E6=9C=AC=EF=BC=88=E4=B8=9A=E5=8A=A1=
+=E5=8A=9F=E8=83=BD=E7=B1=BB=E9=A1=B9=E7=9B=AE=E6=A0=87=E6=9D=86=EF=BC=89</a=
+></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-2.2=E6=96=B0=E7=A1=AC=E4=BB=
+=B6=E9=80=82=E9=85=8D=EF=BC=88HS3000RU-10X-PWR-SI-8T=E8=AF=95=E7=82=B9=EF=
+=BC=89">2.2 =E6=96=B0=E7=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D=EF=BC=88HS3000RU-=
+10X-PWR-SI-8T =E8=AF=95=E7=82=B9=EF=BC=89</a></li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-2.3=E6=99=BA=E7=AE=97=E4=BA=
+=A4=E6=8D=A2=E6=9C=BA=EF=BC=88=E6=88=98=E7=95=A5=E9=A1=B9=E7=9B=AE=EF=BC=8C=
+AI=E5=85=A8=E6=B5=81=E7=A8=8B=E8=87=AA=E7=94=A8=EF=BC=8C=E6=8F=90=E6=95=88=
+=E7=9B=AE=E6=A0=87=EF=BC=9A=E8=BF=AD=E4=BB=A30=E7=94=B1240=E4=BA=BA=E6=9C=
+=88=E5=88=B060=E4=BA=BA=E6=9C=88=E8=BE=BE=E5=88=B0=E5=8F=91=E5=B8=83=E8=A6=
+=81=E6=B1=82=EF=BC=89">2.3 =E6=99=BA=E7=AE=97=E4=BA=A4=E6=8D=A2=E6=9C=BA=EF=
+=BC=88=E6=88=98=E7=95=A5=E9=A1=B9=E7=9B=AE=EF=BC=8CAI =E5=85=A8=E6=B5=81=E7=
+=A8=8B=E8=87=AA=E7=94=A8=EF=BC=8C=E6=8F=90=E6=95=88=E7=9B=AE=E6=A0=87=EF=BC=
+=9A=E8=BF=AD=E4=BB=A30=E7=94=B1240=E4=BA=BA=E6=9C=88=E5=88=B060=E4=BA=BA=E6=
+=9C=88=E8=BE=BE=E5=88=B0=E5=8F=91=E5=B8=83=E8=A6=81=E6=B1=82=EF=BC=89</a></=
+li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-2.4=E8=B4=A8=E9=87=8F=E4=B8=
+=8D=E5=8A=A3=E5=8C=96=EF=BC=88=E6=8F=90=E6=95=88=E6=88=90=E7=AB=8B=E7=9A=84=
+=E8=AF=81=E6=8D=AE=EF=BC=89">2.4 =E8=B4=A8=E9=87=8F=E4=B8=8D=E5=8A=A3=E5=8C=
+=96=EF=BC=88=E6=8F=90=E6=95=88=E6=88=90=E7=AB=8B=E7=9A=84=E8=AF=81=E6=8D=AE=
+=EF=BC=89</a></li>=20
+</ul> </li>=20
+<li><a href=3D"#id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A4=E7=BB=84=E7=BB=87=
+=E5=BB=BA=E8=AE=BE">=E2=91=A4 =E7=BB=84=E7=BB=87=E5=BB=BA=E8=AE=BE</a></li>=
+=20
+</ul> </li>=20
+</ul>=20
+</div></h1>
+<h1 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A0=E4=BA=A7=E5=93=81=E8=B4=
+=A8=E9=87=8F">=E2=91=A0 =E4=BA=A7=E5=93=81=E8=B4=A8=E9=87=8F</h1>
+<p>O =C2=B7 =E7=9B=AE=E6=A0=87</p>
+<p>O=EF=BC=9A=E9=9D=A2=E5=90=91=E5=AE=A2=E6=88=B7=E4=B8=9A=E5=8A=A1=E5=92=
+=8C=E5=AE=A2=E6=88=B7=E6=84=9F=E7=9F=A5=E6=8F=90=E5=8D=87=E4=BA=A7=E5=93=81=
+=E8=B4=A8=E9=87=8F=EF=BC=8C=E6=B6=88=E9=99=A4=E5=BD=B1=E5=93=8D=E5=AE=A2=E6=
+=88=B7=E6=BB=A1=E6=84=8F=E5=BA=A6=E7=9A=84=E5=85=B3=E9=94=AE=E8=B4=A8=E9=87=
+=8F=E9=97=AE=E9=A2=98=EF=BC=8C=E6=98=8E=E6=98=BE=E6=8F=90=E5=8D=87=E5=AE=A2=
+=E6=88=B7=E5=8F=A3=E7=A2=91=EF=BD=9C=E6=80=BB=E8=B4=9F=E8=B4=A3=E4=BA=BA=EF=
+=BC=9A=E9=99=88=E9=87=91=E6=A0=87</p>
+<p><strong>Q1=E6=97=B6=E7=8E=B0=E7=8A=B6=E5=92=8C=E5=B7=AE=E8=B7=9D</strong=
+></p>
+<ol>
+<li>topN =E9=97=AE=E9=A2=98=EF=BC=9A=E6=89=80=E8=B0=93=E7=8E=AF=E5=A2=83=E7=
+=B1=BB=E9=97=AE=E9=A2=98=E4=B8=8D=E8=83=BD=E5=9C=A8=E7=AC=AC=E4=B8=80=E6=97=
+=B6=E9=97=B4=E6=9C=89=E7=BB=93=E8=AE=BA=E3=80=81=E5=85=89=E6=A8=A1=E5=9D=97=
+=E6=95=85=E9=9A=9C=E3=80=81=E5=A0=86=E5=8F=A0=E5=81=A5=E5=A3=AE=E6=80=A7=E3=
+=80=81=E5=8D=87=E7=BA=A7=E9=9C=80=E6=96=AD=E7=BD=91</li>
+<li>=E5=A4=A7=E5=AE=A2=E6=88=B7=E5=87=BA=E7=8E=B0=E9=97=AE=E9=A2=98=E4=B9=
+=8B=E5=90=8E=E5=BD=B1=E5=93=8D=E8=87=AA=E5=8A=A8=E6=94=BE=E5=A4=A7</li>
+<li>=E4=B8=80=E7=BA=BF=E3=80=81=E5=AE=A2=E6=88=B7=E6=84=9F=E7=9F=A5=E6=9C=
+=89=E6=BB=9E=E5=90=8E=E6=80=A7=EF=BC=8C=E5=BD=93=E5=89=8D=E7=9A=84=E8=B4=A8=
+=E9=87=8F=E6=84=9F=E7=9F=A5=E5=AF=B9=E5=BA=94=E7=9A=84=E5=BA=94=E8=AF=A5=E6=
+=98=AF=E8=BF=87=E5=8E=BB=E4=B8=80=E5=B9=B4=E7=9A=84=E6=83=85=E5=86=B5</li>
+<li>=E8=B4=A8=E9=87=8F=E7=89=88=E6=9C=AC=E4=BF=AE=E5=A4=8D=E5=88=B0=E5=AE=
+=A2=E6=88=B7=E5=AE=9E=E9=99=85=E4=B8=8A=E6=9E=B6=E4=BA=A7=E7=94=9F=E4=BD=9C=
+=E7=94=A8=EF=BC=8C=E6=97=B6=E9=97=B4=E4=B9=9F=E6=9C=89=E5=A4=A7=E5=8D=8A=E5=
+=B9=B4=E7=9A=84=E5=81=8F=E7=A7=BB=EF=BC=88=E6=8E=A8=E5=B9=BF=E9=98=BB=E7=A2=
+=8D=EF=BC=8C=E5=8D=87=E7=BA=A7=E9=98=BB=E7=A2=8D=EF=BC=89<br><br></li>
+</ol>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=80=E3=80=81=E6=A0=B8=E5=BF=
+=83=E7=BB=93=E8=AE=BA"><strong>=E4=B8=80=E3=80=81=E6=A0=B8=E5=BF=83=E7=BB=
+=93=E8=AE=BA</strong></h2>
+<p class=3D"paragraph text-align-type-left"><span style=3D"color: rgb(31,35=
+,41);">26=E5=B9=B4=E4=BA=A4=E6=8D=A2=E6=9C=BA=E6=95=B4=E4=BD=93=E8=B4=A8=E9=
+=87=8F=E5=B0=8F=E5=B9=85=E6=94=B9=E5=96=84=EF=BC=88=E6=80=BB=E5=B7=A5=E5=8D=
+=95 1.4.8 =E4=B8=87=E3=80=81=E5=90=8C=E6=AF=94 =E4=B8=8B=E9=99=8D4%=EF=BC=
+=89=EF=BC=8C=E5=85=B6=E4=B8=AD</span><span style=3D"color: rgb(31,35,41);">=
+=E5=8D=A0=E4=BA=A4=E6=8D=A2=E6=9C=BA=E6=80=BB=E9=94=80=E5=94=AE=E9=A2=9D 40=
+% =E7=9A=84=E8=B6=85=E8=9E=8D=E5=90=88=E6=96=B9=E5=90=91=EF=BC=8C=E9=80=9A=
+=E8=BF=87=E6=A0=87=E5=87=86=E5=8C=96=E4=BA=A4=E4=BB=98=E4=BD=BF=E5=85=B6=E6=
+=AF=8F=E4=B8=AA=E6=9C=88=E7=9A=84=E4=BA=A4=E4=BB=98=E8=B4=A8=E9=87=8F=E9=97=
+=AE=E9=A2=98=E5=B7=B2=E6=8E=A5=E8=BF=910</span><span style=3D"color: rgb(31=
+,35,41);">=EF=BC=9B=E8=BD=AF=E4=BB=B6=E9=97=AE=E9=A2=98=E6=8C=81=E7=BB=AD=
+=E5=87=8F=E5=B0=91=EF=BC=88=E4=B8=8B=E9=99=8D11%=EF=BC=89=EF=BC=9B</span></=
+p>
+<p>=E4=BA=A4=E6=8D=A2=E6=9C=BA=E4=BA=A7=E7=BA=BF=E7=9A=84=E5=A4=96=E9=83=A8=
+=E8=B4=A8=E9=87=8F=E5=8F=A3=E7=A2=91=E4=BB=8E=E8=B0=83=E7=A0=94=E6=9D=A5=E7=
+=9C=8B=E6=80=BB=E4=BD=93=E5=91=88=E4=B8=8A=E5=8D=87=E8=B6=8B=E5=8A=BF=EF=BC=
+=9B=E7=9B=AE=E5=89=8D=E6=8E=92=E9=9A=9C=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=
+=E5=B7=B2=E5=8F=91=E5=B8=83=E4=B9=9F=E6=9C=89=E6=9C=9B=E5=9C=A812=E6=9C=88=
+=E6=9C=89=E6=98=BE=E8=91=97=E6=95=88=E6=9E=9C=E5=91=88=E7=8E=B0=E3=80=82</p=
+>
+<p><strong>26=E5=B9=B4=E8=B4=A8=E9=87=8F=E7=BB=86=E5=88=86</strong></p>
+<div class=3D"table-wrap">
+<table class=3D"wrapped confluenceTable">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E5=88=86=E7=
+=B1=BB</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E6=95=B0=E6=
+=8D=AE=E5=8F=98=E5=8C=96</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E8=B6=8B=E5=
+=8A=BF=E5=88=A4=E6=96=AD</span></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E4=BA=A7=E5=
+=93=81=E4=BE=A7-=E8=BD=AF=E4=BB=B6</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E9=9C=80=E7=
+=A0=94=E5=8F=91=E4=BB=8B=E5=85=A5=E7=9A=84=E8=BD=AF=E4=BB=B6=E7=BC=BA=E9=99=
+=B7=E7=94=B1 102 =E4=B8=AA=E9=99=8D=E8=87=B3 89 =E4=B8=AA=EF=BC=88-11%=EF=
+=BC=89</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(15,110,86);">=E6=8C=81=E7=
+=BB=AD=E6=94=B6=E6=95=9B</span></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E4=BA=A7=E5=
+=93=81=E4=BE=A7-=E7=A1=AC=E4=BB=B6</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E5=B8=A6=E7=
+=B3=BB=E7=BB=9F=E8=BF=94=E4=BF=AE=E5=8D=95=E5=8F=B7=E7=9A=84=E5=B7=A5=E5=8D=
+=95=E7=94=B1 91 =E4=B8=AA=E5=A2=9E=E8=87=B3 228 =E4=B8=AA=EF=BC=88+150.5%=
+=EF=BC=89=EF=BC=8C=E7=94=B5=E6=BA=90=E3=80=81=E7=AB=AF=E5=8F=A3=E3=80=81fla=
+sh =E5=90=8C=E6=AD=A5=E4=B8=8A=E5=8D=87=EF=BC=8C=E5=A4=A7=E9=87=8F=E4=B8=BA=
+ flash =E6=89=B9=E6=AC=A1=E9=97=AE=E9=A2=98</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left">=E7=9F=AD=E6=97=B6=E7=AA=81=E5=8F=91=EF=BC=88flash=
+=E6=89=B9=E6=AC=A1=E5=AF=BC=E8=87=B4=EF=BC=89</p></td>
+</tr>
+<tr>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E4=BA=A4=E4=
+=BB=98=E4=BE=A7-=E8=B6=85=E8=9E=8D=E5=90=88</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E4=BB=8E=E5=
+=B9=B4=E5=88=9D=E6=9C=88=E5=9D=87 8 =E4=B8=AA=E9=99=8D=E8=87=B3=E8=BF=91=E4=
+=B8=89=E4=B8=AA=E6=9C=88 2 =E4=B8=AA=EF=BC=88=E5=8D=A0=E6=AF=94=E4=BB=8E10%=
+=E9=99=8D=E5=88=B0=E4=BA=863%=EF=BC=89=EF=BC=8C=E4=B8=94=E5=91=88=E6=8C=81=
+=E7=BB=AD=E4=B8=8B=E9=99=8D=E8=B6=8B=E5=8A=BF</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(15,110,86);">=E5=A4=A7=E5=
+=B9=85=E6=94=B9=E5=96=84</span></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E4=BA=A4=E4=
+=BB=98=E4=BE=A7-=E9=9D=9E=E8=B6=85=E8=9E=8D=E5=90=88</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E9=94=99=E9=
+=85=8D=E6=BC=8F=E9=85=8D=E9=97=AE=E9=A2=98=E6=97=A0=E6=98=8E=E6=98=BE=E5=8F=
+=98=E5=8C=96=EF=BC=88=E5=88=B6=E9=80=A0=E4=B8=9A=E3=80=81=E5=8C=BB=E7=96=97=
+=E3=80=81=E6=95=99=E8=82=B2=E6=A0=87=E5=87=86=E5=8C=96=E6=8E=A8=E8=BF=9B=E6=
+=85=A2=EF=BC=89</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E5=BE=85=E6=
+=94=B9=E8=BF=9B</span></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E6=9C=8D=E5=
+=8A=A1=E8=BF=90=E7=BB=B4=E4=BE=A7</span></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(31,35,41);">=E5=B7=A5=E5=
+=8D=95=E6=80=BB=E9=87=8F=E4=B8=8B=E9=99=8D=E7=BA=A6 3.5%=EF=BC=8C=E4=BD=86=
+=E6=A0=87=E5=87=86=E5=B7=A5=E5=8D=95=E8=B6=85=E6=97=B6=E7=8E=87=E4=B8=8A=E5=
+=8D=87 5%=EF=BC=88=E5=AE=A2=E6=88=B7=E7=8E=AF=E5=A2=83=E9=97=AE=E9=A2=98=E5=
+=8F=8A=E6=8E=92=E6=9F=A5=E8=B6=85=E6=97=B6=E6=89=80=E8=87=B4=EF=BC=89</span=
+></p></td>
+<td colspan=3D"1" rowspan=3D"1" class=3D"confluenceTd"><p class=3D"paragrap=
+h text-align-type-left"><span style=3D"color: rgb(163,45,45);">=E5=B7=A5=E5=
+=8D=95=E8=B6=85=E6=97=B6=E6=9C=89=E6=89=80=E4=B8=8A=E5=8D=87</span></p></td=
+>
+</tr>
+</tbody>
+</table>
+</div>
+<p><br></p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=BA=8C=E3=80=81KR=E8=BF=9B=E5=
+=B1=95"><strong>=E4=BA=8C=E3=80=81KR=E8=BF=9B=E5=B1=95</strong></h2>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-KR1=EF=BC=9A=E6=9E=84=E5=BB=BA=E4=
+=B8=80=E7=BA=BF=E5=92=8C=E6=B8=A0=E9=81=93=E5=8F=AF=E4=BD=BF=E7=94=A8=E7=9A=
+=84=E6=95=85=E9=9A=9C=E7=95=8C=E5=AE=9A=E6=89=8B=E6=AE=B5=E7=9F=A5=E8=AF=86=
+=E5=BA=93=EF=BC=8C=E8=81=9A=E7=84=A6=E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=AE=E9=
+=A2=98=E5=BF=AB=E9=80=9F=E7=95=8C=E5=AE=9A=E6=95=85=E9=9A=9C=E5=8F=91=E7=94=
+=9F=E5=9C=A8=E4=B8=8A=E4=B8=8B=E6=B8=B8=E5=93=AA=E4=B8=AA=E7=8E=AF=E8=8A=82=
+=EF=BC=8C=E8=A6=86=E7=9B=96TOP3=E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=AE=E9=A2=
+=98=E3=80=82=E5=90=8E=E9=9D=A2=E6=8C=81=E7=BB=AD=E6=89=A9=E5=85=85=E5=88=B0=
+=E6=96=AD=E7=BD=91=E7=B1=BB=E9=97=AE=E9=A2=98=E6=8E=92=E9=9A=9C=E7=9F=A5=E8=
+=AF=86=E5=BA=93">KR1=EF=BC=9A<strong>=E6=9E=84=E5=BB=BA=E4=B8=80=E7=BA=BF=
+=E5=92=8C=E6=B8=A0=E9=81=93=E5=8F=AF=E4=BD=BF=E7=94=A8=E7=9A=84=E6=95=85=E9=
+=9A=9C=E7=95=8C=E5=AE=9A=E6=89=8B=E6=AE=B5=E7=9F=A5=E8=AF=86=E5=BA=93=EF=BC=
+=8C=E8=81=9A=E7=84=A6=E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=AE=E9=A2=98=E5=BF=AB=
+=E9=80=9F=E7=95=8C=E5=AE=9A=E6=95=85=E9=9A=9C=E5=8F=91=E7=94=9F=E5=9C=A8=E4=
+=B8=8A=E4=B8=8B=E6=B8=B8=E5=93=AA=E4=B8=AA=E7=8E=AF=E8=8A=82=EF=BC=8C=E8=A6=
+=86=E7=9B=96 TOP3 =E7=8E=AF=E5=A2=83=E7=B1=BB=E9=97=AE=E9=A2=98=E3=80=82=E5=
+=90=8E=E9=9D=A2=E6=8C=81=E7=BB=AD=E6=89=A9=E5=85=85=E5=88=B0=E6=96=AD=E7=BD=
+=91=E7=B1=BB=E9=97=AE=E9=A2=98=E6=8E=92=E9=9A=9C=E7=9F=A5=E8=AF=86=E5=BA=93=
+</strong></h3>
+<p><span>=E4=B8=BE=E6=8E=AA&amp;=E8=BF=9B=E5=B1=95</span></p>
+<div class=3D"table-wrap">
+<table class=3D"wrapped relative-table confluenceTable" style=3D"width: 67.=
+3278%;">
+<colgroup>
+<col style=3D"width: 27.5171%;">
+<col style=3D"width: 38.328%;">
+<col style=3D"width: 34.1536%;">
+</colgroup>
+<thead>
+<tr>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E4=B8=BE=E6=8E=AA</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E8=BF=9B=E5=B1=95</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E6=95=88=E6=9E=9C=
+=E6=95=B0=E6=8D=AE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd">Web =E6=8E=92=E9=9A=9C Agent=EF=BC=88=E5=B7=B2=
+=E5=8F=91=E5=B8=83=E6=80=BB=E9=83=A8=E6=8A=80=E6=9C=8D=EF=BC=8C=E8=A6=86=E7=
+=9B=96=E7=BA=A6 90% =E9=97=AE=E9=A2=98=E9=87=8F=EF=BC=8C=E4=B8=80=E7=BA=BF=
+=E6=9A=82=E7=BC=93=EF=BC=89</td>
+<td class=3D"confluenceTd">9 =E6=9C=88=E5=AE=8C=E6=88=90=E4=BA=94=E9=A1=B9=
+=E4=BC=98=E5=8C=96=EF=BC=9A=E6=8E=92=E6=9F=A5=E9=80=9F=E5=BA=A6=E3=80=81=E5=
+=A4=9A=E9=99=84=E4=BB=B6=E3=80=81=E5=A4=9A=E4=BF=A1=E6=81=AF=E5=88=86=E6=9E=
+=90=EF=BC=88=E7=8E=B0=E8=B1=A1/=E6=95=B4=E6=9C=BA/=E6=A8=A1=E5=9D=97=E6=97=
+=A5=E5=BF=97/=E6=8A=93=E5=8C=85=EF=BC=89=E3=80=81=E5=A4=9A=E8=8A=AF=E7=89=
+=87=E5=B9=B3=E5=8F=B0=EF=BC=88=E9=94=8B=E9=80=9F/=E7=9B=9B=E7=A7=91/=E5=8D=
+=9A=E9=80=9A/=E6=A1=86=EF=BC=89=E3=80=81=E5=90=88=E5=85=A5=E5=B7=B2=E7=9F=
+=A5=E9=97=AE=E9=A2=98=E5=BA=93=EF=BC=88chat td/icare=EF=BC=89=E5=91=BD=E4=
+=B8=AD=E5=8D=B3=E7=BB=99=E4=BF=AE=E5=A4=8D=E5=BB=BA=E8=AE=AE</td>
+<td class=3D"confluenceTd">23 =E4=BA=BA=E4=BD=BF=E7=94=A8=EF=BC=8880%=EF=BC=
+=89=E3=80=81=E7=B4=AF=E8=AE=A1 85 =E6=AC=A1=E4=BC=9A=E8=AF=9D=E3=80=81=E6=
+=97=A5=E5=9D=87 5 =E6=AC=A1=E3=80=81=E5=8D=95=E6=AC=A1=E7=BA=A6 7 =E5=88=86=
+=E9=92=9F=EF=BC=9B<span>46%=EF=BC=8839 =E4=B8=AA=EF=BC=89=E7=9B=B4=E6=8E=A5=
+=E5=AE=9A=E4=BD=8D=E5=8F=AF=E8=90=BD=E5=9C=B0=E6=A0=B9=E5=9B=A0</span>=EF=
+=BC=8C40 =E4=B8=AA=E6=96=B9=E5=90=91=E6=98=8E=E7=A1=AE=E5=8D=A1=E8=A1=A5=E6=
+=9D=90=E6=96=99=EF=BC=8C=E5=85=B7=E4=BD=93=E6=95=88=E6=9E=9C=E5=BE=8511=E6=
+=9C=88=E5=BA=95=E7=BB=99=E5=87=BA</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E6=95=B0=E9=80=9A=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=
+=85=B7</td>
+<td class=3D"confluenceTd">=E5=B7=B2=E5=B0=8F=E8=8C=83=E5=9B=B4=E4=BA=A4=E4=
+=BB=98=E6=8A=80=E6=9C=8D</td>
+<td class=3D"confluenceTd">=E6=95=88=E6=9E=9C=E5=BE=85 11 =E6=9C=88=E5=BA=
+=95=E7=BB=99=E5=87=BA</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span>=E4=B8=8B=E4=B8=80=E6=AD=A5=E8=AE=A1=E5=88=92</span></p>
+<p>=E5=B7=A5=E5=8D=95=E6=95=B0=E9=99=8D=E4=BD=8E10%=EF=BC=8C=E5=9C=A8=E5=AE=
+=A2=E6=88=B7=E6=9C=AA=E6=84=9F=E7=9F=A5=E5=88=B0=E9=97=AE=E9=A2=98=E5=89=8D=
+=EF=BC=8C=E5=B0=86=E9=97=AE=E9=A2=98=E6=8F=90=E5=89=8D=E8=A7=84=E9=81=BF=E6=
+=88=96=E4=BF=AE=E5=A4=8D=E3=80=82=E9=99=8D=E4=BD=8E=E8=B6=85=E6=97=B6=E7=8E=
+=87=EF=BC=8C=E7=94=B110%=E9=99=8D=E4=BD=8E=E5=88=B05%=EF=BC=9B=E9=99=8D=E4=
+=BD=8E=E5=AE=A2=E6=88=B7=E5=BD=B1=E5=93=8D=EF=BC=8C=E6=8F=90=E5=8D=87=E6=BB=
+=A1=E6=84=8F=E5=BA=A6</p>
+<p>=E4=B8=8E=E6=8A=80=E6=9C=8D=E6=B2=9F=E9=80=9A=E7=A1=AE=E8=AE=A4=E5=B7=A5=
+=E5=8D=95=E5=85=B3=E9=97=AD=E6=B5=81=E7=A8=8B=EF=BC=8C=E6=8A=8A=E5=85=B3=E9=
+=97=AD=E6=B5=81=E7=A8=8B=E9=9B=86=E6=88=90=E5=88=B0=E6=8E=92=E9=9A=9Cagent=
+=E5=92=8C=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E4=B8=AD=EF=BC=8C=E8=AE=A9=E4=
+=B8=80=E7=BA=BF=E5=B7=A1=E6=A3=80=E5=AE=8C=E6=88=90=E5=90=8E=E8=87=AA=E5=8A=
+=A8=E6=8F=90=E5=B7=A5=E5=8D=95=EF=BC=88=E7=BB=9F=E8=AE=A1=E5=B7=A1=E6=A3=80=
+=E5=8F=91=E7=8E=B0=E9=97=AE=E9=A2=98=E6=95=B0=E6=9D=A5=E8=AF=84=E4=BC=B0=E5=
+=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E6=95=88=E6=9E=9C=EF=BC=89=E3=80=81=E8=AE=
+=A9=E9=97=AE=E9=A2=98=E6=8E=92=E6=9F=A5=E5=AE=8C=E8=87=AA=E5=8A=A8=E5=85=B3=
+=E9=97=AD=E5=B7=A5=E5=8D=95=EF=BC=88=E8=AF=84=E4=BC=B0=E6=8E=92=E9=9A=9C=E5=
+=AF=B9=E5=B7=A5=E5=8D=95=E7=9A=84=E4=BD=9C=E7=94=A8=EF=BC=89=E2=80=9312=E6=
+=9C=88=E4=B8=AD=E5=AE=8C=E6=88=90</p>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-KR2=EF=BC=9A=E6=A0=87=E5=87=86=E5=
+=8C=96=E4=BA=A4=E4=BB=98=E6=96=87=E6=A1=A3=EF=BC=8C=E9=94=99=E9=85=8D=E6=BC=
+=8F=E9=85=8D=E9=97=AE=E9=A2=98=E5=87=8F=E5=B0=9120%">KR2=EF=BC=9A=E6=A0=87=
+=E5=87=86=E5=8C=96=E4=BA=A4=E4=BB=98=E6=96=87=E6=A1=A3=EF=BC=8C=E9=94=99=E9=
+=85=8D=E6=BC=8F=E9=85=8D=E9=97=AE=E9=A2=98=E5=87=8F=E5=B0=91 20%</h3>
+<p><span>=E4=B8=BE=E6=8E=AA&amp;=E8=BF=9B=E5=B1=95</span></p>
+<div class=3D"table-wrap">
+<table class=3D"wrapped confluenceTable">
+<colgroup>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E4=B8=BE=E6=8E=AA</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E6=95=B0=E6=8D=AE=
+=E9=AA=8C=E8=AF=81</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd">H1 =E5=AE=8C=E6=88=90 EDS/HCI =E6=A0=87=E5=87=86=
+=E5=8C=96=E4=BA=A4=E4=BB=98=E6=96=87=E6=A1=A3=E5=B9=B6=E6=89=93=E9=80=9A=E4=
+=BC=A0=E9=80=92=E6=B8=A0=E9=81=93</td>
+<td class=3D"confluenceTd"><span style=3D"color: rgb(31,35,41);">=E4=BB=8E=
+=E5=B9=B4=E5=88=9D=E6=9C=88=E5=9D=87 8 =E4=B8=AA=E9=99=8D=E8=87=B3=E8=BF=91=
+=E4=B8=89=E4=B8=AA=E6=9C=88 2 =E4=B8=AA=EF=BC=88=E5=8D=A0=E6=AF=94=E4=BB=8E=
+10%=E9=99=8D=E5=88=B0=E4=BA=863%=EF=BC=89=EF=BC=8C=E4=B8=94=E5=91=88=E6=8C=
+=81=E7=BB=AD=E4=B8=8B=E9=99=8D=E8=B6=8B=E5=8A=BF</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span>=E4=B8=8B=E4=B8=80=E6=AD=A5</span>=EF=BC=9A=E8=A1=A5=E9=BD=90=E5=
+=A0=86=E5=8F=A0=E3=80=81OSPF =E6=A8=A1=E6=9D=BF=E5=8F=8A=E8=A1=8C=E4=B8=9A=
+=E5=9C=BA=E6=99=AF=E6=A0=87=E5=87=86=E5=8C=96=E6=96=87=E6=A1=A3=EF=BC=8C<sp=
+an>12-20 =E4=BA=A4=E4=BB=98=E6=8A=80=E6=9C=8D</span>=E3=80=82</p>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-KR3=EF=BC=9A=E8=BF=AD=E4=BB=A3=E8=
+=B4=A8=E9=87=8F=E5=9F=BA=E7=BA=BF=E7=89=88=E6=9C=AC=EF=BC=8C=E8=A7=A3=E5=86=
+=B3top3=E8=BD=AF=E7=A1=AC=E7=BB=93=E5=90=88=E7=B1=BB=E6=95=85=E9=9A=9C=E4=
+=B8=8E=E5=86=97=E4=BD=99=E5=81=A5=E5=A3=AE=E6=80=A7=E9=97=AE=E9=A2=98">KR3=
+=EF=BC=9A=E8=BF=AD=E4=BB=A3=E8=B4=A8=E9=87=8F=E5=9F=BA=E7=BA=BF=E7=89=88=E6=
+=9C=AC=EF=BC=8C=E8=A7=A3=E5=86=B3 top3 =E8=BD=AF=E7=A1=AC=E7=BB=93=E5=90=88=
+=E7=B1=BB=E6=95=85=E9=9A=9C=E4=B8=8E=E5=86=97=E4=BD=99=E5=81=A5=E5=A3=AE=E6=
+=80=A7=E9=97=AE=E9=A2=98</h3>
+<p><span>=E4=B8=BE=E6=8E=AA&amp;=E8=BF=9B=E5=B1=95</span></p>
+<div class=3D"table-wrap">
+<table class=3D"wrapped confluenceTable">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E4=B8=BE=E6=8E=AA</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E8=BF=9B=E5=B1=95</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E7=BB=93=E6=9E=9C=
+=E7=9B=AE=E6=A0=87</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd">=E8=B4=A8=E9=87=8F=E8=BF=AD=E4=BB=A3=E7=89=88=E6=
+=9C=AC=E5=8F=91=E5=B8=83</td>
+<td class=3D"confluenceTd">11=E6=9C=88=E5=BA=95=E5=8F=91=E5=B8=83=E8=B4=A8=
+=E9=87=8F=E7=89=88=E6=9C=AC=EF=BC=8C=E4=BF=AE=E5=A4=8D=EF=BC=9Aflash =E5=AF=
+=BF=E5=91=BD=E4=BC=98=E5=8C=96=E3=80=81flash=E5=9D=8F=E5=9D=97=E3=80=81emmc=
+/cpu =E5=86=97=E4=BD=99=E5=88=87=E6=8D=A2=E3=80=8112C =E7=A1=AC=E4=B8=AD=E6=
+=96=AD=E3=80=81=E5=A0=86=E5=8F=A0=E5=BF=83=E8=B7=B3</td>
+<td class=3D"confluenceTd"><span>27 =E5=B9=B4 11 =E6=9C=88=E8=BD=AF=E7=A1=
+=AC=E7=BB=93=E5=90=88=E5=B7=A5=E5=8D=95=E4=B8=8B=E9=99=8D30%</span></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">NS6820 =E5=A0=86=E5=8F=A0=E5=8F=AF=E9=9D=A0=E6=
+=80=A7=E4=BC=98=E5=8C=96</td>
+<td class=3D"confluenceTd">=E5=B7=B2=E5=8F=91=E5=B8=83=EF=BC=8C=E9=99=8D=E4=
+=BD=8E=E5=AF=B9=E5=A0=86=E5=8F=A0=E5=8F=A3=E5=85=89=E6=A8=A1=E5=9D=97/=E5=
+=85=89=E7=BA=A4/=E8=8A=AF=E7=89=87=E4=BE=9D=E8=B5=96</td>
+<td class=3D"confluenceTd">6=E6=9C=88=E5=8F=91=E5=B8=83=EF=BC=8C=E5=B7=B2=
+=E5=8F=91=E5=B8=83=E5=8D=8A=E5=B9=B4=EF=BC=8C=E6=9C=AA=E5=87=BA=E7=8E=B0=E7=
+=9B=B8=E5=85=B3=E9=97=AE=E9=A2=98</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">flash =E5=AF=BF=E5=91=BD<span>=E5=AE=A2=E6=88=B7=
+=E5=A4=84=E7=90=86=E6=96=B9=E6=A1=88</span></td>
+<td class=3D"confluenceTd">=E5=B7=B2=E5=8F=91=E5=B8=83</td>
+<td class=3D"confluenceTd"><span>=E5=9C=A8=E7=BD=91=E5=B7=B2=E5=A4=84=E7=90=
+=86 750+ =E5=8F=B0=EF=BC=8C=E6=A0=B8=E5=BF=83=E5=AE=A2=E6=88=B7 70%=EF=BC=
+=8C=E5=82=A8=E8=BF=90/=E5=B7=A5=E5=8E=82 100%</span></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">12C =E6=9D=BF=E5=8D=A1=E9=87=8D=E5=90=AF=E5=AE=
+=A2=E6=88=B7=E5=A4=84=E7=90=86=E6=96=B9=E6=A1=88</td>
+<td class=3D"confluenceTd">=E5=B7=B2=E5=8F=91=E5=B8=83</td>
+<td class=3D"confluenceTd"><span>=E5=85=9C=E5=BA=95=E8=A1=A5=E4=B8=81 3.8.3=
+ =E5=B7=B2 11-6 =E5=8F=91=E5=B8=83=EF=BC=8C2 =E5=AE=A2=E6=88=B7=E7=81=B0=E5=
+=BA=A6=EF=BC=8C</span><span>11-20 =E8=BD=AC=E6=AD=A3=E5=BC=8F=E6=8E=A8=E5=
+=B9=BF</span><span>=EF=BC=8C=E5=AF=B9=E5=A4=96=E6=96=B9=E6=A1=88=E5=B7=B2=
+=E8=BE=93=E5=87=BA</span></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E4=BA=A4=E4=BB=98=E6=95=88=E7=8E=87=E6=8F=90=E5=
+=8D=87=E4=BC=98=E5=8C=96</td>
+<td class=3D"confluenceTd">=E5=BC=80=E5=8F=91=E4=B8=AD=EF=BC=8C 27H1 =E5=8F=
+=91=E5=B8=83=E8=B4=A8=E9=87=8F=E7=89=88=E6=9C=AC=EF=BC=8C=E5=8C=85=E5=90=AB=
+=E7=AC=AC=E4=B8=89=E6=96=B9=E5=85=89=E6=A8=A1=E5=9D=97=E8=87=AA=E9=80=82=E5=
+=BA=94=E3=80=81=E7=8E=AF=E8=B7=AF=E4=BA=A4=E4=BB=98=E4=BC=98=E5=8C=96</td>
+<td class=3D"confluenceTd"><br></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><br></p>
+<p><span style=3D"color: rgb(153,153,153);"><span style=3D"text-decoration:=
+ line-through;">KR4=EF=BC=9A=E9=99=8D=E4=BD=8E=E5=AE=A2=E6=88=B7=E8=B4=A8=
+=E9=87=8F=E4=BF=AE=E5=A4=8D=E9=9A=BE=E5=BA=A6=EF=BC=8C=E9=95=BF=E6=9C=9F=E6=
+=94=BB=E5=9D=9A=E7=83=AD=E8=A1=A5=E4=B8=81/=E6=95=85=E9=9A=9C=E9=9A=94=E7=
+=A6=BB=E6=96=B9=E6=A1=88=EF=BC=8C26 =E5=B9=B4=E7=A1=AE=E5=AE=9A=E9=9D=9E=E8=
+=BD=AC=E5=8F=91=E9=9D=A2=E8=A1=A5=E4=B8=81=E5=BC=8F=E5=8D=87=E7=BA=A7=E6=96=
+=B9=E6=A1=88=E3=80=82=E5=B7=B2=E5=88=92=E6=8E=89 =C2=B7 =E4=B8=8D=E5=86=8D=
+=E5=85=B3=E6=B3=A8</span></span><br> <span style=3D"color: rgb(26,86,219);"=
+>=E8=AF=B4=E6=98=8E=EF=BC=9Asonic =E6=9E=B6=E6=9E=84=E8=A6=86=E7=9B=96=EF=
+=BC=8C=E5=90=8E=E6=9C=9F=E6=8A=8A=E7=83=AD=E8=A1=A5=E4=B8=81=E8=83=BD=E5=8A=
+=9B=E7=A7=BB=E6=A4=8D=E5=88=B0=E5=9B=AD=E5=8C=BA=E7=BD=91=E3=80=82</span></=
+p>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-KR5=EF=BC=9A=E8=B7=9F=E6=8A=80=E6=
+=9C=8D=E4=BD=93=E7=B3=BB=E7=A0=94=E8=AE=A8=E5=AE=9A=E4=B9=89=E5=A5=BD=E5=AE=
+=A2=E6=88=B7=E5=8F=AF=E6=84=9F=E7=9F=A5=E7=9A=84=E6=BB=A1=E6=84=8F=E5=BA=A6=
+=E6=A0=87=E5=87=86=E6=98=AF=E4=BB=80=E4=B9=88=EF=BC=8C=E6=80=8E=E4=B9=88=E8=
+=A1=A1=E9=87=8F=EF=BC=9F=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89=E4=B8=BE=E6=8E=
+=AA&amp;=E8=BF=9B=E5=B1=95"><strong>KR5=EF=BC=9A=E8=B7=9F=E6=8A=80=E6=9C=8D=
+=E4=BD=93=E7=B3=BB=E7=A0=94=E8=AE=A8=E5=AE=9A=E4=B9=89=E5=A5=BD=E5=AE=A2=E6=
+=88=B7=E5=8F=AF=E6=84=9F=E7=9F=A5=E7=9A=84=E6=BB=A1=E6=84=8F=E5=BA=A6=E6=A0=
+=87=E5=87=86=E6=98=AF=E4=BB=80=E4=B9=88=EF=BC=8C=E6=80=8E=E4=B9=88=E8=A1=A1=
+=E9=87=8F=EF=BC=9F=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89</strong><br><span st=
+yle=3D"color: rgb(26,86,219);"><span style=3D"color: rgb(0,0,0);">=E4=B8=BE=
+=E6=8E=AA&amp;=E8=BF=9B=E5=B1=95</span><br></span></h3>
+<ul>
+<li>11=E6=9C=88=E5=BA=95=E4=B9=8B=E5=89=8D =E8=B7=9F=E6=8A=80=E6=9C=8D=E4=
+=BD=93=E7=B3=BB=E5=85=B1=E5=90=8C=E5=AE=9A=E5=87=BA=E6=9D=A5=E4=B8=AA=E9=9B=
+=8F=E5=BD=A2=EF=BC=8C=E5=8F=AF=E4=BB=A5=E5=88=86=E8=A1=8C=E4=B8=9A=E7=BB=93=
+=E5=90=88=E8=A1=8C=E4=B8=9A=E5=AE=A2=E6=88=B7=E8=87=AA=E8=BA=AB=E7=9A=84 SL=
+A=E4=B8=80=E5=B9=B4=E5=8F=AF=E4=B8=AD=E6=96=AD=E6=97=B6=E9=95=BF=E3=80=81MT=
+TR=E5=B9=B3=E5=9D=87=E5=8F=AF=E4=BF=AE=E5=A4=8D=E6=97=B6=E9=97=B4=E3=80=81M=
+TBF =E5=B9=B3=E5=9D=87=E6=95=85=E9=9A=9C=E6=97=B6=E9=95=BF =E7=AD=89=E6=A0=
+=87=E5=87=86=EF=BC=8C=E5=85=B1=E5=90=8C=E5=8E=BB=E5=AE=8C=E6=88=90=E5=AE=A2=
+=E6=88=B7=E6=BB=A1=E6=84=8F=E5=BA=A6=E7=9B=AE=E6=A0=87<br><br></li>
+</ul>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=89=E3=80=81=E5=A4=96=E9=83=
+=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5">=E4=B8=89=E3=80=81=E5=A4=96=E9=83=
+=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5</h2>
+<p><span>=E6=80=BB=E4=BD=93=E5=88=A4=E6=96=AD</span>=EF=BC=9A=E5=A4=96=E9=
+=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5=E6=95=B4=E4=BD=93=E8=B6=8B=E7=A8=
+=B3=E5=90=91=E5=A5=BD=EF=BC=8C=E7=A1=AC=E4=BB=B6=E9=81=97=E7=95=99=E9=97=AE=
+=E9=A2=98=E4=BB=8D=E6=98=AF=E4=B8=BB=E8=A6=81=E6=89=A3=E5=88=86=E9=A1=B9=EF=
+=BC=9B=E4=B8=80=E7=BA=BF=E8=AF=89=E6=B1=82=E7=9A=84=E9=87=8D=E5=BF=83=E5=B7=
+=B2=E4=BB=8E=E2=80=9C=E4=BA=A7=E5=93=81=E8=B4=A8=E9=87=8F=E9=97=AE=E9=A2=98=
+=E2=80=9D=E8=BD=AC=E5=90=91=E2=80=9C=E5=8A=9F=E8=83=BD=E8=A1=A5=E9=BD=90 + =
+=E8=BF=90=E7=BB=B4=E4=BD=93=E9=AA=8C=E2=80=9D=EF=BC=8C=E4=BA=A7=E5=93=81=E8=
+=83=BD=E5=8A=9B=E4=B8=8E=E8=BF=90=E7=BB=B4=E9=85=8D=E5=A5=97=E6=88=90=E4=B8=
+=BA=E5=BD=93=E5=89=8D=E4=B8=BB=E8=A6=81=E7=9F=9B=E7=9B=BE=E3=80=82</p>
+<div class=3D"table-wrap">
+<table class=3D"wrapped confluenceTable">
+<colgroup>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E7=BB=B4=E5=BA=A6</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E6=84=9F=E7=9F=A5=
+=E8=AF=84=E4=BB=B7</th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E8=A6=81=E7=82=B9</=
+th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd"><span>=E7=A1=AC=E4=BB=B6=E8=B4=A8=E9=87=8F</span=
+></td>
+<td class=3D"confluenceTd">=E2=98=85=E2=98=85=E2=98=86 =E4=B8=BB=E8=A6=81=
+=E7=9F=AD=E6=9D=BF</td>
+<td class=3D"confluenceTd">Flash=E3=80=81=E9=BB=91=E8=83=B6=E3=80=81=E9=98=
+=B2=E9=9B=B7=E3=80=8140G=E5=85=89=E5=8F=A3=E7=AD=89=E6=89=B9=E6=AC=A1=E6=80=
+=A7=E9=81=97=E7=95=99=E9=97=AE=E9=A2=98=E6=8C=81=E7=BB=AD=E6=9A=B4=E9=9C=B2=
+=EF=BC=9B=E5=88=B0=E8=B4=A7/=E5=87=BA=E8=B4=A7=E5=8D=B3=E6=8D=9F=E8=99=BD=
+=E5=B1=9E=E4=B8=AA=E6=A1=88=E4=BD=86=E5=9C=A8KA=E5=AE=A2=E6=88=B7=E5=A4=84=
+=E5=BD=B1=E5=93=8D=E6=94=BE=E5=A4=A7=EF=BC=9B5300 POE=E4=BE=9B=E7=94=B5=E3=
+=80=81HS=E8=BF=94=E4=BF=AE=E4=B8=BA11=E6=9C=88=E6=96=B0=E5=A2=9E=E5=85=B3=
+=E6=B3=A8=E7=82=B9</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><span>=E8=BD=AF=E4=BB=B6=E8=B4=A8=E9=87=8F</span=
+></td>
+<td class=3D"confluenceTd">=E2=98=85=E2=98=85=E2=98=85=E2=98=85 =E8=B6=8B=
+=E7=A8=B3=E5=90=91=E5=A5=BD</td>
+<td class=3D"confluenceTd">=E5=A4=9A=E6=95=B0=E5=8C=BA=E5=9F=9F=E8=AE=A4=E5=
+=8F=AF=EF=BC=883.5=E5=90=8E=E4=BD=93=E9=AA=8C=E5=A5=BD=E8=BD=AC=E3=80=81=E8=
+=BF=91=E4=B8=A4=E5=B9=B4=E7=A8=B3=E5=AE=9A=EF=BC=89=EF=BC=9B=E9=81=97=E7=95=
+=99=EF=BC=9ATS=E6=A1=86=E5=A0=86=E5=8F=A0=E9=99=8D=E9=80=9F=E4=B8=8D=E7=94=
+=9F=E6=95=88=EF=BC=88=E5=BE=853.17.0=E4=BF=AE=E5=A4=8D=EF=BC=89=E3=80=81NS=
+=E4=B8=87=E5=85=86=E8=87=AA=E9=80=82=E5=BA=94=E5=8D=8F=E5=95=86=E5=A4=B1=E8=
+=B4=A5=E3=80=81=E5=B0=91=E9=87=8F=E4=B8=8D=E5=BD=B1=E5=93=8D=E4=BD=BF=E7=94=
+=A8=E7=9A=84BUG</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><span>=E4=BA=A4=E4=BB=98</span></td>
+<td class=3D"confluenceTd">=E2=98=85=E2=98=85=E2=98=85=E2=98=86 =E4=B8=AD=
+=E6=80=A7=E5=81=8F=E5=A5=BD</td>
+<td class=3D"confluenceTd">=E5=B9=B3=E5=8F=B0=E4=BA=A4=E4=BB=98=E4=BE=BF=E6=
+=8D=B7=E6=80=A7=E8=8E=B7=E8=AE=A4=E5=8F=AF=EF=BC=9B=E7=97=9B=E7=82=B9=E5=9C=
+=A8=E5=9B=BD=E4=BA=A7=E5=8C=96=E6=A2=AF=E9=98=9F=E4=B8=8D=E5=81=A5=E5=85=A8=
+=E3=80=81=E7=BC=BA=E5=BA=94=E6=A0=87=E5=9E=8B=E5=8F=B7=E5=AF=BC=E8=87=B4=E6=
+=B7=B7=E6=90=AD=E9=94=80=E5=94=AE=E3=80=81Web/CLI=E5=8F=8C=E6=80=81=E8=A7=
+=84=E5=88=92=E3=80=81=E6=96=BD=E5=B7=A5=E7=AE=A1=E6=8E=A7=E9=9A=BE</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><span>=E8=BF=90=E7=BB=B4</span></td>
+<td class=3D"confluenceTd">=E2=98=85=E2=98=85 =E8=B4=9F=E9=9D=A2=E9=9B=86=
+=E4=B8=AD</td>
+<td class=3D"confluenceTd">=E7=89=88=E6=9C=AC=E5=85=BC=E5=AE=B9=E6=80=A7=E5=
+=B7=AE=E3=80=81=E6=8E=A7=E5=88=B6=E5=99=A8=E7=89=88=E6=9C=AC=E7=A2=8E=E7=89=
+=87=E5=8C=96=EF=BC=9B=E5=B8=B8=E7=94=A8=E5=B7=A5=E5=85=B7=E7=BC=BA=E5=A4=B1=
+=EF=BC=9B=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E4=B8=8D=E5=AE=8C=E5=96=84=E4=
+=B8=94=E6=9C=AA=E5=AE=98=E7=BD=91=E5=8F=91=E5=B8=83=E3=80=81=E6=B8=A0=E9=81=
+=93=E8=A7=A6=E8=BE=BE=E6=9C=89=E7=BC=BA=E9=99=B7</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><span>=E5=8A=9F=E8=83=BD=E8=AF=89=E6=B1=82</span=
+></td>
+<td class=3D"confluenceTd">=E6=9C=80=E5=BC=BA=E4=BF=A1=E5=8F=B7</td>
+<td class=3D"confluenceTd">IP+MAC=E7=BB=91=E5=AE=9A=E3=80=81HS=E8=A1=A5=E9=
+=BD=90=E8=AE=A4=E8=AF=81/=E5=AE=89=E5=85=A8/LLDP/ping=E3=80=814=E5=8F=A3=E5=
+=8F=8A=E5=9B=BD=E4=BA=A7=E5=8C=968/24=E5=8F=A3=E7=BD=91=E7=AE=A1=E6=9C=BA=
+=E5=9E=8B=E3=80=81=E4=B8=87=E5=85=86=E8=87=AA=E9=80=82=E5=BA=94=E3=80=81MAC=
+=E6=BC=82=E7=A7=BB=E6=97=A5=E5=BF=97=E3=80=81=E6=98=93=E7=94=A8=E6=80=A7=E6=
+=8F=90=E5=8D=87</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span>7=E6=9C=88 =E2=86=92 11=E6=9C=88=E5=8F=98=E5=8C=96=E8=B6=8B=E5=8A=
+=BF</span>=EF=BC=9A</p>
+<ul>
+<li><span>=E7=A1=AC=E4=BB=B6</span>=EF=BC=9A=E7=94=B1=E2=80=9C=E6=89=B9=E6=
+=AC=A1=E9=97=AE=E9=A2=98=E9=9B=86=E4=B8=AD=E7=88=86=E5=8F=91 + =E5=8F=AC=E5=
+=9B=9E=E5=A4=9A=E2=80=9D=E8=BD=AC=E4=B8=BA=E2=80=9C=E9=81=97=E7=95=99=E9=97=
+=AE=E9=A2=98=E6=8C=81=E7=BB=AD + =E4=B8=AA=E6=A1=88=E5=BD=B1=E5=93=8D=E5=A4=
+=A7=E2=80=9D=E2=80=94=E2=80=94=E6=95=B4=E4=BD=93=E6=94=B6=E6=95=9B=E4=BD=86=
+=E5=B0=9A=E6=9C=AA=E5=87=BA=E6=B8=85=EF=BC=9B</li>
+<li><span>=E8=BD=AF=E4=BB=B6</span>=EF=BC=9A=E7=94=B1=E2=80=9C=E5=8F=AC=E5=
+=9B=9E=E5=A4=9A=E3=80=81=E6=98=93=E7=94=A8=E6=80=A7=E5=B7=AE=E2=80=9D=E8=BD=
+=AC=E4=B8=BA=E2=80=9C=E6=95=B4=E4=BD=93=E7=A8=B3=E5=AE=9A=E3=80=81=E8=AE=A4=
+=E5=8F=AF=E5=BA=A6=E6=98=8E=E6=98=BE=E6=8F=90=E5=8D=87=E2=80=9D=EF=BC=9B</l=
+i>
+<li><span>=E8=AF=89=E6=B1=82=E9=87=8D=E5=BF=83</span>=EF=BC=9A=E7=94=B1=E4=
+=BA=A7=E5=93=81=E8=B4=A8=E9=87=8F=E9=97=AE=E9=A2=98=E8=BD=AC=E5=90=91=E5=8A=
+=9F=E8=83=BD=E8=A1=A5=E9=BD=90=E3=80=81=E5=9B=BD=E4=BA=A7=E5=8C=96=E5=9E=8B=
+=E5=8F=B7=E5=AE=8C=E5=96=84=E3=80=81=E8=BF=90=E7=BB=B4=E5=B7=A5=E5=85=B7=E4=
+=B8=8E=E7=89=88=E6=9C=AC=E6=B2=BB=E7=90=86=E3=80=82<br><br></li>
+</ul>
+<h4 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E6=88=AA=E6=AD=A27=E6=9C=88=E7=
+=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5">=E6=88=AA=E6=
+=AD=A27=E6=9C=88=E7=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=
+=9F=A5</h4>
+<p>=E7=9B=AE=E5=89=8D=E8=BF=90=E8=90=A5=E7=9A=84=E8=B4=A8=E9=87=8F=E6=84=9F=
+=E7=9F=A5=EF=BC=9A=E6=97=A0=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5=EF=BC=8C=E8=
+=AE=A4=E4=B8=BA=E6=8C=BA=E5=A5=BD=EF=BC=8C=E6=9C=89=E5=AF=B9=E4=BA=A7=E5=93=
+=81=E9=9C=80=E6=B1=82=E7=9A=84=E8=AF=89=E6=B1=82<br>=E6=80=BB=E9=83=A8=E6=
+=8A=80=E6=9C=8D=E5=BC=A0=E8=89=BA=E5=8B=87 : =E6=95=B4=E4=BD=93=E4=BA=A4=E6=
+=8D=A2=E6=9C=BA=E8=B4=A8=E9=87=8F=E8=BF=98=E6=98=AF=E5=8F=AF=E4=BB=A5=EF=BC=
+=8Cts/rs=E6=9C=89=E4=B8=8A=E5=8D=87=EF=BC=8C hs=E8=B4=A8=E9=87=8F=E6=9C=89=
+=E4=BA=9B=E8=AE=B8=E4=B8=8B=E9=99=8D=EF=BC=88=E7=BB=8F=E7=A1=AE=E8=AE=A4=EF=
+=BC=8C=E5=85=B6=E5=AE=9E=E6=98=AF=E6=9C=89=E4=B8=80=E4=B8=AA=E4=B8=80=E7=BA=
+=BF=EF=BC=8C=E6=9F=A5=E7=9C=8B=E5=85=89=E6=A8=A1=E5=9D=97sn=E7=A0=81=E4=B8=
+=BA=E6=B2=A1=E5=86=99=E4=BF=9D=E6=8A=A4=E7=9A=84=E5=85=89=E6=A8=A1=E5=9D=97=
+,=E5=AF=BC=E8=87=B4=E4=B8=8A=E6=9E=B6=E9=BB=98=E8=AE=A4=E6=98=AF10g=EF=BC=
+=89<br>=E6=80=BB=E9=83=A8=E6=8A=80=E6=9C=8D=E6=9D=8E=E5=8F=A4=E5=B2=B3: =E8=
+=AE=A4=E4=B8=BA=E6=9C=80=E8=BF=91=E5=85=9C=E5=BA=95=E9=97=AE=E9=A2=98=E6=9C=
+=89=E7=82=B9=E5=A4=9A=EF=BC=8C4=E4=B8=AA=E7=A1=AC=E4=BB=B6=E6=89=B9=E6=AC=
+=A1=E9=97=AE=E9=A2=98=EF=BC=88XS=E9=BB=91=E8=83=B6=E9=97=AE=E9=A2=98=E3=80=
+=81=E9=98=B2=E9=9B=B7=E9=97=AE=E9=A2=98=E3=80=81flash=E9=97=AE=E9=A2=98=E3=
+=80=8140g=E5=85=89=E5=8F=A3=E4=B8=8D=E4=BA=AE=EF=BC=89<br>=E8=BF=9C=E7=A8=
+=8B=E6=9C=8D=E5=8A=A1=E4=B8=AD=E5=BF=83=E9=83=A8=E9=97=A8=E4=B8=BB=E7=AE=A1=
+=E7=94=9F=E5=90=9B=E6=96=87=EF=BC=9A=E8=BD=AF=E4=BB=B6=E9=97=AE=E9=A2=98=E4=
+=B8=8D=E5=A4=9A=EF=BC=8C=E7=A1=AC=E4=BB=B6=E9=97=AE=E9=A2=98=E5=A4=9A=EF=BC=
+=88=E5=A6=8240g=E5=85=89=E5=8F=A3=E5=88=B0=E8=B4=A7=E5=8D=B3=E6=8D=9F=E3=80=
+=81flash=E9=97=AE=E9=A2=98=E3=80=81=E9=98=B2=E9=9B=B7=E7=AD=89=E7=BA=A7=E9=
+=97=AE=E9=A2=98=EF=BC=89<br>=E8=BF=9C=E7=A8=8B=E6=9C=8D=E5=8A=A1=E4=B8=AD=
+=E5=BF=83=E6=9C=8D=E5=8A=A1=E5=9B=9E=E8=AE=BF=E4=BA=BA=E5=91=98=EF=BC=9A=E4=
+=B8=BB=E8=A6=81=E6=98=AF=E5=85=89=E6=A8=A1=E5=9D=97=E8=A6=81=E7=BB=8F=E5=B8=
+=B8=E6=8D=A2=E6=88=96=E8=80=85=E5=85=89=E6=A8=A1=E5=9D=97=E5=85=BC=E5=AE=B9=
+=E6=80=A7=EF=BC=8C=E4=B9=9F=E6=9C=89=E5=91=BD=E4=BB=A4=E8=A1=8C=E9=9C=80=E6=
+=B1=82<br>=E4=B8=80=E7=BA=BF=E5=8C=BA=E5=9F=9F=E6=8A=80=E6=9C=8D=EF=BC=9A<b=
+r>=E2=91=A0=E6=B7=B1=E5=9C=B3=E5=8A=9E=E5=B4=87=E6=B3=BD=E5=B1=AF=EF=BC=9A=
+=E4=B8=BB=E8=A6=81=E6=84=9F=E7=9F=A5=E6=98=AF=E8=BF=94=E4=BF=AE=E7=9A=84=E8=
+=AE=BE=E5=A4=87=E9=83=BD=E6=98=AF=E5=9D=8F=E7=9A=84=EF=BC=8C=E6=84=9F=E8=A7=
+=89=E5=A4=AA=E4=BD=8E=E7=BA=A7=E4=BA=86=EF=BC=8C=E5=B0=B1=E6=84=9F=E8=A7=89=
+=E9=97=AE=E9=A2=98=E5=A4=9A<br>=E2=91=A1=E7=A6=8F=E5=B7=9E=E5=8A=9E=E9=99=
+=88=E8=B4=A2=E5=85=89=EF=BC=9A=E8=AE=A4=E4=B8=BA=E5=B0=8F=E9=A1=B9=E7=9B=AE=
+=E5=AE=A2=E6=88=B7=E6=BB=A1=E6=84=8F=E5=BA=A6=E8=BF=98=E5=A5=BD=EF=BC=8C=E5=
+=A4=A7=E5=AE=A2=E6=88=B7=E6=BB=A1=E6=84=8F=E5=BA=A6=E4=B8=80=E8=88=AC=EF=BC=
+=88=E5=8D=97=E5=AD=9A=E7=94=B5=E6=B1=A0=EF=BC=89<br>=E2=91=A2=E6=9D=AD=E5=
+=B7=9E=E5=8A=9E=E7=8E=8B=E9=92=A6=E8=8B=A5=EF=BC=9A=E6=84=9F=E7=9F=A5=E4=B8=
+=BB=E8=A6=81=E6=98=AF=E5=8F=AC=E5=9B=9E=E5=A4=9A=EF=BC=9ANMC3.15=E3=80=81NM=
+C3.16=E7=89=88=E6=9C=AC=E5=8F=8A40g=E5=85=89=E5=8F=A3=E9=97=AE=E9=A2=98=EF=
+=BC=8C=E4=BA=A4=E6=8D=A2=E6=9C=BA=E8=BD=AF=E4=BB=B6=E4=BB=8E3.5=E4=BB=A5=E5=
+=90=8E=E5=B0=B1=E6=84=9F=E8=A7=89=E8=BF=98=E4=B8=8D=E9=94=99=E4=BA=86=EF=BC=
+=8C=E5=AF=B9=E4=BA=A4=E6=8D=A2=E6=9C=BA=E6=98=93=E7=94=A8=E6=80=A7=E5=B7=AE=
+=E6=84=9F=E7=9F=A5=E6=98=8E=E6=98=BE<br>=E2=91=A3=E5=8C=97=E4=BA=AC=E5=8E=
+=9F=E6=B3=BD=E5=9D=A4=EF=BC=9A=E6=84=9F=E8=A7=89=E4=BA=A4=E6=8D=A2=E6=9C=BA=
+=E9=97=AE=E9=A2=98=E6=AF=94=E8=BE=83=E5=B0=91=EF=BC=8C=E7=A8=B3=E5=AE=9A</p=
+>
+<h4 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E6=88=AA=E6=AD=A211=E6=9C=88=E7=
+=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5">=E6=88=AA=E6=
+=AD=A211=E6=9C=88=E7=9A=84=E5=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=
+=9F=A5</h4>
+<ol>
+<li><span>=E5=8C=97=E4=BA=AC=C2=B7=E5=8E=9F=E6=B3=BD=E5=9D=A4</span>=EF=BC=
+=9A=E8=BD=AF=E4=BB=B6=E5=B1=82=E9=9D=A2=E4=BB=8A=E5=B9=B4=E8=A1=A8=E7=8E=B0=
+=E5=B0=9A=E5=8F=AF=EF=BC=8C=E6=97=A0=E5=8D=B0=E8=B1=A1=E6=B7=B1=E5=88=BB=E7=
+=9A=84=E8=BD=AF=E4=BB=B6=E9=97=AE=E9=A2=98=EF=BC=9B=E5=BB=BA=E8=AE=AE=E5=B0=
+=BD=E5=BF=AB=E8=90=BD=E5=9C=B0IP+MAC=E7=BB=91=E5=AE=9A=E5=8A=9F=E8=83=BD=EF=
+=BC=8C=E5=B0=A4=E5=85=B6=E8=83=96=E4=BA=A4=E6=8D=A2=E6=9C=BA=E6=A8=A1=E5=BC=
+=8F=E4=B8=8B=E9=83=A8=E5=88=86=E5=AE=89=E5=85=A8=E8=A6=81=E6=B1=82=E8=BE=83=
+=E9=AB=98=E7=9A=84=E5=AE=A2=E6=88=B7=E6=9C=89=E5=BC=BA=E5=88=B6=E9=9C=80=E6=
+=B1=82=E3=80=82=E7=A1=AC=E4=BB=B6=E9=97=AE=E9=A2=98=E5=81=8F=E5=A4=9A=EF=BC=
+=8C5300=E7=9A=84POE=E4=BE=9B=E7=94=B5=E3=80=81TS=E8=BF=94=E4=BF=AE=E9=97=AE=
+=E9=A2=98=E4=BB=A4=E4=BA=BA=E5=A4=B4=E7=96=BC=E3=80=82=E4=BA=A4=E4=BB=98=E4=
+=B8=8E=E8=BF=90=E7=BB=B4=E6=9A=82=E6=97=A0=E9=97=AE=E9=A2=98=E3=80=82</li>
+<li><span>=E9=87=8D=E5=BA=86=C2=B7=E5=BC=A0=E6=8C=AF</span>=EF=BC=9A=E4=BB=
+=8A=E5=B9=B4=E6=9C=AA=E9=81=87=E9=87=8D=E5=A4=A7=E8=B4=A8=E9=87=8F=E9=97=AE=
+=E9=A2=98=EF=BC=8C=E4=BD=86HS=E7=B3=BB=E5=88=97=E5=8A=9F=E8=83=BD=E7=BC=BA=
+=E5=8F=A3=E6=98=8E=E6=98=BE=E2=80=94=E2=80=94=E8=AE=A4=E8=AF=81=E3=80=81=E5=
+=AE=89=E5=85=A8=E3=80=81LLDP=E5=9D=87=E4=B8=8D=E6=94=AF=E6=8C=81=EF=BC=8C=
+=E8=BF=90=E7=BB=B4=E5=B8=B8=E7=94=A8ping=E5=8A=9F=E8=83=BD=E4=B9=9F=E7=BC=
+=BA=E5=A4=B1=EF=BC=8C=E7=9B=BC=E5=B0=BD=E5=BF=AB=E8=A1=A5=E9=BD=90=E3=80=82=
+</li>
+<li><span>=E5=9B=9B=E5=B7=9D=C2=B7=E6=BD=98=E4=B9=A0=E6=AD=A6</span>=EF=BC=
+=9A=E4=BB=8A=E5=B9=B42=E8=B5=B7=E5=88=B0=E8=B4=A7=E5=8D=B3=E6=8D=9F=E5=9D=
+=87=E6=B6=89=E5=8F=8A=E6=B7=B1=E4=BF=A1=E6=9C=8DKA=E5=AE=A2=E6=88=B7=EF=BC=
+=8C=E5=BD=B1=E5=93=8D=E8=BE=83=E5=A4=A7=EF=BC=9A=E2=91=A0=E6=88=90=E9=83=BD=
+=E8=88=AA=E7=A9=BA40G=E5=85=89=E5=8F=A3=E6=97=A0=E6=B3=95UP=EF=BC=88=E5=B7=
+=A5=E5=8D=95CA202605258019=EF=BC=89=EF=BC=9B=E2=91=A1=E5=9B=9B=E5=B7=9D=E5=
+=AF=8C=E4=B8=B4=E6=96=B0=E8=83=BD=E6=BA=90TS7908=E8=AE=BE=E5=A4=87=E6=A0=87=
+=E7=AD=BE=E8=B4=B4=E5=8F=8D=E3=80=82=E4=B8=A4=E8=B5=B7=E5=9D=87=E5=B7=B2=E6=
+=9C=89=E6=95=88=E8=A7=A3=E5=86=B3=EF=BC=8C=E4=BD=86=E5=86=85=E5=A4=96=E9=83=
+=A8=E5=BD=B1=E5=93=8D=E4=B8=8D=E5=B0=8F=EF=BC=8C=E9=9C=80=E5=BC=95=E4=BB=A5=
+=E4=B8=BA=E6=88=92=E3=80=82=E8=BD=AF=E4=BB=B6=E8=B4=A8=E9=87=8F=E5=B0=9A=E5=
+=8F=AF=EF=BC=9B=E6=88=90=E9=83=BD=E7=9B=91=E7=8B=B1=E9=A1=B9=E7=9B=AE=E4=B8=
+=AD=EF=BC=8CTS7908=E9=85=8DTS79-LC-12C-NE=E6=9D=BF=E5=8D=A1=E5=8F=8AQSFP-40=
+G-AOC-3M=E5=A0=86=E5=8F=A0=E7=BA=BF=E7=BC=86=EF=BC=8C=E7=AB=AF=E5=8F=A3=E9=
+=BB=98=E8=AE=A4100G=EF=BC=8C=E6=89=8B=E5=B7=A5=E5=BC=BA=E5=88=B6=E9=99=8D=
+=E8=87=B340G=E5=8F=AF=E6=AD=A3=E5=B8=B8UP=EF=BC=8C=E4=BD=86=E7=BB=84=E5=BB=
+=BA=E5=A0=86=E5=8F=A0=E5=90=8E=E7=AB=AF=E5=8F=A3=E5=8F=88=E6=81=A2=E5=A4=8D=
+100G=E9=BB=98=E8=AE=A4=E5=80=BC=EF=BC=8C=E5=BE=85=E6=9C=88=E5=BA=953.17.0=
+=E7=89=88=E6=9C=AC=E8=A7=A3=E5=86=B3=EF=BC=8C=E5=BB=BA=E8=AE=AE=E5=90=8E=E7=
+=BB=AD=E8=AE=BE=E8=AE=A1=E8=80=83=E8=99=91=E6=9B=B4=E5=85=A8=E9=9D=A2=E3=80=
+=82TS=E6=A1=86=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E6=9C=AA=E5=9C=A8=E5=AE=
+=98=E7=BD=91=E6=AD=A3=E5=BC=8F=E5=8F=91=E5=B8=83=EF=BC=8C=E6=B8=A0=E9=81=93=
+=E5=90=8C=E6=AD=A5=E5=AD=98=E5=9C=A8=E7=BC=BA=E9=99=B7=E3=80=82=E4=BA=A4=E4=
+=BB=98=E5=9F=BA=E6=9C=AC=E6=97=A0=E9=97=AE=E9=A2=98=EF=BC=8C=E8=BF=90=E7=BB=
+=B4=E5=B0=9A=E5=8F=AF=E3=80=82</li>
+<li><span>=E6=B9=96=E5=8C=97=C2=B7=E6=B8=B8=E6=9D=B0</span>=EF=BC=9ATS=E6=
+=A1=86=E8=A1=A8=E7=8E=B0=E5=B0=9A=E5=8F=AF=EF=BC=8CHS=E4=BA=A4=E6=8D=A2=E6=
+=9C=BA=E5=B7=B2=E9=81=87=E5=A4=9A=E4=BE=8B=E8=BF=94=E4=BF=AE=EF=BC=9B=E5=B9=
+=B3=E5=8F=B0=E4=BA=A4=E4=BB=98=E4=BA=A4=E6=8D=A2=E6=9C=BA=E8=BE=83=E4=B8=BA=
+=E4=BE=BF=E6=8D=B7=EF=BC=8C=E4=BD=86=E8=BF=90=E7=BB=B4=E4=BE=A7=E7=BC=BA=E5=
+=B0=91=E5=A4=A7=E9=87=8F=E7=94=A8=E6=88=B7=E5=B8=B8=E7=94=A8=E5=B7=A5=E5=85=
+=B7=EF=BC=9B=E5=9B=BD=E4=BA=A7=E5=8C=96=E4=BA=A7=E5=93=81=E7=BA=BF=E7=BC=BA=
+=E5=B0=9124=E5=8F=A3=E3=80=818=E5=8F=A3=E5=8F=AF=E7=BD=91=E7=AE=A1=E4=BA=A4=
+=E6=8D=A2=E6=9C=BA=E3=80=82</li>
+<li><span>=E8=A5=BF=E5=8C=97=C2=B7=E5=94=90=E5=AE=9D=E5=B9=B3</span>=EF=BC=
+=9A=E6=95=B4=E4=BD=93=E5=B0=9A=E5=8F=AF=EF=BC=8C=E9=81=87=E5=88=B0=E8=BF=87=
+=E4=B8=80=E4=BA=9B=E8=BD=AF=E4=BB=B6BUG=EF=BC=8C=E5=AF=B9=E4=BD=BF=E7=94=A8=
+=E5=BD=B1=E5=93=8D=E4=B8=8D=E5=A4=A7=E3=80=82</li>
+<li><span>=E8=A5=BF=E5=8C=97=C2=B7=E5=88=98=E4=B8=87=E4=BF=8A</span>=EF=BC=
+=9A=E8=BD=AF=E7=A1=AC=E4=BB=B6=E7=A8=B3=E5=AE=9A=E6=80=A7=E6=97=A0=E9=97=AE=
+=E9=A2=98=EF=BC=9B=E5=B8=82=E5=9C=BA=E4=BE=A7=E8=BF=AB=E5=88=87=E9=9C=80=E8=
+=A6=814=E5=8F=A3=E4=BA=A4=E6=8D=A2=E6=9C=BA=E2=80=94=E2=80=94=E7=9B=AE=E5=
+=89=8D=E9=A1=B9=E7=9B=AE=E5=8F=AA=E8=83=BD=E7=94=A84=E5=8F=A3=E5=85=89=E9=
+=9D=A2=E6=9D=BF=E6=9B=BF=E4=BB=A3=EF=BC=8C=E6=88=90=E6=9C=AC=E5=B1=85=E9=AB=
+=98=E4=B8=8D=E4=B8=8B=E3=80=82</li>
+<li><span>=E6=96=B0=E7=96=86=C2=B7=E5=8D=97=E6=99=BA=E6=95=8F</span>=EF=BC=
+=9A=E8=BF=91=E4=B8=A4=E5=B9=B4=E4=BA=A4=E6=8D=A2=E6=9C=BA=E6=95=B4=E4=BD=93=
+=E7=A8=B3=E5=AE=9A=EF=BC=8C=E6=9C=AA=E5=87=BA=E8=BF=87=E5=A4=A7=E9=97=AE=E9=
+=A2=98=E3=80=82</li>
+<li><span>=E7=A6=8F=E5=B7=9E=C2=B7=E9=99=88=E8=B4=A2=E5=85=89</span>=EF=BC=
+=9A=E8=BD=AF=E7=A1=AC=E4=BB=B6=E7=A8=B3=E5=AE=9A=E6=80=A7=E6=84=9F=E7=9F=A5=
+=E6=97=A0=E6=98=8E=E6=98=BE=E6=8F=90=E5=8D=87=EF=BC=8C=E4=BD=86=E4=BA=A4=E4=
+=BB=98=E4=B8=8E=E8=BF=90=E7=BB=B4=E4=BD=93=E9=AA=8C=E6=8C=81=E7=BB=AD=E5=90=
+=91=E5=A5=BD=E3=80=82</li>
+<li><span>=E6=B7=B1=E5=9C=B3=C2=B7=E5=B4=87=E6=B3=BD=E5=B1=AF</span>=EF=BC=
+=9A=E4=BB=8A=E5=B9=B4=E5=87=BA=E8=B4=A7=E8=B4=A8=E9=87=8F=E5=B0=9A=E5=8F=AF=
+=EF=BC=8C=E4=BB=85=E5=8F=91=E7=94=9F=E4=B8=80=E8=B5=B7=E5=87=BA=E8=B4=A7=E5=
+=8D=B3=E6=8D=9F=E3=80=82=E8=BF=90=E7=BB=B4=E7=97=9B=E7=82=B9=EF=BC=9A=E6=96=
+=B0=E7=89=88=E6=9C=AC=E6=99=AE=E9=81=8D=E4=B8=8D=E5=85=BC=E5=AE=B9=EF=BC=8C=
+=E9=9C=80=E8=BF=9E=E5=B8=A6=E5=8D=87=E7=BA=A7=E6=8E=A7=E5=88=B6=E5=99=A8=EF=
+=BC=8C=E4=B8=94=E6=8E=A7=E5=88=B6=E5=99=A8=E6=94=AF=E7=BA=BF=E7=89=88=E6=9C=
+=AC=E8=BF=87=E5=A4=9A=E3=80=81=E4=B8=8D=E7=BB=9F=E4=B8=80=EF=BC=8C=E7=AE=A1=
+=E7=90=86=E9=BA=BB=E7=83=A6=EF=BC=9B=E8=BD=AF=E4=BB=B6=E4=BE=A7=E5=AD=98=E5=
+=9C=A8TS=E6=A1=86=E9=97=AE=E9=A2=98=EF=BC=9B=E5=B7=B2=E7=9F=A5=E9=97=AE=E9=
+=A2=98=E4=BF=AE=E5=A4=8D=E9=87=8F=E5=81=8F=E5=A4=9A=EF=BC=8CFLASH=E3=80=81=
+=E9=BB=91=E8=83=B6=E7=AD=89=E5=8E=86=E5=8F=B2=E9=81=97=E7=95=99=E9=97=AE=E9=
+=A2=98=E4=BB=8D=E5=9C=A8=E6=8C=81=E7=BB=AD=E7=88=86=E5=8F=91=EF=BC=9B=E5=8F=
+=A6=E6=9C=89NS=E4=BA=A4=E6=8D=A2=E6=9C=BA=E4=B8=8D=E6=94=AF=E6=8C=8110000M=
+=E8=87=AA=E9=80=82=E5=BA=94=EF=BC=8C=E4=B8=8E=E6=B7=B1=E4=BF=A1=E6=9C=8D=E9=
+=98=B2=E7=81=AB=E5=A2=99=E4=B8=87=E5=85=86=E5=8F=A3=E6=97=A0=E6=B3=95=E5=8D=
+=8F=E5=95=86=E3=80=82</li>
+<li><span>=E5=AE=89=E5=BE=BD=C2=B7=E6=96=B9=E6=88=90=E6=9E=97</span>=EF=BC=
+=9A=E4=BB=8A=E5=B9=B4=E7=BB=8F=E6=89=8B=E9=A1=B9=E7=9B=AE=E4=BA=A7=E5=93=81=
+=E8=B4=A8=E9=87=8F=E5=9D=87=E5=B0=9A=E5=8F=AF=EF=BC=8C=E4=BD=86=E7=BC=BA=E5=
+=B0=91MAC=E6=BC=82=E7=A7=BB=E6=97=A5=E5=BF=97=E5=8A=9F=E8=83=BD=E2=80=94=E2=
+=80=94=E5=86=85=E9=83=A8=E5=8F=AF=E9=80=9A=E8=BF=87=E5=90=8E=E5=8F=B0=E6=9F=
+=A5=E7=9C=8B=E5=BD=B1=E5=93=8D=E4=B8=8D=E5=A4=A7=EF=BC=8C=E5=AF=B9=E5=AE=A2=
+=E6=88=B7=E5=88=99=E4=BD=BF=E7=94=A8=E4=B8=8D=E4=BE=BF=E3=80=82</li>
+<li><span>=E8=B4=B5=E5=B7=9E=C2=B7=E5=80=AA=E9=9B=AA=E6=9E=AB</span>=EF=BC=
+=9A=E8=B4=B5=E5=B7=9E=E5=AE=A2=E6=88=B7=E4=BB=A5=E5=A4=AE=E5=9B=BD=E4=BC=81=
+=E5=92=8C=E8=A1=8C=E4=B8=9A=E4=B8=BA=E4=B8=BB=EF=BC=8C=E6=9C=80=E5=A4=A7=E9=
+=9A=9C=E7=A2=8D=E6=98=AF=E4=BA=A4=E4=BB=98=E8=BF=90=E7=BB=B4=E4=B8=8D=E4=BE=
+=BF=E6=8D=B7=EF=BC=9A=E5=9B=BD=E4=BA=A7=E5=8C=96=E6=A2=AF=E9=98=9F=E4=B8=8D=
+=E5=81=A5=E5=85=A8=E3=80=81=E7=BC=BA=E5=BA=94=E6=A0=87=E5=9E=8B=E5=8F=B7=EF=
+=BC=8C=E5=B8=82=E5=9C=BA=E5=8F=AA=E8=83=BD=E5=B0=86NS/S/XS=E7=AD=89=E7=B3=
+=BB=E5=88=97=E6=B7=B7=E6=90=AD=E9=94=80=E5=94=AE=EF=BC=8C=E6=8A=80=E6=9C=AF=
+=E4=BA=BA=E5=91=98=E9=9C=80=E5=90=8C=E6=97=B6=E6=8C=89Web=E4=B8=8E=E5=91=BD=
+=E4=BB=A4=E8=A1=8C=E5=8F=8C=E6=A8=A1=E5=BC=8F=E8=A7=84=E5=88=92=E8=AE=BE=E8=
+=AE=A1=EF=BC=9B=E6=96=BD=E5=B7=A5=E4=BE=A7=E9=9A=BE=E4=BB=A5=E7=AE=A1=E6=8E=
+=A7=EF=BC=88=E5=A4=9A=E6=95=B0=E6=96=BD=E5=B7=A5=E6=96=B9=E4=B8=8D=E4=B8=93=
+=E4=B8=9A=E4=B8=94=E6=8F=90=E5=89=8D=E8=A3=85=E6=9C=BA=EF=BC=89=EF=BC=8C=E5=
+=AF=BC=E8=87=B4=E5=B8=A6=E5=91=BD=E4=BB=A4=E8=A1=8C=E7=9A=84=E4=BA=A4=E6=8D=
+=A2=E6=9C=BA=E9=9C=80=E9=80=90=E4=B8=AA=E5=BC=B1=E7=94=B5=E9=97=B4=E7=8E=B0=
+=E5=9C=BA=E8=B0=83=E8=AF=95=EF=BC=8C=E8=B4=B9=E5=8A=9B=E5=BA=A6=E9=AB=98=E3=
+=80=82=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E4=BB=8D=E9=9C=80=E4=BC=98=E5=8C=
+=96=EF=BC=8C=E6=9A=82=E4=B8=8D=E5=85=B7=E5=A4=87=E6=8E=A8=E5=B9=BF=E6=9D=A1=
+=E4=BB=B6=E3=80=82=E8=BD=AF=E7=A1=AC=E4=BB=B6=E5=B1=82=E9=9D=A2=E4=BA=A6=E6=
+=9C=89=E9=9B=B6=E6=98=9F=E9=97=AE=E9=A2=98=E3=80=82</li>
+</ol>
+<p><br></p>
+<p><br></p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A1=E6=88=98=E7=95=A5=E6=8A=
+=95=E8=B5=84=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89">=E2=91=A1 =E6=88=98=E7=95=
+=A5=E6=8A=95=E8=B5=84=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89</h2>
+<p>=E6=9C=AC=E7=BB=B4=E5=BA=A6=E4=B8=BA 2026 H2 =E6=96=B0=E5=A2=9E=EF=BC=88=
+=E9=80=9A=E8=BF=87=E6=8A=95=E8=B5=84 SONiC =E5=8F=AF=E5=A4=8D=E7=94=A8=E6=
+=9E=B6=E6=9E=84=EF=BC=8C=E8=BE=BE=E6=88=90=E5=BF=AB=E9=80=9F=E5=88=87=E5=85=
+=A5 AI =E6=99=BA=E7=AE=97=E4=B8=AD=E5=BF=83/=E9=80=9A=E7=94=A8=E7=AE=97=E5=
+=8A=9B=E4=B8=AD=E5=BF=83/=E6=95=B0=E6=8D=AE=E4=B8=AD=E5=BF=83=E6=96=B0=E5=
+=9C=BA=E6=99=AF=EF=BC=89=E3=80=82</p>
+<p><span style=3D"color: rgb(0,0,0);"><strong>O =C2=B7 =E7=9B=AE=E6=A0=87</=
+strong></span></p>
+<p>=E6=8A=95=E8=B5=84 SONiC =E5=8F=AF=E5=A4=8D=E7=94=A8=E6=9E=B6=E6=9E=84=
+=EF=BC=88=E8=83=BD=E5=8A=9B=E5=A4=8D=E7=94=A8+=E5=80=9F=E9=89=B4=EF=BC=89=
+=EF=BC=9A=E4=B8=BB=E7=BA=BF=E6=8C=81=E7=BB=AD=E8=87=AA=E7=A0=94 SONiC =E6=
+=9E=B6=E6=9E=84=E5=88=87=E6=8D=A2=E5=B9=B6=E6=9C=80=E7=BB=88=E5=AE=9E=E7=8E=
+=B0=E7=A1=AC=E4=BB=B6=E8=B4=A8=E9=87=8F=E5=8F=AF=E6=8E=A7=E5=92=8C=E8=BD=AF=
+=E4=BB=B6=E6=BA=90=E7=A0=81=E5=8F=AF=E6=8E=A7=EF=BC=8C=E4=B8=BA=E5=88=87=E5=
+=85=A5 AI =E6=99=BA=E7=AE=97=E4=B8=AD=E5=BF=83/=E9=80=9A=E7=94=A8=E7=AE=97=
+=E5=8A=9B=E4=B8=AD=E5=BF=83/=E9=80=9A=E7=94=A8=E6=95=B0=E6=8D=AE=E4=B8=AD=
+=E5=BF=83=E6=96=B0=E5=9C=BA=E6=99=AF=E6=89=93=E5=A5=BD=E8=83=BD=E5=8A=9B=E5=
+=9F=BA=E7=A1=80=E3=80=82=EF=BD=9C=E6=80=BB=E8=B4=9F=E8=B4=A3=E4=BA=BA=EF=BC=
+=9A=E5=BC=A0=E6=80=80=E5=BF=97</p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=80=E3=80=81=E7=BB=93=E8=AE=
+=BA"><strong>=E4=B8=80=E3=80=81=E7=BB=93=E8=AE=BA</strong></h2>
+<p>=E9=A1=B9=E7=9B=AE=E5=B7=B2=E7=AB=8B=E9=A1=B9=EF=BC=8C=E9=87=87=E7=94=A8=
+"=E8=87=AA=E7=A0=94 + OEM"=E5=8F=8C=E8=BD=A8=E7=AD=96=E7=95=A5=EF=BC=9AOEM =
+=E8=B7=AF=E7=BA=BF=E6=89=BF=E6=8B=85 2027Q1 =E5=AF=B9=E5=A4=96=E5=94=AE=E5=
+=8D=96=EF=BC=8C=E8=87=AA=E7=A0=94=E4=B8=BB=E7=BA=BF=E6=8C=89 4 =E4=B8=AA=E8=
+=BF=AD=E4=BB=A3=E6=8E=A8=E8=BF=9B=EF=BC=8C2027-01-31 =E8=BF=AD=E4=BB=A3 0 =
+=E8=BE=BE=E5=86=85=E9=83=A8 Beta&nbsp;=E6=A0=87=E5=87=86=E3=80=82</p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=BA=8C=E3=80=81=E9=87=8C=E7=A8=
+=8B=E7=A2=91"><strong>=E4=BA=8C=E3=80=81=E9=87=8C=E7=A8=8B=E7=A2=91</strong=
+></h2>
+<div class=3D"table-wrap">
+<table class=3D"wrapped confluenceTable">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<tbody>
+<tr>
+<th class=3D"confluenceTh">=E9=87=8C=E7=A8=8B=E7=A2=91</th>
+<th class=3D"confluenceTh">=E6=97=B6=E9=97=B4</th>
+<th class=3D"confluenceTh">=E7=8A=B6=E6=80=81</th>
+<th class=3D"confluenceTh">=E8=AF=B4=E6=98=8E</th>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E9=A1=B9=E7=9B=AE=E7=AB=8B=E9=A1=B9</td>
+<td class=3D"confluenceTd">2026 H2</td>
+<td class=3D"confluenceTd">=E5=B7=B2=E5=AE=8C=E6=88=90</td>
+<td class=3D"confluenceTd">SONiC =E5=8F=AF=E5=A4=8D=E7=94=A8=E6=9E=B6=E6=9E=
+=84=E6=8A=95=E8=B5=84=EF=BC=8C=E5=88=87=E5=85=A5=E6=99=BA=E7=AE=97 / =E7=AE=
+=97=E5=8A=9B / =E6=95=B0=E6=8D=AE=E4=B8=AD=E5=BF=83=E6=96=B0=E5=9C=BA=E6=99=
+=AF</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E6=8A=80=E6=9C=AF=E8=B7=AF=E7=BA=BF=E9=AA=8C=E8=
+=AF=81</td>
+<td class=3D"confluenceTd">2026-08</td>
+<td class=3D"confluenceTd"><span>=E5=B7=B2=E5=AE=8C=E6=88=90</span></td>
+<td class=3D"confluenceTd">8-20 =E8=B7=91=E9=80=9A=E7=A4=BE=E5=8C=BA SONiC=
+=EF=BC=9B=E5=AE=8C=E6=88=90 2 =E5=AE=B6=E5=95=86=E7=94=A8=E6=96=B9=E6=A1=88=
+=E5=AF=B9=E6=AF=94=EF=BC=8C=E4=B8=BB=E7=BA=BF=E5=AE=9A=E4=B8=BA=E7=A4=BE=E5=
+=8C=BA SONiC =E8=87=AA=E7=A0=94</td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">=E9=9C=80=E6=B1=82 + =E4=BA=A7=E5=
+=93=81=E7=AD=96=E7=95=A5</td>
+<td colspan=3D"1" class=3D"confluenceTd">2026-09 ~ 10</td>
+<td colspan=3D"1" class=3D"confluenceTd"><span>=E5=B7=B2=E5=AE=8C=E6=88=90<=
+/span></td>
+<td colspan=3D"1" class=3D"confluenceTd">Leaf &amp; Spine =E9=9C=80=E6=B1=
+=82=E6=A2=B3=E7=90=86=E5=AE=8C=E6=88=90=EF=BC=9B=E7=A1=AE=E5=AE=9A"=E8=87=
+=AA=E7=A0=94 + OEM"=E5=8F=8C=E8=BD=A8=EF=BC=8C=E5=85=B1=E7=94=A8=E9=9C=80=
+=E6=B1=82=E4=B8=8E=E8=B4=A8=E9=87=8F=E9=AA=8C=E6=94=B6=E5=9F=BA=E7=BA=BF</t=
+d>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">OEM =E9=80=89=E5=9E=8B</td>
+<td colspan=3D"1" class=3D"confluenceTd">2026-11</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=BF=9B=E8=A1=8C=E4=B8=AD</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E5=80=99=E9=80=89=E9=94=81=E5=AE=
+=9A 2 =E5=AE=B6=EF=BC=8C11 =E6=9C=88=E4=B8=AD=E5=AE=8C=E6=88=90=E8=AF=84=E5=
+=AE=A1=E9=80=89=E5=AE=9A</td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">OEM =E6=B5=8B=E8=AF=95=E9=AA=8C=E8=
+=AF=81=E5=AF=BC=E5=85=A5</td>
+<td colspan=3D"1" class=3D"confluenceTd">2026-12-30</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=BF=9B=E8=A1=8C=E4=B8=AD</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E5=B9=B4=E5=BA=95=E5=89=8D=E5=AE=
+=8C=E6=88=90=E5=AE=8C=E6=95=B4=E6=B5=8B=E8=AF=95=E9=AA=8C=E8=AF=81=E5=AF=BC=
+=E5=85=A5=EF=BC=88=E9=99=88=E9=87=91=E6=A0=87=EF=BC=89</td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=BF=AD=E4=BB=A3 0 =E5=86=85=E9=
+=83=A8 Beta</td>
+<td colspan=3D"1" class=3D"confluenceTd">2027-01-31</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=BF=9B=E8=A1=8C=E4=B8=AD</td>
+<td colspan=3D"1" class=3D"confluenceTd">12-30 =E5=8A=9F=E8=83=BD=E6=B5=8B=
+=E8=AF=95=E5=AE=8C=E6=88=90 =E2=86=92 1-15 BUG =E6=B8=85=E9=9B=B6 =E2=86=92=
+ 1-31 =E5=86=85=E9=83=A8 Beta=EF=BC=88=E5=BC=A0=E6=80=80=E5=BF=97=EF=BC=89<=
+/td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=87=AA=E7=A0=94=E5=8F=97=E6=8E=
+=A7=E9=94=80=E5=94=AE Beta</td>
+<td colspan=3D"1" class=3D"confluenceTd">2027-06</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=AE=A1=E5=88=92</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=BF=AD=E4=BB=A3 1 Leaf-Spine =
+=E5=85=A8=E8=87=AA=E7=A0=94=EF=BC=8C=E5=B0=8F=E6=89=B9=E9=87=8F 5+ =E5=AE=
+=A2=E6=88=B7</td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">OEM =E5=AF=B9=E5=A4=96=E5=94=AE=E5=
+=8D=96</td>
+<td colspan=3D"1" class=3D"confluenceTd">2027 Q1</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E8=AE=A1=E5=88=92</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E9=80=89=E5=9E=8B=E5=90=8E=E7=BA=
+=A6 3 =E4=B8=AA=E6=9C=88=E4=B8=8A=E5=B8=82=E5=94=AE=E5=8D=96</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><br></p>
+<p><strong>=E8=87=AA=E7=A0=94=E8=B7=AF=E7=BA=BF=EF=BC=9A4 =E4=B8=AA=E8=BF=
+=AD=E4=BB=A3</strong></p>
+<div class=3D"table-wrap">
+<table class=3D"relative-table wrapped confluenceTable" style=3D"width: 80.=
+6931%;">
+<colgroup>
+<col style=3D"width: 13.3086%;">
+<col style=3D"width: 12.5921%;">
+<col style=3D"width: 23.3427%;">
+<col style=3D"width: 37.1639%;">
+</colgroup>
+<thead>
+<tr>
+<th class=3D"confluenceTh">=E8=BF=AD=E4=BB=A3</th>
+<th class=3D"confluenceTh">=E6=97=B6=E9=97=B4=E7=AA=97</th>
+<th class=3D"confluenceTh">=E5=AE=9A=E4=BD=8D</th>
+<th class=3D"confluenceTh">=E6=A0=B8=E5=BF=83=E7=9B=AE=E6=A0=87</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd"><strong>=E8=BF=AD=E4=BB=A3 0</strong></td>
+<td class=3D"confluenceTd">2026.09 =E2=80=93 2027.01</td>
+<td class=3D"confluenceTd">EDS/HCI=E5=9F=BA=E7=A1=80=E7=BB=84=E7=BD=91/=E6=
+=99=BA=E7=AE=97=E4=B8=AD=E5=BF=83</td>
+<td class=3D"confluenceTd">NS6820 =E6=94=B9=E5=88=B6=E5=86=85=E5=AD=98/CPU =
++=E8=87=AA=E7=A0=94=E6=9E=B6=E6=9E=84=EF=BC=8C=E8=83=BD=E5=A4=9F=E6=BB=A1=
+=E8=B6=B3EDS/HCI=E5=9F=BA=E7=A1=80=E7=BB=84=E7=BD=91=EF=BC=9BAI=E7=A0=94=E5=
+=8F=91=E6=8F=90=E6=95=88=E4=BF=9D=E8=B4=A8=E5=9F=BA=E5=BB=BA=E6=90=AD=E5=BB=
+=BA=E5=AE=8C=E6=88=90=EF=BC=9B=E6=80=A7=E8=83=BD=E4=B8=8E=E5=B7=A5=E4=BD=9C=
+=E9=87=8F=E6=91=B8=E5=BA=95=EF=BC=9B=E8=B4=A8=E9=87=8F=E6=94=B6=E6=95=9B=E5=
+=88=B0=E5=8F=AF=E7=A8=B3=E7=94=A8</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E8=BF=AD=E4=BB=A3 1</td>
+<td class=3D"confluenceTd">2027.02 =E2=80=93 2027.06</td>
+<td class=3D"confluenceTd">=E6=95=B0=E6=8D=AE/=E7=AE=97=E5=8A=9B=E4=B8=AD=
+=E5=BF=83=E6=95=B4=E7=BD=91 Leaf-Spine =E5=85=A8=E8=87=AA=E7=A0=94</td>
+<td class=3D"confluenceTd">=E6=99=BA=E7=AE=97=E4=B8=AD=E5=BF=83 + =E8=87=AA=
+=E7=A0=94=E6=9E=B6=E6=9E=84=E5=8A=9F=E8=83=BD=E8=A1=A5=E9=BD=90 OEM =E4=BA=
+=A4=E6=8D=A2=E6=9C=BA=E5=88=87=E6=8D=A2=E8=87=AA=E7=A0=94=E8=BD=AF=E4=BB=B6=
+=EF=BC=9B =E5=B0=8F=E6=89=B9=E9=87=8F Beta=EF=BC=885+ =E5=AE=A2=E6=88=B7=EF=
+=BC=89</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E8=BF=AD=E4=BB=A3 2</td>
+<td class=3D"confluenceTd">2027.07 =E2=80=93 2027.09</td>
+<td class=3D"confluenceTd">=E8=B4=A8=E9=87=8F=E6=8F=90=E5=8D=87 + =E7=BB=86=
+=E8=8A=82=E4=BC=98=E5=8C=96</td>
+<td class=3D"confluenceTd">=E8=B4=A8=E9=87=8F=E6=8F=90=E5=8D=87 + =E7=BB=86=
+=E8=8A=82=E4=BC=98=E5=8C=96=EF=BC=9B =E4=B8=AD=E7=AD=89=E8=A7=84=E6=A8=A1 B=
+eta=EF=BC=8820+=EF=BC=89</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E8=BF=AD=E4=BB=A3 3</td>
+<td class=3D"confluenceTd">2027.10 =E2=80=93 2027.12</td>
+<td class=3D"confluenceTd">=E6=8C=81=E7=BB=AD=E8=B4=A8=E9=87=8F=E4=BC=98=E5=
+=8C=96</td>
+<td class=3D"confluenceTd">=E7=BA=AF=E8=B4=A8=E9=87=8F=E7=89=88=E6=9C=AC=EF=
+=BC=8C=E6=8C=89=E5=B8=82=E5=9C=BA=E5=8F=8D=E9=A6=88=E6=8C=81=E7=BB=AD=E8=BF=
+=AD=E4=BB=A3</td>
+</tr>
+</tbody>
+</table>
+</div>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=89=E3=80=81=E9=A3=8E=E9=99=
+=A9=E4=B8=8E=E5=BA=94=E5=AF=B9"><strong>=E4=B8=89=E3=80=81=E9=A3=8E=E9=99=
+=A9=E4=B8=8E=E5=BA=94=E5=AF=B9</strong></h2>
+<p><strong>=E8=8A=82=E7=82=B9=E9=A3=8E=E9=99=A9</strong>=EF=BC=9A=E8=87=AA=
+=E7=A0=94 12-30 =E5=8A=9F=E8=83=BD=E6=B5=8B=E8=AF=95=E3=80=811-31 =E5=86=85=
+=E9=83=A8 Beta =E4=B8=A4=E4=B8=AA=E8=8A=82=E7=82=B9=E9=A3=8E=E9=99=A9=E9=AB=
+=98 =E2=86=92 OEM =E6=88=90=E7=86=9F=E5=95=86=E7=94=A8=E6=96=B9=E6=A1=88=E9=
+=A1=B6=E4=B8=8A=EF=BC=8C=E4=BF=9D=E9=9A=9C=E7=AE=97=E5=8A=9B=E4=B8=AD=E5=BF=
+=83/=E6=95=B0=E6=8D=AE=E4=B8=AD=E5=BF=83=E5=9C=BA=E6=99=AF=E7=9F=AD=E6=9C=
+=9F=E4=BA=A4=E4=BB=98=E4=B8=8E=E5=94=AE=E5=8D=96=EF=BC=8C=E8=87=AA=E7=A0=94=
+=E5=B0=B1=E7=BB=AA=E5=90=8E=E5=88=87=E6=8D=A2=E3=80=82</p>
+<p><strong>=E8=B4=A8=E9=87=8F=E9=A3=8E=E9=99=A9</strong>=EF=BC=9A=E8=87=AA=
+=E7=A0=94 SONiC =E5=AF=B9=E7=AE=97=E5=8A=9B=E4=B8=AD=E5=BF=83/=E6=95=B0=E6=
+=8D=AE=E4=B8=AD=E5=BF=83=E7=A8=B3=E5=AE=9A=E6=80=A7=E6=9C=89=E9=A3=8E=E9=99=
+=A9 =E2=86=92 =E4=BB=A5 OEM =E6=96=B9=E6=A1=88=E6=BB=A1=E8=B6=B3=E7=AE=97=
+=E5=8A=9B=E4=B8=AD=E5=BF=83/=E6=95=B0=E6=8D=AE=E4=B8=AD=E5=BF=83=E4=BA=A4=
+=E4=BB=98=EF=BC=8C=E8=87=AA=E7=A0=94=E4=BB=A5=E5=86=85=E9=83=A8 Beta =E4=B8=
+=BA=E8=B4=A8=E9=87=8F=E9=97=A8=E7=A6=81=EF=BC=88=E9=9B=86=E6=88=90=E6=B5=8B=
+=E8=AF=95 + =E4=B8=A4=E5=91=A8=E7=A8=B3=E5=AE=9A=E6=80=A7=EF=BC=89=E3=80=82=
+</p>
+<p><strong>=E8=B5=84=E6=BA=90=E7=BA=A6=E6=9D=9F</strong>=EF=BC=9A=E4=B8=8D=
+=E5=8A=A0=E4=BA=BA=E3=80=81=E5=8D=8A=E5=B9=B4=E5=86=85=E6=9C=89=E4=BA=A7=E5=
+=87=BA =E2=86=92 =E5=8F=8C=E8=BD=A8=E5=B9=B6=E8=A1=8C=EF=BC=8COEM =E5=80=9F=
+=E5=8A=9B=E4=B8=8A=E6=B8=B8=E6=88=90=E7=86=9F=E6=96=B9=E6=A1=88=EF=BC=8C=E8=
+=87=AA=E7=A0=94=E4=B8=BB=E7=BA=BF=E6=8C=81=E7=BB=AD=E6=8A=95=E5=85=A5=E3=80=
+=82</p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E5=9B=9B=E3=80=81=E8=83=8C=E6=99=
+=AF=E4=B8=8E=E8=BF=87=E7=A8=8B=E8=AE=B0=E5=BD=95"><strong>=E5=9B=9B=E3=80=
+=81=E8=83=8C=E6=99=AF=E4=B8=8E=E8=BF=87=E7=A8=8B=E8=AE=B0=E5=BD=95</strong>=
+</h2>
+<p><strong><br></strong></p>
+<div id=3D"expander-678803130" class=3D"expand-container">
+<div id=3D"expander-control-678803130" class=3D"expand-control">
+<span class=3D"expand-control-icon"><img style=3D"vertical-align:middle;" c=
+lass=3D"expand-control-image" src=3D"bd51a6fdabe0ba30e2b43c521e6646b1" widt=
+h=3D"16" height=3D"16"></span>
+<span class=3D"expand-control-text">=E7=82=B9=E5=87=BB=E6=AD=A4=E5=A4=84=E5=
+=B1=95=E5=BC=80...</span>
+</div>
+<div id=3D"expander-content-678803130" class=3D"expand-content">
+<p>=E4=B8=80=E3=80=81=E4=B8=BA=E4=BB=80=E4=B9=88=E6=8A=95=E8=B5=84 SONiC</p=
+>
+<p>1. =E6=89=98=E7=AE=A1=E4=BA=91=E3=80=81=E7=AE=97=E5=8A=9B=E4=B8=AD=E5=BF=
+=83=E5=8F=8A=E5=85=B6=E4=BB=96=E6=95=B0=E6=8D=AE=E4=B8=AD=E5=BF=83=E4=B8=9A=
+=E5=8A=A1=E7=9A=84=E9=9C=80=E6=B1=82=E5=8A=9F=E8=83=BD=E5=B7=AE=E5=88=AB=E4=
+=B8=8D=E5=A4=A7=EF=BC=9BSONiC =E5=BC=80=E6=BA=90=E4=B8=94=E7=A4=BE=E5=8C=BA=
+=E6=B4=BB=E8=B7=83=EF=BC=8C=E8=A1=8C=E4=B8=9A=E5=87=BA=E7=8E=B0=E6=96=B0=E9=
+=9C=80=E6=B1=82=EF=BC=88=E5=A6=82 AI=EF=BC=89=E5=A4=A7=E6=A6=82=E7=8E=87=E7=
+=94=B1=E7=A4=BE=E5=8C=BA=E8=87=AA=E5=8A=A8=E8=A1=A5=E9=BD=90=E5=8A=9F=E8=83=
+=BD=EF=BC=8C=E9=80=89=E5=AE=9A SONiC =E4=BE=BF=E4=BA=8E=E6=9C=AA=E6=9D=A5=
+=E5=BF=AB=E9=80=9F=E5=A4=8D=E7=94=A8=E6=96=B0=E5=A2=9E=E8=83=BD=E5=8A=9B=E3=
+=80=82</p>
+<p>2. =E6=9C=BA=E4=BC=9A=E4=B8=8E=E6=97=B6=E9=97=B4=E5=B7=AE=EF=BC=9AAI =E7=
+=AE=97=E5=8A=9B=E4=B8=AD=E5=BF=83 / =E6=95=B0=E6=8D=AE=E4=B8=AD=E5=BF=83=E7=
+=AA=97=E5=8F=A3=E5=B7=B2=E7=8E=B0=EF=BC=8C=E6=8C=89=E7=8E=B0=E6=9C=89=E8=83=
+=BD=E5=8A=9B=E8=87=AA=E7=A0=94=E6=8E=A8=E5=87=BA=E4=BA=A7=E5=93=81=E6=88=96=
+=E4=BB=B7=E5=80=BC=E5=8A=9F=E8=83=BD=E8=87=B3=E5=B0=91=E4=BB=A5=E5=B9=B4=E8=
+=AE=A1=EF=BC=8C=E5=BF=85=E7=84=B6=E9=94=99=E8=BF=87=E7=AA=97=E5=8F=A3=E3=80=
+=82</p>
+<p>3. =E8=B5=84=E6=BA=90=E7=BA=A6=E6=9D=9F=E4=B8=8B=E7=9A=84=E5=8F=8C=E8=BD=
+=A8=E7=AD=96=E7=95=A5=EF=BC=9A=E4=B8=8D=E5=8A=A0=E4=BA=BA=E3=80=81=E5=8D=8A=
+=E5=B9=B4=E5=86=85=E8=A6=81=E6=9C=89=E4=BA=A7=E5=87=BA=EF=BC=8C=E7=9F=AD=E6=
+=9C=9F=E5=80=9F=E5=8A=9B=E4=B8=8A=E6=B8=B8=E6=88=90=E7=86=9F=E6=96=B9=E6=A1=
+=88=E8=BE=BE=E6=A0=87=E4=BA=A4=E4=BB=98=E6=89=98=E7=AE=A1=E4=BA=91=EF=BC=8C=
+=E4=B8=BB=E7=BA=BF=E6=8C=81=E7=BB=AD=E6=8A=95=E8=B5=84=E8=87=AA=E7=A0=94 SO=
+NiC =E6=9E=B6=E6=9E=84=E5=88=87=E6=8D=A2=E3=80=82</p>
+<p>4. =E8=B4=A8=E9=87=8F=E9=A3=8E=E9=99=A9=EF=BC=9A=E7=9F=AD=E6=9C=9F=E8=87=
+=AA=E7=A0=94 SONiC =E5=AF=B9=E6=89=98=E7=AE=A1=E4=BA=91=E8=B4=A8=E9=87=8F=
+=E7=A8=B3=E5=AE=9A=E6=80=A7=E6=9C=89=E9=A3=8E=E9=99=A9=EF=BC=8C=E5=9B=A0=E6=
+=AD=A4=E5=85=88=E4=BB=A5=E6=88=90=E7=86=9F=E5=95=86=E7=94=A8=E6=96=B9=E6=A1=
+=88=E9=A1=B6=E4=B8=8A=EF=BC=8C=E8=87=AA=E7=A0=94=E5=B0=B1=E7=BB=AA=E5=90=8E=
+=E5=86=8D=E5=88=87=E6=8D=A2=E3=80=82</p>
+<p>5. =E6=9C=80=E7=BB=88=E7=9B=AE=E6=A0=87=EF=BC=9A=E8=BD=AF=E4=BB=B6=E4=BB=
+=A3=E7=A0=81=E5=8F=AF=E6=8E=A7=EF=BC=88=E8=87=AA=E7=A0=94=EF=BC=89=E3=80=81=
+=E7=A1=AC=E4=BB=B6=E8=B4=A8=E9=87=8F=E5=8F=AF=E6=8E=A7=EF=BC=9B=E6=89=98=E7=
+=AE=A1=E4=BA=91=E5=9C=BA=E6=99=AF=E6=BB=A1=E8=B6=B3=E5=8D=B3=E6=89=93=E5=A5=
+=BD=E7=BB=9D=E5=A4=A7=E9=83=A8=E5=88=86=E5=9F=BA=E7=A1=80=EF=BC=8C=E5=90=8E=
+=E7=BB=AD=E5=88=87=E5=85=A5 DC / =E7=AE=97=E5=8A=9B=E4=B8=AD=E5=BF=83=E6=96=
+=B0=E9=9C=80=E6=B1=82=E6=9B=B4=E5=AE=B9=E6=98=93=E3=80=82</p>
+<p><br></p>
+<p>=E4=BA=8C=E3=80=81=E6=8A=80=E6=9C=AF=E8=B7=AF=E7=BA=BF=E9=AA=8C=E8=AF=81=
+=EF=BC=882026-08=EF=BC=8C=E5=B7=B2=E5=AE=8C=E6=88=90=EF=BC=89</p>
+<p>- 8-20 =E6=8C=89=E8=AE=A1=E5=88=92=E8=B7=91=E9=80=9A=E7=A4=BE=E5=8C=BA S=
+ONiC=E3=80=82=E7=BB=93=E8=AE=BA=EF=BC=9A=E8=B4=A8=E9=87=8F=E6=91=B8=E5=BA=
+=95=E6=AF=94=E9=A2=84=E6=9C=9F=E5=B7=AE=EF=BC=8C=E8=BE=BE=E5=88=B0=E5=95=86=
+=E7=94=A8=E7=9B=AE=E6=A0=87=E8=BF=98=E9=9C=80=E5=A4=A7=E9=87=8F=E6=B5=8B=E8=
+=AF=95=E3=80=81=E4=BA=8C=E5=BC=80=E4=B8=8E=E9=97=AE=E9=A2=98=E4=BF=AE=E5=A4=
+=8D=E3=80=82</p>
+<p>- =E8=81=94=E7=B3=BB 2 =E5=AE=B6=E5=8E=82=E5=95=86=E5=80=9F=E6=B5=8B=E5=
+=95=86=E7=94=A8 SONiC =E8=AE=BE=E5=A4=87=EF=BC=8C=E6=A8=AA=E5=90=91=E9=AA=
+=8C=E8=AF=81=E5=95=86=E7=94=A8=E7=89=88=E6=9C=AC=E8=B4=A8=E9=87=8F=E3=80=82=
+=E7=BB=BC=E5=90=88=E8=AF=84=E4=BC=B0=E5=90=8E=E7=A1=AE=E8=AE=A4=EF=BC=9A=E4=
+=B8=BB=E7=BA=BF=E8=BD=AC=E4=B8=BA=E4=BB=A5=E7=A4=BE=E5=8C=BA SONiC =E4=B8=
+=BA=E5=8E=9F=E5=9E=8B=E8=BF=9B=E8=A1=8C=E8=87=AA=E7=A0=94=E3=80=82</p>
+<p><br></p>
+<p>=E4=B8=89=E3=80=81=E8=BF=AD=E4=BB=A3 0 =E5=BD=93=E5=89=8D=E8=BF=9B=E5=B1=
+=95</p>
+<p>- =E8=8A=82=E5=A5=8F=EF=BC=9A=E9=98=B6=E6=AE=B5 A =E9=9B=86=E6=88=90=E6=
+=B5=8B=E8=AF=95=E8=87=B3 11.14 =E2=86=92 =E9=98=B6=E6=AE=B5 B / =E5=8A=9E=
+=E5=85=AC=E7=8E=AF=E5=A2=83=E8=B4=A8=E9=87=8F=E6=A0=87=E5=87=86 11.30 =E2=
+=86=92 =E4=BA=8C=E8=BD=AE=E6=B5=8B=E8=AF=95 12.15 =E2=86=92 BUG =E6=94=B9=
+=E5=AE=8C 1-15 =E2=86=92 =E4=B8=A4=E5=91=A8=E7=A8=B3=E5=AE=9A=E6=80=A7 =E2=
+=86=92 1-31 =E5=86=85=E9=83=A8 Beta =E5=8F=91=E5=B8=83=E3=80=82</p>
+<p>- =E6=A0=B8=E5=BF=83=E5=8A=9F=E8=83=BD=EF=BC=88MLAG=E3=80=81BGP=E3=80=81=
+VRF=E3=80=81LACP=E3=80=81=E5=91=BD=E4=BB=A4=E8=A1=8C=E3=80=81ROCE=E3=80=81E=
+CMP=EF=BC=89=E6=B5=8B=E8=AF=95=E5=AE=8C=E6=88=90=E5=BA=A6 71%=EF=BC=885/7=
+=EF=BC=89=EF=BC=8C=E5=85=B6=E4=B8=AD MLAG=E3=80=81BGP=E3=80=81LACP=E3=80=81=
+VRF =E5=B7=B2=E8=B6=8B=E4=BA=8E=E7=A8=B3=E5=AE=9A=EF=BC=9BECMP =E4=B8=BA=E9=
+=9C=80=E6=B1=82=E5=8F=98=E6=9B=B4=E6=96=B0=E5=A2=9E=E9=A1=B9=E3=80=82</p>
+<p>- =E4=BA=8C=E5=BC=80=E9=9C=80=E6=B1=82=EF=BC=9A11-13 =E8=87=B3 11-18 =E8=
+=BD=AC=E9=9B=86=E6=88=90=EF=BC=8C=E5=AE=8C=E6=88=90=E6=A0=87=E5=87=86=E4=B8=
+=BA=E5=85=A8=E9=83=A8=E5=90=88=E5=85=A5=E4=B8=BB=E5=B9=B2=E3=80=81=E9=80=9A=
+=E8=BF=87=E9=9C=80=E6=B1=82=E6=A3=80=E8=A7=86=E3=80=81=E9=9B=86=E6=88=90=E7=
+=94=A8=E4=BE=8B=E6=89=A7=E8=A1=8C=E9=80=9A=E8=BF=87=E3=80=81=E6=97=A0=E9=81=
+=97=E7=95=99 P0/P1 =E7=BC=BA=E9=99=B7=EF=BC=88=E5=BC=A0=E6=80=80=E5=BF=97=
+=EF=BC=89=E3=80=82</p>
+<p>- =E5=85=B6=E4=BB=96=E5=8A=9F=E8=83=BD=EF=BC=88=E8=8A=AF=E7=89=87=E5=9F=
+=BA=E7=A1=80=E5=8A=9F=E8=83=BD=E3=80=81=E7=B3=BB=E7=BB=9F=E7=BA=A7=E5=8A=9F=
+=E8=83=BD=EF=BC=89=E4=BE=9D=E6=89=98=E6=97=A5=E5=B8=B8=E6=B5=8B=E8=AF=95=E9=
+=80=90=E6=AD=A5=E8=A6=86=E7=9B=96=EF=BC=8C=E5=BD=93=E5=89=8D=E8=A6=86=E7=9B=
+=96=E5=BA=A6=E7=BA=A6 50%=E3=80=82</p>
+<p><strong><br></strong></p>
+<p>=E5=9B=9B=E3=80=81AI =E5=9F=BA=E5=BA=A7=EF=BC=88=E6=95=B0=E6=8D=AE=E4=B8=
+=8E=E5=8F=A3=E5=BE=84=E8=A7=81 =E2=91=A3 AI-Native 2.3=EF=BC=89</p>
+<p>- AI =E5=8A=9F=E8=83=BD=E5=BC=80=E5=8F=91=E5=85=A8=E6=B5=81=E7=A8=8B=EF=
+=BC=9A11-11 =E8=B5=B7=E4=BB=A5 VRF =E6=A8=A1=E5=9D=97=E8=AF=95=E7=82=B9=EF=
+=BC=8C11-20 =E8=B7=91=E9=80=9A=E5=90=8E=E5=85=B6=E4=BB=96=E5=8A=9F=E8=83=BD=
+=E7=9B=B4=E6=8E=A5=E5=A4=8D=E7=94=A8=E3=80=82</p>
+<p>- AI =E5=91=BD=E4=BB=A4=E8=A1=8C=E5=BC=80=E5=8F=91=EF=BC=9AMLAG =E6=A8=
+=A1=E5=9D=97=E8=AF=95=E7=82=B9=E7=94=B1 3 =E5=A4=A9=E5=8E=8B=E7=BC=A9=E5=88=
+=B0 1 =E5=A4=A9=EF=BC=8C70% =E8=87=AA=E6=B5=8B=E7=94=A8=E4=BE=8B=E7=94=B1 A=
+I =E6=89=A7=E8=A1=8C=E3=80=82</p>
+<p>- AI =E6=8E=92=E9=9A=9C=EF=BC=9A=E5=85=A8=E6=B5=81=E7=A8=8B=E5=B7=B2=E6=
+=8A=95=E5=85=A5=E8=BF=90=E8=A1=8C=EF=BC=8C=E5=8D=95=E5=91=A8=E8=87=AA=E4=B8=
+=BB=E4=BF=AE=E5=A4=8D 19 =E4=B8=AA=E7=BC=BA=E9=99=B7=EF=BC=8C=E7=BA=A6=E5=
+=90=88 1-2 =E4=BA=BA=EF=BC=9B=E7=9B=AE=E6=A0=87=E6=8F=90=E5=8D=87=E5=88=B0 =
+8 =E4=B8=AA/=E5=A4=A9=E3=80=82</p>
+<p>- AI =E6=B5=8B=E8=AF=95=EF=BC=9A=E8=A6=86=E7=9B=96 ROCE=E3=80=81ECMP=E3=
+=80=81MLAG=E3=80=81BGP=E3=80=81VRF=E3=80=81=E5=91=BD=E4=BB=A4=E8=A1=8C=E7=
+=AD=89=E6=A0=B8=E5=BF=83=E6=A8=A1=E5=9D=97=EF=BC=8C=E5=8F=91=E7=8E=B0 MLAG =
+30+=E3=80=81BGP 30+=E3=80=81VRF 14 =E4=B8=AA=E9=97=AE=E9=A2=98=E3=80=82</p>
+<p>- SONiC =E8=B4=A8=E9=87=8F=E6=8F=90=E5=8D=87=E9=A1=B9=E7=9B=AE=EF=BC=9A=
+=E9=80=9A=E8=BF=87 AI =E5=88=86=E6=9E=90=E6=BA=90=E7=A0=81=E5=B9=B6=E7=BB=
+=93=E5=90=88=E7=A4=BE=E5=8C=BA=E3=80=81=E5=8F=8B=E5=95=86=E8=BE=93=E5=85=A5=
+=E6=94=B9=E8=BF=9B=E8=B4=A8=E9=87=8F=EF=BC=8C11 =E6=9C=88=E5=BA=95=E5=AE=8C=
+=E6=88=90=E3=80=82</p>
+</div>
+</div>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A2=E4=B8=9A=E7=BB=A9=E6=94=
+=AF=E6=92=91=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89">=E2=91=A2 =E4=B8=9A=E7=BB=
+=A9=E6=94=AF=E6=92=91=EF=BC=88=E6=96=B0=E5=A2=9E=EF=BC=89</h2>
+<p>=E6=9C=AC=E7=BB=B4=E5=BA=A6=E4=B8=BA 2026 H2 =E6=96=B0=E5=A2=9E=EF=BC=88=
+=E6=B7=B1=E4=BF=A1=E6=9C=8D=E8=9E=8D=E5=90=88=E7=8E=87=E6=8F=90=E5=8D=87 + =
+=E5=88=B6=E9=80=A0=E4=B8=9A=E6=96=B0=E5=9C=BA=E6=99=AF + =E9=AB=98=E8=B4=A8=
+=E9=87=8F=E6=96=B0=E5=BB=BA=EF=BC=8C=E6=95=B4=E4=BD=93=E7=9B=AE=E6=A0=87 4.=
+1 =E4=BA=BF / =E6=8A=98=E5=90=8E 3.7 =E4=BA=BF=EF=BC=89=E3=80=82<br> <span =
+style=3D"color: rgb(26,86,219);"><strong>O =C2=B7 =E7=9B=AE=E6=A0=87</stron=
+g></span><br> O=EF=BC=9A=E9=80=9A=E8=BF=87=E6=B7=B1=E4=BF=A1=E6=9C=8D=E5=9C=
+=BA=E6=99=AF=E8=9E=8D=E5=90=88=E7=8E=87=E6=8F=90=E5=8D=87=E3=80=81=E9=AB=98=
+=E8=B4=A8=E9=87=8F=E6=96=B0=E5=BB=BA=E5=9C=BA=E6=99=AF=E8=90=BD=E5=9C=B0=E3=
+=80=81=E5=88=B6=E9=80=A0=E4=B8=9A=E6=96=B0=E5=9C=BA=E6=99=AF=E7=AA=81=E7=A0=
+=B4=E7=AD=89=E5=85=B3=E9=94=AE=E7=BB=B4=E5=BA=A6=EF=BC=8C=E5=AE=9E=E7=8E=B0=
+=E4=BA=A4=E6=8D=A2=E6=9C=BA=E9=AB=98=E9=80=9F=E5=A2=9E=E9=95=BF=EF=BC=8C=E6=
+=95=B4=E4=BD=93=E7=9B=AE=E6=A0=87=EF=BC=9A4.1 =E4=BA=BF / =E6=8A=98=E5=90=
+=8E 3.7 =E4=BA=BF=EF=BC=8C=E5=A2=9E=E9=95=BF=E7=8E=87=E8=BE=BE=E5=88=B0 41%=
+=EF=BD=9C=E6=80=BB=E8=B4=9F=E8=B4=A3=E4=BA=BA=EF=BC=9A=E9=99=88=E6=8C=AF<br=
+> KR1=EF=BC=9A=E6=B7=B1=E4=BF=A1=E6=9C=8D=E8=9E=8D=E5=90=88=E7=8E=87=E6=8F=
+=90=E5=8D=87 10%=EF=BC=8C=E8=AF=A5=E5=9C=BA=E6=99=AF=E9=94=80=E5=94=AE=E9=
+=A2=9D=E8=BE=BE=E5=88=B0 1.1 =E4=BA=BF=E3=80=82=EF=BC=88=E5=8E=BB=E5=B9=B4=
+=E8=9E=8D=E5=90=88=E7=8E=87 40% =E5=B7=A6=E5=8F=B3=EF=BC=8C=E4=BB=8A=E5=B9=
+=B4=E5=8F=97=E5=A4=96=E9=83=A8=E5=9B=A0=E7=B4=A0=E5=BD=B1=E5=93=8D=E8=9E=8D=
+=E5=90=88=E7=8E=87=E4=B8=8B=E9=99=8D=E6=98=8E=E6=98=BE=EF=BC=89<br> <span s=
+tyle=3D"color: rgb(26,86,219);"><strong>=E4=B8=BE=E6=8E=AA H2</strong></spa=
+n></p>
+<ul>
+<li>=E5=9B=BD=E4=BA=A7=E5=8C=96 NS6820 =E5=8F=91=E5=B8=83=E8=BF=90=E8=90=A5=
+=EF=BC=8C=E5=8F=A0=E5=8A=A0=E5=9B=BD=E4=BA=A7=E5=8C=96+=E6=88=90=E7=89=88=
+=E6=9C=AC=E4=BC=98=E5=8A=BF=E6=8D=9E=E5=9B=9E=E4=B8=80=E9=83=A8=E5=88=86=E8=
+=9E=8D=E5=90=88=E7=8E=87</li>
+<li>=E4=BF=9D=E8=AF=81 HCI =E4=BB=B7=E5=80=BC=E8=81=94=E5=8A=A8=E7=89=88=E6=
+=9C=AC=E5=8F=91=E5=B8=83=EF=BC=8C=E4=B8=BB=E6=89=93=E6=96=87=E6=A1=A3=E8=BF=
+=90=E8=90=A5</li>
+<li>H2 =E8=83=BD=E5=8C=B9=E9=85=8D=E6=89=98=E7=AE=A1=E4=BA=91=E6=B5=B7=E5=
+=A4=96=E5=B8=82=E5=9C=BA=E5=92=8C EDS 400G =E9=9C=80=E6=B1=82/=E7=9B=B4=E6=
+=8E=A5=E9=80=82=E9=85=8D=EF=BC=8C100G/200G</li>
+<li>=E6=8E=A2=E7=B4=A2 agent =E5=9C=BA=E6=99=AF=E4=B8=8B AI =E8=83=BD=E5=8A=
+=9B=E5=90=8E=EF=BC=8C=E6=8E=A5=E5=85=A5=E4=BE=A7=E7=9A=84=E5=AE=89=E5=85=A8=
+=E6=8E=A7=E5=88=B6=E4=BB=A5=E5=8F=8A=E7=AE=A1=E7=90=86=E8=BE=B9=E7=95=8C=E6=
+=96=B9=E6=A1=88=EF=BC=8C=E8=B7=9F sxf =E7=9A=84=E5=AE=89=E5=85=A8=E8=83=BD=
+=E5=8A=9B=E5=BD=A2=E6=88=90=E5=90=88=E5=8A=9B</li>
+</ul>
+<p>=E8=BF=9B=E5=B1=95=EF=BC=9A</p>
+<p>&nbsp; &nbsp; &nbsp; 1=E3=80=81=E5=BD=93=E5=89=8D=E7=9A=84<span style=3D=
+"color: rgb(55,65,81);">=E8=9E=8D=E5=90=88=E7=8E=8742-45%=EF=BC=8CNS6820=E6=
+=96=B0=E5=A2=9E=E4=BA=86=E5=9B=BD=E4=BA=A7=E5=8C=96=E5=9C=BA=E6=99=AF=EF=BC=
+=8C=E4=BB=A5=E5=8F=8A<span style=3D"color: rgb(55,65,81);">=E4=BA=A7=E5=93=
+=81=E6=98=BE=E8=91=97=E9=99=8D=E6=9C=AC=EF=BC=88=E7=BA=A630%=EF=BC=89=EF=BC=
+=8C=E5=B8=82=E5=9C=BA=E7=AB=AFList=E4=BB=B7=E4=B8=8B=E8=B0=8315.26%=EF=BC=
+=8C=E7=BC=93=E8=A7=A3=E4=BA=86=E2=80=9C=E4=BB=B7=E6=A0=BC=E8=B4=B5=E2=80=9C=
+=E8=BF=99=E4=B8=AA=E8=9E=8D=E5=90=88=E9=9A=9C=E7=A2=8D=E3=80=82=E5=88=87=E5=
+=88=87=E5=AE=9E=E5=AE=9E=E6=8D=9E=E5=9B=9E=E4=BA=86=E4=B8=80=E9=83=A8=E5=88=
+=86=E8=9E=8D=E5=90=88=E7=8E=87=E3=80=82</span></span></p>
+<p><span style=3D"color: rgb(55,65,81);"><span style=3D"color: rgb(55,65,81=
+);">&nbsp; &nbsp; &nbsp; 2=E3=80=81HCI=E4=BB=B7=E5=80=BC=E8=81=94=E5=8A=A8=
+=E7=89=88=E6=9C=AC=EF=BC=8C=E5=B7=B2=E5=AE=8C=E6=88=90=E4=BA=86=E5=8F=91=E5=
+=B8=83=E5=89=8D=E6=95=88=E6=9E=9C=E6=A3=80=E8=A7=86=E5=92=8C=E4=BF=AE=E6=94=
+=B9=EF=BC=8C=E4=B8=BB=E6=89=93=E8=BF=90=E8=90=A5=E6=96=87=E6=A1=A3=E5=88=9D=
+=E7=A8=BF=E5=B7=B2=E5=B0=B1=E7=BB=AA=EF=BC=8C=E8=BF=90=E8=90=A5=E5=90=8C=E4=
+=BA=8B=E5=B7=B2=E8=B7=9F=E5=AF=B9=E6=96=B9=E6=8E=A5=E6=B4=BD=E8=81=94=E5=90=
+=88=E5=8F=91=E5=B8=83=E4=BA=8B=E9=A1=B9=E3=80=82HCI 12=E6=9C=88=E5=BA=95bet=
+a=EF=BC=8C1=E6=9C=88=E5=BA=95=E6=AD=A3=E5=BC=8F=E5=8F=91=E5=B8=83=EF=BC=8C4=
+=E6=9C=88=E5=88=87=E9=BB=98=E8=AE=A4=E5=8F=91=E8=B4=A7=E3=80=82</span></spa=
+n></p>
+<p><span style=3D"color: rgb(55,65,81);"><span style=3D"color: rgb(55,65,81=
+);">&nbsp; &nbsp; &nbsp; 3=E3=80=81100G=E3=80=81200G=E3=80=81400G=E6=AD=A3=
+=E5=9C=A8=E5=AF=BC=E5=85=A5=EF=BC=8C=E9=A2=84=E8=AE=A1=E6=9C=AC=E5=91=A8=E7=
+=A1=AE=E5=AE=9A=E4=BE=9B=E5=BA=94=E5=95=86=EF=BC=8C12=E6=9C=88=E5=AE=8C=E6=
+=88=90200G/400G=E4=BA=A7=E5=93=81=E4=B8=8A=E6=9E=B6=E3=80=82100G=E7=94=B1=
+=E4=BA=8E=E5=85=83=E8=84=89=E8=BF=98=E6=B2=A1=E6=9C=89=E5=8F=91=E5=B8=83=EF=
+=BC=8C=E8=AF=A5=E9=A1=B9=E5=88=9D=E5=AE=9A=E4=B8=BA27Q1=E3=80=82</span></sp=
+an></p>
+<p><span style=3D"color: rgb(55,65,81);"><span style=3D"color: rgb(55,65,81=
+);">&nbsp; &nbsp; &nbsp; 4=E3=80=81=E4=BA=A4=E6=8D=A2=E6=9C=BA=E7=9A=84=E4=
+=B8=BB=E7=BA=BF=E6=98=AF<strong>Network for AI</strong>(=E6=8E=A7=E5=88=B6=
+=E5=99=A8=E7=9A=84=E4=B8=BB=E7=BA=BF=E5=BA=94=E8=AF=A5=E6=98=AFAI for&nbsp;=
+Network=EF=BC=8C=E9=80=9A=E8=BF=87AI=E6=8F=90=E9=AB=98=E8=BF=90=E7=BB=B4=E6=
+=95=88=E7=8E=87)=EF=BC=8C=E5=BD=93=E5=89=8D=E5=B7=B2=E6=98=8E=E7=A1=AE=E4=
+=B8=BB=E7=BA=BF=EF=BC=8C=E6=96=B9=E6=A1=88=E8=BF=98=E5=9C=A8=E7=A0=94=E7=A9=
+=B6=E3=80=82</span></span></p>
+<div class=3D"table-wrap">
+<table class=3D"wrapped confluenceTable">
+<colgroup>
+<col>
+<col>
+<col>
+<col>
+<col>
+</colgroup>
+<thead>
+<tr>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E5=90=8D=E7=A7=B0</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E5=90=AB=E4=B9=89</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E5=85=B8=E5=9E=8B=
+=E8=AF=89=E6=B1=82</th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E8=83=BD=E5=8A=9B=
+=E8=90=BD=E7=82=B9</th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E6=9C=AC=E6=AC=A1=
+=E5=AE=9A=E4=BD=8D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd">Network for AI</td>
+<td class=3D"confluenceTd">=E8=AE=A9=E7=BB=88=E7=AB=AF=E4=B8=8A=E7=9A=84 AI=
+ =E5=B7=A5=E5=85=B7 / Agent&nbsp;<span>=E7=94=A8=E5=BE=97=E9=A1=BA=E3=80=81=
+=E7=94=A8=E5=BE=97=E5=8F=AF=E6=8E=A7=E3=80=81=E7=94=A8=E5=BE=97=E5=AE=89=E5=
+=85=A8</span></td>
+<td class=3D"confluenceTd">=E8=AF=86=E5=88=AB AI =E5=BA=94=E7=94=A8=E4=B8=
+=8E Agent=E3=80=81=E4=BF=9D=E9=9A=9C=E6=B5=81=E5=BC=8F=E4=BD=93=E9=AA=8C=E3=
+=80=81=E6=8A=91=E5=88=B6=E6=95=B0=E6=8D=AE=E5=A4=96=E5=8F=91=E3=80=81=E7=AE=
+=A1=E4=BD=8F Agent =E4=B8=9C=E8=A5=BF=E5=90=91=E4=BA=92=E8=AE=BF</td>
+<td class=3D"confluenceTd">=E6=8E=A5=E5=85=A5=E5=B1=82=E8=AF=86=E5=88=AB + =
+QoS + =E5=BE=AE=E5=88=86=E6=AE=B5 + =E5=BC=95=E6=B5=81 + =E8=BA=AB=E4=BB=BD=
+=E6=89=A7=E8=A1=8C</td>
+<td class=3D"confluenceTd"><span class=3D"tag hot" style=3D"color: rgb(200,=
+69,45);">=E4=BA=A7=E5=93=81=E4=B8=BB=E7=BA=BF</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><br></p>
+<p><br></p>
+<p>KR2=EF=BC=9A=E8=81=9A=E7=84=A6=E5=88=B6=E9=80=A0=E4=B8=9A=E6=88=98=E5=9C=
+=BA=E5=AE=8C=E6=88=90=E6=88=98=E7=95=A5=E5=88=B7=E6=96=B0=EF=BC=8C=E5=AE=8C=
+=E6=88=90=E5=B9=B6=E9=AA=8C=E8=AF=81=E6=88=90=E5=8A=9F 1-2 =E4=B8=AA=E4=B8=
+=BB=E6=89=93=E6=96=B9=E6=A1=88=EF=BC=8C=E6=89=A9=E5=A4=A7=E5=88=B6=E9=80=A0=
+=E4=B8=9A=E7=9A=84=E5=A2=9E=E9=95=BF=E8=B6=8B=E5=8A=BF=E3=80=82<br> <span s=
+tyle=3D"color: rgb(26,86,219);"><strong>=E4=B8=BE=E6=8E=AA H2</strong></spa=
+n></p>
+<ul>
+<li>8.27=E5=8F=B7=E6=88=AA=E8=87=B3=EF=BC=9A=E5=90=AF=E5=8A=A8=E5=8F=8B=E5=
+=95=86=E6=96=B9=E6=A1=88=E6=89=AB=E6=8F=8F=EF=BC=8C=E8=81=9A=E7=84=A6=E5=88=
+=B6=E9=80=A0=E4=B8=9A=EF=BC=8C=E7=9C=8B=E5=8F=8B=E5=95=86=E4=B8=BB=E6=89=93=
+=E6=96=B9=E6=A1=88=E5=92=8C=E5=AF=B9=E5=BA=94=E7=9A=84=E5=AE=A2=E6=88=B7=E5=
+=9C=BA=E6=99=AF=E6=98=AF=E4=BB=80=E4=B9=88=EF=BC=8C=E7=A0=94=E7=A9=B6=E6=B8=
+=85=E6=A5=9A=E5=8F=8B=E5=95=86=E4=B8=BB=E8=A6=81=E8=A7=A3=E5=86=B3=E4=BB=80=
+=E4=B9=88=E9=97=AE=E9=A2=98</li>
+<li>9.10=E5=8F=B7=E6=88=AA=E8=87=B3=EF=BC=9A=E5=92=8C=E5=B8=82=E5=9C=BA=E9=
+=80=89=E5=AE=9A 3 =E4=B8=AA=E6=A0=87=E6=9D=86=E5=AE=A2=E6=88=B7=EF=BC=8C=E6=
+=B4=9E=E5=AF=9F=E7=9C=9F=E5=AE=9E=E9=9C=80=E6=B1=82=EF=BC=88Job=EF=BC=89=E5=
+=81=87=E8=AE=BE=E5=BB=BA=E7=AB=8B</li>
+<li>9.24=E5=8F=B7=EF=BC=9A=E5=AE=A1=E8=A7=86=E6=88=91=E4=BB=AC=E8=BF=87=E5=
+=BE=80=E4=B8=BB=E6=89=93=E6=96=B9=E6=A1=88=E5=92=8C=E5=8F=8B=E5=95=86=E6=96=
+=B9=E6=A1=88=E7=9A=84=E5=B7=AE=E8=B7=9D=EF=BC=8C=E4=BA=A4=E5=8F=89=E9=AA=8C=
+=E8=AF=81=E5=AE=A2=E6=88=B7=E9=9C=80=E6=B1=82=E6=BB=A1=E8=B6=B3=E6=83=85=E5=
+=86=B5=EF=BC=9B=E6=B4=9E=E5=AF=9F=E4=BA=A7=E5=93=81=E5=B7=AE=E8=B7=9D=E5=92=
+=8C=E5=AE=A2=E6=88=B7=E6=9C=AA=E8=A2=AB=E6=BB=A1=E8=B6=B3=E7=9A=84=E9=9C=80=
+=E6=B1=82 //=E6=8F=90=E5=89=8D=EF=BC=8C=E8=81=9A=E7=84=A6=E7=83=AD=E7=82=B9=
+</li>
+<li>10.20=E5=8F=B7=EF=BC=9A=E5=AE=8C=E6=88=90=E5=AE=A2=E6=88=B7=E7=9C=9F=E5=
+=AE=9E=E9=9C=80=E6=B1=82=EF=BC=88Job=EF=BC=89=E9=AA=8C=E8=AF=81=E4=B8=8E=E5=
+=8F=8B=E5=95=86=E8=B5=A2=E5=8D=95=E9=80=BB=E8=BE=91=E4=BA=A4=E5=8F=89=E9=AA=
+=8C=E8=AF=81=EF=BC=9B=E9=94=81=E5=AE=9A 2 =E4=B8=AA=E5=A2=9E=E9=95=BF=E7=82=
+=B9=E6=B8=85=E5=8D=95=E5=92=8C=E5=B7=AE=E5=BC=82=E5=8C=96=E5=88=87=E5=85=A5=
+=E7=AD=96=E7=95=A5=EF=BC=8C=E4=BA=A7=E5=87=BA=E6=88=91=E4=BB=AC=E6=96=B0=E4=
+=B8=BB=E6=89=93=E6=96=B9=E6=A1=88<br><br></li>
+</ul>
+<p>=E8=BF=9B=E5=B1=95=EF=BC=9A</p>
+<p>&nbsp; &nbsp; &nbsp; 1=E3=80=81=E5=8F=8B=E5=95=86=E6=9C=89=E7=BA=BF=E6=
+=99=AE=E9=81=8D=E4=B8=BB=E6=89=93=E7=9A=84=E6=98=AF=E5=85=A8=E5=85=89=E7=BD=
+=91=E7=BB=9C=EF=BC=8C=E6=97=A0=E7=BA=BF=E6=98=AF=E9=9B=B6=E6=BC=AB=E6=B8=B8=
+=E6=96=B9=E6=A1=88=E3=80=82=E5=85=A8=E5=85=89=E7=BD=91=E5=B9=B6=E4=B8=8D=E6=
+=98=AF=E5=88=B6=E9=80=A0=E4=B8=9A=E6=9C=89=E7=BA=BF=E5=9C=BA=E6=99=AF=E7=9A=
+=84=E5=88=9A=E9=9C=80=EF=BC=8C=E5=8F=8B=E5=95=86=E5=BC=95=E5=AF=BC=E4=B8=BA=
+=E4=B8=BB=EF=BC=9B=E6=97=A0=E7=BA=BF=E9=9B=B6=E6=BC=AB=E6=B8=B8=E6=96=B9=E6=
+=A1=88=E6=98=AF=E6=97=A0=E7=BA=BF=E6=95=B0=E6=8D=AE=E5=9B=9E=E4=BC=A0=E3=80=
+=81AGV=E5=B0=8F=E8=BD=A6=E3=80=81=E5=A4=A9=E8=BD=A6=E7=AD=89=E5=9C=BA=E6=99=
+=AF=E5=88=9A=E9=9C=80=E3=80=82</p>
+<p>&nbsp; &nbsp; &nbsp; 2=E3=80=81=E5=88=B6=E9=80=A0=E4=B8=9A=E5=9C=BA=E6=
+=99=AF=EF=BC=8C=E6=9C=89=E7=BA=BF=E7=9A=84=E5=B7=AE=E8=B7=9D=E4=B8=BB=E8=A6=
+=81=E6=98=AF=E5=9C=A8=E5=9B=BD=E4=BA=A7=E5=8C=96=E6=A0=B8=E5=BF=83=E6=AC=A0=
+=E7=BC=BA=EF=BC=8C=E9=83=A8=E5=88=86=E5=9B=BD=E8=B5=84=E8=83=8C=E6=99=AF=E7=
+=9A=84=E5=88=B6=E9=80=A0=E4=B8=9A=E5=AE=A2=E6=88=B7=E5=81=9A=E4=B8=8D=E4=BA=
+=86=EF=BC=9B</p>
+<p>&nbsp; &nbsp; &nbsp; 3=E3=80=81=E6=88=91=E4=BB=AC=E9=80=9A=E8=BF=87=E9=
+=A1=B9=E7=9B=AE=E6=96=B9=E6=A1=88=E5=AF=B9=E6=AF=94=EF=BC=8C=E5=8F=91=E7=8E=
+=B0=E6=88=91=E5=8F=B8=E9=87=87=E7=94=A825G=E4=B8=9A=E5=8A=A1=E5=8D=A1=E7=BB=
+=8425G=E9=AA=A8=E5=B9=B2=E7=BD=91=EF=BC=8C=E5=AF=B9=E6=AF=94=E5=8F=8B=E5=95=
+=86=E5=90=8C=E8=A7=84=E6=A0=BC=E6=96=B9=E6=A1=88=E6=9C=89=E4=BB=B7=E6=A0=BC=
+=E4=BC=98=E5=8A=BF=E3=80=82=E6=95=85=E6=88=91=E4=BB=AC=E5=9F=BA=E4=BA=8E=E5=
+=B8=A6=E5=AE=BD=E5=8D=87=E7=BA=A7-=E5=8A=A0=E9=87=8F=E4=B8=8D=E5=8A=A0=E4=
+=BB=B7=E7=9A=84=E7=AD=96=E7=95=A5=EF=BC=8C=E4=B8=BB=E6=89=9325G=E5=B8=A6=E5=
+=AE=BD=E5=8D=87=E7=BA=A7=E6=96=B9=E6=A1=88=EF=BC=8C=E5=81=9A=E4=B8=8B=E4=BA=
+=86=E9=83=A8=E5=88=86=E5=AE=A2=E6=88=B7=E3=80=82=E5=A6=82=E6=99=AE=E9=98=B3=
+=E9=92=A2=E9=93=81=E3=80=82=E4=B9=9F=E6=8E=A8=E5=B9=BF=E5=88=B0=E5=85=B6=E4=
+=BB=96=E8=A1=8C=E4=B8=9A=EF=BC=8C=E5=A6=82=E5=B1=B1=E4=B8=9C=E5=BB=BA=E7=AD=
+=91=E5=A4=A7=E5=AD=A6=E3=80=82</p>
+<p>=E4=B8=8B=E4=B8=80=E6=AD=A5=EF=BC=9A</p>
+<p>&nbsp; &nbsp; &nbsp; =E6=88=91=E4=BB=AC=E4=B9=9F=E5=8F=91=E7=8E=B0=EF=BC=
+=8C=E5=88=B6=E9=80=A0=E4=B8=9A=E5=AE=A2=E6=88=B7=E5=BE=88=E5=85=B3=E6=B3=A8=
+=E4=B8=9A=E5=8A=A1=E5=8F=AF=E6=8C=81=E7=BB=AD=E6=80=A7=EF=BC=8C=E5=AF=B9=E4=
+=BA=A7=E5=93=81=E7=A8=B3=E5=AE=9A=E6=80=A7=E3=80=81=E4=BA=A7=E5=93=81=E6=9B=
+=B4=E6=96=B0=E7=AA=97=E5=8F=A3=E3=80=81=E6=8E=92=E9=9A=9C=E6=95=88=E7=8E=87=
+=E5=BE=88=E5=85=B3=E6=B3=A8=E3=80=82</p>
+<p><span style=3D"color: rgb(24,34,49);">&nbsp; &nbsp; &nbsp; =E4=B8=8B=E4=
+=B8=80=E6=AD=A5=EF=BC=8C=E6=88=91=E4=BB=AC=E4=B8=BB=E8=A6=81=E5=81=9A=E4=B8=
+=A4=E4=BB=B6=E4=BA=8B=EF=BC=9A</span></p>
+<p><span style=3D"color: rgb(24,34,49);">&nbsp; &nbsp; &nbsp; &nbsp;1=E3=80=
+=81=E6=8C=81=E7=BB=AD=E8=BF=AD=E4=BB=A3=E8=B4=A8=E9=87=8F=E7=89=88=E6=9C=AC=
+=EF=BC=8C=E5=B0=BD=E5=BF=AB=E6=8E=A8=E5=87=BA=E5=A0=86=E5=8F=A0=E5=B9=B3=E6=
+=BB=91=E5=8D=87=E7=BA=A7=E3=80=81=E7=83=AD=E8=A1=A5=E4=B8=81=E7=AD=89=E6=96=
+=B9=E6=A1=88=EF=BC=8C=E8=AE=A9=E4=BA=A7=E5=93=81=E6=9B=B4=E6=96=B0=E4=B8=8D=
+=E6=96=AD=E7=BD=91=E3=80=82</span></p>
+<p><span style=3D"color: rgb(24,34,49);">&nbsp; &nbsp; &nbsp; &nbsp;2=E3=80=
+=81=E8=81=94=E5=90=88NMC=E4=BA=A7=E5=93=81=E7=BA=BF=EF=BC=8C=E9=80=9A=E8=BF=
+=87AI=E8=B5=8B=E8=83=BD=E7=BD=91=E7=BB=9C=E8=BF=90=E7=BB=B4=EF=BC=8C=E5=B8=
+=AE=E5=8A=A9=E5=AE=A2=E6=88=B7=E4=BF=9D=E9=9A=9C=E4=B8=9A=E5=8A=A1=E6=8C=81=
+=E7=BB=AD=E6=97=B6=E9=97=B4=EF=BC=8C=E5=87=8F=E5=B0=91=E5=9B=A0=E7=BD=91=E7=
+=BB=9C=E5=BC=95=E8=B5=B7=E4=BA=A7=E7=BA=BF=E5=81=9C=E4=BA=A7=E7=9A=84=E6=8D=
+=9F=E5=A4=B1=E3=80=82</span></p>
+<p><br></p>
+<p>KR3=EF=BC=9A=E4=BB=A5=E9=AB=98=E8=B4=A8=E9=87=8F=E6=96=B0=E5=BB=BA=E4=B8=
+=BA=E5=88=87=E5=85=A5=E7=82=B9=EF=BC=8C=E5=9B=B4=E7=BB=95=E4=B8=8B=E5=8D=8A=
+=E5=B9=B4=E4=B8=9A=E7=BB=A9=E5=A2=9E=E9=95=BF=E7=9A=84=E7=9F=AD=E6=9C=9F=E7=
+=9B=AE=E6=A0=87=EF=BC=8C=E6=8B=9C=E8=AE=BF=E5=8C=BA=E5=9F=9F=E6=B4=9E=E5=AF=
+=9F=E5=BD=B1=E5=93=8D=E5=95=86=E6=9C=BA=E8=A7=A6=E8=BE=BE=E5=92=8C=E6=89=BF=
+=E6=8B=85=E7=9A=84=E6=A0=B8=E5=BF=83=E9=9A=9C=E7=A2=8D=EF=BC=8C=E6=89=BE=E5=
+=88=B0=E5=85=B1=E6=80=A7=E8=83=BD=E7=BF=98=E6=9D=A0=E6=9D=86=E7=9A=84=E9=9A=
+=9C=E7=A2=8D=E8=A7=A3=E5=86=B3=E6=8E=89</p>
+<p>1=E3=80=81=E9=80=9A=E8=BF=87=E8=B0=83=E7=A0=94=EF=BC=8C=E5=BD=B1=E5=93=
+=8D=E9=AB=98=E8=B4=A8=E9=87=8F=E6=96=B0=E5=BB=BA=E7=9A=84=E4=B8=BB=E8=A6=81=
+=E4=BA=A7=E5=93=81=E5=B7=AE=E8=B7=9D=E6=98=AF=E7=BC=BA=E5=9B=BD=E4=BA=A7=E5=
+=8C=96=E6=A0=B8=E5=BF=83=E5=92=8C=E5=85=A8=E5=85=89=E7=BD=91=E7=BB=9C=E3=80=
+=82=E5=B7=B2=E5=8F=91=E5=B8=83=E5=9B=BD=E4=BA=A7=E5=8C=96=E4=B8=BB=E6=8E=A7=
+=EF=BC=8C=E5=8F=AF=E4=BB=A5=E6=93=A6=E8=BE=B9=E5=81=9A=E9=83=A8=E5=88=86=E9=
+=A1=B9=E7=9B=AE=E4=BA=86=E3=80=82=E6=8F=90=E5=8D=87=E5=9B=BD=E4=BA=A7=E5=8C=
+=96=E4=BC=98=E5=85=88=E7=BA=A7=EF=BC=8C2027Q2/Q3=E5=8F=91=E5=B8=83=E9=AB=98=
+=E7=AB=AF=E4=B8=BB=E6=8E=A7=E5=92=8C=E8=A1=A5=E9=BD=903=E5=BC=A0=E4=B8=BB=
+=E5=8A=9B=E7=BA=BF=E5=8D=A1=E3=80=82</p>
+<p>&nbsp; &nbsp; &nbsp; =E5=85=A8=E5=85=89=E7=BD=91=E7=BB=9C=E7=9A=84=E5=B7=
+=AE=E8=B7=9D=E6=98=AF=E6=A0=A1=E5=9B=AD=E9=AA=A8=E5=B9=B2=E7=BD=91=EF=BC=8C=
+=E4=B8=8D=E6=98=AF=E5=AE=BF=E8=88=8D=E7=BD=91=E3=80=82=E9=AB=98=E6=A0=A1=E6=
+=A0=A1=E5=9B=AD=E9=AA=A8=E5=B9=B2=E9=A1=B9=E7=9B=AE=E9=9A=BE=E6=8A=A2=EF=BC=
+=8C=E7=A0=94=E5=8F=91=E8=A6=81=E8=BF=BD=E8=B5=B6=E6=8A=95=E5=85=A5=E5=A4=A7=
+=EF=BC=8C=E6=9A=82=E6=97=B6=E4=B8=8D=E8=BF=BD=E3=80=82=E5=AE=BF=E8=88=8D=E7=
+=BD=91=E5=90=84=E6=9C=89=E4=BC=98=E5=8A=A3=E5=8A=BF=EF=BC=8C=E6=88=91=E5=8F=
+=B8=E6=9C=89POF=E6=96=B9=E6=A1=88=E3=80=82</p>
+<p>2=E3=80=81=E6=96=B0=E6=8E=A8=E5=87=BA25G=E9=AA=A8=E5=B9=B2=E7=BB=84=E7=
+=BD=91=E6=96=B9=E6=A1=88=EF=BC=8C=E9=80=9A=E8=BF=87=E4=BA=A7=E5=93=81=E7=BB=
+=84=E5=90=88=E9=85=8D=E7=BD=AE=EF=BC=8C=E4=B8=9A=E7=95=8C=E5=90=8C=E6=A1=A3=
+=E6=AC=A1=E8=AE=BE=E5=A4=87=E6=80=A7=E4=BB=B7=E6=AF=94=E6=9C=80=E9=AB=98=E3=
+=80=82=E5=85=B8=E5=9E=8B=E9=A1=B9=E7=9B=AE=E6=9C=89=E6=99=AE=E9=98=B3=E9=92=
+=A2=E9=93=81=E3=80=81=E5=B1=B1=E4=B8=9C=E5=BB=BA=E7=AD=91=E5=A4=A7=E5=AD=A6=
+=E7=AD=89=E3=80=82</p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A3AI-Native=E8=BD=AC=E5=9E=
+=8B">=E2=91=A3 AI-Native =E8=BD=AC=E5=9E=8B</h2>
+<p><span style=3D"color: rgb(26,86,219);"><strong>O =C2=B7 =E7=9B=AE=E6=A0=
+=87</strong></span><br> O=EF=BC=9A=E5=9B=A2=E9=98=9F AINative =E5=BC=80=E5=
+=8F=91=EF=BC=8C=E4=BB=A5 4 =E4=B8=AA=E5=9C=BA=E6=99=AF=E5=8C=96=E6=A1=88=E4=
+=BE=8B=E7=89=B5=E5=BC=95=EF=BC=8C=E5=AE=9E=E9=99=85=E8=A7=A3=E5=86=B3=E8=BF=
+=87=E5=8E=BB=E5=9B=B0=E6=89=B0=E6=95=88=E7=8E=87=E7=9A=84=E9=97=AE=E9=A2=98=
+=E3=80=82=E5=9C=A8=E8=BF=87=E7=A8=8B=E4=B8=AD=E6=9E=84=E5=BB=BA=E6=9C=80=E4=
+=BD=B3=E5=AE=9E=E8=B7=B5=E5=92=8C=E9=83=A8=E9=97=A8 AINative =E7=BB=84=E7=
+=BB=87=E8=83=BD=E5=8A=9B</p>
+<p><br><span style=3D"color: rgb(26,86,219);"><strong>=E7=9B=AE=E6=A0=87=E6=
+=8B=86=E8=A7=A3=EF=BC=9A</strong></span></p>
+<p><span style=3D"color: rgb(26,86,219);"><strong>KR =C2=B7 AI =E8=90=BD=E5=
+=9C=B0=E9=87=8C=E7=A8=8B=E7=A2=91=E6=8B=86=E8=A7=A3</strong></span><br><a r=
+el=3D"nofollow">sw-AI=E8=90=BD=E5=9C=B0=E9=87=8C=E7=A8=8B=E7=A2=91=E6=8B=86=
+=E8=A7=A3.htm</a></p>
+<p>=E9=87=8C=E7=A8=8B=E7=A2=91=E6=8B=86=E8=A7=A3=E5=8F=8A=E5=AE=8C=E6=88=90=
+=E6=83=85=E5=86=B5=E6=80=BB=E7=BB=93</p>
+<p>1=EF=BC=8C=E5=9F=BA=E7=A1=80=E5=BB=BA=E8=AE=BE=E9=83=A8=E5=88=86=E2=80=
+=94=E2=80=94=E8=AE=A9 AI =E6=88=90=E4=B8=BA=E5=8F=AF=E4=BE=9D=E8=B5=96=E7=
+=9A=84=E7=94=9F=E4=BA=A7=E5=B7=A5=E5=85=B7</p>
+<div class=3D"table-wrap">
+<table class=3D"relative-table wrapped confluenceTable" style=3D"width: 73.=
+4914%;">
+<colgroup>
+<col style=3D"width: 14.979%;">
+<col style=3D"width: 31.0346%;">
+<col style=3D"width: 54.0441%;">
+</colgroup>
+<thead>
+<tr>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E9=87=8C=E7=A8=8B=
+=E7=A2=91=EF=BC=88=E6=97=B6=E9=99=90=EF=BC=89</th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E7=9B=AE=E6=A0=87</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E7=9B=AE=E6=A0=87=
+=E8=BE=BE=E6=88=90=E6=83=85=E5=86=B5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd">M1 =E5=85=A8=E6=B5=81=E7=A8=8B=E5=B5=8C=E5=85=A5=
+=EF=BC=88H1=EF=BC=8C6.30=EF=BC=89</td>
+<td class=3D"confluenceTd"><p>AICoding =E5=85=A8=E9=9D=A2=E5=B5=8C=E5=85=A5=
+=E6=97=A5=E5=B8=B8=E5=BC=80=E5=8F=91=E5=85=A8=E6=B5=81=E7=A8=8B=EF=BC=8C=E4=
+=BA=BA=E5=9D=87=E5=BC=80=E5=8F=91=E6=95=88=E7=8E=87=E6=8F=90=E5=8D=87 =E2=
+=89=A530%=EF=BC=9B</p><p>=E5=BB=BA=E7=AB=8B=E6=95=88=E7=8E=87=E5=9F=BA=E7=
+=BA=BF=E4=B8=8E AI =E4=BB=8B=E5=85=A5=E5=89=8D=E5=90=8E=E5=AF=B9=E6=AF=94=
+=E9=87=8F=E5=8C=96=E6=9C=BA=E5=88=B6</p></td>
+<td class=3D"confluenceTd">=E2=9C=85 H1 =E5=B7=B2=E8=BE=BE=E6=88=90</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">M2 CICD =E6=89=93=E9=80=9A=EF=BC=88Q4=EF=BC=89</=
+td>
+<td class=3D"confluenceTd"><p>=E7=BC=96=E7=A0=81=E2=86=92=E8=87=AA=E6=B5=8B=
+=E2=86=92=E9=9B=86=E6=88=90=E6=B5=8B=E8=AF=95=E5=85=A8=E6=B5=81=E7=A8=8B CI=
+CD =E6=89=93=E9=80=9A=EF=BC=8C=E5=90=84=E9=98=B6=E6=AE=B5=E8=AE=BE=E5=87=86=
+=E5=85=A5=E9=97=A8=E7=A6=81</p><p>=EF=BC=88=E8=A6=86=E7=9B=96=E7=8E=87&lt;9=
+0% =E6=88=96=E9=80=9A=E8=BF=87=E7=8E=87&lt;95% =E9=98=BB=E6=96=AD=E6=B5=81=
+=E7=A8=8B=EF=BC=8C=E8=AF=AF=E6=8A=A5=E7=8E=87&lt;5%=EF=BC=89</p></td>
+<td class=3D"confluenceTd"><p>=E5=9F=BA=E6=9C=AC=E8=BE=BE=E6=88=90=EF=BC=9A=
+</p>
+<ul>
+<li>=E6=B5=81=E6=B0=B4=E7=BA=BF=EF=BC=9A=E5=8D=95=E6=B5=8B=E3=80=81=E5=AE=
+=89=E5=85=A8=E6=89=AB=E6=8F=8F=E3=80=81AI codereview=E3=80=81=E9=9D=99=E6=
+=80=81=E6=89=AB=E6=8F=8F=E5=B7=B2=E9=9B=86=E6=88=90=EF=BC=8C=E6=AF=8F=E6=97=
+=A5=E6=9E=84=E5=BB=BA+=E6=8F=90=E4=BA=A4=E6=9E=84=E5=BB=BA=EF=BC=8C=E8=A6=
+=86=E7=9B=96 HCI =E8=81=94=E5=8A=A8=E3=80=81=E8=B4=A8=E9=87=8F=E7=89=88=E6=
+=9C=AC=E3=80=81SONiC=E3=80=81=E9=94=8B=E9=80=9F=E9=80=82=E9=85=8D<strong>=
+=E5=85=A8=E9=83=A8 4 =E7=B1=BB=E5=9C=A8=E7=A0=94=E9=A1=B9=E7=9B=AE</strong>=
+=E2=80=94=E2=80=94AI =E6=A3=80=E6=9F=A5=E5=B7=B2=E6=98=AF=E9=BB=98=E8=AE=A4=
+=E7=8E=AF=E8=8A=82=EF=BC=8C=E4=B8=8D=E5=86=8D=E6=98=AF=E8=AF=95=E7=82=B9=E7=
+=89=B9=E6=9D=83=EF=BC=9B</li>
+<li>=E7=99=BD=E7=9B=92=E5=8D=95=E6=B5=8B=EF=BC=9AAI =E7=94=9F=E6=88=90=E7=
+=94=A8=E4=BE=8B=E8=A6=86=E7=9B=96 <strong>14 =E4=B8=AA=E5=85=B3=E9=94=AE=E6=
+=A8=A1=E5=9D=97</strong>=EF=BC=88=E7=9B=9B=E7=A7=91/=E9=94=8B=E9=80=9F=E5=
+=8F=8C=E5=B9=B3=E5=8F=B0=EF=BC=89=EF=BC=8CHCI =E6=96=B0=E5=A2=9E/=E6=94=B9=
+=E5=8A=A8=E4=B8=9A=E5=8A=A1=E8=A6=86=E7=9B=96=E7=8E=87 <strong>90%+</strong=
+>=EF=BC=9B</li>
+</ul></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">M2=C2=B72.1 E2E=E6=A1=88=E4=BE=8B=E8=BD=AC=E5=8C=
+=96=EF=BC=889.30=EF=BC=89</td>
+<td class=3D"confluenceTd"><p>=E5=8E=86=E5=8F=B2=E7=BA=A6 2 =E4=B8=87=E6=9D=
+=A1 <span>E2E</span>=E6=A1=88=E4=BE=8B AI =E8=BE=85=E5=8A=A9=E8=87=AA=E5=8A=
+=A8=E5=8C=96=E8=BD=AC=E5=8C=96=EF=BC=9A</p><p>9=E6=9C=88=E5=BA=95=EF=BC=9A=
+=E8=BD=AC=E5=8C=9650%=EF=BC=8C10000=E6=9D=A1</p><p>12=E6=9C=88=E5=BA=95=EF=
+=BC=9A &gt;90%=EF=BC=8C18000=E6=9D=A1</p></td>
+<td class=3D"confluenceTd"><p>=E8=BD=AC=E5=8C=96=E7=8E=87 42.5%=EF=BC=88=E6=
+=88=98=E7=95=A5=E8=B0=83=E6=95=B4=E6=9A=82=E5=81=9C=EF=BC=8C=E9=9D=9E=E8=83=
+=BD=E5=8A=9B=E4=B8=8D=E8=B6=B3=EF=BC=89</p><p>1=EF=BC=8C=E8=BD=AC=E5=8C=96 =
+8500 =E6=9D=A1=EF=BC=88<strong>42.5%</strong>=EF=BC=89=E6=9C=AA=E8=BE=BE=E6=
+=A0=87</p><p>2=EF=BC=8C9 =E6=9C=88=E8=B5=B7=E4=BA=BA=E5=91=98=E8=BD=AC=E6=
+=8A=95=E6=99=BA=E7=AE=97=E6=9A=82=E5=81=9C=EF=BC=88=E6=88=98=E7=95=A5=E8=B0=
+=83=E6=95=B4=EF=BC=89<span>=EF=BC=9B</span></p><p>=E7=9B=AE=E6=A0=87=E8=B0=
+=83=E6=95=B4=E4=B8=BA=EF=BC=9A</p>
+<ul>
+<li>SONiC =E8=BF=AD=E4=BB=A3 0 =E5=B7=B2=E8=BD=AC=E5=8C=96 3500 =E6=9D=A1=
+=EF=BC=8812 =E6=9C=88=E5=86=B2=E5=88=BA 7000 =E6=9D=A1/80%=EF=BC=89=EF=BC=
+=9B</li>
+<li>=E5=B8=B8=E8=A7=84=E4=BA=A4=E6=8D=A2=E6=9C=BA=E9=A1=B9=E7=9B=AE=E7=BB=
+=84=EF=BC=88=E5=9C=A8=E7=9B=9B=E7=A7=91=E5=8A=9F=E8=83=BD=E8=A1=A5=E9=BD=90=
+=E3=80=81=E5=9B=BD=E4=BA=A7=E5=8C=96=E7=BA=BF=E5=8D=A1=E9=A1=B9=E7=9B=AE=EF=
+=BC=89=E6=89=BF=E6=8E=A5=E8=87=B3 12000 =E6=9D=A1=EF=BC=882027 Q1=EF=BC=89=
+=EF=BC=9B</li>
+</ul></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">M3 =E5=B7=A5=E5=85=B7=E5=BC=80=E5=8F=91=E8=83=BD=
+=E5=8A=9B=EF=BC=888.31=EF=BC=89</td>
+<td class=3D"confluenceTd"><p>=E2=89=A550% =E6=88=90=E5=91=98=E7=8B=AC=E7=
+=AB=8B=E5=AE=8C=E6=88=90 =E2=89=A51 =E4=B8=AA skill=E3=80=8110% =E6=88=90=
+=E5=91=98=E5=AE=8C=E6=88=90 hook =E5=BC=80=E5=8F=91=E5=B9=B6=E5=85=A5=E5=BA=
+=93=EF=BC=9B</p><p>50% =E6=88=90=E5=91=98=E4=BA=A7=E5=87=BA=E6=9C=80=E4=BD=
+=B3=E5=AE=9E=E8=B7=B5=E6=96=87=E6=A1=A3</p></td>
+<td class=3D"confluenceTd"><p>=E4=B8=9A=E5=8A=A1=E6=B5=81=E5=BC=80=E5=8F=91=
+=E8=83=BD=E5=8A=9B=E5=B7=B2=E6=88=90=E4=BD=93=E7=B3=BB=EF=BC=9A</p><p>=E2=
+=91=A0=E9=9C=80=E6=B1=82=E5=BC=80=E5=8F=91=E3=80=81=E6=8E=92=E9=9A=9C=E3=80=
+=81=E6=B5=8B=E8=AF=95=E6=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=A1=EF=BC=8CHCI=E9=A1=
+=B9=E7=9B=AE=E5=B7=B2=E7=BB=8F=E5=AE=9E=E7=8E=B0=EF=BC=9B<br>=E2=91=A1 =E9=
+=94=8B=E9=80=9F=E9=80=82=E9=85=8D=E4=B8=9A=E5=8A=A1=E6=B5=81=E5=AE=8C=E6=88=
+=90=E8=AF=95=E7=82=B9=E9=AA=8C=E8=AF=81=EF=BC=9B<br>=E2=91=A2=E6=99=BA=E7=
+=AE=97 AI =E5=BC=80=E5=8F=91=E6=B5=8B=E8=AF=95=E5=85=A8=E6=B5=81=E7=A8=8B=
+=EF=BC=88=E9=9C=80=E6=B1=82-&gt;=E5=BC=80=E5=8F=91-&gt;=E6=B5=8B=E8=AF=95=
+=E8=AE=BE=E8=AE=A1-&gt;=E6=8E=92=E9=9A=9C=E2=86=92=E9=97=AE=E9=A2=98=E9=97=
+=AD=E7=8E=AF=EF=BC=89=EF=BC=8C<span>=E5=AE=8C=E6=88=90=E5=BA=A6 </span><str=
+ong>80%=EF=BC=8C=E5=B0=86=E5=9C=A811=E6=9C=88=E5=BA=95=E9=AA=8C=E8=AF=81=E9=
+=80=9A=E8=BF=87=E3=80=82</strong></p></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><p>M4+M5 =E4=B8=9A=E5=8A=A1=E6=B5=81=E7=9A=84=E6=
+=B2=89=E6=B7=80=E3=80=81=E5=A4=8D=E7=94=A8=E4=B8=8E=E5=8F=91=E5=B8=83</p></=
+td>
+<td class=3D"confluenceTd">1=EF=BC=8C<span style=3D"white-space: normal;">=
+=E5=8F=91=E5=B8=83=E9=83=A8=E9=97=A8=E7=BA=A7=E3=80=8AAICoding=E5=BA=94=E7=
+=94=A8=E6=A0=87=E5=87=86=E3=80=8B=EF=BC=8C=E6=90=AD=E5=BB=BA=E9=83=A8=E9=97=
+=A8=E4=B8=93=E5=B1=9E=E5=B7=A5=E5=85=B7=E5=BA=93=E5=B9=B6=E5=85=A8=E5=91=98=
+=E5=85=B1=E4=BA=AB</span></td>
+<td class=3D"confluenceTd"><p>1=EF=BC=8C<span style=3D"white-space: normal;=
+">=E5=B7=B2=E8=B7=91=E9=80=9A=E4=B8=9A=E5=8A=A1=E6=B5=81=E6=B5=81=E7=A8=8B=
+=E5=8C=96=E5=9B=BA=E5=8C=96=EF=BC=88=E6=B5=81=E7=A8=8B+=E5=B7=A5=E5=85=B7+=
+=E6=96=87=E6=A1=A3=E4=B8=89=E4=BD=8D=E4=B8=80=E4=BD=93=EF=BC=89=EF=BC=8C</s=
+pan><span style=3D"white-space: normal;"><strong style=3D"letter-spacing: 0=
+.0px;">=E6=96=B0=E9=A1=B9=E7=9B=AE=E5=BC=80=E7=AE=B1=E5=8D=B3=E7=94=A8</str=
+ong></span><span style=3D"white-space: normal;"><span style=3D"letter-spaci=
+ng: 0.0px;">=E2=80=94=E2=80=9411 =E6=9C=88=E5=BA=95=EF=BC=9B</span></span><=
+/p><p><span style=3D"white-space: normal;"><span style=3D"letter-spacing: 0=
+.0px;">2=EF=BC=8C=E3=80=8Asw-AICoding =E5=BA=94=E7=94=A8=E6=A0=87=E5=87=86=
+=E3=80=8B=E7=BC=96=E5=88=B6=E5=8F=91=E5=B8=83=EF=BC=8C=E8=A6=86=E7=9B=96=E5=
+=B8=B8=E8=A7=84=E4=BA=A4=E6=8D=A2=E6=9C=BA=E3=80=81=E6=99=BA=E7=AE=97=E4=B8=
+=A4=E7=B1=BB=E9=A1=B9=E7=9B=AE=E2=80=94=E2=80=9412 =E6=9C=88=EF=BC=9B</span=
+></span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><br></p>
+<p>2=EF=BC=8C=E7=AB=AF=E5=88=B0=E7=AB=AF=E9=A1=B9=E7=9B=AE=E6=8F=90=E6=95=
+=88=E2=80=94=E2=80=94=E5=9F=BA=E7=A1=80=E5=BB=BA=E8=AE=BE=E5=9C=A8=E7=9C=9F=
+=E5=AE=9E=E9=A1=B9=E7=9B=AE=E4=B8=8A=E7=9A=84=E5=9B=9E=E6=8A=A5</p>
+<div class=3D"table-wrap">
+<table class=3D"relative-table wrapped confluenceTable" style=3D"width: 73.=
+6626%;">
+<colgroup>
+<col style=3D"width: 14.9418%;">
+<col style=3D"width: 30.9507%;">
+<col style=3D"width: 54.1273%;">
+</colgroup>
+<thead>
+<tr>
+<th class=3D"confluenceTh">=E9=87=8C=E7=A8=8B=E7=A2=91=EF=BC=88=E6=97=B6=E9=
+=99=90=EF=BC=89</th>
+<th class=3D"confluenceTh">=E7=9B=AE=E6=A0=87</th>
+<th class=3D"confluenceTh">=E7=9B=AE=E6=A0=87=E8=BE=BE=E6=88=90=E6=83=85=E5=
+=86=B5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd"><p>=E6=96=B0=E7=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D=
+=E5=85=A8=E6=B5=81=E7=A8=8B AICoding =E8=90=BD=E5=9C=B0=EF=BC=8C=E9=80=82=
+=E9=85=8D=E5=91=A8=E6=9C=9F=E7=BC=A9=E7=9F=AD=E2=89=A550%</p></td>
+<td class=3D"confluenceTd"><p><span style=3D"color: rgb(44,62,80);">1=EF=BC=
+=8C=E5=AE=9E=E7=8E=B0 AICoding =E8=A6=86=E7=9B=96=E6=96=B0=E7=A1=AC=E4=BB=
+=B6=E9=80=82=E9=85=8D=E5=85=A8=E6=B5=81=E7=A8=8B=EF=BC=88=E5=90=AB=E9=9C=80=
+=E6=B1=82=E5=88=86=E6=9E=90=E3=80=81=E9=A9=B1=E5=8A=A8=E5=BC=80=E5=8F=91=E3=
+=80=81=E4=BA=A7=E6=B5=8B=E6=A1=88=E4=BE=8B=E7=BC=96=E5=86=99=E4=B8=8E=E6=89=
+=A7=E8=A1=8C=EF=BC=89=EF=BC=8C=E5=B0=86=E7=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D=
+=E5=91=A8=E6=9C=9F=E4=BB=8E=E5=8E=9F 2-3 =E4=B8=AA=E6=9C=88=E7=BC=A9=E7=9F=
+=AD=E2=89=A550%=EF=BC=9B</span></p><p>2=EF=BC=8C<span style=3D"color: rgb(4=
+4,62,80);">=E5=AE=8C=E6=88=90=E8=90=BD=E5=9C=B0=E6=A1=88=E4=BE=8B=E6=96=87=
+=E6=A1=A3=E6=B2=89=E6=B7=80=EF=BC=8C=E5=BD=A2=E6=88=90=E5=8F=AF=E5=A4=8D=E5=
+=88=B6=E7=9A=84=E7=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D AICoding =E6=9C=80=E4=
+=BD=B3=E5=AE=9E=E8=B7=B5</span></p></td>
+<td class=3D"confluenceTd"><p>=E9=94=8B=E9=80=9F=E8=BF=9C=E7=AB=AF=E6=A8=A1=
+=E7=BB=84=E9=A1=B9=E7=9B=AE=EF=BC=9A</p>
+<ul>
+<li>=E9=80=82=E9=85=8D=E5=91=A8=E6=9C=9F=E4=BB=8E=E5=8E=9F <strong>6 =E4=B8=
+=AA=E6=9C=88=EF=BC=88=E5=BC=80=E5=8F=91 2 + =E6=B5=8B=E8=AF=95 3=EF=BC=89</=
+strong> =E5=8E=8B=E7=BC=A9=E5=88=B0 <strong>2.5 =E4=BA=BA=E6=9C=88=EF=BC=88=
+=E5=BC=80=E5=8F=91 1 + =E6=B5=8B=E8=AF=95 1.5=EF=BC=89</strong>=EF=BC=8C<st=
+rong>=E4=BA=BA=E6=9C=88=E5=8F=A3=E5=BE=84=E7=BC=A9=E7=9F=AD=E7=BA=A6 58%</s=
+trong>=EF=BC=8C=E9=80=82=E9=85=8D=E9=98=B6=E6=AE=B5=E7=9B=AE=E6=A0=87=E5=B7=
+=B2=E8=BE=BE=E6=88=90=EF=BC=9B</li>
+<li>=E6=B5=8B=E8=AF=95=E9=98=B6=E6=AE=B5=E6=95=88=E6=9E=9C 12 =E6=9C=88=E4=
+=BB=BD=E4=BD=93=E7=8E=B0=EF=BC=9B=E9=94=8B=E9=80=9F=E9=80=82=E9=85=8D=E6=B5=
+=81=E7=A8=8B=E5=B7=B2=E6=8B=86=E5=88=86=E4=B8=BA <strong>16 =E4=B8=AA=E5=AD=
+=90=E6=A8=A1=E5=9D=97</strong>=E5=88=86=E6=A8=A1=E5=9D=97=E6=8E=A8=E8=BF=9B=
+=EF=BC=88=E9=95=BF=E6=9C=9F=E5=B7=A5=E7=A8=8B=EF=BC=89=EF=BC=9B</li>
+</ul><p>=E4=B8=8B=E4=B8=80=E6=AD=A5=E8=AE=A1=E5=88=92=EF=BC=9A</p>
+<ul>
+<li><strong>=E5=A4=8D=E5=88=B6=E6=8E=A8=E5=B9=BF=E4=B8=AD</strong>=EF=BC=9A=
+=E9=80=82=E9=85=8D=E5=85=A8=E6=B5=81=E7=A8=8B=E5=A4=8D=E5=88=B6=E5=88=B0=E5=
+=9B=BD=E4=BA=A7=E5=8C=96=E7=BA=BF=E5=8D=A1=E9=A1=B9=E7=9B=AE=EF=BC=8C<stron=
+g>=E7=9B=AE=E6=A0=87=E7=BA=BF=E5=8D=A1=E9=80=82=E9=85=8D=E5=91=A8=E6=9C=9F=
+=E7=BC=A9=E7=9F=AD 50%</strong>=E3=80=82</li>
+</ul></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><p>=E9=A1=B9=E7=9B=AE=E5=BC=80=E5=8F=91=E5=85=A8=
+=E6=B5=81=E7=A8=8B=E8=A7=86=E8=A7=92=E6=95=B4=E4=BD=93=E6=8F=90=E6=95=88=EF=
+=BC=8C=E7=AB=AF=E5=88=B0=E7=AB=AF=E9=A1=B9=E7=9B=AE=E4=BA=A4=E4=BB=98=E7=BB=
+=BC=E5=90=88=E6=95=88=E7=8E=87=E6=8F=90=E5=8D=87=E2=89=A550%</p></td>
+<td class=3D"confluenceTd"><p>1=EF=BC=8C<span style=3D"color: rgb(44,62,80)=
+;">=E4=BB=A5HCI=E4=BB=B7=E5=80=BC=E8=81=94=E5=8A=A8=E7=89=88=E6=9C=AC=E4=B8=
+=BA=E5=AF=B9=E8=B1=A1=EF=BC=8C=E4=BB=8E=E9=A1=B9=E7=9B=AE=E7=AB=AF=E5=88=B0=
+=E7=AB=AF=E5=85=A8=E6=B5=81=E7=A8=8B=E8=A7=86=E8=A7=92=EF=BC=88=E9=9C=80=E6=
+=B1=82=E5=88=86=E6=9E=90=E2=86=92=E6=96=B9=E6=A1=88=E8=AE=BE=E8=AE=A1=E2=86=
+=92=E7=BC=96=E7=A0=81=E2=86=92=E8=87=AA=E6=B5=8B=E2=86=92=E4=BB=A3=E7=A0=81=
+=E8=AF=84=E5=AE=A1=E2=86=92=E9=9B=86=E6=88=90=E6=B5=8B=E8=AF=95=E2=86=92=E5=
+=8F=91=E5=B8=83=E2=86=92=E8=BF=AD=E4=BB=A3=E7=BB=B4=E6=8A=A4=EF=BC=89=EF=BC=
+=8C=E5=BA=A6=E9=87=8F=E5=B9=B6=E5=8E=8B=E7=BC=A9=E9=A1=B9=E7=9B=AE=E6=95=B4=
+=E4=BD=93=E4=BA=A4=E4=BB=98=E5=91=A8=E6=9C=9F=E4=B8=8E=E6=8A=95=E5=85=A5=E5=
+=B7=A5=E6=97=B6=EF=BC=8C<strong>=E7=BB=BC=E5=90=88=E6=95=88=E7=8E=87=E6=8F=
+=90=E5=8D=87=E2=89=A550%</strong></span></p><p><br></p></td>
+<td class=3D"confluenceTd"><p>1=EF=BC=8CHCI=E4=BB=B7=E5=80=BC=E8=81=94=E5=
+=8A=A8=E9=A1=B9=E7=9B=AE=EF=BC=9A</p>
+<ul>
+<li>=E5=BC=80=E5=8F=91=E6=95=B4=E4=BD=93=EF=BC=88=E8=AE=BE=E8=AE=A1+=E7=BC=
+=96=E7=A0=81+=E8=87=AA=E6=B5=8B=E9=98=B6=E6=AE=B5=EF=BC=8950%</li>
+</ul><p>=E8=AE=BE=E8=AE=A1=E9=98=B6=E6=AE=B5=EF=BC=8C=E6=95=B4=E4=BD=93=E6=
+=8F=90=E6=95=8820%</p><p>=E7=BC=96=E7=A0=81=E8=87=AA=E6=B5=8B=E9=98=B6=E6=
+=AE=B5=EF=BC=8C=E6=95=B4=E4=BD=93=E6=8F=90=E6=95=8865%</p><p>=E6=B5=8B=E8=
+=AF=95=E9=98=B6=E6=AE=B5<span>=E6=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=A1=EF=BC=8C=
+</span>=E6=8F=90=E6=95=8810%<br><br>2=EF=BC=8C=E6=99=BA=E7=AE=97=E4=BA=A4=
+=E6=8D=A2=E6=9C=BA=E9=A1=B9=E7=9B=AE=EF=BC=8C=E5=85=A8=E6=96=B0=E5=B9=B3=E5=
+=8F=B0</p><p><strong>AI =E6=8E=92=E9=9A=9C</strong>=EF=BC=9A</p>
+<ul>
+<li>=E5=85=A8=E6=B5=81=E7=A8=8B=E6=8E=92=E9=9A=9C=EF=BC=88=E5=8A=9F=E8=83=
+=BD=E7=B1=BBBug=E2=86=92=E6=94=B6=E9=9B=86=E2=86=92=E6=8E=92=E6=9F=A5=E2=86=
+=92=E7=BB=93=E8=AE=BA=E2=86=92=E4=BF=AE=E5=A4=8D=E2=86=92=E5=9B=9E=E5=BD=92=
+=EF=BC=89=E5=B7=B2=E6=8A=95=E5=85=A5=E8=BF=90=E8=A1=8C=EF=BC=8C<strong>=E5=
+=8D=95=E5=91=A8=E8=87=AA=E4=B8=BB=E4=BF=AE=E5=A4=8D 19 =E4=B8=AA=E7=BC=BA=
+=E9=99=B7=EF=BC=8C=E7=9B=B8=E5=BD=93=E4=BA=8E 1-2 =E5=90=8D=E5=91=98=E5=B7=
+=A5=EF=BC=8C=E5=BD=93=E5=89=8D=E6=8F=90=E6=95=8850%</strong></li>
+<li>=E7=9B=AE=E6=A0=87 10 =E4=B8=AA/=E5=A4=A9=EF=BC=8C=E6=8F=90=E6=95=88=E5=
+=88=B090%=EF=BC=8C=E9=A2=84=E8=AE=A111=E6=9C=88=E8=BE=BE=E6=88=90=E3=80=82<=
+/li>
+</ul><p><strong>AI =E6=B5=8B=E8=AF=95</strong>=EF=BC=9A</p>
+<ul>
+<li>=E5=8A=9F=E8=83=BD=E8=87=AA=E5=8A=A8=E7=94=9F=E6=88=90=E7=94=A8=E4=BE=
+=8B+AI =E6=89=A7=E8=A1=8C+=E8=87=AA=E5=8A=A8=E5=8C=96=E5=9B=9E=E5=BD=92=E5=
+=AE=8C=E6=95=B4=E9=93=BE=E8=B7=AF=EF=BC=8C=E5=B7=B2=E7=BB=8F=E5=AE=9E=E7=8E=
+=B0=E8=AE=BE=E8=AE=A1=E7=94=A8=E4=BE=8B3524=E4=B8=AA=EF=BC=8C=E5=8F=91=E7=
+=8E=B0=E6=9C=89=E6=95=88bug75=E4=B8=AA=E3=80=82<strong>=E6=95=B4=E4=B8=AA=
+=E8=BF=87=E7=A8=8B=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=8790%</strong></li>
+<li>=E4=B8=93=E9=A1=B9DFX=E6=A1=88=E4=BE=8B=EF=BC=8C=E8=AE=BE=E8=AE=A1=E7=
+=94=A8=E4=BE=8B492=E4=B8=AA=EF=BC=8C=E5=8F=91=E7=8E=B0=E6=9C=89=E6=95=88bug=
+95=E4=B8=AA=EF=BC=8C<strong>=E6=95=B4=E4=BD=93=E6=95=88=E8=83=BD=E6=8F=90=
+=E5=8D=8770%</strong>=E3=80=82</li>
+</ul><p><strong>AI=E5=8A=9F=E8=83=BD=E5=BC=80=E5=8F=91=E5=85=A8=E6=B5=81=E7=
+=A8=8B=EF=BC=8C=E5=B0=86=E6=96=B0=E5=A2=9E=E3=80=81=E4=BA=8C=E5=BC=80=E5=8A=
+=9F=E8=83=BD=EF=BC=8C=E5=BC=80=E5=8F=91=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=87=
+70%</strong>---=E8=BF=9B=E8=A1=8C=E4=B8=AD=EF=BC=8C11=E6=9C=88=E5=BA=95=E8=
+=BE=BE=E6=88=90</p>
+<ul>
+<li>VRF =E6=A8=A1=E5=9D=97=E8=AF=95=E7=82=B9=EF=BC=8C11-20 =E8=B7=91=E9=80=
+=9A</li>
+<li>=E4=BA=8C=E6=AC=A1=E5=BC=80=E5=8F=91=E6=A8=A1=E5=9D=97=EF=BC=9AECMP=E3=
+=80=81VRF -----=E9=AA=8C=E8=AF=81=EF=BC=9A=E4=B8=80=E5=91=A8=E5=86=85=E5=AE=
+=8C=E6=88=90=E5=BC=80=E5=8F=91=EF=BC=8C=E8=BE=BE=E5=88=B0=E8=BD=AC=E6=B5=8B=
+=E6=A0=87=E5=87=86=E3=80=82--11=E6=9C=88=E5=BA=95</li>
+</ul><p><br></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><br></p>
+<p><br><br></p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=B8=80=EF=BC=9A=E5=9F=BA=E7=A1=
+=80=E5=BB=BA=E8=AE=BE=E9=83=A8=E5=88=86=E2=80=94=E2=80=94=E8=AE=A9AI=E6=88=
+=90=E4=B8=BA=E5=8F=AF=E4=BE=9D=E8=B5=96=E7=9A=84=E7=94=9F=E4=BA=A7=E5=B7=A5=
+=E5=85=B7">=E4=B8=80=EF=BC=9A=E5=9F=BA=E7=A1=80=E5=BB=BA=E8=AE=BE=E9=83=A8=
+=E5=88=86=E2=80=94=E2=80=94=E8=AE=A9 AI =E6=88=90=E4=B8=BA=E5=8F=AF=E4=BE=
+=9D=E8=B5=96=E7=9A=84=E7=94=9F=E4=BA=A7=E5=B7=A5=E5=85=B7</h2>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-1.1=E7=A0=94=E5=8F=91=E5=9F=BA=E5=
+=BB=BA=EF=BC=9ACICD=E6=B5=81=E6=B0=B4=E7=BA=BF+=E7=99=BD=E7=9B=92=E5=8D=95=
+=E6=B5=8B">1.1 =E7=A0=94=E5=8F=91=E5=9F=BA=E5=BB=BA=EF=BC=9ACICD =E6=B5=81=
+=E6=B0=B4=E7=BA=BF + =E7=99=BD=E7=9B=92=E5=8D=95=E6=B5=8B</h3>
+<p><strong>=E7=9B=AE=E6=A0=87</strong>=EF=BC=9A</p>
+<ul>
+<li>=E7=BC=96=E7=A0=81=E2=86=92=E8=87=AA=E6=B5=8B=E2=86=92=E9=9B=86=E6=88=
+=90=E6=B5=8B=E8=AF=95=E5=85=A8=E6=B5=81=E7=A8=8B CICD =E6=89=93=E9=80=9A=EF=
+=BC=8C=E4=BB=A3=E7=A0=81=E6=8F=90=E4=BA=A4=E8=87=AA=E5=8A=A8=E8=A7=A6=E5=8F=
+=91=E7=99=BD=E7=9B=92=E8=87=AA=E6=B5=8B=E5=B9=B6=E8=AE=BE=E5=87=86=E5=85=A5=
+=E9=97=A8=E7=A6=81=EF=BC=9B=E6=96=B0=E4=BB=A3=E7=A0=81=E7=99=BD=E7=9B=92=E6=
+=B5=8B=E8=AF=95=E7=94=A8=E4=BE=8B 100% AI =E7=94=9F=E6=88=90=EF=BC=8810.30 =
+=E5=AE=8C=E6=88=90=E9=97=A8=E7=A6=81=E3=80=8111.30 =E5=AE=8C=E6=88=90=E7=99=
+=BD=E7=9B=92=E5=85=A8=E9=87=8F=E6=8E=A8=E5=B9=BF=EF=BC=89=E3=80=82</li>
+</ul>
+<p><strong>=E7=8E=B0=E7=8A=B6</strong>=EF=BC=9A =E5=9F=BA=E6=9C=AC=E8=BE=BE=
+=E6=88=90</p>
+<ul>
+<li>=E6=B5=81=E6=B0=B4=E7=BA=BF=EF=BC=9A=E5=8D=95=E6=B5=8B=E3=80=81=E5=AE=
+=89=E5=85=A8=E6=89=AB=E6=8F=8F=E3=80=81AI codereview=E3=80=81=E9=9D=99=E6=
+=80=81=E6=89=AB=E6=8F=8F=E5=B7=B2=E9=9B=86=E6=88=90=EF=BC=8C=E6=AF=8F=E6=97=
+=A5=E6=9E=84=E5=BB=BA+=E6=8F=90=E4=BA=A4=E6=9E=84=E5=BB=BA=EF=BC=8C=E8=A6=
+=86=E7=9B=96 HCI =E8=81=94=E5=8A=A8=E3=80=81=E8=B4=A8=E9=87=8F=E7=89=88=E6=
+=9C=AC=E3=80=81SONiC=E3=80=81=E9=94=8B=E9=80=9F=E9=80=82=E9=85=8D<strong>=
+=E5=85=A8=E9=83=A8 4 =E7=B1=BB=E5=9C=A8=E7=A0=94=E9=A1=B9=E7=9B=AE</strong>=
+=E2=80=94=E2=80=94AI =E6=A3=80=E6=9F=A5=E5=B7=B2=E6=98=AF=E9=BB=98=E8=AE=A4=
+=E7=8E=AF=E8=8A=82=EF=BC=8C=E4=B8=8D=E5=86=8D=E6=98=AF=E8=AF=95=E7=82=B9=E7=
+=89=B9=E6=9D=83=EF=BC=9B</li>
+<li>=E7=99=BD=E7=9B=92=E5=8D=95=E6=B5=8B=EF=BC=9AAI =E7=94=9F=E6=88=90=E7=
+=94=A8=E4=BE=8B=E8=A6=86=E7=9B=96 <strong>14 =E4=B8=AA=E5=85=B3=E9=94=AE=E6=
+=A8=A1=E5=9D=97</strong>=EF=BC=88=E7=9B=9B=E7=A7=91/=E9=94=8B=E9=80=9F=E5=
+=8F=8C=E5=B9=B3=E5=8F=B0=EF=BC=89=EF=BC=8CHCI =E6=96=B0=E5=A2=9E/=E6=94=B9=
+=E5=8A=A8=E4=B8=9A=E5=8A=A1=E8=A6=86=E7=9B=96=E7=8E=87 <strong>90%+</strong=
+>=EF=BC=9B</li>
+<li>=E6=8B=A6=E6=88=AA=E6=95=88=E6=9E=9C=EF=BC=9ANS6820=E3=80=81HCI =E8=81=
+=94=E5=8A=A8=E8=87=AA=E6=B5=8B=E9=98=B6=E6=AE=B5=E5=8F=91=E7=8E=B0 <strong>=
+20+</strong> =E9=97=AE=E9=A2=98=EF=BC=8C=E6=8B=A6=E6=88=AA=E5=9C=A8=E6=8F=
+=90=E4=BA=A4=E9=98=B6=E6=AE=B5=E8=80=8C=E9=9D=9E=E9=9B=86=E6=88=90=E6=B5=8B=
+=E8=AF=95=E9=98=B6=E6=AE=B5=EF=BC=9B</li>
+<li>=E6=BB=9A=E5=8A=A8=E8=A1=A5=E9=BD=90=EF=BC=9A=E6=96=B0=E6=A8=A1=E5=9D=
+=97=E5=85=A8=E8=A6=86=E7=9B=96=E3=80=81=E6=94=B9=E5=8A=A8=E8=B6=85 200 =E8=
+=A1=8C=E5=BC=BA=E5=88=B6=E8=A1=A5=E9=BD=90=EF=BC=9B12 =E6=9C=88=E5=BA=95 50=
+% =E4=B8=9A=E5=8A=A1=E6=A8=A1=E5=9D=97 =E2=86=92 2027 Q1 <strong>90%</stron=
+g>=EF=BC=9B SONiC =E4=BA=8C=E5=BC=80=E6=A8=A1=E5=9D=97=E8=A6=86=E7=9B=96=E7=
+=8E=87=E7=9B=AE=E6=A0=87=E5=85=A8=E8=A6=86=E7=9B=96=E3=80=82</li>
+</ul>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-1.2=E6=B5=81=E7=A8=8B=E5=8C=96=EF=
+=BC=9A=E4=B8=9A=E5=8A=A1=E6=B5=81=E7=9A=84=E6=B2=89=E6=B7=80=E3=80=81=E5=A4=
+=8D=E7=94=A8=E4=B8=8E=E5=8F=91=E5=B8=83">1.2 =E6=B5=81=E7=A8=8B=E5=8C=96=EF=
+=BC=9A=E4=B8=9A=E5=8A=A1=E6=B5=81=E7=9A=84=E6=B2=89=E6=B7=80=E3=80=81=E5=A4=
+=8D=E7=94=A8=E4=B8=8E=E5=8F=91=E5=B8=83</h3>
+<p><strong>=E7=9B=AE=E6=A0=87</strong>=EF=BC=9A</p>
+<ol>
+<li>=E5=9B=A2=E9=98=9F=E5=85=B7=E5=A4=87=E5=B7=A5=E5=85=B7=E5=BC=80=E5=8F=
+=91=E8=83=BD=E5=8A=9B=EF=BC=88=E2=89=A550% =E6=88=90=E5=91=98=E7=8B=AC=E7=
+=AB=8B=E5=BC=80=E5=8F=91 skill=EF=BC=89=EF=BC=9B</li>
+<li>=E4=B8=9A=E5=8A=A1=E6=B5=81=E5=9B=BA=E5=8C=96=E5=90=8E=E6=96=B0=E9=A1=
+=B9=E7=9B=AE=E7=9B=B4=E6=8E=A5=E5=A4=8D=E7=94=A8=EF=BC=9B</li>
+<li>=E5=8F=91=E5=B8=83=E3=80=8Asw-AICoding =E5=BA=94=E7=94=A8=E6=A0=87=E5=
+=87=86=E3=80=8B=EF=BC=8CAI =E5=BC=80=E5=8F=91=E4=BB=8E"=E7=BB=8F=E9=AA=8C"=
+=E5=8F=98"=E6=A0=87=E5=87=86"=E3=80=82</li>
+</ol>
+<p><strong>=E7=8E=B0=E7=8A=B6</strong>=EF=BC=9A =E6=88=90=E4=BD=93=E7=B3=BB=
+=EF=BC=8C=E6=A0=87=E5=87=86=E5=BE=85=E5=8F=91=E5=B8=83</p>
+<p><strong>=E6=B2=89=E6=B7=80</strong>=EF=BC=9A</p>
+<ul>
+<li>=E5=B8=B8=E8=A7=84=E4=BA=A4=E6=8D=A2=E6=9C=BA 3 =E6=9D=A1=E4=B8=9A=E5=
+=8A=A1=E6=B5=81<br>&nbsp; =E2=91=A0=E9=9C=80=E6=B1=82=E5=BC=80=E5=8F=91=E3=
+=80=81=E6=8E=92=E9=9A=9C=E3=80=81=E6=B5=8B=E8=AF=95=E6=A1=88=E4=BE=8B=E8=AE=
+=BE=E8=AE=A1<br>&nbsp; =E2=91=A1 =E9=94=8B=E9=80=9F=E9=80=82=E9=85=8D=E4=B8=
+=9A=E5=8A=A1=E6=B5=81=E5=AE=8C=E6=88=90=E8=AF=95=E7=82=B9=E9=AA=8C=E8=AF=81=
+=EF=BC=9B<br>&nbsp; =E2=91=A2=E6=99=BA=E7=AE=97 AI =E5=BC=80=E5=8F=91=E6=B5=
+=8B=E8=AF=95=E5=85=A8=E6=B5=81=E7=A8=8B=E5=AE=8C=E6=88=90=E5=BA=A6 <strong>=
+80%</strong>=EF=BC=88=E6=8E=92=E9=9A=9C/=E5=91=BD=E4=BB=A4=E8=A1=8C=E5=B7=
+=B2=E9=AA=8C=E8=AF=81=EF=BC=8C=E6=B5=8B=E8=AF=95=E5=85=A8=E9=98=B6=E6=AE=B5=
+ 90%=E3=80=81=E9=9C=80=E6=B1=82=E5=BC=80=E5=8F=91 70%=EF=BC=89=EF=BC=9B</li=
+>
+<li>=E4=B8=9A=E5=8A=A1=E6=B5=81=E6=95=B4=E5=90=88=E8=AE=BE=E8=AE=A1=EF=BC=
+=8C=E5=9B=A2=E9=98=9F=E5=86=85=E9=83=A8=E5=8D=8F=E4=BD=9C=E6=96=B9=E5=BC=8F=
+=E9=87=8D=E6=96=B0=E8=AE=BE=E8=AE=A1&nbsp; --11=E6=9C=88=E5=88=9D=E7=A8=BF<=
+br><br></li>
+</ul>
+<p><strong>=E5=A4=8D=E7=94=A8</strong>=EF=BC=9A</p>
+<ul>
+<li>=E5=B7=B2=E8=B7=91=E9=80=9A=E4=B8=9A=E5=8A=A1=E6=B5=81=E6=B5=81=E7=A8=
+=8B=E5=8C=96=E5=9B=BA=E5=8C=96=EF=BC=88=E6=B5=81=E7=A8=8B+=E5=B7=A5=E5=85=
+=B7+=E6=96=87=E6=A1=A3=E4=B8=89=E4=BD=8D=E4=B8=80=E4=BD=93=EF=BC=89=EF=BC=
+=8C<strong>=E6=96=B0=E9=A1=B9=E7=9B=AE=E5=BC=80=E7=AE=B1=E5=8D=B3=E7=94=A8<=
+/strong>=E2=80=94=E2=80=9411 =E6=9C=88=E5=BA=95=EF=BC=9B</li>
+</ul>
+<p><strong>=E5=8F=91=E5=B8=83</strong>=EF=BC=9A=E3=80=8Asw-AICoding =E5=BA=
+=94=E7=94=A8=E6=A0=87=E5=87=86=E3=80=8B=E7=BC=96=E5=88=B6=E5=8F=91=E5=B8=83=
+=EF=BC=8C=E8=A6=86=E7=9B=96=E5=B8=B8=E8=A7=84=E4=BA=A4=E6=8D=A2=E6=9C=BA=E3=
+=80=81=E6=99=BA=E7=AE=97=E4=B8=A4=E7=B1=BB=E9=A1=B9=E7=9B=AE=E2=80=94=E2=80=
+=9412 =E6=9C=88=EF=BC=9B</p>
+<p><br></p>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-1.3=E5=A4=8D=E7=94=A8=E6=8E=A8=E5=
+=B9=BF=EF=BC=9A=E8=87=AA=E5=8A=A8=E5=8C=96=E6=A1=88=E4=BE=8B=E8=B5=84=E4=BA=
+=A7=E5=8C=96">1.3 =E5=A4=8D=E7=94=A8=E6=8E=A8=E5=B9=BF=EF=BC=9A=E8=87=AA=E5=
+=8A=A8=E5=8C=96=E6=A1=88=E4=BE=8B=E8=B5=84=E4=BA=A7=E5=8C=96</h3>
+<p><strong>=E7=9B=AE=E6=A0=87</strong>=EF=BC=9A</p>
+<p>=E5=8E=86=E5=8F=B2 e2e =E6=A1=88=E4=BE=8B=E5=BA=93=EF=BC=88=E7=BA=A6 2 =
+=E4=B8=87=E6=9D=A1=EF=BC=89AI =E8=BE=85=E5=8A=A9=E8=87=AA=E5=8A=A8=E5=8C=96=
+=E8=BD=AC=E5=8C=96=EF=BC=8C9.30 =E7=BB=BC=E5=90=88=E8=BD=AC=E5=8C=96=E7=8E=
+=87=E2=89=A550%=E3=80=8112 =E6=9C=88=E2=89=A590%=EF=BC=8C=E8=BD=AC=E5=8C=96=
+=E5=90=8E=E9=80=9A=E8=BF=87=E7=8E=87=E2=89=A590%=E3=80=82</p>
+<p><strong>=E7=8E=B0=E7=8A=B6</strong>=EF=BC=9A</p>
+<p>=E8=BD=AC=E5=8C=96=E7=8E=87 42.5%=EF=BC=88=E6=88=98=E7=95=A5=E8=B0=83=E6=
+=95=B4=E6=9A=82=E5=81=9C=EF=BC=8C=E9=9D=9E=E8=83=BD=E5=8A=9B=E4=B8=8D=E8=B6=
+=B3=EF=BC=89</p>
+<ul>
+<li>=E6=A1=88=E4=BE=8B=E5=BA=93=E7=9B=98=E7=82=B9=E5=88=86=E7=BA=A7=E3=80=
+=81=E6=A0=87=E5=87=86=E5=8C=96=E6=B8=85=E6=B4=97=E5=9D=87=E6=8C=89=E6=9C=9F=
+=E5=AE=8C=E6=88=90=EF=BC=9B=E8=BD=AC=E5=8C=96 <strong>8500 =E6=9D=A1=EF=BC=
+=8842.5%=EF=BC=89</strong>=EF=BC=8C=E9=80=9A=E8=BF=87=E7=8E=87 <strong>95%<=
+/strong>=EF=BC=88=E8=B6=85 90% =E7=9B=AE=E6=A0=87=EF=BC=89=EF=BC=9B</li>
+<li>=E5=B7=B2=E5=85=91=E7=8E=B0=E5=9B=9E=E6=8A=A5=EF=BC=9ANS6820 =E6=B5=8B=
+=E8=AF=95=E6=95=B4=E4=BD=93=E6=95=88=E7=8E=87 <strong>+20%</strong>=E3=80=
+=81=E8=87=AA=E5=8A=A8=E5=8C=96 BUG =E5=8D=A0=E5=85=A8=E9=87=8F=E6=9C=89=E6=
+=95=88=E7=BC=BA=E9=99=B7 10%=EF=BC=9B<strong>HS PCN =E4=B8=8E=E6=96=B0=E7=
+=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D=E9=A1=B9=E7=9B=AE=E8=87=AA=E5=8A=A8=E5=8C=
+=96=E8=A6=86=E7=9B=96 80%=E3=80=81=E4=BA=BA=E5=B7=A5=E6=8A=95=E5=85=A5=E5=
+=87=8F=E5=B0=91 70%</strong>=EF=BC=9B</li>
+<li>=E6=96=B0=E9=A1=B9=E7=9B=AE=E7=BB=A7=E6=89=BF=EF=BC=9ASONiC =E8=BF=AD=
+=E4=BB=A3 0 =E5=B7=B2=E8=BD=AC=E5=8C=96 3500 =E6=9D=A1=EF=BC=8812 =E6=9C=88=
+=E5=86=B2=E5=88=BA 7000 =E6=9D=A1/80%=EF=BC=89=EF=BC=9B=E5=B8=B8=E8=A7=84=
+=E4=BA=A4=E6=8D=A2=E6=9C=BA=E9=A1=B9=E7=9B=AE=E7=BB=84=EF=BC=88=E7=9B=9B=E7=
+=A7=91=E5=8A=9F=E8=83=BD=E8=A1=A5=E9=BD=90=E3=80=81=E5=9B=BD=E4=BA=A7=E5=8C=
+=96=E7=BA=BF=E5=8D=A1=EF=BC=89=E6=89=BF=E6=8E=A5=E8=87=B3 12000 =E6=9D=A1=
+=EF=BC=882027 Q1=EF=BC=89=EF=BC=9B</li>
+<li>=E5=B7=AE=E8=B7=9D=E8=AF=B4=E6=98=8E=EF=BC=9A9 =E6=9C=88=E8=B5=B7=E4=BA=
+=BA=E5=91=98=E6=95=B4=E4=BD=93=E8=BD=AC=E6=8A=95=E6=99=BA=E7=AE=97=E6=A1=88=
+=E4=BE=8B=E6=89=A7=E8=A1=8C=EF=BC=8C=E5=AD=98=E9=87=8F=E8=BD=AC=E5=8C=96=E9=
+=98=B6=E6=AE=B5=E6=80=A7=E6=9A=82=E5=81=9C=E3=80=82</li>
+</ul>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-1.4=E8=B4=A8=E9=87=8F=E5=85=9C=E5=
+=BA=95=E6=9C=BA=E5=88=B6">1.4 =E8=B4=A8=E9=87=8F=E5=85=9C=E5=BA=95=E6=9C=BA=
+=E5=88=B6</h3>
+<p><strong>=E7=9B=AE=E6=A0=87</strong>=EF=BC=9A</p>
+<p>AI =E5=8C=96=E6=B5=81=E7=A8=8B=E4=BA=A4=E4=BB=98=E8=B4=A8=E9=87=8F=E4=B8=
+=8D=E5=8A=A3=E5=8C=96=E2=80=94=E2=80=94AI =E7=94=9F=E6=88=90=E4=BA=A7=E7=89=
+=A9 AI =E5=AE=A1=E6=9F=A5+=E4=BA=BA=E5=B7=A5=E7=A1=AE=E8=AE=A4=E5=8F=8C=E4=
+=BF=9D=E9=99=A9=EF=BC=8C=E7=BC=BA=E9=99=B7=E7=8E=87/=E8=BF=94=E5=B7=A5=E7=
+=8E=87/=E4=B8=80=E6=AC=A1=E9=80=9A=E8=BF=87=E7=8E=87/=E7=BA=BF=E4=B8=8A=E9=
+=97=AE=E9=A2=98=E6=95=B0=E4=B8=8D=E5=8A=A3=E4=BA=8E=E5=9F=BA=E7=BA=BF=E3=80=
+=82</p>
+<p><strong>=E7=8E=B0=E7=8A=B6</strong>=EF=BC=9AHCI=E9=A1=B9=E7=9B=AE=E5=8F=
+=82=E8=80=83sxf=E6=B5=81=E7=A8=8B=EF=BC=8C=E5=B7=B2=E7=BB=8F=E5=BB=BA=E7=AB=
+=8B=E4=BA=86=E4=B8=80=E5=A5=97=E6=9C=BA=E5=88=B6</p>
+<ul>
+<li>=E5=8F=8C=E4=BF=9D=E9=99=A9=E6=9C=BA=E5=88=B6=E8=BF=90=E8=BD=AC=EF=BC=
+=9AAI =E5=AE=A1=E6=9F=A5+=E4=BA=BA=E5=B7=A5=E7=A1=AE=E8=AE=A4=EF=BC=8CCICD =
+=E9=97=A8=E7=A6=81+=E6=B5=8B=E8=AF=95=E9=98=B6=E6=AE=B5=E4=BA=BA=E5=B7=A5=
+=E5=AE=A1=E6=A0=B8=E6=89=A7=E8=A1=8C=E5=85=9C=E5=BA=95=EF=BC=9B=E5=B7=B2=E8=
+=B0=83=E7=A0=94=E5=80=9F=E9=89=B4 sxf HCI =E5=9B=A2=E9=98=9F=E5=AE=9E=E8=B7=
+=B5=EF=BC=9B</li>
+<li>=E6=94=B6=E5=8F=A3=E8=AE=A1=E5=88=92=EF=BC=9A=E8=B4=A8=E9=87=8F=E4=BF=
+=9D=E8=AF=81=E6=9C=BA=E5=88=B6=E6=9B=B4=E6=96=B0=E8=BF=9B=E9=A1=B9=E7=9B=AE=
+=E6=B5=81=E7=A8=8B=EF=BC=8811 =E6=9C=88=E5=BA=95=EF=BC=89=EF=BC=9B=E3=80=8A=
+=E4=BA=A4=E6=8D=A2=E6=9C=BA AI =E5=8C=96=E6=B5=81=E7=A8=8B=E8=B4=A8=E9=87=
+=8F=E4=BF=9D=E9=9A=9C=E6=96=B9=E6=A1=88=E3=80=8B=E5=90=AB=E4=B8=9A=E7=95=8C=
+=E8=B0=83=E7=A0=94=E7=BB=93=E8=AE=BA=EF=BC=8812 =E6=9C=88=E4=B8=AD=EF=BC=89=
+=E3=80=82</li>
+</ul>
+<p><br></p>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E4=BA=8C=EF=BC=9A=E7=AB=AF=E5=88=
+=B0=E7=AB=AF=E9=A1=B9=E7=9B=AE=E6=8F=90=E6=95=88=E2=80=94=E2=80=94=E5=9F=BA=
+=E7=A1=80=E5=BB=BA=E8=AE=BE=E5=9C=A8=E7=9C=9F=E5=AE=9E=E9=A1=B9=E7=9B=AE=E4=
+=B8=8A=E7=9A=84=E5=9B=9E=E6=8A=A5">=E4=BA=8C=EF=BC=9A=E7=AB=AF=E5=88=B0=E7=
+=AB=AF=E9=A1=B9=E7=9B=AE=E6=8F=90=E6=95=88=E2=80=94=E2=80=94=E5=9F=BA=E7=A1=
+=80=E5=BB=BA=E8=AE=BE=E5=9C=A8=E7=9C=9F=E5=AE=9E=E9=A1=B9=E7=9B=AE=E4=B8=8A=
+=E7=9A=84=E5=9B=9E=E6=8A=A5</h2>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-2.1HCI=E4=BB=B7=E5=80=BC=E8=81=94=
+=E5=8A=A8=E7=89=88=E6=9C=AC=EF=BC=88=E4=B8=9A=E5=8A=A1=E5=8A=9F=E8=83=BD=E7=
+=B1=BB=E9=A1=B9=E7=9B=AE=E6=A0=87=E6=9D=86=EF=BC=89">2.1 HCI =E4=BB=B7=E5=
+=80=BC=E8=81=94=E5=8A=A8=E7=89=88=E6=9C=AC=EF=BC=88=E4=B8=9A=E5=8A=A1=E5=8A=
+=9F=E8=83=BD=E7=B1=BB=E9=A1=B9=E7=9B=AE=E6=A0=87=E6=9D=86=EF=BC=89</h3>
+<div class=3D"table-wrap">
+<table class=3D"wrapped relative-table confluenceTable" style=3D"width: 45.=
+2875%;">
+<colgroup>
+<col style=3D"width: 23.1581%;">
+<col style=3D"width: 18.9149%;">
+<col style=3D"width: 57.9873%;">
+</colgroup>
+<thead>
+<tr>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E9=98=B6=E6=AE=B5</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E6=8F=90=E6=95=88</=
+th>
+<th style=3D"text-align: left;" class=3D"confluenceTh">=E6=94=AF=E6=92=91=
+=E6=89=8B=E6=AE=B5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd">=E8=AE=BE=E8=AE=A1</td>
+<td class=3D"confluenceTd"><strong>+20%</strong></td>
+<td class=3D"confluenceTd">=E8=AE=BE=E8=AE=A1=E6=96=87=E6=A1=A3=E6=A8=A1=E6=
+=9D=BF=E4=B8=8E=E8=A7=84=E8=8C=83=E6=94=B9=E9=80=A0=EF=BC=88=E6=B2=BB=E7=90=
+=86"=E8=AE=BE=E8=AE=A1=E4=B8=8D=E7=BB=86=E5=AF=BC=E8=87=B4=E7=BC=96=E7=A0=
+=81=E8=BF=94=E5=B7=A5"=E7=93=B6=E9=A2=88=EF=BC=89</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E7=BC=96=E7=A0=81</td>
+<td class=3D"confluenceTd"><strong>+65%</strong></td>
+<td class=3D"confluenceTd">=E5=8D=95=E6=B5=8B+=E8=87=AA=E5=8A=A8=E5=8C=96=
+=E8=87=AA=E6=B5=8B=E6=A1=88=E4=BE=8B=E3=80=81tdd-loop"=E8=87=AA=E6=B5=8B=E2=
+=86=92=E4=BF=AE=E5=A4=8D=E2=86=92=E9=AA=8C=E8=AF=81"=E9=97=AD=E7=8E=AF</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><strong>=E5=BC=80=E5=8F=91=E6=95=B4=E4=BD=93=EF=
+=BC=88=E8=AE=BE=E8=AE=A1+=E7=BC=96=E7=A0=81=EF=BC=89</strong></td>
+<td class=3D"confluenceTd"><strong>50%</strong></td>
+<td class=3D"confluenceTd">=E4=B8=8A=E8=BF=B0=E6=89=8B=E6=AE=B5=E7=BB=BC=E5=
+=90=88</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E6=B5=8B=E8=AF=95</td>
+<td class=3D"confluenceTd"><strong>+10%</strong></td>
+<td class=3D"confluenceTd">=E9=9C=80=E6=B1=82=E7=90=86=E8=A7=A3=E3=80=81=E6=
+=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=A1=E9=98=B6=E6=AE=B5</td>
+</tr>
+</tbody>
+</table>
+</div>
+<ul>
+<li>=E9=A1=B9=E7=9B=AE=E7=BA=A7=E5=9F=BA=E7=BA=BF=E5=B7=B2=E5=BB=BA=E7=AB=
+=8B=EF=BC=88=E5=B7=A5=E6=97=B6=E5=8D=A0=E6=AF=94/=E7=AD=89=E5=BE=85=E6=97=
+=B6=E9=97=B4/=E8=BF=94=E5=B7=A5=E7=8E=87/=E5=85=B3=E9=94=AE=E8=B7=AF=E5=BE=
+=84/=E7=93=B6=E9=A2=88=E5=85=A8=E8=AF=86=E5=88=AB=EF=BC=8C=E5=88=9D=E7=A8=
+=BF=E5=BE=85=E9=A1=B9=E7=9B=AE=E5=A4=8D=E7=9B=98=E6=A0=A1=E5=87=86=EF=BC=89=
+=EF=BC=9B</li>
+<li><strong>=E5=BC=80=E5=8F=91=E4=BE=A7 50% =E6=8F=90=E6=95=88=E5=B7=B2=E8=
+=BE=BE=E6=88=90=EF=BC=9B11 =E6=9C=88=E5=BA=95=E5=AE=8C=E6=88=90=E5=85=A8=E6=
+=B5=81=E7=A8=8B=E5=A4=8D=E7=9B=98=E4=B8=8E=E6=96=B9=E6=B3=95=E6=B2=89=E6=B7=
+=80=EF=BC=8C12.10 =E4=BA=8C=E8=BD=AE=E5=BA=A6=E9=87=8F=E9=AA=8C=E8=AF=81=E7=
+=AB=AF=E5=88=B0=E7=AB=AF=EF=BC=88=E5=90=AB=E6=B5=8B=E8=AF=95/=E5=8F=91=E5=
+=B8=83=EF=BC=89=E7=BB=BC=E5=90=88=E6=8F=90=E6=95=88 =E2=89=A550%</strong>=
+=E2=80=94=E2=80=94OKR =E6=9C=80=E7=BB=88=E4=BB=B7=E5=80=BC=E6=A3=80=E9=AA=
+=8C=E3=80=82</li>
+</ul>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-2.2=E6=96=B0=E7=A1=AC=E4=BB=B6=E9=
+=80=82=E9=85=8D=EF=BC=88HS3000RU-10X-PWR-SI-8T=E8=AF=95=E7=82=B9=EF=BC=89">=
+2.2 =E6=96=B0=E7=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D=EF=BC=88HS3000RU-10X-PWR-=
+SI-8T =E8=AF=95=E7=82=B9=EF=BC=89</h3>
+<ul>
+<li>=E9=80=82=E9=85=8D=E5=91=A8=E6=9C=9F=E4=BB=8E=E5=8E=9F <strong>6 =E4=B8=
+=AA=E6=9C=88=EF=BC=88=E5=BC=80=E5=8F=91 2 + =E6=B5=8B=E8=AF=95 3=EF=BC=89</=
+strong> =E5=8E=8B=E7=BC=A9=E5=88=B0 <strong>2.5 =E4=BA=BA=E6=9C=88=EF=BC=88=
+=E5=BC=80=E5=8F=91 1 + =E6=B5=8B=E8=AF=95 1.5=EF=BC=89</strong>=EF=BC=8C<st=
+rong>=E4=BA=BA=E6=9C=88=E5=8F=A3=E5=BE=84=E7=BC=A9=E7=9F=AD=E7=BA=A6 58%</s=
+trong>=EF=BC=8C=E9=80=82=E9=85=8D=E9=98=B6=E6=AE=B5=E7=9B=AE=E6=A0=87=E5=B7=
+=B2=E8=BE=BE=E6=88=90=EF=BC=9B</li>
+<li>=E6=B5=8B=E8=AF=95=E9=98=B6=E6=AE=B5=E6=95=88=E6=9E=9C 12 =E6=9C=88=E4=
+=BB=BD=E4=BD=93=E7=8E=B0=EF=BC=9B=E9=94=8B=E9=80=9F=E9=80=82=E9=85=8D=E6=B5=
+=81=E7=A8=8B=E5=B7=B2=E6=8B=86=E5=88=86=E4=B8=BA <strong>16 =E4=B8=AA=E5=AD=
+=90=E6=A8=A1=E5=9D=97</strong>=E5=88=86=E6=A8=A1=E5=9D=97=E6=8E=A8=E8=BF=9B=
+=EF=BC=88=E9=95=BF=E6=9C=9F=E5=B7=A5=E7=A8=8B=EF=BC=89=EF=BC=9B</li>
+<li><strong>=E5=A4=8D=E5=88=B6=E6=8E=A8=E5=B9=BF=E4=B8=AD</strong>=EF=BC=9A=
+=E9=80=82=E9=85=8D=E5=85=A8=E6=B5=81=E7=A8=8B=E5=A4=8D=E5=88=B6=E5=88=B0=E5=
+=9B=BD=E4=BA=A7=E5=8C=96=E7=BA=BF=E5=8D=A1=E9=A1=B9=E7=9B=AE=EF=BC=8C<stron=
+g>=E7=9B=AE=E6=A0=87=E7=BA=BF=E5=8D=A1=E9=80=82=E9=85=8D=E5=91=A8=E6=9C=9F=
+=E7=BC=A9=E7=9F=AD 50%</strong>=E3=80=82</li>
+</ul>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-2.3=E6=99=BA=E7=AE=97=E4=BA=A4=E6=
+=8D=A2=E6=9C=BA=EF=BC=88=E6=88=98=E7=95=A5=E9=A1=B9=E7=9B=AE=EF=BC=8CAI=E5=
+=85=A8=E6=B5=81=E7=A8=8B=E8=87=AA=E7=94=A8=EF=BC=8C=E6=8F=90=E6=95=88=E7=9B=
+=AE=E6=A0=87=EF=BC=9A=E8=BF=AD=E4=BB=A30=E7=94=B1240=E4=BA=BA=E6=9C=88=E5=
+=88=B060=E4=BA=BA=E6=9C=88=E8=BE=BE=E5=88=B0=E5=8F=91=E5=B8=83=E8=A6=81=E6=
+=B1=82=EF=BC=89">2.3 =E6=99=BA=E7=AE=97=E4=BA=A4=E6=8D=A2=E6=9C=BA=EF=BC=88=
+=E6=88=98=E7=95=A5=E9=A1=B9=E7=9B=AE=EF=BC=8CAI =E5=85=A8=E6=B5=81=E7=A8=8B=
+=E8=87=AA=E7=94=A8=EF=BC=8C=E6=8F=90=E6=95=88=E7=9B=AE=E6=A0=87=EF=BC=9A=E8=
+=BF=AD=E4=BB=A30=E7=94=B1240=E4=BA=BA=E6=9C=88=E5=88=B060=E4=BA=BA=E6=9C=88=
+=E8=BE=BE=E5=88=B0=E5=8F=91=E5=B8=83=E8=A6=81=E6=B1=82=EF=BC=89</h3>
+<p><strong>AI =E5=91=BD=E4=BB=A4=E8=A1=8C=E5=BC=80=E5=8F=91</strong>=EF=BC=
+=9A</p>
+<ul>
+<li>=E4=BA=BA=E5=B7=A5=E7=BA=A6 10 =E5=A4=A9/=E5=8A=9F=E8=83=BD =E2=86=92 =
+=E5=85=A8=E6=B5=81=E7=A8=8B AI =E5=90=8E 1 =E5=A4=A9=E5=AE=8C=E6=88=90=EF=
+=BC=8C<strong>=E6=8F=90=E6=95=88 90%</strong>=EF=BC=88=E5=90=AB=E8=87=AA=E5=
+=8A=A8=E8=B0=83=E7=A0=94=E5=8D=8E=E4=B8=BA/=E5=85=83=E8=84=89=E5=91=BD=E4=
+=BB=A4=E8=A1=8C=E5=AF=B9=E6=AF=94=E3=80=81=E7=94=A8=E4=BE=8B=E7=94=9F=E6=88=
+=90=E3=80=81=E8=87=AA=E6=B5=8B=EF=BC=9B70% =E8=87=AA=E6=B5=8B=E7=94=A8=E4=
+=BE=8B=E7=94=B1 AI =E6=89=A7=E8=A1=8C=EF=BC=89=EF=BC=9B</li>
+</ul>
+<p><strong>AI =E6=8E=92=E9=9A=9C</strong>=EF=BC=9A</p>
+<ul>
+<li>=E5=85=A8=E6=B5=81=E7=A8=8B=E6=8E=92=E9=9A=9C=EF=BC=88Bug=E2=86=92=E6=
+=94=B6=E9=9B=86=E2=86=92=E6=8E=92=E6=9F=A5=E2=86=92=E7=BB=93=E8=AE=BA=E2=86=
+=92=E4=BF=AE=E5=A4=8D=E2=86=92=E5=9B=9E=E5=BD=92=EF=BC=89=E5=B7=B2=E6=8A=95=
+=E5=85=A5=E8=BF=90=E8=A1=8C=EF=BC=8C<strong>=E5=8D=95=E5=91=A8=E8=87=AA=E4=
+=B8=BB=E4=BF=AE=E5=A4=8D 19 =E4=B8=AA=E7=BC=BA=E9=99=B7=EF=BC=8C=E7=9B=B8=
+=E5=BD=93=E4=BA=8E 1-2 =E5=90=8D=E5=91=98=E5=B7=A5=EF=BC=8C=E5=BD=93=E5=89=
+=8D=E6=8F=90=E6=95=8850%</strong></li>
+<li>=E7=9B=AE=E6=A0=87 10 =E4=B8=AA/=E5=A4=A9=EF=BC=8C=E6=8F=90=E6=95=88=E5=
+=88=B090%=EF=BC=8C=E9=A2=84=E8=AE=A111=E6=9C=88=E8=BE=BE=E6=88=90=E3=80=82<=
+/li>
+</ul>
+<p><strong>AI =E6=B5=8B=E8=AF=95</strong>=EF=BC=9A</p>
+<ul>
+<li>=E5=8A=9F=E8=83=BD=E8=87=AA=E5=8A=A8=E7=94=9F=E6=88=90=E7=94=A8=E4=BE=
+=8B+AI =E6=89=A7=E8=A1=8C+=E8=87=AA=E5=8A=A8=E5=8C=96=E5=9B=9E=E5=BD=92=E5=
+=AE=8C=E6=95=B4=E9=93=BE=E8=B7=AF=EF=BC=8C=E8=A6=86=E7=9B=96 ROCE/ECMP/MLAG=
+/BGP/VRF/=E5=91=BD=E4=BB=A4=E8=A1=8C=E6=A0=B8=E5=BF=83=E6=A8=A1=E5=9D=97=EF=
+=BC=8C=E8=AE=BE=E8=AE=A1=E7=94=A8=E4=BE=8B3524=E4=B8=AA=EF=BC=8C=E5=8F=91=
+=E7=8E=B0=E6=9C=89=E6=95=88bug75=E4=B8=AA=E3=80=82=E6=95=B4=E4=B8=AA=E8=BF=
+=87=E7=A8=8B=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=8790%</li>
+<li>=E4=B8=93=E9=A1=B9DFX=E6=A1=88=E4=BE=8B=EF=BC=8C=E8=AE=BE=E8=AE=A1=E7=
+=94=A8=E4=BE=8B492=E4=B8=AA=EF=BC=8C=E5=8F=91=E7=8E=B0=E6=9C=89=E6=95=88bug=
+95=E4=B8=AA=EF=BC=8C=E6=95=B4=E4=BD=93=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=877=
+0%=E3=80=82</li>
+</ul>
+<p><strong>AI=E5=8A=9F=E8=83=BD=E5=BC=80=E5=8F=91=E5=85=A8=E6=B5=81=E7=A8=
+=8B=EF=BC=8C=E5=B0=86SONiC=E6=96=B0=E5=A2=9E=E3=80=81=E4=BA=8C=E5=BC=80=E5=
+=8A=9F=E8=83=BD=EF=BC=8C=E5=BC=80=E5=8F=91=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=
+=8770%</strong>=EF=BC=9A</p>
+<ul>
+<li>11-11 =E8=B5=B7=E4=BB=A5 VRF =E6=A8=A1=E5=9D=97=E8=AF=95=E7=82=B9=EF=BC=
+=8C11-20 =E8=B7=91=E9=80=9A=E5=90=8E=E5=85=B6=E5=AE=83=E5=8A=9F=E8=83=BD=E7=
+=9B=B4=E6=8E=A5=E5=A4=8D=E7=94=A8=E3=80=82</li>
+<li>=E9=A2=84=E8=AE=A1ECMP=E3=80=81VRF=E4=B8=A4=E4=B8=AA=E6=A8=A1=E5=9D=97=
+=EF=BC=8C=E5=BC=80=E5=8F=91=E5=9C=A8=E4=B8=80=E5=91=A8=E5=86=85=E5=AE=8C=E6=
+=88=90=EF=BC=8C=E8=BE=BE=E5=88=B0=E8=BD=AC=E6=B5=8B=E6=A0=87=E5=87=86=E3=80=
+=82</li>
+</ul>
+<h3 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-2.4=E8=B4=A8=E9=87=8F=E4=B8=8D=E5=
+=8A=A3=E5=8C=96=EF=BC=88=E6=8F=90=E6=95=88=E6=88=90=E7=AB=8B=E7=9A=84=E8=AF=
+=81=E6=8D=AE=EF=BC=89">2.4 =E8=B4=A8=E9=87=8F=E4=B8=8D=E5=8A=A3=E5=8C=96=EF=
+=BC=88=E6=8F=90=E6=95=88=E6=88=90=E7=AB=8B=E7=9A=84=E8=AF=81=E6=8D=AE=EF=BC=
+=89</h3>
+<ul>
+<li>HCI=EF=BC=88=E4=B8=9A=E5=8A=A1=E5=8A=9F=E8=83=BD=E9=A1=B9=E7=9B=AE=EF=
+=BC=89<strong>=E6=A1=88=E4=BE=8B bug =E6=AF=94=E4=BB=8E 5.x:1 =E6=8F=90=E5=
+=8D=87=E5=88=B0 9:1 =E4=BB=A5=E4=B8=8A</strong>=E2=80=94=E2=80=94=E8=87=AA=
+=E6=B5=8B=E9=98=B6=E6=AE=B5=E8=B4=A8=E9=87=8F=E5=A4=A7=E5=B9=85=E5=86=85=E5=
+=8C=96=EF=BC=8C=E6=8F=90=E6=95=88=E6=9C=AA=E4=BB=A5=E8=B4=A8=E9=87=8F=E4=B8=
+=BA=E4=BB=A3=E4=BB=B7=EF=BC=9B</li>
+<li>=E7=BC=BA=E9=99=B7=E7=8E=87=E3=80=81=E8=BF=94=E5=B7=A5=E7=8E=87=E5=9D=
+=87=E4=B8=8D=E5=8A=A3=E4=BA=8E=E5=9F=BA=E7=BA=BF=EF=BC=9B12 =E6=9C=88=E5=AE=
+=8C=E6=88=90=E4=B8=8A=E7=BA=BF=E5=90=8E=E4=B8=A5=E9=87=8D=E9=97=AE=E9=A2=98=
+=E6=95=B0=E5=AF=B9=E6=AF=94=EF=BC=8C=E5=BD=A2=E6=88=90=E6=9C=80=E7=BB=88=E8=
+=B4=A8=E9=87=8F=E7=BB=93=E8=AE=BA=E3=80=82</li>
+</ul>
+<p><br></p>
+<div id=3D"expander-1993586289" class=3D"expand-container">
+<div id=3D"expander-control-1993586289" class=3D"expand-control">
+<span class=3D"expand-control-icon"><img style=3D"vertical-align:middle;" c=
+lass=3D"expand-control-image" src=3D"bd51a6fdabe0ba30e2b43c521e6646b1" widt=
+h=3D"16" height=3D"16"></span>
+<span class=3D"expand-control-text">=E7=82=B9=E5=87=BB=E6=AD=A4=E5=A4=84=E5=
+=B1=95=E5=BC=80...</span>
+</div>
+<div id=3D"expander-content-1993586289" class=3D"expand-content">
+<p>=E9=87=8C=E7=A8=8B=E7=A2=91=E4=B8=80=EF=BC=9AAICoding =E5=85=A8=E9=9D=A2=
+=E5=B5=8C=E5=85=A5=E6=97=A5=E5=B8=B8=E5=BC=80=E5=8F=91=E5=85=A8=E6=B5=81=E7=
+=A8=8B=EF=BC=88H1=EF=BC=89=E2=9C=85</p>
+<ul>
+<li><p><strong>=E7=BB=93=E6=9E=9C</strong>=EF=BC=9AH1 =E5=B7=B2=E5=AE=8C=E6=
+=88=90=E3=80=82=E5=85=A8=E5=91=98=E6=8E=8C=E6=8F=A1=E4=B8=A5=E8=82=83=E7=BC=
+=96=E7=A8=8B=E5=9F=BA=E7=A1=80=E6=93=8D=E4=BD=9C=EF=BC=8CAICoding =E5=B5=8C=
+=E5=85=A5=E6=97=A5=E5=B8=B8=E5=BC=80=E5=8F=91=E5=85=A8=E6=B5=81=E7=A8=8B=EF=
+=BC=8C=E6=95=88=E7=8E=87=E5=9F=BA=E7=BA=BF=E4=BD=93=E7=B3=BB=EF=BC=88=E5=AD=
+=90=E9=87=8C=E7=A8=8B=E7=A2=91 1.1=EF=BC=89=E4=B8=8E=E9=A6=96=E8=BD=AE=E5=
+=B7=AE=E8=B7=9D=E5=88=86=E6=9E=90=E8=BF=AD=E4=BB=A3=EF=BC=881.2=EF=BC=89=E6=
+=8C=89=E6=9C=9F=E9=97=AD=E7=8E=AF=E3=80=82</p></li>
+</ul>
+<p>=E9=87=8C=E7=A8=8B=E7=A2=91=E4=BA=8C=EF=BC=9A=E7=BC=96=E7=A0=81=E2=86=92=
+=E8=87=AA=E6=B5=8B=E2=86=92=E9=9B=86=E6=88=90=E6=B5=8B=E8=AF=95=E5=85=A8=E6=
+=B5=81=E7=A8=8B CICD =E6=89=93=E9=80=9A=EF=BC=88Q4=EF=BC=89</p>
+<p><strong>=E5=AD=90=E9=87=8C=E7=A8=8B=E7=A2=91 2.1 e2e =E6=A1=88=E4=BE=8B=
+=E8=BD=AC=E5=8C=96=EF=BC=88=E7=9B=AE=E6=A0=87 9.30=EF=BC=8C=E8=BD=AC=E5=8C=
+=96=E7=8E=87=E2=89=A550%=EF=BC=89=E2=80=94=E2=80=94 =E6=9C=AA=E8=BE=BE=E6=
+=A0=87</strong></p>
+<div class=3D"table-wrap">
+<table class=3D"relative-table wrapped confluenceTable" style=3D"width: 43.=
+5922%;">
+<colgroup>
+<col style=3D"width: 31.4732%;">
+<col style=3D"width: 33.9286%;">
+<col style=3D"width: 34.6013%;">
+</colgroup>
+<thead>
+<tr>
+<th class=3D"confluenceTh">=E9=A1=B9</th>
+<th class=3D"confluenceTh">=E7=9B=AE=E6=A0=87</th>
+<th class=3D"confluenceTh">=E5=AE=9E=E9=99=85</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class=3D"confluenceTd">=E6=A1=88=E4=BE=8B=E5=BA=93=E7=9B=98=E7=82=B9=E4=
+=B8=8E=E5=88=86=E7=BA=A7</td>
+<td class=3D"confluenceTd">=E5=AE=8C=E6=88=90</td>
+<td class=3D"confluenceTd">=E2=9C=85 =E5=AE=8C=E6=88=90=EF=BC=8C=E6=80=BB=
+=E9=87=8F=E7=BA=A6 2 =E4=B8=87=E6=9D=A1=EF=BC=88=E7=AE=80=E5=8D=95/=E4=B8=
+=AD=E7=AD=89/=E5=A4=8D=E6=9D=82=E5=88=86=E7=BA=A7=EF=BC=89</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E6=A0=87=E5=87=86=E5=8C=96=E6=B8=85=E6=B4=97=E4=
+=B8=8E=E6=A8=A1=E6=9D=BF</td>
+<td class=3D"confluenceTd">6.30</td>
+<td class=3D"confluenceTd">=E2=9C=85 6 =E6=9C=88=E5=AE=8C=E6=88=90</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E7=BB=BC=E5=90=88=E8=BD=AC=E5=8C=96=E7=8E=87</t=
+d>
+<td class=3D"confluenceTd">9=E6=9C=88=E4=BB=BD=E5=AE=8C=E6=88=90=E2=89=A550=
+%<br>12=E6=9C=88=E5=AE=8C=E6=88=90=E2=89=A590%</td>
+<td class=3D"confluenceTd">8500=E6=9D=A1=EF=BC=8C42.5%</td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E8=BD=AC=E5=8C=96=E5=90=8E=E9=80=9A=E8=BF=87=E7=
+=8E=87</td>
+<td class=3D"confluenceTd">=E2=89=A590%</td>
+<td class=3D"confluenceTd">95%</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>=E5=B7=B2=E4=BA=A7=E7=94=9F=E6=95=88=E6=9E=9C</strong>=EF=BC=9A<=
+/p>
+<p>1=EF=BC=8CNS6820 =E9=A1=B9=E7=9B=AE=E6=B5=8B=E8=AF=95=E6=95=B4=E4=BD=93=
+=E6=95=88=E7=8E=87=E6=8F=90=E5=8D=87 20%=EF=BC=9B=E8=87=AA=E5=8A=A8=E5=8C=
+=96=E5=8F=91=E7=8E=B0 BUG =E5=8D=A0=E5=85=A8=E9=87=8F=E6=9C=89=E6=95=88=E7=
+=BC=BA=E9=99=B7 10%=E3=80=82</p>
+<p>2=EF=BC=8CHS PCN=E9=A1=B9=E7=9B=AE=E5=92=8C=E6=96=B0=E7=A1=AC=E4=BB=B6=
+=E9=80=82=E9=85=8D=E9=A1=B9=E7=9B=AE=EF=BC=8C=E8=87=AA=E5=8A=A8=E5=8C=96=E8=
+=A6=86=E7=9B=96=E8=A6=86=E7=9B=9680%=EF=BC=8C=E4=BA=BA=E5=B7=A5=E6=8A=95=E5=
+=85=A5=E5=87=8F=E5=B0=9170%=EF=BC=9B</p>
+<p><strong>=E5=B7=AE=E8=B7=9D=E5=88=86=E6=9E=90</strong>=EF=BC=9A</p>
+<p>=E6=88=98=E7=95=A5=E9=A1=B9=E7=9B=AE=E8=B0=83=E6=95=B4=EF=BC=8C9=E6=9C=
+=88=E5=BC=80=E5=A7=8B=EF=BC=8C=E8=AF=A5=E9=A1=B9=E5=B7=A5=E4=BD=9C=E6=9A=82=
+=E5=81=9C=EF=BC=8C=E4=BA=BA=E5=91=98=E6=8A=95=E5=85=A5=E5=88=B0=E6=99=BA=E7=
+=AE=97=E7=9A=84=E6=A1=88=E4=BE=8B=E6=89=A7=E8=A1=8C</p>
+<p><strong>=E4=B8=8B=E4=B8=80=E6=AD=A5</strong>=EF=BC=9A</p>
+<ol>
+<li>=E5=9C=A8=E5=B8=B8=E8=A7=84=E4=BA=A4=E6=8D=A2=E6=9C=BA=E5=BC=80=E5=8F=
+=91=E9=A1=B9=E7=9B=AE=E4=B8=AD=EF=BC=88=E7=9B=9B=E7=A7=91=E5=8A=9F=E8=83=BD=
+=E8=A1=A5=E9=BD=90=E3=80=81=E5=9B=BD=E4=BA=A7=E5=8C=96=E7=BA=BF=E5=8D=A1=E9=
+=A1=B9=E7=9B=AE=EF=BC=89=EF=BC=8C=E9=A1=B9=E7=9B=AE=E7=BB=84=E6=89=BF=E6=8E=
+=A5=E8=87=AA=E5=8A=A8=E5=8C=96=E6=A1=88=E4=BE=8B=E7=9A=84=E7=9B=AE=E6=A0=87=
+=EF=BC=8C=E5=AE=8C=E6=88=90=E5=88=B012000=E6=9D=A1=EF=BC=88=E5=AE=8C=E6=88=
+=90=E6=A1=86=E5=BC=8F=E7=9A=84=E8=A6=86=E7=9B=96=EF=BC=89-2027Q1=E5=AE=8C=
+=E6=88=90</li>
+<li>SONiC=E9=A1=B9=E7=9B=AE=EF=BC=8C=E5=AE=8C=E6=88=90=E8=BF=AD=E4=BB=A30=
+=E7=9A=84=E8=87=AA=E5=8A=A8=E5=8C=96=E6=A1=88=E4=BE=8B=E8=A6=86=E7=9B=96=EF=
+=BC=8C=E8=A6=86=E7=9B=96=E7=8E=87=E5=88=B0=E5=88=B080%=EF=BC=887000/9000=EF=
+=BC=89=EF=BC=8C=E5=BD=93=E5=89=8D=E5=B7=B2=E7=BB=8F=E5=AE=8C=E6=88=903500=
+=E6=9D=A1-2026=E5=B9=B412=E6=9C=88=E5=86=B2=E5=88=BA=E7=9B=AE=E6=A0=87</li>
+</ol>
+<p><strong>=E5=AD=90=E9=87=8C=E7=A8=8B=E7=A2=91 2.2 =E8=87=AA=E6=B5=8B=E9=
+=97=A8=E7=A6=81=E6=89=93=E9=80=9A=EF=BC=88=E7=9B=AE=E6=A0=87 10.30=EF=BC=89=
+=E2=80=94=E2=80=94 =E5=9F=BA=E6=9C=AC=E8=BE=BE=E6=88=90</strong></p>
+<p><strong>=E5=B7=B2=E5=AE=8C=E6=88=90</strong>=EF=BC=9A</p>
+<ul>
+<li>=E5=8D=95=E6=B5=8B=E3=80=81=E5=AE=89=E5=85=A8=E6=89=AB=E6=8F=8F=E3=80=
+=81AI codereview=E3=80=81=E9=9D=99=E6=80=81=E6=89=AB=E6=8F=8F=E9=9B=86=E6=
+=88=90=E6=B5=81=E6=B0=B4=E7=BA=BF=EF=BC=8C=E6=AF=8F=E6=97=A5=E6=9E=84=E5=BB=
+=BA+=E6=8F=90=E4=BA=A4=E6=9E=84=E5=BB=BA=EF=BC=8C=E8=A6=86=E7=9B=96 HCI =E8=
+=81=94=E5=8A=A8=E3=80=81=E8=B4=A8=E9=87=8F=E7=89=88=E6=9C=AC=E3=80=81SONiC=
+=E3=80=81=E9=94=8B=E9=80=9F=E9=80=82=E9=85=8D=E9=A1=B9=E7=9B=AE=EF=BC=9B</l=
+i>
+<li>=E7=99=BD=E7=9B=92=E6=B5=8B=E8=AF=95=E8=87=AA=E5=8A=A8=E5=8C=96=E7=94=
+=A8=E4=BE=8B=E7=94=9F=E6=88=90=E8=A6=86=E7=9B=96 14 =E4=B8=AA=E5=85=B3=E9=
+=94=AE=E6=A8=A1=E5=9D=97=EF=BC=8C=E6=A8=AA=E8=B7=A8=E7=9B=9B=E7=A7=91=E3=80=
+=81=E9=94=8B=E9=80=9F=E5=8F=8C=E5=B9=B3=E5=8F=B0=EF=BC=9B</li>
+<li>HCI =E8=81=94=E5=8A=A8=E7=89=88=E6=9C=AC=E6=96=B0=E5=A2=9E=E5=92=8C=E6=
+=94=B9=E5=8A=A8=E4=B8=9A=E5=8A=A1=E5=8D=95=E6=B5=8B=E8=A6=86=E7=9B=96=E7=8E=
+=87 <strong>90% =E4=BB=A5=E4=B8=8A</strong>=E3=80=82</li>
+</ul>
+<p><strong>=E8=90=BD=E5=9C=B0=E6=95=88=E6=9E=9C</strong>=EF=BC=9A</p>
+<ol>
+<li>NS6820=E3=80=81HCI =E8=81=94=E5=8A=A8=E9=A1=B9=E7=9B=AE=E5=8F=91=E7=8E=
+=B0 20+ =E8=87=AA=E6=B5=8B=E9=98=B6=E6=AE=B5=E9=97=AE=E9=A2=98=EF=BC=9B</li=
+>
+<li>=E4=B8=9A=E5=8A=A1=E5=8A=9F=E8=83=BD=E7=89=88=E6=9C=AC=E7=B1=BB--HCI=E8=
+=81=94=E5=8A=A8=E9=A1=B9=E7=9B=AE=EF=BC=8C=E6=A1=88=E4=BE=8B bug =E6=AF=94=
+=E4=BB=8E 5:1 =E6=8F=90=E5=8D=87=E5=88=B0 9:1 =E4=BB=A5=E4=B8=8A=EF=BC=8C=
+=E8=87=AA=E6=B5=8B=E9=98=B6=E6=AE=B5=E8=B4=A8=E9=87=8F=E6=8F=90=E5=8D=87=E6=
+=98=8E=E6=98=BE=E3=80=82</li>
+</ol>
+<p><strong>=E9=95=BF=E6=9C=9F=E4=B8=BE=E6=8E=AA</strong>=EF=BC=9A</p>
+<ol>
+<li>=E6=96=B0=E9=A1=B9=E7=9B=AE=E6=96=B0=E6=A8=A1=E5=9D=97=E5=8D=95=E6=B5=
+=8B=E5=85=A8=E8=A6=86=E7=9B=96=E3=80=81=E6=94=B9=E5=8A=A8=E8=B6=85 200 =E8=
+=A1=8C=E6=A8=A1=E5=9D=97=E8=A1=A5=E9=BD=90=E5=8D=95=E6=B5=8B=EF=BC=9B</li>
+<li>12 =E6=9C=88=E5=BA=95=E5=AE=8C=E6=88=90 50% =E4=B8=9A=E5=8A=A1=E6=A8=A1=
+=E5=9D=97=E5=8D=95=E6=B5=8B=E8=A6=86=E7=9B=96=EF=BC=8C2027 Q1 =E8=BE=BE 90%=
+=EF=BC=9B</li>
+<li>SONiC =E4=BA=8C=E5=BC=80=E6=A8=A1=E5=9D=97=E5=AE=8C=E6=88=90=E5=8D=95=
+=E6=B5=8B+=E6=B5=8B=E8=AF=95=E6=A1=88=E4=BE=8B=E8=87=AA=E5=8A=A8=E5=8C=96=
+=EF=BC=8C=E5=AE=9E=E7=8E=B0=E5=85=A8=E6=B5=81=E7=A8=8B=E5=BC=80=E5=8F=91=E6=
+=B5=81=E5=8F=8A SONiC AI =E6=8E=92=E9=9A=9C=E5=85=A8=E8=A6=86=E7=9B=96=EF=
+=BC=8C=E8=A6=86=E7=9B=96=E7=8E=87=E8=BE=BE=E5=88=B090%</li>
+</ol>
+<p>=E9=87=8C=E7=A8=8B=E7=A2=91=E4=B8=89 + =E5=9B=9B=EF=BC=9A=E5=B7=A5=E5=85=
+=B7=E5=BC=80=E5=8F=91=E8=83=BD=E5=8A=9B=E3=80=81=E3=80=8A=E5=BA=94=E7=94=A8=
+=E6=A0=87=E5=87=86=E3=80=8B=E4=B8=8E=E5=B7=A5=E5=85=B7=E5=BA=93=EF=BC=888.3=
+1 / 10.31=EF=BC=89----<strong>=E8=AF=A5=E6=88=90=E7=8E=B0=E6=9C=89=E6=88=90=
+=E6=9E=9C=E5=A6=82=E4=BD=95=E6=B2=89=E6=B7=80=EF=BC=8C=E5=A6=82=E4=BD=95=E5=
+=A4=8D=E7=94=A8=EF=BC=8C=E5=8F=91=E5=B8=83</strong><br><strong>=E5=B7=B2=E5=
+=AE=8C=E6=88=90=EF=BC=9A</strong></p>
+<ol>
+<li>=E5=B8=B8=E8=A7=84=E4=BA=A4=E6=8D=A2=E6=9C=BA=EF=BC=88=E7=89=B9=E6=80=
+=A7=E5=BC=80=E5=8F=91=E7=B1=BB=EF=BC=89=EF=BC=9A=E9=9C=80=E6=B1=82=E5=BC=80=
+=E5=8F=91=E4=B8=9A=E5=8A=A1=E6=B5=81=E3=80=81=E6=8E=92=E9=9A=9C=E4=B8=9A=E5=
+=8A=A1=E6=B5=81=E3=80=81=E6=B5=8B=E8=AF=95=E6=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=
+=A1=E4=B8=9A=E5=8A=A1=E6=B5=81=E5=AE=8C=E6=88=90=E8=AF=95=E7=82=B9=E9=AA=8C=
+=E8=AF=81=EF=BC=9B+++
+<ol>
+<li>=E9=94=8B=E9=80=9F=E7=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D=EF=BC=9A=E9=80=
+=82=E9=85=8D=E4=B8=9A=E5=8A=A1=E6=B5=81=E8=90=BD=E5=9C=B0=EF=BC=8C=E6=B5=8B=
+=E8=AF=95=E5=85=A8=E9=98=B6=E6=AE=B5=E4=B8=9A=E5=8A=A1=E6=B5=81=E5=BE=85=E6=
+=B5=8B=E8=AF=95=E6=8A=95=E5=85=A5=E5=90=8E=E8=A1=A5=E9=BD=90=E3=80=82<br><b=
+r></li>
+</ol></li>
+<li>=E6=99=BA=E7=AE=97=E4=BA=A4=E6=8D=A2=E6=9C=BA=EF=BC=9AAI=E5=BC=80=E5=8F=
+=91=E6=B5=8B=E8=AF=95=E5=85=A8=E6=B5=81=E7=A8=8B=EF=BC=88AI =E6=8E=92=E9=9A=
+=9C=E4=B8=9A=E5=8A=A1=E6=B5=81=E3=80=81=E5=91=BD=E4=BB=A4=E8=A1=8C AI =E5=
+=BC=80=E5=8F=91=E4=B8=9A=E5=8A=A1=E6=B5=81=E8=AF=95=E7=82=B9=E9=AA=8C=E8=AF=
+=81=E5=AE=8C=E6=88=90=EF=BC=9B=E9=9C=80=E6=B1=82=E5=BC=80=E5=8F=91=E4=B8=9A=
+=E5=8A=A1=E6=B5=81=E5=AE=8C=E6=88=90 70%=E3=80=81=E6=B5=8B=E8=AF=95=E5=85=
+=A8=E9=98=B6=E6=AE=B5=E4=B8=9A=E5=8A=A1=E6=B5=81=E5=AE=8C=E6=88=9090%=EF=BC=
+=89=EF=BC=8C=E5=AE=8C=E6=88=90=E5=BA=A680%</li>
+</ol>
+<p>=E4=B8=8B=E4=B8=80=E6=AD=A5=EF=BC=9A</p>
+<ol>
+<li>=E5=B7=B2=E8=B7=91=E9=80=9A=E7=9A=84 2=E6=9D=A1=E4=B8=9A=E5=8A=A1=E6=B5=
+=81=E6=B5=81=E7=A8=8B=E5=8C=96=E5=9B=BA=E5=8C=96=EF=BC=88=E6=B5=81=E7=A8=8B=
+=E3=80=81=E5=B7=A5=E5=85=B7=E3=80=81=E6=96=87=E6=A1=A3=EF=BC=89=EF=BC=8C=E6=
+=96=B0=E9=A1=B9=E7=9B=AE=E5=BC=80=E7=AE=B1=E5=8D=B3=E7=94=A8 --11 =E6=9C=88=
+=E5=BA=95=EF=BC=9B</li>
+<li>HCI=E4=BB=B7=E5=80=BC=E8=81=94=E5=8A=A8=E9=A1=B9=E7=9B=AE=E5=A4=8D=E7=
+=9B=98=E5=AE=8C=E6=88=90=E5=90=8E=EF=BC=8C=E5=AE=8C=E6=88=90=E3=80=8Asw-AIC=
+oding =E5=BA=94=E7=94=A8=E6=A0=87=E5=87=86=E3=80=8B=E7=BC=96=E5=88=B6=EF=BC=
+=8C=E8=A6=86=E7=9B=96=E5=B8=B8=E8=A7=84=E4=BA=A4=E6=8D=A2=E6=9C=BA=E3=80=81=
+=E6=99=BA=E7=AE=97=E9=A1=B9=E7=9B=AE=E7=B1=BB=E5=9E=8B=E3=80=8212=E6=9C=88<=
+/li>
+</ol>
+<p>=E9=87=8C=E7=A8=8B=E7=A2=91=E4=BA=94=EF=BC=9A=E6=96=B0=E7=A1=AC=E4=BB=B6=
+=E9=80=82=E9=85=8D=E5=85=A8=E6=B5=81=E7=A8=8B AICoding=EF=BC=8C=E5=91=A8=E6=
+=9C=9F=E7=BC=A9=E7=9F=AD=E2=89=A550%</p>
+<p><strong>=E5=B7=B2=E5=AE=8C=E6=88=90=EF=BC=9A</strong></p>
+<ol>
+<li>=E9=94=8B=E9=80=9F=E9=80=82=E9=85=8D=E6=B5=81=E7=A8=8B=E6=8B=86=E5=88=
+=86=E4=B8=BA 16 =E4=B8=AA=E5=AD=90=E6=A8=A1=E5=9D=97=EF=BC=8C=E6=AD=A3=E5=
+=9C=A8=E5=88=86=E6=A8=A1=E5=9D=97=E5=BC=80=E5=8F=91=EF=BC=88=E9=95=BF=E6=9C=
+=9F=E5=B7=A5=E7=A8=8B=EF=BC=89=E3=80=82</li>
+<li>=E8=AF=95=E7=82=B9=E9=AA=8C=E8=AF=81=EF=BC=88HS 8 =E5=8F=A3=E8=BF=9C=E7=
+=AB=AF=E6=A8=A1=E7=BB=84 HS3000RU-10X-PWR-SI-8T=EF=BC=89=E2=80=94=E2=80=94=
+=E7=9B=AE=E6=A0=87=E8=BE=BE=E6=88=90=EF=BC=9A</li>
+</ol>
+<p><strong>=E8=90=BD=E5=9C=B0=E6=95=88=E6=9E=9C=EF=BC=9A</strong></p>
+<p>1=EF=BC=8CHS 8=E5=8F=A3=E8=BF=9C=E7=AB=AF=E6=A8=A1=E7=BB=84=E6=96=B0=E7=
+=A1=AC=E4=BB=B6=E7=89=88=E6=9C=AC=E8=90=BD=E5=9C=B0=EF=BC=8C=E4=BB=8E=E5=8E=
+=9F=E6=9D=A5=E7=9A=846=E4=B8=AA=E6=9C=88=EF=BC=88=E5=BC=80=E5=8F=912=E4=B8=
+=AA=E6=9C=88+=E6=B5=8B=E8=AF=953=E4=B8=AA=E6=9C=88=EF=BC=89=E5=88=B0=E8=AE=
+=A1=E5=88=92=E7=9A=842.5=E4=BA=BA=E6=9C=88=EF=BC=88=E5=BC=80=E5=8F=911=E4=
+=B8=AA=E6=9C=88+=E6=B5=8B=E8=AF=951.5=E4=B8=AA=E6=9C=88=EF=BC=89=EF=BC=8C=
+=E5=AE=9E=E9=99=85=E9=80=82=E9=85=8D=E9=98=B6=E6=AE=B5=E7=9B=AE=E6=A0=87=E5=
+=B7=B2=E7=BB=8F=E8=BE=BE=E6=88=90=E3=80=82</p>
+<p>2=EF=BC=8CHS 8=E5=8F=A3=E8=BF=9C=E7=AB=AF=E6=A8=A1=E7=BB=84=E6=B5=8B=E8=
+=AF=95=E9=98=B6=E6=AE=B5=E6=95=88=E6=9E=9C=E5=9C=A812=E6=9C=88=E4=BB=BD=E4=
+=BD=93=E7=8E=B0=E3=80=82</p>
+<p>3=EF=BC=8C=E9=80=82=E9=85=8D=E5=85=A8=E6=B5=81=E7=A8=8B=EF=BC=8C=E9=80=
+=82=E9=85=8D=E5=88=B0=E5=9B=BD=E4=BA=A7=E5=8C=96=E7=BA=BF=E5=8D=A1=E4=B8=8A=
+=EF=BC=8C<span style=3D"color: rgb(255,0,0);">=E5=B0=86=E7=BA=BF=E5=8D=A1=
+=E7=9A=84=E9=80=82=E9=85=8D=E5=91=A8=E6=9C=9F=E7=BC=A9=E7=9F=AD50%</span>=
+=E3=80=82</p>
+<p>=E9=87=8C=E7=A8=8B=E7=A2=91=E5=85=AD=EF=BC=9A=E9=A1=B9=E7=9B=AE=E7=AB=AF=
+=E5=88=B0=E7=AB=AF=E7=BB=BC=E5=90=88=E6=8F=90=E6=95=88=E2=89=A550%=EF=BC=88=
+12.20=EF=BC=89=E2=80=94=E2=80=94 OKR =E6=9C=80=E7=BB=88=E4=BB=B7=E5=80=BC=
+=E6=A3=80=E9=AA=8C</p>
+<p><strong>6.1 =E5=BB=BA=E7=AB=8B=E9=A1=B9=E7=9B=AE=E7=BA=A7AI-Native=E5=9F=
+=BA=E7=BA=BF=EF=BC=8811.30=EF=BC=89=EF=BC=9A</strong></p>
+<p><strong>=E5=AE=8C=E6=88=90=E6=83=85=E5=86=B5=EF=BC=9A</strong></p>
+<p>1=EF=BC=8C=E5=B7=B2=E5=AE=8C=E6=88=90=E5=88=9D=E7=A8=BF=EF=BC=8C=E5=BE=
+=85=E9=A1=B9=E7=9B=AE=E7=BB=93=E6=9D=9F=EF=BC=8C=E5=A4=8D=E7=9B=98=E6=97=B6=
+=E6=9B=B4=E6=96=B0=E5=92=8C=E6=A0=A1=E5=87=86=E6=95=B0=E6=8D=AE=EF=BC=8C=E4=
+=BB=A5 HCI =E4=BB=B7=E5=80=BC=E8=81=94=E5=8A=A8=E7=89=88=E6=9C=AC=E4=B8=BA=
+=E5=AF=B9=E8=B1=A1=EF=BC=8C=E5=AE=8C=E6=88=90=E7=AB=AF=E5=88=B0=E7=AB=AF=EF=
+=BC=88=E9=9C=80=E6=B1=82=E2=86=92=E8=AE=BE=E8=AE=A1=E2=86=92=E7=BC=96=E7=A0=
+=81=E2=86=92=E8=87=AA=E6=B5=8B=E2=86=92=E8=AF=84=E5=AE=A1=E2=86=92=E9=9B=86=
+=E6=88=90=E6=B5=8B=E8=AF=95=E2=86=92=E5=8F=91=E5=B8=83=E2=86=92=E8=BF=AD=E4=
+=BB=A3=EF=BC=89=E5=9F=BA=E7=BA=BF=EF=BC=9A=E5=90=84=E7=8E=AF=E8=8A=82=E5=B7=
+=A5=E6=97=B6=E5=8D=A0=E6=AF=94=E3=80=81=E7=8E=AF=E8=8A=82=E9=97=B4=E7=AD=89=
+=E5=BE=85=E6=97=B6=E9=97=B4=E3=80=81=E8=BF=94=E5=B7=A5=E7=8E=87=E3=80=81=E5=
+=85=B3=E9=94=AE=E8=B7=AF=E5=BE=84=E4=B8=8E TOP =E7=93=B6=E9=A2=88=E5=85=A8=
+=E9=83=A8=E8=AF=86=E5=88=AB=E3=80=82</p>
+<p><br><strong>6.2 =E6=B6=88=E9=99=A4=E7=93=B6=E9=A2=88=EF=BC=8C=E6=94=B9=
+=E9=80=A0=E4=B8=9A=E5=8A=A1=E6=B5=81=EF=BC=8810.31=EF=BC=89=EF=BC=9A</stron=
+g></p>
+<p><strong>=E8=AF=86=E5=88=AB=E7=93=B6=E9=A2=88=E4=B9=8B=E4=B8=80</strong>=
+=EF=BC=9A=E8=AE=BE=E8=AE=A1=E4=B8=8D=E5=A4=9F=E8=AF=A6=E7=BB=86=E5=AF=BC=E8=
+=87=B4=E7=BC=96=E7=A0=81=E8=BF=94=E5=B7=A5=EF=BC=88=E8=B4=A8=E9=87=8F=E5=89=
+=8D=E7=BD=AE=E4=B8=8D=E8=B6=B3=EF=BC=89=EF=BC=9B</p>
+<p>=E6=94=B9=E9=80=A0=E6=89=8B=E6=AE=B5=EF=BC=9A<br>1=EF=BC=8C=E4=BF=AE=E6=
+=94=B9=E8=AE=BE=E8=AE=A1=E6=96=87=E6=A1=A3=E6=A8=A1=E6=9D=BF=E5=92=8C=E8=A7=
+=84=E8=8C=83<br>2=EF=BC=8C=E5=8D=95=E6=B5=8B+=E8=87=AA=E5=8A=A8=E5=8C=96=E8=
+=87=AA=E6=B5=8B=E6=A1=88=E4=BE=8B=E6=8F=90=E5=8D=87=E8=87=AA=E6=B5=8B=E6=95=
+=88=E7=8E=87=EF=BC=9B<br>3=EF=BC=8Ctdd-loop =E6=89=93=E9=80=9A"=E8=87=AA=E6=
+=B5=8B=E2=86=92=E9=97=AE=E9=A2=98=E4=BF=AE=E5=A4=8D=E2=86=92=E9=AA=8C=E8=AF=
+=81"=E9=97=AD=E7=8E=AF=EF=BC=9B</p>
+<p><strong>=E8=90=BD=E5=9C=B0=E6=95=88=E6=9E=9C=EF=BC=9A</strong><br>HCI =
+=E8=81=94=E5=8A=A8=E9=A1=B9=E7=9B=AE=E5=BC=80=E5=8F=91=E6=95=B4=E4=BD=93=E6=
+=8F=90=E6=95=8850%=EF=BC=88=E8=AE=BE=E8=AE=A1=E9=98=B6=E6=AE=B5=E6=95=88=E8=
+=83=BD +20%=E3=80=81=E5=BC=80=E5=8F=91=E9=98=B6=E6=AE=B5 +65%=EF=BC=89=EF=
+=BC=8C=E6=B5=8B=E8=AF=95=E9=98=B6=E6=AE=B5=E6=8F=90=E5=8D=8710%=E3=80=82</p=
+>
+<p><strong>6.3 HCI =E4=BB=B7=E5=80=BC=E8=81=94=E5=8A=A8=E7=89=88=E6=9C=AC=
+=E5=85=A8=E6=B5=81=E7=A8=8B=E9=AA=8C=E8=AF=81=E2=80=94=E2=80=9450% =E6=8F=
+=90=E6=95=88=E7=9B=AE=E6=A0=87=E4=B8=8E=E5=A4=8D=E7=9B=98=EF=BC=8812.10=EF=
+=BC=89=EF=BC=9A</strong><br><strong>=E4=B8=8B=E4=B8=80=E6=AD=A5=E8=AE=A1=E5=
+=88=92=EF=BC=9A</strong><br>1=EF=BC=8CHCI =E4=BB=B7=E5=80=BC=E8=81=94=E5=8A=
+=A8=E7=89=88=E6=9C=AC=E6=8C=89=E6=96=B0=E6=B5=81=E7=A8=8B=E4=BA=A4=E4=BB=98=
+=E4=B8=AD=EF=BC=8C11 =E6=9C=88=E5=BA=95=E5=AE=8C=E6=88=90=E5=A4=8D=E7=9B=98=
+=E5=92=8C=E6=B5=81=E7=A8=8B=E6=96=B9=E6=B3=95=E6=B2=89=E6=B7=80=EF=BC=9B</p=
+>
+<p><br><strong>6.4 =E8=B4=A8=E9=87=8F=E4=BF=9D=E9=9A=9C=E2=80=94=E2=80=94=
+=E8=B4=A8=E9=87=8F=E4=B8=8D=E5=8A=A3=E5=8C=96=EF=BC=8812.20=EF=BC=89=EF=BC=
+=9A</strong><br>=E5=AE=8C=E6=88=90=E6=83=85=E5=86=B5=EF=BC=9A</p>
+<p>AI =E7=94=9F=E6=88=90=E4=BA=A7=E7=89=A9=EF=BC=88=E4=BB=A3=E7=A0=81/=E6=
+=B5=8B=E8=AF=95=E7=94=A8=E4=BE=8B/=E6=96=87=E6=A1=A3=EF=BC=89AI =E5=AE=A1=
+=E6=9F=A5+=E4=BA=BA=E5=B7=A5=E7=A1=AE=E8=AE=A4=E5=8F=8C=E4=BF=9D=E9=99=A9=
+=EF=BC=9BCICD =E9=97=A8=E7=A6=81+=E6=B5=8B=E8=AF=95=E9=98=B6=E6=AE=B5=E4=BA=
+=BA=E5=B7=A5=E5=AE=A1=E6=A0=B8=E6=89=A7=E8=A1=8C=E5=85=9C=E5=BA=95=EF=BC=9B=
+=E5=B7=B2=E8=B0=83=E7=A0=94=E5=80=9F=E9=89=B4 sxf HCI =E5=9B=A2=E9=98=9F=E5=
+=AE=9E=E8=B7=B5=EF=BC=9B<br>=E8=90=BD=E5=9C=B0=E6=95=88=E6=9E=9C=EF=BC=9A</=
+p>
+<p>HCI=EF=BC=88=E4=B8=9A=E5=8A=A1=E5=8A=9F=E8=83=BD=E9=A1=B9=E7=9B=AE=EF=BC=
+=89=E6=A1=88=E4=BE=8B bug =E6=AF=94 5.x:1 =E2=86=92 9:1 =E4=BB=A5=E4=B8=8A=
+=EF=BC=8C=E7=BC=BA=E9=99=B7=E7=8E=87=E4=B8=8E=E8=BF=94=E5=B7=A5=E7=8E=87=E6=
+=9C=AA=E5=8A=A3=E4=BA=8E=E5=9F=BA=E7=BA=BF=EF=BC=9B</p>
+<p><strong>=E4=B8=8B=E4=B8=80=E6=AD=A5=E8=AE=A1=E5=88=92=EF=BC=9A</strong><=
+/p>
+<ol>
+<li>=E5=A4=8D=E7=9B=98=E5=AE=8C=EF=BC=8C=E8=B4=A8=E9=87=8F=E4=BF=9D=E8=AF=
+=81=E6=9C=BA=E5=88=B6=E6=9B=B4=E6=96=B0=E8=BF=9B=E9=A1=B9=E7=9B=AE=E6=B5=81=
+=E7=A8=8B=EF=BC=8811 =E6=9C=88=E5=BA=95=EF=BC=89=EF=BC=9B</li>
+<li>=E4=B8=9A=E7=95=8C AI =E9=A1=B9=E7=9B=AE=E8=B4=A8=E9=87=8F=E6=9C=BA=E5=
+=88=B6=E8=B0=83=E7=A0=94=EF=BC=88AI =E4=BB=A3=E7=A0=81=E5=AE=A1=E6=9F=A5=E3=
+=80=81=E5=B9=BB=E8=A7=89=E6=B2=BB=E7=90=86=E3=80=81=E8=B4=A8=E9=87=8F=E9=97=
+=A8=E7=A6=81=EF=BC=89=E5=BD=A2=E6=88=90=E7=BB=93=E8=AE=BA +=E3=80=8A=E4=BA=
+=A4=E6=8D=A2=E6=9C=BA AI =E5=8C=96=E6=B5=81=E7=A8=8B=E8=B4=A8=E9=87=8F=E4=
+=BF=9D=E9=9A=9C=E6=96=B9=E6=A1=88=E3=80=8B=E6=96=87=E6=A1=A3=EF=BC=8812 =E6=
+=9C=88=E4=B8=AD=EF=BC=89=EF=BC=9B</li>
+<li>=E4=B8=8A=E7=BA=BF=E5=90=8E=E4=B8=A5=E9=87=8D=E9=97=AE=E9=A2=98=E6=95=
+=B0=E5=AF=B9=E6=AF=94=EF=BC=8812=E6=9C=88=EF=BC=89=E3=80=82</li>
+</ol>
+</div>
+</div>
+<h2 id=3D"id-2026=E5=B9=B4OKR-11=E6=9C=88-=E2=91=A4=E7=BB=84=E7=BB=87=E5=BB=
+=BA=E8=AE=BE">=E2=91=A4 =E7=BB=84=E7=BB=87=E5=BB=BA=E8=AE=BE</h2>
+<p><span style=3D"color: rgb(0,0,0);"><strong>O =C2=B7 =E7=9B=AE=E6=A0=87</=
+strong></span><br><span style=3D"color: rgb(0,0,0);"> O=EF=BC=9A=E6=9E=84=
+=E5=BB=BA=E4=BB=A5=E5=AE=A2=E6=88=B7=E4=B8=BA=E4=B8=AD=E5=BF=83=E3=80=81=E6=
+=A2=AF=E9=98=9F=E6=9C=89=E5=90=8E=E5=8A=B2=E7=9A=84=E6=94=BB=E5=9D=9A=E5=9E=
+=8B=E5=9B=A2=E9=98=9F=EF=BD=9C=E6=80=BB=E8=B4=9F=E8=B4=A3=E4=BA=BA=EF=BC=9A=
+=E5=90=B4=E4=BA=AE</span><br><span style=3D"color: rgb(0,0,0);"> <strong>=
+=E7=8E=B0=E7=8A=B6=E5=92=8C=E5=B7=AE=E8=B7=9D</strong></span></p>
+<ol>
+<li>=E6=97=A0=E5=9B=BA=E5=AE=9A=E5=AE=A2=E6=88=B7=E9=9B=B6=E8=B7=9D=E7=A6=
+=BB=E5=9B=BA=E5=AE=9A=E6=9C=BA=E5=88=B6</li>
+<li>=E7=9F=AD=E6=9C=9F=E4=B8=9A=E5=8A=A1=E9=9C=80=E8=A6=81=E9=AB=98 T=E3=80=
+=81=E4=B8=93=E5=AE=B6=E5=A4=84=E7=90=86=E5=B8=B8=E8=A7=84=E4=B8=9A=E5=8A=A1=
+=EF=BC=8C=E6=9C=89=E4=B8=80=E5=AE=9A=E7=9A=84=E5=86=B2=E7=AA=81</li>
+<li>=E6=A0=B8=E5=BF=83=E5=B2=97=E4=BD=8D=E4=BA=BA=E5=91=98=E8=83=BD=E5=8A=
+=9B=E5=AD=98=E5=9C=A8=E4=B8=80=E4=BA=9B=E7=BB=B4=E5=BA=A6=E7=9A=84=E5=B7=AE=
+=E8=B7=9D</li>
+<li>=E5=9B=A2=E9=98=9F=E5=B9=B4=E8=BD=BB=E6=88=90=E5=91=98=E5=8D=A0=E6=AF=
+=94=E8=BE=83=E4=BD=8E</li>
+</ol>
+<p>KR1=EF=BC=9A=E4=BA=A7=E7=BA=BF=E6=A0=B8=E5=BF=83=E5=B2=97=E4=BD=8D=EF=BC=
+=88=E8=A7=84=E5=88=92=E3=80=81=E6=9E=B6=E6=9E=84=E5=B8=88=E3=80=81PMO=E3=80=
+=81TL=EF=BC=89=E5=AD=A3=E5=BA=A6=E8=B5=B0=E8=AE=BF=E5=AE=A2=E6=88=B7=EF=BC=
+=8C=E5=9C=A8=E6=95=99=E8=82=B2=E3=80=81=E5=88=B6=E9=80=A0=E4=B8=9A=E3=80=81=
+=E5=A4=A7=E5=AE=A2=E6=88=B7=EF=BC=8C=E5=BD=A2=E6=88=90=E5=8F=AF=E5=86=85=E9=
+=83=A8=E5=88=86=E4=BA=AB=E7=9A=84=E5=AE=A2=E6=88=B7=E4=BB=B7=E5=80=BC=E6=B4=
+=9E=E5=AF=9F=E6=8A=A5=E5=91=8A=E3=80=81=E5=AE=A2=E6=88=B7=E7=94=BB=E5=83=8F=
+=E7=9F=A5=E8=AF=86=E5=BA=93=EF=BC=8C=E8=AF=86=E5=88=AB=E5=88=B0=E7=9A=84=E9=
+=9C=80=E6=B1=82=E3=80=81=E9=97=AE=E9=A2=98=E8=BD=AC=E5=8C=96=E4=B8=BA=E4=BA=
+=A7=E5=93=81=E5=85=AC=E5=85=B1=E9=9C=80=E6=B1=82 =E2=89=A52 =E9=A1=B9/=E5=
+=AD=A3=E5=BA=A6=EF=BC=8C=E7=BA=B3=E5=85=A5=E4=BA=A7=E5=93=81 roadmap</p>
+<p><strong>=E5=AE=8C=E6=88=90=E6=83=85=E5=86=B5</strong></p>
+<ul>
+<li>H2 =EF=BC=8C=E6=A0=B8=E5=BF=83=E5=B2=97=E4=BD=8D=E5=8F=82=E4=B8=8E=E5=
+=AE=A2=E6=88=B7=E8=B5=B0=E8=AE=BF=EF=BC=8C=E5=AE=8C=E6=88=90=E4=BA=86=E6=99=
+=BA=E7=AE=97=E4=BA=A4=E6=8D=A2=E6=9C=BA=E7=9A=84=E9=94=80=E5=94=AE=E9=80=9A=
+=E8=B7=AF=E3=80=81=E5=AE=A2=E6=88=B7=E9=9C=80=E6=B1=82=E8=B0=83=E7=A0=94=E3=
+=80=82</li>
+</ul>
+<p><strong>=E8=90=BD=E5=9C=B0=E6=95=88=E6=9E=9C</strong></p>
+<ul>
+<li>=E5=AE=8C=E6=88=90=E4=BA=86=E6=99=BA=E7=AE=97=E4=BA=A4=E6=8D=A2=E6=9C=
+=BA=E7=9A=84=E4=BB=B7=E5=80=BC=E7=AB=8B=E9=A1=B9=EF=BC=8C=E4=BD=BF=E6=99=BA=
+=E7=AE=97=E4=BA=A4=E6=8D=A2=E6=9C=BA=E9=A1=B9=E7=9B=AE=E7=9A=84=E7=94=A8=E6=
+=88=B7=E9=9C=80=E6=B1=82=E5=92=8C=E7=B3=BB=E7=BB=9F=E9=9C=80=E6=B1=82=E9=A1=
+=BA=E5=88=A9=E5=AE=8C=E6=88=90=E3=80=82</li>
+<li>=E5=B0=86=E6=99=BA=E7=AE=97=E5=9C=BA=E6=99=AF=E7=9A=84=E5=8A=9F=E8=83=
+=BD=E9=9C=80=E6=B1=82=E6=95=88=E6=9E=9C=EF=BC=8C=E5=88=B6=E4=BD=9C=E6=88=90=
+=E5=9F=B9=E8=AE=AD=E6=96=87=E6=A1=A3=EF=BC=8C=E5=8F=8D=E5=93=BA=E7=A0=94=E5=
+=8F=91=E5=9B=A2=E9=98=9F=EF=BC=8C=E4=BD=BF=E6=95=B4=E4=B8=AA=E5=9B=A2=E9=98=
+=9F=E5=AF=B9=E6=99=BA=E7=AE=97=E6=9C=89=E5=85=A8=E9=9D=A2=E7=9A=84=E4=BA=86=
+=E8=A7=A3=E3=80=82<br><br></li>
+</ul>
+<p><strong>=E9=95=BF=E6=9C=9F=E4=B8=BE=E6=8E=AA</strong></p>
+<p><strong>=E4=B8=BE=E6=8E=AA 1=EF=BC=9A=E5=BB=BA=E7=AB=8B=E5=85=A8=E5=91=
+=98=E4=BA=A7=E7=BA=BF owner =E6=84=8F=E8=AF=86</strong></p>
+<p><span style=3D"color: rgb(0,0,0);">=E7=9B=AE=E5=89=8D=E9=83=A8=E9=97=A8=
+=E6=A0=B8=E5=BF=83=E5=B2=97=E4=BD=8D=E5=B7=B2=E5=88=9D=E6=AD=A5=E5=85=B7=E5=
+=A4=87=E4=BA=A7=E7=BA=BF owner =E6=84=8F=E8=AF=86=EF=BC=8C=E5=90=8E=E7=BB=
+=AD=E9=80=9A=E8=BF=87=E8=BF=99=E4=BA=9B=E6=A0=B8=E5=BF=83=E5=B2=97=E4=BD=8D=
+=E5=B8=A6=E5=8A=A8=E9=83=A8=E9=97=A8=E5=85=A8=E5=91=98=E6=8B=A5=E6=9C=89 ow=
+ner =E6=84=8F=E8=AF=86=EF=BC=8C=E8=B4=A3=E4=BB=BB=E7=94=B0=E6=84=8F=E8=AF=
+=86=EF=BC=8C=E6=BF=80=E6=B4=BB=E5=9B=A2=E9=98=9F=E6=B4=BB=E5=8A=9B=E3=80=82=
+</span></p>
+<p><br></p>
+<p><br> KR2=EF=BC=9A=E9=AB=98 T =E4=BA=BA=E5=91=98=E9=80=9A=E8=BF=87=E9=AB=
+=98=E7=9B=AE=E6=A0=87=E9=A9=B1=E5=8A=A8=EF=BC=8C=E5=9C=A8=E4=BA=A7=E5=93=81=
+=E5=AE=A2=E6=88=B7=E4=BD=93=E9=AA=8C=E5=85=B8=E5=9E=8B=E7=97=9B=E7=82=B9=E3=
+=80=81=E7=AB=9E=E4=BA=89=E5=8A=9B=E7=9F=AD=E6=9D=BF=E3=80=81=E6=80=A7=E8=83=
+=BD=E5=B7=AE=E8=B7=9D=E7=AD=89=E7=BB=B4=E5=BA=A6=E6=94=BB=E5=85=8B=E6=8A=80=
+=E6=9C=AF=E9=9A=BE=E9=A2=98=EF=BC=8CT6 =E5=8F=8A=E4=BB=A5=E4=B8=8A=E4=BA=BA=
+=E5=91=98=E6=AF=8F=E4=BA=BA=E8=87=B3=E5=B0=91=E8=BD=AC=E5=8C=96=E4=B8=BA=E4=
+=B8=80=E7=AF=87=E6=8A=80=E6=9C=AF=E4=B8=93=E5=88=A9=E3=80=82</p>
+<p><strong>=E5=AE=8C=E6=88=90=E6=83=85=E5=86=B5</strong></p>
+<p>=E5=B7=B2=E5=90=91=E9=AB=98 T=E5=AE=89=E6=8E=92=E4=BA=86=E7=9B=AE=E5=89=
+=8D=E9=83=A8=E9=97=A8=E6=80=A5=E9=9C=80=E6=94=BB=E5=85=8B=E7=9A=84=E6=8A=80=
+=E6=9C=AF=E9=9A=BE=E9=A2=98=E3=80=82</p>
+<p><strong>=E2=91=A0 =E5=88=98=E7=8E=89=E8=AE=AD=EF=BC=9A=E6=94=BB=E5=85=B3=
+ SONiC=E6=A1=86=E6=9E=B6=E5=9C=A8=E5=9B=BD=E4=BA=A7=E8=B6=85=E8=9E=8D=E5=90=
+=88=E4=BA=A4=E6=8D=A2=E6=9C=BA=E4=B8=8A=E8=BF=90=E8=A1=8C=E7=9A=84=E6=80=A7=
+=E8=83=BD=E7=93=B6=E9=A2=88</strong></p>
+<ul>
+<li>=E5=B7=B2=E7=BB=8F=E5=9F=BA=E6=9C=AC=E5=AE=8C=E6=88=90=E6=80=A7=E8=83=
+=BD=E4=BC=98=E5=8C=96=EF=BC=8C=E5=AF=B9=E9=BD=90=E6=B5=AA=E6=BD=AE=E7=9A=84=
+=E8=A1=A8=E9=A1=B9=E8=A7=84=E6=A0=BC=E5=92=8C=E6=95=B0=E6=8D=AE=E5=90=8C=E6=
+=AD=A5=E6=80=A7=E8=83=BD=EF=BC=8C=E9=A2=84=E6=9C=9F=E8=BE=BE=E6=88=90</li>
+</ul>
+<p><strong>=E2=91=A1 =E5=BD=AD=E9=9B=A8=E6=9E=97=EF=BC=9A=E9=80=9A=E8=BF=87=
+=E9=87=8D=E6=96=B0Flash=E8=AF=BB=E5=86=99=E4=BC=98=E5=8C=96=EF=BC=8C=E4=BC=
+=98=E5=8C=96=E4=BA=A4=E6=8D=A2=E6=9C=BAFlash=E7=9A=84=E4=BD=BF=E7=94=A8=E5=
+=AF=BF=E5=91=BD</strong></p>
+<ul>
+<li>=E5=AE=8C=E6=88=90=E6=83=85=E5=86=B5=EF=BC=9A=E5=B7=B2=E7=BB=8F=E5=9C=
+=A811=E6=9C=88=E7=9A=84=E8=B4=A8=E9=87=8F=E7=89=88=E6=9C=AC=E4=B8=AD=E8=90=
+=BD=E5=9C=B0</li>
+</ul>
+<p><strong>=E2=91=A2=E6=9D=8E=E9=91=AB=EF=BC=9ASONIC=E9=A1=B9=E7=9B=AEAI=E6=
+=B5=8B=E8=AF=95=E6=89=A7=E8=A1=8C=E5=85=A8=E6=B5=81=E7=A8=8B=EF=BC=8C=E6=9C=
+=80=E7=BB=88=E8=BE=BE=E6=88=90=E8=BF=AD=E4=BB=A30=E7=9A=84=E6=89=80=E6=9C=
+=89=E6=A8=A1=E5=9D=97AI=E6=B5=8B=E8=AF=95=E6=89=A7=E8=A1=8C</strong></p>
+<ul>
+<li><p>=E4=B8=BB=E5=AF=BC=E4=BB=8E=E9=9C=80=E6=B1=82=E5=BC=80=E5=A7=8B-=E6=
+=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=A1-=E6=AD=A5=E9=AA=A4=E8=AE=BE=E8=AE=A1-=E6=
+=B5=8B=E8=AF=95=E6=89=A7=E8=A1=8C--=E8=B4=A8=E9=87=8F=E5=88=86=E6=9E=90-=E6=
+=A1=88=E4=BE=8B=E5=8A=A0=E5=BC=BA=E2=80=93bug=E6=8F=90=E4=BA=A4=E7=AD=89=E5=
+=AE=9E=E7=8E=B0=E5=85=A8=E5=A5=97AI=E6=B5=8B=E8=AF=95=E6=89=A7=E8=A1=8C</p>=
+</li>
+</ul>
+<p><strong>=E2=91=A3=E9=99=88=E4=BF=9D=E5=85=89=EF=BC=9A=E5=BF=AB=E9=80=9F=
+=E6=8E=8C=E6=8F=A1 BGP =E5=A4=8D=E6=9D=82=E8=B7=AF=E7=94=B1=E5=8D=8F=E8=AE=
+=AE/=E4=BD=BF=E7=94=A8=E5=9C=BA=E6=99=AF=EF=BC=8C=E9=AB=98=E6=95=88=E4=BF=
+=AE=E5=A4=8D=E8=AF=A5=E6=A8=A1=E5=9D=97=E8=B4=A8=E9=87=8F=E9=97=AE=E9=A2=98=
+=E8=BE=BE=E6=88=90=E6=A0=B8=E5=BF=83=E6=A8=A1=E5=9D=97=E8=B4=A8=E9=87=8F=E6=
+=94=B6=E6=95=9B=E7=9B=AE=E6=A0=87</strong></p>
+<ul>
+<li><span style=3D"color: rgb(63,67,80);">=E5=AE=8C=E6=88=90=E6=83=85=E5=86=
+=B5=EF=BC=9ABGP =E6=A8=A1=E5=9D=97=E5=B7=B2=E7=BB=8F=E8=B6=8B=E4=BA=8E=E7=
+=A8=B3=E5=AE=9A=EF=BC=8C=E8=B4=A8=E9=87=8F=E7=8A=B6=E5=86=B5=E8=89=AF=E5=A5=
+=BD=EF=BC=8C=E5=BD=93=E5=89=8D=E5=B7=A5=E4=BD=9C=E9=87=8D=E5=BF=83=E5=B7=B2=
+=E8=BD=AC=E5=90=91=E5=85=B6=E5=AE=83=E6=A8=A1=E5=9D=97</span><br><br></li>
+</ul>
+<p><strong>=E9=95=BF=E6=9C=9F=E4=B8=BE=E6=8E=AA=EF=BC=9A</strong></p>
+<ul>
+<li>&nbsp;=E9=A1=B9=E7=9B=AE=E9=87=8C=E9=9D=A2 T6 =E4=BB=A5=E4=B8=8A=E4=BA=
+=BA=E5=91=98=EF=BC=8C=E9=AB=98=E7=9B=AE=E6=A0=87=E4=BB=BB=E5=8A=A1=E7=9A=84=
+=E5=AE=89=E6=8E=92=E5=92=8C=E5=AF=B9=E9=BD=90=EF=BC=8C=E6=AF=8F=E5=91=A8=E5=
+=91=A8=E4=BC=9A=E5=A4=8D=E7=9B=98=E5=AE=8C=E6=88=90=E6=83=85=E5=86=B5=EF=BC=
+=8C=E6=AD=A3=E5=BC=8F=E5=85=A8=E9=9D=A2=E8=A6=86=E7=9B=96</li>
+<li><span style=3D"color: rgb(63,67,80);">12=E6=9C=88=E4=BB=BD=E5=AE=8C=E6=
+=88=90=E4=B8=93=E5=88=A9=E4=BB=BB=E5=8A=A1=E5=86=B2=E5=88=BA</span><br><br>=
+<br></li>
+</ul>
+<p>KR3=EF=BC=9A=E5=85=B3=E9=94=AE=E5=B2=97=E4=BD=8D 1:2 =E5=90=8E=E5=A4=87=
+=EF=BC=8C=E5=B9=B4=E8=BD=BB=E4=BA=BA=E5=91=98=E6=AF=94=E4=BE=8B=E5=A4=A7=E5=
+=B9=85=E6=8F=90=E5=8D=87=E3=80=82Q2 =E5=AE=8C=E6=88=90=E4=BE=8B=E8=A1=8C=E4=
+=BA=BA=E6=89=8D=E7=9B=98=E7=82=B9=EF=BC=8C=E5=BD=A2=E6=88=90=E4=BA=BA=E6=89=
+=8D=E5=9C=B0=E5=9B=BE=EF=BC=8C=E6=A0=B8=E5=BF=83=E5=B2=97=E4=BD=8D=E8=90=BD=
+=E5=AE=9E IDP =E5=9F=B9=E5=85=BB=E8=AE=A1=E5=88=92</p>
+<p><strong>=E5=AE=8C=E6=88=90=E6=83=85=E5=86=B5</strong></p>
+<ul>
+<li>=E4=BA=94=E4=B8=AA=E6=A0=B8=E5=BF=83=E5=B2=97=E4=BD=8D=E5=B7=B2=E5=AE=
+=8C=E6=88=90=E4=BA=BA=E6=89=8D=E5=A4=87=E4=BB=BD=EF=BC=88=E6=A0=B8=E5=BF=83=
+=E4=B8=9A=E5=8A=A1=E3=80=81TL=E3=80=81TSE=E3=80=81=E6=8A=80=E6=9C=AF=E6=94=
+=AF=E6=8C=81=E3=80=81=E6=96=B0=E7=A1=AC=E4=BB=B6=E9=80=82=E9=85=8D=EF=BC=89=
+</li>
+</ul>
+<p><strong>=E8=90=BD=E5=9C=B0=E6=95=88=E6=9E=9C</strong></p>
+<ul>
+<li>=E5=A4=87=E4=BB=BD=E4=BA=BA=E5=8A=9B=E7=9B=AE=E5=89=8D=E5=B7=B2=E7=BB=
+=8F=E8=83=BD=E5=A4=9F=E5=BE=88=E5=A5=BD=E5=9C=B0=E6=8E=A5=E6=89=8B=E5=B7=A5=
+=E4=BD=9C=EF=BC=8C=E8=BE=BE=E6=88=90=E4=BA=86=E4=BA=BA=E6=89=8D=E5=A4=87=E4=
+=BB=BD=E7=9A=84=E7=9B=AE=E7=9A=84=E3=80=82</li>
+</ul>
+<p><strong>=E4=B8=BE=E6=8E=AA H2</strong></p>
+<ul>
+<li>&nbsp;=E6=8C=81=E7=BB=AD=E8=BF=9B=E8=A1=8C=E6=96=B0=E5=91=98=E5=B7=A5=
+=E5=9F=B9=E5=85=BB=E8=AE=A1=E5=88=92=EF=BC=8C=E5=B9=B6=E4=B8=94=E7=94=A8=E8=
+=90=BD=E5=AE=9E IDP =E6=96=87=E6=A1=A3=E7=AE=A1=E7=90=86</li>
+<li>&nbsp;=E7=BB=A7=E7=BB=AD=E5=AE=8C=E6=88=90=E5=89=A9=E4=BD=99=E5=B2=97=
+=E4=BD=8D=E7=9A=84=E4=BA=BA=E6=89=8D=E5=A4=87=E4=BB=BD=EF=BC=88=E9=A1=B9=E7=
+=9B=AE=E7=BB=8F=E7=90=86=E3=80=81=E6=9E=B6=E6=9E=84=E5=B8=88=E3=80=81AI=E5=
+=B8=83=E9=81=93=E5=B8=88=E3=80=81=E6=B5=8B=E8=AF=95=E7=BB=8F=E7=90=86=EF=BC=
+=89</li>
+<li>&nbsp;=E5=88=B6=E4=BD=9C=E9=83=A8=E9=97=A8=E4=BA=BA=E6=89=8D=E5=9C=B0=
+=E5=9B=BE=EF=BC=8C=E7=BB=BC=E5=90=88=E4=B8=89=E6=96=B9=E8=BE=93=E5=85=A5=E2=
+=80=94=E2=80=94=E6=88=90=E5=91=98=E6=93=85=E9=95=BF=E4=B8=9A=E5=8A=A1=E3=80=
+=81=E4=B8=AA=E4=BA=BA=E6=88=90=E9=95=BF=E8=A7=84=E5=88=92=E3=80=81=E9=83=A8=
+=E9=97=A8=E6=9C=AA=E6=9D=A5=E4=B8=9A=E5=8A=A1=E9=9C=80=E6=B1=82=EF=BC=88AI=
+=EF=BC=89=EF=BC=8C=E7=BB=98=E5=88=B6=E9=83=A8=E9=97=A8=E4=BA=BA=E6=89=8D=E5=
+=9C=B0=E5=9B=BE=EF=BC=8C=E4=BD=9C=E4=B8=BA=E4=BA=BA=E6=89=8D=E5=8F=91=E5=B1=
+=95=E5=92=8C=E5=B2=97=E4=BD=8D=E5=8C=B9=E9=85=8D=E7=9A=84=E4=BE=9D=E6=8D=AE=
+&nbsp; --12=E6=9C=88</li>
+</ul>
+    </div>
+</body>
+</html>
+------=_Part_1575_976665010.1795062719115
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Location: file:///C:/bd51a6fdabe0ba30e2b43c521e6646b1
+
+iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAAA3NCSVQICAjb4U/gAAAAFVBMVEX/
+//9wcHBwcHBwcHBwcHBwcHBwcHA3RenHAAAAB3RSTlMAZoiZzN3/SzZomQAAAAlwSFlzAAALEgAA
+CxIB0t1+/AAAABx0RVh0U29mdHdhcmUAQWRvYmUgRmlyZXdvcmtzIENTNui8sowAAAAUdEVYdENy
+ZWF0aW9uIFRpbWUANi8xLzEzOKlF0AAAACFJREFUCJljYCATsCgwqIAZTMnMyRAhsTABCIMxkVxT
+GQCLcwHyUKXpLgAAAABJRU5ErkJggg==
+------=_Part_1575_976665010.1795062719115--

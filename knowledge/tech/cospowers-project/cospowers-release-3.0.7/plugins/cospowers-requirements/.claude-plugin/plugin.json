@@ -1,0 +1,15 @@
+{
+  "name": "cospowers-requirements",
+  "description": "CoSpowers 3.0 TR1 user-requirements workflow with one interactive main flow and isolated Plan, Execute, and Evaluator subagents",
+  "version": "3.0.6",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "requirements",
+    "tr1",
+    "product-management",
+    "workflow"
+  ]
+}

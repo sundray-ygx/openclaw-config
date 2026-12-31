@@ -1,0 +1,17 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PEV task envelope", "type": "object",
+  "required": ["protocolVersion","stage","phase","runId","attempt","round","artifactRoot","inputs"],
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "stage": {"type": "string"},
+    "phase": {"enum": ["plan","execute","verify"]},
+    "runId": {"type": "string"},
+    "attempt": {"type": "integer", "minimum": 1},
+    "round": {"type": "integer", "minimum": 0},
+    "artifactRoot": {"type": "string"},
+    "inputs": {"type": "object", "additionalProperties": {"type": "string"}},
+    "checkpointPath": {"type": "string"},
+    "resultPath": {"type": "string"}
+  }
+}

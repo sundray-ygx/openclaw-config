@@ -1,0 +1,18 @@
+{
+  "taskId": "R1-SYS-ARCH-01",
+  "reviewId": 1,
+  "round": 1,
+  "checkId": "SYS-ARCH-01",
+  "unitId": "SYS-ARCH-01",
+  "taskKind": "check",
+  "inputHash": "sha256:...",
+  "scannedRuleIds": [],
+  "check": {
+    "id": "SYS-ARCH-01",
+    "passed": true,
+    "details": "<本项通过的依据摘要>",
+    "evidenceRefs": ["<实际检查的文件路径及章节锚点>"]
+  },
+  "findings": [],
+  "unverified": []
+}

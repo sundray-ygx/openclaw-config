@@ -1,0 +1,55 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tdd-slim config",
+  "type": "object",
+  "required": ["coder", "before", "after", "finally", "maxRounds", "maxParallel"],
+  "additionalProperties": false,
+  "properties": {
+    "coder": { "$ref": "#/definitions/coder" },
+    "before": { "type": "array", "items": { "$ref": "#/definitions/step" } },
+    "after": { "type": "array", "items": { "$ref": "#/definitions/step" } },
+    "finally": { "type": "array", "items": { "$ref": "#/definitions/step" } },
+    "maxRounds": { "type": "integer", "minimum": 1 },
+    "finallyMaxRounds": { "type": "integer", "minimum": 0 },
+    "maxParallel": { "type": "integer", "minimum": 1 },
+    "selfCheckLimit": { "type": "integer", "minimum": 0 }
+  },
+  "definitions": {
+    "coder": {
+      "type": "object",
+      "required": ["kind"],
+      "properties": {
+        "kind": { "enum": ["agent", "command"] },
+        "prompt": { "type": "string", "description": "kind=agent：prompt 文件路径，相对插件根或项目根" },
+        "roles": { "type": "array", "items": { "type": "string" } },
+        "run": { "type": "string", "description": "kind=command：命令行，可用 {brief} {source} {writeScope} 占位" },
+        "timeout": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "step": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$" },
+        "kind": { "enum": ["agent", "command"] },
+        "run": { "type": "string", "description": "kind=command：命令行；收到 request.json 路径作为唯一参数" },
+        "prompt": { "type": "string", "description": "kind=agent：prompt 文件" },
+        "role": { "type": "string", "description": "kind=agent 且复用 coder prompt 时，拼入的 role 名" },
+        "scope": { "type": "string", "description": "agent step 的可写范围：testPaths | 路径 glob，逗号分隔" },
+        "expect": { "enum": ["pass", "fail"], "default": "pass" },
+        "handoff": {
+          "type": "object", "additionalProperties": false,
+          "properties": { "scope": { "enum": ["run", "task", "visit"], "default": "run" } },
+          "description": "人工放行有效范围；finally 支持 run / visit"
+        },
+        "exclusive": { "type": "boolean", "default": false },
+        "async": { "type": "boolean", "default": false },
+        "readOnly": { "type": "boolean", "default": false },
+        "timeout": { "type": "integer", "minimum": 1, "description": "秒" },
+        "pollSec": { "type": "integer", "minimum": 1, "description": "async 用：外部任务在跑时，控制器隔多少秒再来读一次结果（SKILL 模式），默认 300" },
+        "disabled": { "type": "boolean", "default": false }
+      }
+    }
+  }
+}

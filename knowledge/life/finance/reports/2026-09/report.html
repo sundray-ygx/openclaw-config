@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>个人财务诊断报告 2026-09</title><style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+  }
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style></head><body><div class="toolbar"><span class="tb-title">个人财务诊断报告 2026-09</span><span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span><button class="primary" onclick="exportHtml()" title="保存当前编辑内容为新文件（Ctrl+S）">保存并导出 HTML</button><button onclick="window.print()">打印 / 存 PDF</button><button onclick="resetAll()">恢复初始内容</button></div><input type="file" id="fileInput" style="display:none"><div id="flash" style="display:none"></div><nav class="side-nav" id="sideNav"><div class="nav-title">文档导航</div><a href="#s1">一、资产负债表快照</a><a href="#s2">二、现金流分析（2026-09 账单）</a><a href="#s3">三、五原则对标诊断</a><a href="#s4">四、资产配置诊断（⚠️缺口：配置库无 09 时点数据）</a><a href="#s5">五、风险诊断</a><a href="#s6">六、建设性建议（按月可执行）</a><a href="#s7">七、附录：三源对账与口径记录</a></nav><div class="page"><div class="meta"><span><b>文档</b>：report</span><span><b>生成日期</b>：2026-12-21</span><span><b>生成器</b>：Hermes md2html</span></div><div class="doc-head"><h1>个人财务诊断报告 2026-09</h1></div><h1>个人财务诊断报告 2026-09</h1>
+<div class="lead">数据基准日 2026-09-24（驾驶舱复盘行） ｜ 报告生成 2026-12-21（回补归档） ｜ 三源：账单库(9月88笔) + 资产快照JSON(⚠️缺口：仅现役12-01版，无09时点) + 财务驾驶舱库(4历史行，09-24行权威)</div>
+<div class="lead">口径：流动现金=货基(含现金宝)+光大+农行；提前还贷（资产转移）/跨期房租预收已剔除；驾驶舱行值为权威口径</div>
+<hr>
+<section id="s1"><h2>一、资产负债表快照</h2>
+<table><thead><tr><th>项目</th><th>2026-09-24</th><th>2026-08-31</th><th>环比Δ</th><th>2025-11-30（近一年基准）</th></tr></thead><tbody>
+<tr><td>流动现金</td><td>157,403.21</td><td>538,910.40</td><td><strong>-381,507.19 (-70.8%)</strong></td><td>514,655.03</td></tr>
+<tr><td>金融投资</td><td>224,337.08</td><td>305,711.75</td><td>-81,374.67 (-26.6%)</td><td>0</td></tr>
+<tr><td>固定资产（房+车）</td><td>2,552,800</td><td>2,552,800</td><td>0</td><td>2,511,100</td></tr>
+<tr><td>总资产</td><td>2,934,540.29</td><td>3,397,422.15</td><td>-462,881.86 (-13.6%)</td><td>3,025,755.03</td></tr>
+<tr><td>总负债（房贷316,881+信用卡5,700）</td><td>322,580.89</td><td>778,248.42</td><td><strong>-455,667.53 (-58.5%)</strong></td><td>921,368.81</td></tr>
+<tr><td><strong>净资产（总资产-总负债）</strong></td><td><strong>2,611,959.40</strong></td><td><strong>2,619,173.73</strong></td><td><strong>-7,214.33 (-0.3%)</strong></td><td><strong>2,104,386.22</strong></td></tr>
+<tr><td>负债率</td><td>11.0%</td><td>22.9%</td><td>-11.9pp</td><td>30.5%</td></tr>
+</tbody></table>
+<p><strong>解读</strong>：本月核心事件为 <strong>9-25 提前还贷 451,817.49（商贷一次性清零）</strong>：总负债 -58.5%（77.8万→32.3万，仅余公积金贷），负债率 22.9%→11.0%，月供负担由 ~7,072 降至 ~2,030。流动现金 -70.8% 为主动偿债占用，非真实流失，与负债 -58.5% 互为镜像。净资产环比仅 -0.3%（提前还贷本身净资产中性，降幅来自还贷利息 562.26 + 真实消费 + 投资市值波动），较一年前 +50.8 万（+24.1%）。</p>
+<p>⚠️ 归因提示：金融投资 -26.6%（-8.1万）幅度超出常态市场波动，待核实为市值下跌还是口径迁移（详见附录 3）；「净资产」采用行内分项自洽值，驾驶舱 F_净资产 列公式存在 bug（误减本月总支出，4 行全错，详见附录 3）。</p>
+<section id="s2"><h2>二、现金流分析（2026-09 账单）</h2>
+<p><strong>收入结构</strong>（修正后 43,663.19）：</p>
+<ul>
+<li>职业收入：工资 34,337.97（78.6%）+ 公积金 8,240.07（强制储蓄，可支配口径 34,337.97）</li>
+<li>往来/结算：租户水电物业结算 534.17（康锐--租客，与代付 534.17 相抵净零）、私人转账 270.00（胡红鹃）、各类退款 280.98</li>
+<li>跨期预收剔除：租客 9-10 预付 9.26-10.26 期租金 4,300.00（属下期，已剔除）</li>
+<li>睡后收入：13B402 租金台账口径 ~4,780/月；账单通道内 9 月仅见跨期预收（已剔除），当期租金按台账核算、未计入收入侧</li>
+</ul>
+<p><strong>真实消费分解</strong>（修正后 24,670.52，占修正收入 56.5%）：</p>
+<table><thead><tr><th>类别</th><th>金额</th><th>说明</th></tr></thead><tbody>
+<tr><td>房贷类刚性</td><td>7,634.51</td><td>商贷月供 5,065.15 + 公积金还贷 2,007.10 + 提前还贷利息 562.26（一次性财务成本）</td></tr>
+<tr><td>待核实转账</td><td>6,641.43</td><td>9-28 转李扬帆(Fanl)，用途未标注，家庭支持/往来待核实</td></tr>
+<tr><td>保险</td><td>2,940.40</td><td>车险年缴（人保 2,811.82，9-13）+ 父母防癌 97.00 + 少儿意外 31.58</td></tr>
+<tr><td>商户消费</td><td>2,267.60</td><td>含京东 ~630、缴纳电费 248.63（13B402 代付，租户结算 534.17 已相抵）等</td></tr>
+<tr><td>日用百货</td><td>1,276.76</td><td>山姆×1</td></tr>
+<tr><td>日常生活费</td><td>1,500.00</td><td></td></tr>
+<tr><td>亲属卡+亲友代付</td><td>1,206.53</td><td>家庭支持类</td></tr>
+<tr><td>其他</td><td>1,203.29</td><td>中秋过节 500、GLM Coding Pro 402.30、物业 159.99、交通 125、扫码 16</td></tr>
+</tbody></table>
+<ul>
+<li><strong>一次性项合计 10,015.51</strong>（车险年缴 2,811.82 + 待核实转账 6,641.43 + 还贷利息 562.26）；剔除后经常性消费 14,655.01（占修正收入 33.6%）</li>
+<li><strong>结余率</strong>：18,992.67 / 43,663.19 = <strong>43.5%</strong> ✅</li>
+<li><strong>储蓄率（含公积金）</strong>：27,232.74 / 51,903.26 = 52.5%</li>
+</ul>
+<section id="s3"><h2>三、五原则对标诊断</h2>
+<table><thead><tr><th>#</th><th>原则</th><th>结果</th><th>判定</th><th>归因</th></tr></thead><tbody>
+<tr><td>1</td><td>月存投 ≥7,000</td><td>18,992.67</td><td>✅</td><td>2.7×基准</td></tr>
+<tr><td>2</td><td>备用金 10.5万（流动现金）</td><td>157,403.21 = <strong>149.9%</strong></td><td>✅</td><td>充足；环比 -70.8% 系提前还贷主动占用，非流失</td></tr>
+<tr><td>3</td><td>真实消费 ≤17,500</td><td>24,670.52</td><td>⚠️</td><td>名义 141%：车险年缴 + 待核实转账两笔一次性项所致；剔除后 14,655.01 = 84% 达标</td></tr>
+<tr><td>4</td><td>躺平本金 300万锚（含房产净资产）</td><td>2,611,959 = <strong>87.1%</strong></td><td>❌</td><td>未达成，差 38.8万；8 月末 87.3% 基本持平</td></tr>
+<tr><td>5</td><td>抗风险 60万（现金+投资）</td><td>381,740 = <strong>63.6%</strong></td><td>❌</td><td>提前还贷消耗流动性；8 月末曾 84.5万 = 141%</td></tr>
+</tbody></table>
+<p><strong>❌项诊断（原则4/5）</strong>：两项未达成与提前还贷是一体两面——以流动性换取负债率减半、月供降七成。结构性改善（月供 2,030、负债率 11.0%）已锁定，代价是流动性缓冲收窄至 38.2万。按月结余 ~1.9万测算，抗风险缺口 21.8万约需 11-12 个月自然回补，期间不宜再启动大额非刚需支出。</p>
+<section id="s4"><h2>四、资产配置诊断（⚠️缺口：配置库无 09 时点数据）</h2>
+<div class="lead">缺口标注：配置库 17 行「操作日期」均为 2026-12-01，无法还原 09-24 时点的固收/成长/现金/保险细分类结构，本节降级为驾驶舱大类估算，细分类对标缺数据、不可算项不编数。</div>
+<table><thead><tr><th>大类（驾驶舱口径）</th><th>金额</th><th>占金融资产</th><th>目标</th><th>判定</th></tr></thead><tbody>
+<tr><td>流动现金</td><td>157,403.21</td><td>41.3%</td><td>12%</td><td>⚠️ 显著偏高（还贷后现金集中，回补期属主动持有）</td></tr>
+<tr><td>金融投资</td><td>224,337.08</td><td>58.7%</td><td>80%（固收+成长）</td><td>细分不可考</td></tr>
+</tbody></table>
+<ul>
+<li>投资市值 8 月末 305,711.75 → 9-24 224,337.08（-26.6%），待核实为市值波动或归类迁移；建议 Boss 提供招行/平安/理财通 9 月末市值以补齐诊断。</li>
+<li>保险：9 月实缴 2,940.40（车险年缴 + 父母防癌 + 少儿意外）；大人保障仍缺（见风险诊断）。</li>
+</ul>
+<section id="s5"><h2>五、风险诊断</h2>
+<ol>
+<li><strong>流动性收窄（本月核心）</strong>⚠️：现金+投资 38.2万，抗风险覆盖 63.6%（8 月末 84.5万/141%）。缓解因素：商贷清零后月供仅 ~2,030、月结余 ~1.9万，缺口可自然回补；触发器：抗风险覆盖率 &lt;60%（36万）时卡内标红。</li>
+<li><strong>待核实转账 6,641.43</strong>：9-28 转李扬帆(Fanl)，用途未标注。若为借款/家庭支持应纳入口径修正；月检连续跟踪直至核实。</li>
+<li><strong>保险缺口</strong>（结构性，长线）：家庭经济支柱的<strong>定寿/重疾/百万医疗均未配置</strong>。当前保障仅车险+父母防癌+少儿意外（9 月实缴 2,940.40 含车险年缴）。优先级：百万医疗（杠杆最高）→ 定寿（覆盖房贷余额 31.7万+）→ 重疾。</li>
+<li><strong>单一资产集中度</strong>：房产 2,552,800 占总资产 <strong>87.0%</strong>、占净资产 97.7%。金融资产（现金+投资）占总资产仅 13.0%（8 月末 24.9%），流动性对冲能力阶段性走弱，回补方向正确即风险可控。</li>
+<li><strong>数据/流程风险</strong>：S2 无时点快照、配置库无历史留档、驾驶舱 F_净资产 公式 bug（4 行全错），导致回溯诊断受限（本次报告被迫以行值替代，详见附录）。</li>
+</ol>
+<section id="s6"><h2>六、建设性建议（按月可执行）</h2>
+<table><thead><tr><th>优先级</th><th>建议</th><th>预期影响</th></tr></thead><tbody>
+<tr><td>P1</td><td>核实 9-28 转李扬帆 6,641.43 用途并补备注</td><td>消费口径精度；确认家庭支持/往来归属</td></tr>
+<tr><td>P2</td><td>抗风险回补：不专项操作，靠月结余自然累积；月检跟踪覆盖率（&lt;60% 标红）</td><td>缺口 21.8万 ≈ 11-12 个月自然回补</td></tr>
+<tr><td>P3</td><td>百万医疗险调研（家庭支柱 2 人），年缴预算 ~1,000 内</td><td>填补最大保障敞口</td></tr>
+<tr><td>P4</td><td>快照时点化：每月复盘落一版 资产快照-YYYY-MM.json，配置库操作日期随复盘更新</td><td>消除本次 S2 缺口根因，支持回溯月检</td></tr>
+<tr><td>P5</td><td>修复驾驶舱 F_净资产 公式（当前误减「本月总支出」，应为「总资产-总负债」，见 formula 修复建议文档）；同步与 Boss 确认 12月报告净资产口径</td><td>报告口径一致性</td></tr>
+</tbody></table>
+<section id="s7"><h2>七、附录：三源对账与口径记录</h2>
+<ol>
+<li><strong>S1 账单</strong>（review_stats 2026-09，双渠道 88 笔）：账面收入 47,963.19 / 支出 476,488.01。修正三件套：提前还贷 -451,817.49（资产转移）；跨期房租预收 -4,300.00（9-10 康锐--租客预付 9.26-10.26 期，与台账 13b402-2026-10 租金 4,300 精确匹配）；微信双向同额互抵 0（本月无互抵对）。修正后收入 43,663.19 / 支出 24,670.52，结余 18,992.67（自洽 ✅）。提前还贷利息 562.26 保留计入真实消费（一次性财务成本）。</li>
+<li><strong>S2 快照 JSON</strong>：⚠️ <strong>缺口标注——仅有现役 2026-12-01 版，无 09-24 时点快照</strong>，本次资产负债全部以 S3 行值替代。另发现该 JSON 内部口径问题：cash_equivalents.total 387,484.10 的账户值已包含投资产品市值（招行 133,808.43 = 招行投资 86,722.85 + 货基 47,085.58；平安证券 80,711.36 = 现金宝+ 6,101.96 + 股票ETF 74,609.40），与 investments.total 298,430.19 相加重复计算 ~29.9万，net_worth 3,133,072.38 疑似据此高估（12-01 自洽值应为 3,146,350.72 - 318,541.91 = 2,827,808.81）。⚠️ 该差异同样影响 12月报告「躺平 104.5% / 抗风险 114.3%」两项判定（按自洽口径应为 94.3% / 64.2%），建议 Boss 确认后另行修订。</li>
+<li><strong>S3 驾驶舱库</strong>：4 行（2025-11-30 / 2026-08-31 / 2026-09-24 / 2026-12-01），本报告以 09-24 行为权威口径。打架记录：(a) 行内 F_净资产 2,917,210.30 实为「总资产-本月总支出」公式 bug（修复建议文档目标公式 = 总资产-总负债），本报告采用分项自洽值 2,611,959.40，历史各行同理修正；(b) 09-24 行负债 322,580.89 与 09-25 账单提前还贷差一天，系复盘行落库时已计入还款安排；(c) 451,817.49 不在支付宝/微信原始账单文件中（非扫码渠道），经负债变动勾稽验证为真：778,248.42 → 322,580.89 = -455,667.53 ≈ 提前还贷 451,817.49 + 房贷 5,065.15（残差 -1,215，落库时点差异），判定真实。</li>
+<li><strong>口径变更</strong>：无（与 v2/v3 定版一致）。躺平锚 300万口径含房产净资产；抗风险口径 = 流动现金 + 金融投资（驾驶舱行值，不采用快照重复加总口径）；无 2025-09 行，年同比基准沿用 2025-11-30 行（与 12月报告同做法）。</li>
+<li><strong>数据缺口汇总</strong>：(a) S2 历史时点快照缺失（回补报告不可再生，行值替代）；(b) 配置库无 09 时点结构，细分类诊断缺数据；(c) 云闪付渠道 9 月无账单文件（支付宝+微信双渠道 88 笔已足额入库且勾稽自洽）；(d) 银行卡/证券内部转账不经账单通道，现金变动无法逐笔勾稽（残差约 4-5万，以行值为准）；(e) 13B402 9月台账租金状态「待收」未更新（实为 9-10 预收下期租金，台账状态建议同步）。</li>
+</ol>
+<hr>
+<p><em>报告由小群生成 ｜ 回补归档 2026-12-21：knowledge/life/finance/reports/2026-09/ ｜ 三源缺口已按红线显式标注，未编数</em></p>
+</section></section></section></section></section></section></section><footer>md2html · 生成于 2026-12-21</footer></div><script>
+
+const STORAGE_KEY = 'hermes_doc_report';
+const ATTACH_KEY  = 'hermes_doc_report_atts';
+const DEL_KEY     = 'hermes_doc_report_del';
+const EXPORT_NAME = 'report.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+
+</script></body></html>

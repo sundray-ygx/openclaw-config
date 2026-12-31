@@ -1,0 +1,718 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>综合管理部OKR（2027年度）- v10.0-draft</title><style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+  }
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style></head><body><div class="toolbar"><span class="tb-title">综合管理部OKR（2027年度）- v10.0-draft</span><span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span><button class="primary" onclick="exportHtml()" title="保存当前编辑内容为新文件（Ctrl+S）">保存并导出 HTML</button><button onclick="window.print()">打印 / 存 PDF</button><button onclick="resetAll()">恢复初始内容</button></div><input type="file" id="fileInput" style="display:none"><div id="flash" style="display:none"></div><nav class="side-nav" id="sideNav"><div class="nav-title">文档导航</div><a href="#s1">一、OKR 总览表</a><a href="#s2">二、OKR 明细表（含季度里程碑与责任人）</a><div class="nav-sub"><a href="#h-2">O1：AI-Native 成果深化——从能力建设到真实提效</a><a href="#h-4">O2：质量运营升级——从兜底闭环到事前预防</a><a href="#h-6">O3：IPD 主线——流程-组织-验证一体化</a><a href="#h-8">O4：平台组织的文化牵引与人才机制</a></div><a href="#s3">三、权重汇总表</a><a href="#s4">四、跨域协同矩阵</a><a href="#s5">五、各小组分工映射</a><a href="#s6">六、风险总览与待刷新事项</a></nav><div class="page"><div class="meta"><span><b>文档</b>：okr-v10.0-2027-draft</span><span><b>生成日期</b>：2026-12-29</span><span><b>生成器</b>：Hermes md2html</span></div><div class="doc-head"><h1>综合管理部OKR（2027年度）- v10.0-draft</h1></div><h1>综合管理部OKR（2027年度）- v10.0-draft</h1>
+<p><strong>文档版本：</strong> v10.0-draft（2027年度规划版，草案转正式执行文档；量化锚点待集团战略解码后刷新定版 v1.0）</p>
+<p><strong>编制日期：</strong> 2026年12月29日</p>
+<p><strong>主线命题：</strong> 从"建体系"转向"验价值"——2026 完成体系搭建与能力建设，2027 以真实价值和效果为验收标尺</p>
+<p><strong>部门定位：</strong> 研发体系的组织能力建设部门，以 IPD 流程为主线，串联 AI-Native、质量运营、项目管理、测试中心四大领域，通过流程落地、工具赋能、文化牵引，推动研发体系从"经验驱动"向"数据驱动+AI 驱动"转型</p>
+<hr>
+<section id="s1"><h2>一、OKR 总览表</h2>
+<table><thead><tr><th>O</th><th>目标</th><th>权重</th><th>KR数</th><th>核心意图</th><th>责任人</th></tr></thead><tbody>
+<tr><td><strong>O1</strong></td><td>AI-Native 成果深化：从能力建设到真实提效</td><td>30%</td><td>3</td><td>用集团 E2E 提效口径验证 2026 底座成果；工程基建收口+度量基建支撑数据驱动</td><td>孙若淮</td></tr>
+<tr><td><strong>O2</strong></td><td>质量运营升级：从兜底闭环到事前预防</td><td>20%</td><td>3</td><td>防线前移+质量感知驱动改进+工具产品化运营</td><td>李进</td></tr>
+<tr><td><strong>O3</strong></td><td>IPD 主线：流程-组织-验证一体化（项目管理+测试中心并入）</td><td>35%</td><td>4</td><td>流程深化出价值、铁三角面向客户作战、测试验证组织能力建成、OneTrack+效能度量落位</td><td>严国贤</td></tr>
+<tr><td><strong>O4</strong></td><td>平台组织的文化牵引与人才机制</td><td>15%</td><td>3</td><td>加签考核权机制化、AI 时代人才结构升级、激励与文化牵引常态化</td><td>张鹏</td></tr>
+</tbody></table>
+<p><strong>总计：4个O，13个KR</strong>（较 2026：O3 并入项目管理+测试中心+度量升至 35%，O4 从 O1 变革运营拆出独立成 O）</p>
+<hr>
+<section id="s2"><h2>二、OKR 明细表（含季度里程碑与责任人）</h2>
+<h3 id="h-2">O1：AI-Native 成果深化——从能力建设到真实提效</h3>
+<p><strong>核心意图：</strong> 在 2026 底座建成、内网迁移落地、成熟度首升 L3 的基础上，2027 以"真实端到端提效"为验收标尺，完成工程基建收口、建成可信的效能度量基建，让 AI-Native 从"用起来"走向"出成果"</p>
+<p><strong>权重：</strong> 30%</p>
+<p><strong>责任人：</strong> 孙若淮</p>
+<p><strong>负责组织：</strong> 产研变革组 + AI 效能组</p>
+<table><thead><tr><th>KR</th><th>一句话描述（意图+动作+成果）</th><th>权重</th><th>责任人</th></tr></thead><tbody>
+<tr><td><strong>KR1</strong></td><td>全产线 AI-Native 成熟度升档与 E2E 真实提效验证——SW/NMC 巩固保持 L3、AP 升 L3；按集团口径完成首批 E2E 提效实测并出具报告；需求设计审核阶段提效专项攻坚</td><td><strong>35%</strong></td><td>孙若淮</td></tr>
+<tr><td><strong>KR2</strong></td><td>工程基建收口与 Agent 基建产线落地——CI/CD 转门禁深化（RSI 驱动质量门禁 ≥2 产线试点+定制业务工作流适配）；知识库产线级收口+评测集准确率上探；AP 遗留清零（插件验收+80% 转换率验证）；模型/工具变更基线回归规范固化</td><td><strong>35%</strong></td><td>孙若淮/邓丽文</td></tr>
+<tr><td><strong>KR3</strong></td><td>度量基建：从看板可见到数据可信——AI 代码采纳率计算规则标准化、测试/质量运营度量维度补齐；度量指标体系全量运转+数据准确性纳入考核；看板从"展示"升级为"应用"（阈值预警+阶段风险提示进例会机制）；为 E2E 提效口径提供链路化数据支撑</td><td><strong>30%</strong></td><td>孙若淮/邓丽文</td></tr>
+</tbody></table>
+<h4 id="h-3">O1 季度里程碑</h4>
+<table><thead><tr><th>季度</th><th>KR1 成熟度+提效验证</th><th>KR2 工程基建收口</th><th>KR3 度量基建</th></tr></thead><tbody>
+<tr><td><strong>Q1</strong></td><td>AP 新立项项目全流程接入方案定稿+需求审核环节 AI 工作流方案</td><td>AP 遗留清零（插件验收交接+转换率批量验证）</td><td>采纳率计算规则定版+看板落地</td></tr>
+<tr><td><strong>Q2</strong></td><td>首批 E2E 提效实测（试点产线）+需求审核环节试点</td><td>RSI 质量门禁试点上线+定制工作流首批适配</td><td>预警阈值上线</td></tr>
+<tr><td><strong>Q3</strong></td><td>全覆盖产线 E2E 提效报告</td><td>试点产线门禁 RSI 循环运转</td><td>测试/质量运营度量维度建成</td></tr>
+<tr><td><strong>Q4</strong></td><td>年度提效验证报告（含需求审核瓶颈环节前后对比）</td><td>全产线知识库评测集+回写闭环日常化</td><td>数据链路准确性抽检全年收官</td></tr>
+</tbody></table>
+<div class="lead"><strong>量化锚点：</strong> E2E 提效目标值（集团口径 35%+/20%+）<strong>待集团战略解码后刷新</strong></div>
+<hr>
+<h3 id="h-4">O2：质量运营升级——从兜底闭环到事前预防</h3>
+<p><strong>核心意图：</strong> 在端到端闭环贯通的基础上，把防线前移：建立事前预防机制、以质量感知数据驱动改进、完成工具运营从零散开发到统一产品视角的转型</p>
+<p><strong>权重：</strong> 20%</p>
+<p><strong>责任人：</strong> 李进</p>
+<p><strong>负责组织：</strong> 技术支持 + AI 效能组</p>
+<table><thead><tr><th>KR</th><th>一句话描述（意图+动作+成果）</th><th>权重</th><th>责任人</th></tr></thead><tbody>
+<tr><td><strong>KR1</strong></td><td>事前预防机制建设与大客户质量运营升级——承接集团质量闭环目标体系侧机制（AI 排障推广+共性高风险攻坚）；大客户运营从数量转向质量（预防举措清单化+升级保障前置评审机制化+满意度感知报告 ≥4 期）；遗留攻坚清零</td><td><strong>35%</strong></td><td>李进</td></tr>
+<tr><td><strong>KR2</strong></td><td>质量运营会议与工具产品化运营——会议数据驱动深化（待办闭环率 ≥90%）；巡检/排障工具统一产品视角运营（acheck 平台化+排障 agent 推广）；典型问题月报对标深信服常态化</td><td><strong>35%</strong></td><td>李进</td></tr>
+<tr><td><strong>KR3</strong></td><td>外部质量感知驱动改进闭环——回访系统月报 12 期不断线、每期 ≥1 条改进举措闭环验证；低分加权算法优化+客户画像建设；举措效果与外部感知契合度年度验证报告</td><td><strong>30%</strong></td><td>李进</td></tr>
+</tbody></table>
+<h4 id="h-5">O2 季度里程碑</h4>
+<table><thead><tr><th>季度</th><th>KR1 预防+大客户</th><th>KR2 会议+工具运营</th><th>KR3 感知闭环</th></tr></thead><tbody>
+<tr><td><strong>Q1</strong></td><td>TS框/NAC 遗留收口</td><td>排障 agent 推广定版</td><td>客户画像初版</td></tr>
+<tr><td><strong>Q2</strong></td><td>预防机制 SOP 发布</td><td>巡检遗留下版本+推广数据</td><td>月报+改进闭环运转</td></tr>
+<tr><td><strong>Q3</strong></td><td>升级保障前置评审机制化落地</td><td>acheck 平台化技服使用率达标</td><td>覆盖面扩展+算法优化</td></tr>
+<tr><td><strong>Q4</strong></td><td>年度大客户质量感知报告</td><td>典型问题月报全年 12 期</td><td>契合度年度验证报告</td></tr>
+</tbody></table>
+<div class="lead"><strong>量化锚点：</strong> P1P2 问题闭环时效 -50%、网上问题 DI -50%（集团口径）<strong>待集团战略解码后刷新</strong></div>
+<hr>
+<h3 id="h-6">O3：IPD 主线——流程-组织-验证一体化</h3>
+<p><strong>核心意图：</strong> 项目管理与测试中心统一并入 IPD 主线。流程"有没有"已解决，2027 解"好不好"：流程深化补齐空白并首次开展价值效果验证；铁三角面向客户作战；测试验证组织能力按集团口径建设；OneTrack 与端到端效能度量落位</p>
+<p><strong>权重：</strong> 35%</p>
+<p><strong>责任人：</strong> 严国贤</p>
+<p><strong>负责组织：</strong> 项目管理组 + 测试中心 + 产研变革组</p>
+<table><thead><tr><th>KR</th><th>一句话描述（意图+动作+成果）</th><th>权重</th><th>责任人</th></tr></thead><tbody>
+<tr><td><strong>KR1</strong></td><td>IPD 流程深化与价值效果验证——定制项目上流程+硬件 PCN 流程发布（硬件质量 IPD 精细化管理）；核心流程本地化改造 ≥N 项；Beta 运营标准化监督决策机制；<strong>首次 IPD 价值验证</strong>（流程执行→项目结果关联度量，年出报告 ≥1 份）；评审过程记录上系统+审计常态化</td><td><strong>25%</strong></td><td>严国贤</td></tr>
+<tr><td><strong>KR2</strong></td><td>项目管理赋能升级：面向客户作战的铁三角——铁三角（项目经理/测试经理/架构师）深入客户现场机制落地（前三单亲自上阵+客户走访 ≥N 次）；华勤复盘式大客户定制质量改进机制复制 ≥1 例；项目数据统计与过程质量风险管控持续</td><td><strong>25%</strong></td><td>严国贤</td></tr>
+<tr><td><strong>KR3</strong></td><td>测试验证组织能力：分层测试+测评集+补课收口——分层测试落地（转测前问题发现 70%+60% 用例前置）；测评集建设（功能+效果两类）；测试基建（小时级环境部署+80% 自动化问题 AI 修复复制 ≥2 产线）；2026 验收缺口补课（复现率 50%/故障库/无线发布项 80%/AI-agent）；开发测试分工落地+场景化案例覆盖主力产线</td><td><strong>30%</strong></td><td>张鹏</td></tr>
+<tr><td><strong>KR4</strong></td><td>OneTrack 与端到端效能度量落位——OneTrack 实质推进（月度更新+达成率纳入项目主管考核）；以 OneTrack 里程碑为载体度量项目交付周期/新硬件开发周期提效；QCC 重塑（年度 ≥N 个课题+每课题量化目标）</td><td><strong>20%</strong></td><td>严国贤</td></tr>
+</tbody></table>
+<h4 id="h-7">O3 季度里程碑</h4>
+<table><thead><tr><th>季度</th><th>KR1 流程深化+价值验证</th><th>KR2 铁三角</th><th>KR3 测试验证组织能力</th><th>KR4 OneTrack+度量</th></tr></thead><tbody>
+<tr><td><strong>Q1</strong></td><td>定制上流程+审计计划+本地化改造清单</td><td>铁三角客户作战 SOP</td><td>无线追赶方案+复现环境建设</td><td>各线 OneTrack 年度目标解码</td></tr>
+<tr><td><strong>Q2</strong></td><td>Beta 监督机制发布+价值度量口径定版</td><td>首轮客户现场走访</td><td>分层测试试点产线</td><td>月度进展更新机制运转</td></tr>
+<tr><td><strong>Q3</strong></td><td>本地化改造落地+审计扩容全产线</td><td>华勤模式复制落地</td><td>场景案例库覆盖主力产线</td><td>新硬件周期提效度量落位</td></tr>
+<tr><td><strong>Q4</strong></td><td><strong>IPD 价值验证年度报告</strong></td><td>铁三角机制年度评估</td><td>分层测试推广+测评集初版</td><td>年度效能对比报告</td></tr>
+</tbody></table>
+<div class="lead"><strong>量化锚点：</strong> 交付周期缩短 40%+（A2）/25%+（B）（集团口径）<strong>待集团战略解码后刷新</strong>；本地化改造项数/QCC 课题数/走访次数等数量型指标例会后与各组对齐填实</div>
+<hr>
+<h3 id="h-8">O4：平台组织的文化牵引与人才机制</h3>
+<p><strong>核心意图：</strong> 综管部作为研发体系平台组织（对项目主管/测试经理拥有加签考核权），2027 将平台治理职能机制化常态化；承接集团驻点+能力专项运作机制的组织协同面；推动 AI 时代人才结构升级与文化牵引从活动走向制度</p>
+<p><strong>权重：</strong> 15%</p>
+<p><strong>责任人：</strong> 张鹏</p>
+<p><strong>负责组织：</strong> 部门平台职能（部长+各组负责人）</p>
+<table><thead><tr><th>KR</th><th>一句话描述（意图+动作+成果）</th><th>权重</th><th>责任人</th></tr></thead><tbody>
+<tr><td><strong>KR1</strong></td><td>平台组织治理：加签考核权机制化与变革协同运作——项目主管/测试经理双线考核制度定版+年度实跑 ≥1 轮；流程改进激励引导机制（过程改进类产出纳入奖励申报口径）；配合变革组驻点专员制度落地（AI Native 例会嵌入部门例会+IPD 节点 AI Native 小复盘承接组织）；综管五小组协同机制年度检视</td><td><strong>35%</strong></td><td>张鹏</td></tr>
+<tr><td><strong>KR2</strong></td><td>AI 时代人才结构升级——高水平 AI 变革人才识别与能力专项共创；布道师从"宣讲角色"升级为"实体产出角色"（工具/插件贡献纳入评价+产出模式制度化）；测试人才转型配套（测评集/自动化/业务场景能力要求进任职标准）；关键岗位 1:2 后备延续</td><td><strong>35%</strong></td><td>张鹏</td></tr>
+<tr><td><strong>KR3</strong></td><td>文化牵引与激励常态化——双奖/最佳实践激励年度闭环 ≥1 轮（限期决策机制固化为年度制度）；最佳实践实体化传播（年度沉淀可复用工包/插件 ≥N 个）；红黑事件章程制定运转+黑客松 AI 比赛落地</td><td><strong>30%</strong></td><td>张鹏</td></tr>
+</tbody></table>
+<h4 id="h-9">O4 季度里程碑</h4>
+<table><thead><tr><th>季度</th><th>KR1 平台治理+协同</th><th>KR2 人才结构升级</th><th>KR3 文化+激励</th></tr></thead><tbody>
+<tr><td><strong>Q1</strong></td><td>双线考核制度定版+激励引导机制设计+驻点机制对接</td><td>人才标准与识别机制定版</td><td>章程+激励制度定版</td></tr>
+<tr><td><strong>Q2</strong></td><td>例会嵌入+节点小复盘机制运转</td><td>测试人才任职标准落地</td><td>季度激励首轮运转</td></tr>
+<tr><td><strong>Q3</strong></td><td>五小组协同机制检视</td><td>布道师实体产出评价落地</td><td>红黑事件章程运转</td></tr>
+<tr><td><strong>Q4</strong></td><td>双线考核首轮结果输出</td><td>梯队评估报告</td><td>实体化传播清单+黑客松复盘</td></tr>
+</tbody></table>
+<hr>
+<section id="s3"><h2>三、权重汇总表</h2>
+<table><thead><tr><th>O</th><th>O权重</th><th>KR</th><th>KR权重</th><th>责任人</th></tr></thead><tbody>
+<tr><td><strong>O1 AI-Native 成果深化</strong></td><td><strong>30%</strong></td><td>KR1 成熟度升档+E2E 提效验证</td><td>35%</td><td>孙若淮</td></tr>
+<tr><td></td><td></td><td>KR2 工程基建收口+Agent 基建落地</td><td>35%</td><td>孙若淮/邓丽文</td></tr>
+<tr><td></td><td></td><td>KR3 度量基建（数据可信）</td><td>30%</td><td>孙若淮/邓丽文</td></tr>
+<tr><td><strong>O2 质量运营升级</strong></td><td><strong>20%</strong></td><td>KR1 事前预防+大客户运营升级</td><td>35%</td><td>李进</td></tr>
+<tr><td></td><td></td><td>KR2 质量运营会议+工具产品化运营</td><td>35%</td><td>李进</td></tr>
+<tr><td></td><td></td><td>KR3 外部感知驱动改进闭环</td><td>30%</td><td>李进</td></tr>
+<tr><td><strong>O3 IPD 主线</strong></td><td><strong>35%</strong></td><td>KR1 IPD 流程深化+价值效果验证</td><td>25%</td><td>严国贤</td></tr>
+<tr><td></td><td></td><td>KR2 项目管理赋能（铁三角客户作战）</td><td>25%</td><td>严国贤</td></tr>
+<tr><td></td><td></td><td>KR3 测试验证组织能力</td><td>30%</td><td>张鹏</td></tr>
+<tr><td></td><td></td><td>KR4 OneTrack+端到端效能度量</td><td>20%</td><td>严国贤</td></tr>
+<tr><td><strong>O4 文化牵引与人才机制</strong></td><td><strong>15%</strong></td><td>KR1 平台组织治理+变革协同</td><td>35%</td><td>张鹏</td></tr>
+<tr><td></td><td></td><td>KR2 AI 时代人才结构升级</td><td>35%</td><td>张鹏</td></tr>
+<tr><td></td><td></td><td>KR3 文化牵引与激励常态化</td><td>30%</td><td>张鹏</td></tr>
+</tbody></table>
+<hr>
+<section id="s4"><h2>四、跨域协同矩阵</h2>
+<table><thead><tr><th>协同事项</th><th>主导方</th><th>参与方</th><th>协同内容</th></tr></thead><tbody>
+<tr><td>E2E 提效验证 × 效能度量</td><td>O1 孙若淮</td><td>O3 严国贤</td><td>E2E 提效实测（O1）与交付周期度量（O3-KR4）口径拉通，数据链路共用</td></tr>
+<tr><td>AI 排障工具矩阵 × 质量运营</td><td>O1 孙若淮</td><td>O2 李进</td><td>排障 agent 从建设转运营，质量域落地推广</td></tr>
+<tr><td>测试验证组织能力</td><td>O3 张鹏</td><td>O1 孙若淮</td><td>AI 测试自愈/自动化能力支撑分层测试；测评集支撑 AI 自验证可信</td></tr>
+<tr><td>质量运营 × 测试中心</td><td>O2 李进</td><td>O3 张鹏</td><td>客户问题场景库与兜底/共性问题联动；DFX 测试支撑质量闭环</td></tr>
+<tr><td>IPD 节点 × AI-Native 小复盘</td><td>O3 严国贤</td><td>O1/O4</td><td>DCP/TR 节点 AI Native 小复盘承接组织（变革组新机制）</td></tr>
+<tr><td>平台治理 × 各小组</td><td>O4 张鹏</td><td>全部</td><td>双线考核、激励引导机制、人才梯队建设</td></tr>
+</tbody></table>
+<hr>
+<section id="s5"><h2>五、各小组分工映射</h2>
+<table><thead><tr><th>小组</th><th>主攻 O</th><th>参与O</th><th>2027 主线</th></tr></thead><tbody>
+<tr><td>产研变革组</td><td>O1</td><td>O3/O4</td><td>E2E 提效验证、RSI 门禁试点、驻点协同、最佳实践实体化</td></tr>
+<tr><td>项目管理组</td><td>O3（KR1/KR2/KR4）</td><td>O2/O4</td><td>IPD 深化+价值验证、铁三角客户作战、OneTrack+效能度量</td></tr>
+<tr><td>测试中心</td><td>O3（KR3）</td><td>O2/O4-KR2</td><td>分层测试+测评集、场景化案例、人才转型、验收缺口补课</td></tr>
+<tr><td>AI 效能组</td><td>O1（KR2/KR3）</td><td>O3-KR4</td><td>工程基建收口、Agent 基建、度量基建</td></tr>
+<tr><td>技术支持</td><td>O2</td><td>O3-KR2/O4-KR2</td><td>巡检/排障工具产品化运营、客户感知回传</td></tr>
+<tr><td>部门平台职能</td><td>O4</td><td>全部</td><td>双线考核、人才梯队、激励与文化机制</td></tr>
+</tbody></table>
+<hr>
+<section id="s6"><h2>六、风险总览与待刷新事项</h2>
+<table><thead><tr><th>优先级</th><th>事项</th><th>影响O</th><th>说明</th><th>应对</th></tr></thead><tbody>
+<tr><td>🔴 高</td><td>集团量化锚点未解码</td><td>全部</td><td>E2E 35%+/20%+、P1P2 -50%/DI -50%、交付周期 40%+/25%+ 均为集团待解码口径</td><td>Q1 集团战略解码后刷新定版 v1.0；未刷新前以方向性口径执行</td></tr>
+<tr><td>🟡 中</td><td>数量型指标未填实</td><td>O3/O4</td><td>本地化改造 ≥N 项、QCC ≥N 个课题、客户走访 ≥N 次、工包 ≥N 个</td><td>例会后与各组对齐填实，Q1 内定版</td></tr>
+<tr><td>🟡 中</td><td>AP 成熟度升 L3 障碍</td><td>O1</td><td>环境问题+AI 基建障碍待解决、架构梳理缺口待列计划</td><td>Q1 完成新立项项目全流程接入方案，以项目为载体推进</td></tr>
+<tr><td>🟡 中</td><td>O3 权重上升执行压力</td><td>O3</td><td>并入测试中心+度量后 4KR/35%，跨域协同面扩大</td><td>测试中心 KR3 由张鹏专责；KR4 度量业务侧与 O1-KR3 基建侧明确分工</td></tr>
+<tr><td>🟢 低</td><td>加签考核权落地敏感度</td><td>O4</td><td>双线考核涉及项目主管/测试经理切身利益</td><td>Q1 制度定版前充分沟通，年度实跑前试点反馈</td></tr>
+</tbody></table>
+<hr>
+<p><em>文档版本：v10.0-draft（2027 年度规划，草案 v0.93 精简提炼转正式格式；量化锚点待集团战略解码后刷新，定版 v1.0）</em></p>
+<p><em>编制时间：2026年12月29日</em></p>
+<p><em>框架：4 个 O、13 个 KR ｜ 主线命题：从"建体系"转向"验价值"</em></p>
+</section></section></section></section></section></section><footer>md2html · 生成于 2026-12-29</footer></div><script>
+
+const STORAGE_KEY = 'hermes_doc_okr-v10_0-2027-draft';
+const ATTACH_KEY  = 'hermes_doc_okr-v10_0-2027-draft_atts';
+const DEL_KEY     = 'hermes_doc_okr-v10_0-2027-draft_del';
+const EXPORT_NAME = 'okr-v10.0-2027-draft.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+
+</script></body></html>

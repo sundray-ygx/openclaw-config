@@ -1,0 +1,32 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Coding capability result",
+  "type": "object",
+  "required": ["protocolVersion", "runId", "round", "taskType", "capability", "status", "sourceIdentityBefore", "sourceIdentityAfter", "artifacts"],
+  "additionalProperties": false,
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "runId": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "taskType": {"const": "coding"},
+    "capability": {"const": "cos-tdd-coding"},
+    "status": {"enum": ["completed", "technical_failed"]},
+    "sourceIdentityBefore": {"type": "string", "minLength": 1},
+    "sourceIdentityAfter": {"type": "string", "minLength": 1},
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": {"type": "string", "minLength": 1},
+      "properties": {
+        "report": {"type": "string", "minLength": 1},
+        "changedFiles": {"type": "string", "minLength": 1},
+        "checkpoint": {"type": "string", "minLength": 1}
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"status": {"const": "completed"}}},
+      "then": {"properties": {"artifacts": {"required": ["report"]}}}
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "required": ["workflow-result"],
+  "max_rounds": 3
+}

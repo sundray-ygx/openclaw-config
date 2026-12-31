@@ -1,0 +1,8 @@
+openapi: 3.0.3
+info:
+  title: 待填写特性名称
+  version: 1.0.0
+  description: 按本次已确认方案填写，不沿用模板占位内容。
+paths: {}
+components:
+  schemas: {}

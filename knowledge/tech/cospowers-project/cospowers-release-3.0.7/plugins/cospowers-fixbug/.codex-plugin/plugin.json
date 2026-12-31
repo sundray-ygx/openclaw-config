@@ -1,0 +1,33 @@
+{
+  "name": "cospowers-fixbug",
+  "version": "1.0.2",
+  "description": "TD 排障（fixbug）SOP：TD/缺陷证据驱动根因分析，修复前强制调查，四阶段闭环。验证按改动类型自动降级（本地不可验证时跳过命令型验证），无需配置。",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "td",
+    "bug",
+    "troubleshooting",
+    "root-cause",
+    "sop",
+    "pev"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers TD Fix",
+    "shortDescription": "TD/缺陷证据驱动排障与根因修复",
+    "longDescription": "以 TD 或缺陷现象为入口，强制「先根因后修复」的四阶段排障 SOP：bug-triage（TD 获取 + 知识预检）、bug-investigate（根因调查、模式分析、假设与置信度）、bug-fix（变更确认、实施与验证）、bug-closure（闭环四项 + 知识归档）。验证步骤支持按产品线跳过（noRun，如需远程编译部署的场景）。产品线无关：测试/构建命令由项目自行提供，不在插件内写死。",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "用 cospowers-fixbug 排障 TD202607xxxxxxx。",
+      "分析并修复这个 bug：<现象描述>。"
+    ]
+  }
+}

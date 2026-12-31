@@ -1,0 +1,49 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "L2 execute brief (functional-tests gate truth source)",
+  "description": "Fixed-name per-round artifact at <artifactRoot>/execute-brief.json, derived by the execute dispatcher from already-validated capability results (counting-level only: status + summary). The L2 functional-tests gate reads this file instead of re-running a local command.",
+  "type": "object",
+  "required": ["protocolVersion", "level", "runId", "round", "taskType", "capability", "sourceIdentity", "executionStatus", "summary", "analysis", "generatedAt"],
+  "additionalProperties": false,
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "level": {"const": "L2"},
+    "runId": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "taskType": {"const": "testing"},
+    "capability": {
+      "description": "Single skill copies the capability result; multi-skill aggregate uses the literal 'aggregate'.",
+      "type": "string",
+      "pattern": "^([a-z0-9][a-z0-9:-]*|aggregate)$"
+    },
+    "framework": {"enum": ["mcp", "rf", "claw"]},
+    "sourceIdentity": {"type": "string", "minLength": 1},
+    "executionStatus": {"enum": ["succeeded", "failed", "technical_failed"]},
+    "summary": {
+      "type": "object",
+      "required": ["total", "passed", "failed", "skipped"],
+      "additionalProperties": false,
+      "properties": {
+        "total": {"type": "integer", "minimum": 0},
+        "passed": {"type": "integer", "minimum": 0},
+        "failed": {"type": "integer", "minimum": 0},
+        "skipped": {"type": "integer", "minimum": 0}
+      }
+    },
+    "analysis": {
+      "type": "array",
+      "items": {"type": "string", "minLength": 1}
+    },
+    "caseStatusPath": {
+      "description": "Pointer copied from the capability result artifacts.caseStatus (never read), absolute inside artifactRoot; null when absent.",
+      "type": ["string", "null"]
+    },
+    "generatedAt": {"type": "string", "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"executionStatus": {"const": "succeeded"}}},
+      "then": {"properties": {"summary": {"properties": {"failed": {"const": 0}, "passed": {"minimum": 1}}}}}
+    }
+  ]
+}

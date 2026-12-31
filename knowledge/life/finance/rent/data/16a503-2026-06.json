@@ -1,0 +1,45 @@
+{
+  "property": "16A503",
+  "type": "expense",
+  "month": "2026-06",
+  "billing_date": "2026-06-28",
+  "items": {
+    "rent": {
+      "amount": 5700.0,
+      "period": "2026.5.28-6.28",
+      "status": "已缴"
+    },
+    "property_mgmt": {
+      "amount": 288.33,
+      "period": "2026-05",
+      "status": "已缴",
+      "notes": "物业费从本月起固定288.33元/月"
+    },
+    "water": {
+      "amount": 99.17,
+      "usage": 0,
+      "unit": "m³",
+      "period": "2026-05"
+    },
+    "electricity": {
+      "amount": 232.37,
+      "usage": 0,
+      "unit": "度",
+      "period": "2026-04"
+    },
+    "gas": {
+      "amount": 68.2,
+      "usage": 0,
+      "unit": "m³",
+      "period": "2026.4.18-5.18"
+    },
+    "property_fee_adjustment": {
+      "amount": 363.8,
+      "period": "2026-01至2026-04",
+      "notes": "1~4月物业费每月少收90.95元，4个月共补363.8元"
+    }
+  },
+  "total": 6751.84,
+  "note": "含1~4月物业费补差363.8元。物业费已从197.05调整为288.33元/月。",
+  "created_at": "2026-05-28T10:40:00+08:00"
+}

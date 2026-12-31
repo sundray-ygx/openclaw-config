@@ -1,0 +1,7 @@
+phase: verify
+entrySkill: verify-tdd-loop
+lifecycle: long-running
+exploration: weak
+checkpoint: true
+loadContextFrom: task-envelope
+atomicResult: true

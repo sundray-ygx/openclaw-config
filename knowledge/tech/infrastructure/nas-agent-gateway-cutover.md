@@ -43,9 +43,9 @@ curl -s -o /dev/null -w '%{http_code}\n' -X POST https://open.bigmodel.cn/api/co
 # 建议路径: ~/.env 或各 agent 对应的 .env，权限 600
 cat >> /path/to/.env <<'EOF'
 NEWAPI_BASE_URL=https://api.ygxpro.online
-NEWAPI_KEY_OPENCLAW=sk-aVQ…luRW
-NEWAPI_KEY_HERMES=sk-YvD…onB6
-NEWAPI_KEY_CLAUDE_CODE=sk-0Ie…Ex2j
+NEWAPI_KEY_OPENCLAW=sk-***（见 .env）
+NEWAPI_KEY_HERMES=sk-***（见 .env）
+NEWAPI_KEY_CLAUDE_CODE=sk-***（见 .env）
 EOF
 chmod 600 /path/to/.env
 ```
@@ -197,3 +197,47 @@ Claude Code → 观察 1-2 天 → Hermes → 观察 1-2 天 → OpenClaw（同 
 | 渠道 | GLM Coding(主) → 火山 Coding(备) → DeepSeek 按量(兜底) |
 | 已知限制 | GLM 5.3/5.1 强制 thinking，小 max_tokens 会得到空 content；z.ai 偶发 429 属上游限流 |
 | URL 拼接规则 | OpenClaw/Hermes: baseUrl 需带 `/v1`；Claude Code: 裸域名 |
+
+
+---
+
+## 8. NAS 侧执行记录（2026-09-08）
+
+### 执行结果
+- ✅ **Claude Code (model-proxy)**: 已切换，保留 proxy 层（留痕：后续稳定性验证后可考虑"去 proxy"直连）
+- ✅ **Hermes Agent (宿主 + Studio 容器)**: 已切换，配置共享（bind mount），统一走 `custom:new-api`
+- ❌ **OpenClaw**: NAS 侧未部署，无需切换（OpenClaw 跑在 ECS 上）
+
+### 回滚退路
+- 火山引擎直连 ✅ 可用（主要退路）
+- zai 直连 ❌ 429 余额不足（不可逆）
+- DeepSeek 直连 ❌ 401 key 失效（不可逆）
+
+### Hermes 配置变更
+- `custom_providers` 新增 `new-api`（base_url: https://api.ygxpro.online/v1，key_env: NEWAPI_API_KEY，auth_type: bearer）
+- `model.provider`: `custom:volcengine` → `custom:new-api`
+- `model.default`: 保持 `doubao-seed-2-0-pro-260215`
+- `fallback_providers`: 4 条全部更新为网关支持的模型
+  - `new-api/deepseek-v4-flash-260425` ✅
+  - `new-api/deepseek-v4-pro-260425` ✅
+  - `new-api/glm-5.3` ✅（原 `volcengine/kimi-k2-250905` 网关不支持）
+  - `new-api/glm-4.7-flash` ⚠️（原 `zai/glm-5` 网关不支持；glm-4.7-flash 偶发 429）
+
+### Claude Code 配置变更
+- model-proxy 三家 provider baseUrl 统一指向 `https://api.ygxpro.online`
+- 三家 provider key 统一为 nas-claude-code 令牌
+- zai models 列表更新：新增 glm-5.3/5.3-flash/5.2，移除 glm-5/glm-5-turbo/glm-4.5* 等网关不支持的模型
+- volcengine models 列表更新：同步网关支持的 doubao / deepseek 模型
+- 默认 fallback 模型：glm-5 → glm-5.3
+
+### 备份文件
+- `/root/.hermes/config.yaml.bak-cutover` — 切换前 config.yaml
+- `/root/.hermes/.env.bak-cutover` — 切换前 .env
+- `/root/.hermes/projects/model-proxy/proxy.mjs.bak-cutover` — 切换前 proxy.mjs
+- `/root/.hermes/projects/model-proxy/.env.bak-cutover` — 切换前 proxy .env
+
+### 注意事项
+- GLM 5.x 强制 thinking 模式，小 max_tokens 可能得到空 content（正常现象，加大 max_tokens 即可）
+- `glm-4.7-flash` 偶发 429（网关侧 GLM Coding 渠道限流），属上游问题，网关自动切其他渠道兜底
+- 网关内部已有渠道冗余（GLM → 火山 → DeepSeek），Hermes 级 fallback 是模型级，两层互补
+- hermes-studio 容器与宿主共享 .hermes 配置，切换同时生效，无需单独操作容器

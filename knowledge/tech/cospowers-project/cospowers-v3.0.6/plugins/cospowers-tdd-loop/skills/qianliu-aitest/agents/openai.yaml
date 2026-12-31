@@ -1,0 +1,5 @@
+interface:
+  display_name: "Qianliu Aitest"
+  short_description: "Help with Qianliu Aitest tasks"
+policy:
+  allow_implicit_invocation: false

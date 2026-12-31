@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CoSpowers v3.0.0 使用说明与 v2.0.0 对比报告</title>
+<style>
+  :root {
+    --primary: #1a4480;
+    --primary-deep: #122f5c;
+    --accent: #366ab5;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --text: #2c3e50;
+    --muted: #6b7a8d;
+    --border: #dfe6ee;
+    --green: #1e7e46;
+    --red: #b02a37;
+    --amber: #9a6700;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+  header {
+    background: linear-gradient(135deg, var(--primary-deep) 0%, var(--accent) 100%);
+    color: #fff;
+    padding: 48px 24px 40px;
+    text-align: center;
+  }
+  header h1 { font-size: 28px; font-weight: 700; letter-spacing: 1px; }
+  header .subtitle { margin-top: 12px; font-size: 14px; opacity: .92; }
+  header .meta { margin-top: 18px; font-size: 12.5px; opacity: .8; }
+  .container { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
+  .toc {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 28px;
+    margin-bottom: 28px;
+  }
+  .toc h2 { font-size: 15px; color: var(--primary); margin-bottom: 10px; }
+  .toc ol { padding-left: 22px; }
+  .toc a { color: var(--accent); text-decoration: none; }
+  .toc a:hover { text-decoration: underline; }
+  section.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 28px 32px;
+    margin-bottom: 28px;
+  }
+  h2.sec {
+    font-size: 20px;
+    color: var(--primary-deep);
+    border-left: 5px solid var(--accent);
+    padding-left: 12px;
+    margin-bottom: 20px;
+  }
+  h3 { font-size: 16.5px; color: var(--primary); margin: 22px 0 10px; }
+  h4 { font-size: 15px; color: var(--accent); margin: 16px 0 8px; }
+  p { margin-bottom: 10px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 18px;
+    font-size: 13.5px;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 600;
+    padding: 9px 12px;
+    text-align: left;
+    white-space: nowrap;
+  }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code {
+    background: #eef2f7;
+    color: var(--primary-deep);
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-family: "SF Mono", Consolas, Menlo, monospace;
+    font-size: 12.5px;
+  }
+  pre {
+    background: #0f2244;
+    color: #dce6f5;
+    border-radius: 8px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: "SF Mono", Consolas, Menlo, monospace;
+    font-size: 12.5px;
+    line-height: 1.6;
+    margin: 12px 0 18px;
+  }
+  pre code { background: none; color: inherit; padding: 0; }
+  .callout {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    font-size: 14px;
+  }
+  .callout.key { background: #eef5ff; border-left: 4px solid var(--accent); }
+  .callout.warn { background: #fff8e6; border-left: 4px solid var(--amber); }
+  .tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 4px;
+    padding: 1px 8px;
+    font-size: 12px;
+    margin-right: 6px;
+  }
+  .tag.green { background: var(--green); }
+  .tag.red { background: var(--red); }
+  .vs-grid { display: flex; gap: 16px; flex-wrap: wrap; margin: 16px 0; }
+  .vs-box {
+    flex: 1 1 380px;
+    border-radius: 10px;
+    padding: 20px 22px;
+    color: #fff;
+  }
+  .vs-box.v2 { background: linear-gradient(135deg, #4a5b70, #5f7186); }
+  .vs-box.v3 { background: linear-gradient(135deg, var(--primary-deep), var(--accent)); }
+  .vs-box h3 { color: #fff; margin-top: 0; font-size: 16px; }
+  .vs-box p, .vs-box li { font-size: 13.5px; opacity: .95; }
+  .vs-box ul { padding-left: 18px; }
+  .arrow-line {
+    text-align: center;
+    font-size: 22px;
+    color: var(--accent);
+    margin: 8px 0;
+    font-weight: 700;
+  }
+  .plugin-table td:first-child { font-weight: 600; color: var(--primary); white-space: nowrap; }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12.5px;
+    padding: 24px 0 40px;
+  }
+  @media print {
+    body { background: #fff; }
+    section.card, .toc { border: none; padding: 10px 0; }
+    header { background: var(--primary-deep); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CoSpowers v3.0.0 使用说明与 v2.0.0 对比报告</h1>
+  <div class="subtitle">AI-Native 端到端研发工作流插件 · 从"智能路由"到"确定性流水线"的架构升级</div>
+  <div class="meta">分析对象：cospowers-v3/（v3.0.0 插件集合） vs cospowers-marketplace/（v2.0.0 单体插件）&nbsp;｜&nbsp;报告日期：2026-09-09&nbsp;｜&nbsp;方法：源码只读深读</div>
+</header>
+
+<div class="container">
+
+  <nav class="toc">
+    <h2>目录</h2>
+    <ol>
+      <li><a href="#s1">一页看懂：Cospowers 是什么</a></li>
+      <li><a href="#s2">V3 总体架构</a></li>
+      <li><a href="#s3">V3 解决了什么问题</a></li>
+      <li><a href="#s4">应用场景</a></li>
+      <li><a href="#s5">V2 → V3 对比分析</a></li>
+      <li><a href="#s6">附录：V3 各插件详解</a></li>
+      <li><a href="#s7">总结</a></li>
+    </ol>
+  </nav>
+
+  <section class="card" id="s1">
+    <h2 class="sec">1. 一页看懂：Cospowers 是什么</h2>
+    <p>Cospowers 是深信服（Sangfor / costrict 团队）研发的 <strong>AI-Native 端到端研发工作流插件</strong>，宿主为 Claude Code / Codex（兼容 Cursor）。它把企业级软件研发的"需求 → 设计 → 计划 → 编码 → 测试 → 提交"全过程固化为 AI Agent 可执行的标准作业程序（SOP），并用多 Agent 编排 + 质量门禁保证产物质量。</p>
+    <div class="vs-grid">
+      <div class="vs-box v2">
+        <h3>V2.0.0 — 智能但松散的教练</h3>
+        <ul>
+          <li>brainstorming 自然语言路由（增量A/B/排障）</li>
+          <li>44 个 skills 全开放，靠 LLM 打分评质量</li>
+          <li>单体插件，一次装全部</li>
+        </ul>
+      </div>
+      <div class="vs-box v3">
+        <h3>V3.0.0 — 确定性流水线</h3>
+        <ul>
+          <li>主控脚本调度 + 状态文件唯一真相</li>
+          <li>11 个微插件按需安装，仅 4 个公共入口</li>
+          <li>内核脚本裁决，AI 永不自评</li>
+        </ul>
+      </div>
+    </div>
+    <div class="arrow-line">▼ 架构演进：把工程纪律写进代码，而不是 prompt</div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2 class="sec">2. V3 总体架构</h2>
+
+    <h3>2.1 插件矩阵（11 个插件）</h3>
+    <table class="plugin-table">
+      <tr><th>#</th><th>插件</th><th>版本</th><th>角色</th><th>入口 Skill</th></tr>
+      <tr><td>1</td><td>cospowers-master</td><td>3.0.0</td><td><strong>主控调度中枢</strong>（唯一串行编排者）</td><td><code>cos-master</code></td></tr>
+      <tr><td>2</td><td>cospowers-requirements</td><td>3.0.1</td><td>TR1 用户需求</td><td><code>cos-user-requirement</code></td></tr>
+      <tr><td>3</td><td>cospowers-system-requirements</td><td>3.2.3</td><td>TR2 系统需求</td><td><code>cos-system-requirement</code></td></tr>
+      <tr><td>4</td><td>cospowers-draft-solution</td><td>3.0.0</td><td>0-方案初稿（可选前置）</td><td><code>cos-draft-solution</code></td></tr>
+      <tr><td>5</td><td>cospowers-overall-design</td><td>3.0.0</td><td>总体设计 + OpenAPI</td><td><code>cos-overall-design</code></td></tr>
+      <tr><td>6</td><td>cospowers-module-design</td><td>3.0.0</td><td>模块概要设计 + FMEA</td><td><code>cos-module-design</code></td></tr>
+      <tr><td>7</td><td>cospowers-micro-design</td><td>3.0.1</td><td>微型设计（小改动直达）</td><td><code>cos-micro-design</code></td></tr>
+      <tr><td>8</td><td>cospowers-decompose</td><td>3.0.0</td><td>计划：设计 → 冻结三件套</td><td><code>cos-task-decompose</code></td></tr>
+      <tr><td>9</td><td>cospowers-tdd-loop</td><td>3.2.0</td><td>编码：多层 TDD 运行时</td><td><code>cos-tdd-init</code> / <code>cos-tdd-development</code></td></tr>
+      <tr><td>10</td><td>cospowers-qianliu-ipd</td><td>3.0.2</td><td>千流 IPD 工作项桥接</td><td>cosworkflow MCP</td></tr>
+      <tr><td>11</td><td>superuedc</td><td>3.0.1</td><td>前端工作流（外部 git 引入）</td><td>—</td></tr>
+    </table>
+
+    <h3>2.2 两层编排模型</h3>
+<pre>
+┌─────────────────────────────────────────────────────────────┐
+│  第一层：主控调度（cospowers-master）                        │
+│  /cos-master &lt;需求&gt; → 立项 → stage-state.json（唯一真相）    │
+│  状态机：pending → running → done|failed（reset 需确认）     │
+│  每次调用只推进一格，断点续跑"免费"                          │
+└──────────────────────────┬──────────────────────────────────┘
+                           │ 按阶段调用入口 Skill
+┌──────────────────────────▼──────────────────────────────────┐
+│  第二层：阶段执行（各插件自持 PEV 闭环）                     │
+│  Plan → Execute → Verify(Evaluator) → Repair                │
+│  内部再拆命名 Agent：discovery/prepare/author/reviewer...   │
+└─────────────────────────────────────────────────────────────┘
+</pre>
+    <ul>
+      <li><strong>master 只调度，不干活</strong>：不产出需求、设计、计划或代码；状态只能通过 <code>stage_state.mjs</code> 子命令改变，禁止手编状态文件。</li>
+      <li><strong>阶段插件只干活，不跨阶段</strong>：每个阶段内部是完整的 PEV 多 Agent 流水线。</li>
+    </ul>
+
+    <h3>2.3 核心技术原理（五大机制）</h3>
+    <table>
+      <tr><th style="width:220px">机制</th><th>原理</th></tr>
+      <tr>
+        <td>① 状态文件唯一真相<br>+ 确定性状态机</td>
+        <td><code>.cospowers/stage-state.json</code> 记录各阶段状态；<code>stage_lib.mjs</code> 写前校验 → 原子写（tmp+rename）→ 回读核对。不变量：<code>done</code> 构成连续前缀、最多一个 <code>running</code>。违反即阻塞，<strong>绝不自动修复</strong>——把工程纪律写进代码而不是 prompt。</td>
+      </tr>
+      <tr>
+        <td>② PEV 闭环<br>+ 命名 Agent 隔离</td>
+        <td>每阶段 = Plan（≤4 轮）→ Execute（隔离 subagent 写作）→ Verify（独立只读 Evaluator）→ Repair（≤3 轮，到顶保守发布）。Evaluator 独立上下文、版本绑定（<code>--bind</code>），防止评审对象漂移。</td>
+      </tr>
+      <tr>
+        <td>③ 机械/语义分离</td>
+        <td>确定性检查（占位符/锚点/结构/digest）全部下沉到 Node 脚本（全仓零 npm 依赖），Agent 只做语义判断。<strong>裁决权收敛于内核脚本</strong>：PEV 内核按声明式 <code>gate.json</code> 算退出码（0=PASS / 1=RETRY / 2=EXHAUSTED / 3=NO_VERDICT——证据坏绝不放行），AI 自评在结构上被禁止。</td>
+      </tr>
+      <tr>
+        <td>④ 反幻觉纪律</td>
+        <td>证据逐字 excerpt + SHA-256 digest（EV Registry）；"文件存在 ≠ 业务成功"；<code>unverified</code> 显式列出；MD-NNN 锚点账本使"孤儿需求、幻影设计、悬空用例"全部可检测。</td>
+      </tr>
+      <tr>
+        <td>⑤ ⛔硬关卡 + 有界修复</td>
+        <td>阶段间设不可绕过的门（Brief 未 confirmed 不得进入写作）；修复轮次封顶（2~4），耗尽即停或保守发布并如实列 <code>accepted-gap</code>。autorun 可代理决策但明确不扩权。</td>
+      </tr>
+    </table>
+
+    <h3>2.4 九种内置 SOP</h3>
+    <table>
+      <tr><th>SOP id</th><th>场景</th><th>阶段序列</th></tr>
+      <tr><td><code>full-workflow</code></td><td>全量流程</td><td>系统需求→总设→概设→计划→编码初始化→编码</td></tr>
+      <tr><td><code>incremental</code>（默认）</td><td>增量开发</td><td>系统需求→概设→计划→编码初始化→编码</td></tr>
+      <tr><td><code>draft-incremental</code></td><td>方案初稿+增量</td><td>方案初稿→系统需求→概设→计划→编码初始化→编码</td></tr>
+      <tr><td><code>design</code></td><td>只做总设</td><td>系统需求→总体设计</td></tr>
+      <tr><td><code>module-development</code></td><td>承接总设做模块</td><td>概设→计划→编码初始化→编码</td></tr>
+      <tr><td><code>micro</code></td><td>小微需求</td><td>微型设计→计划→编码初始化→编码</td></tr>
+      <tr><td><code>micro-sysreq</code></td><td>小微+系统需求上游</td><td>系统需求→微型设计→计划→编码初始化→编码</td></tr>
+      <tr><td><code>fixbug</code></td><td>修复 TD</td><td>需求澄清(grilling)→计划→编码初始化→编码</td></tr>
+      <tr><td><code>frontend</code></td><td>前端开发</td><td>前端阶段（superuedc）</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="s3">
+    <h2 class="sec">3. V3 解决了什么问题</h2>
+    <table>
+      <tr><th>痛点</th><th>V3 的解法</th></tr>
+      <tr><td>AI 编排不确定性高，同一需求两次跑结果不同</td><td>确定性状态机 + JSON 状态文件；SOP 阶段序列固定</td></tr>
+      <tr><td>AI 自评不可信（自己写的自己说好）</td><td>评估隔离 + 裁决权收敛到脚本退出码；AI 自评结构性禁止</td></tr>
+      <tr><td>长流程中断后无法恢复</td><td>stage-state.json 断点续跑；tdd-loop 支持独立 resume/abort</td></tr>
+      <tr><td>质量门"一票通过"或无限循环</td><td>五维加权评分（≥80 + A/B 等级 + 红线=F）+ 修复轮次封顶</td></tr>
+      <tr><td>AI 幻觉（引用不存在的代码/事实）</td><td>证据 digest 校验、锚点守恒红线、机械检查先行</td></tr>
+      <tr><td>单体插件难维护、难按需安装</td><td>微插件化：11 个插件独立版本、按阶段选装</td></tr>
+      <tr><td>平台锁定</td><td>Claude Code / Codex / Cursor 三宿主适配</td></tr>
+    </table>
+  </section>
+
+  <section class="card" id="s4">
+    <h2 class="sec">4. 应用场景</h2>
+    <table>
+      <tr><th style="width:200px">场景</th><th>用法</th></tr>
+      <tr><td>企业级新特性开发</td><td><code>/cos-master &lt;需求文档&gt; -sop incremental</code>，从系统需求一路跑到编码，全程质量门</td></tr>
+      <tr><td>小微快速迭代</td><td><code>micro</code> SOP，单模块小改动跳过全流程，直达质量门设计说明书</td></tr>
+      <tr><td>Bug 修复</td><td><code>fixbug</code> SOP，grilling 澄清后直接进计划+编码</td></tr>
+      <tr><td>内部平台集成研发</td><td>千流 IPD 领任务 → 自动生成 stage-state.json → cos-master 续跑；TDD 接千流 TP/CI 真跑测试</td></tr>
+      <tr><td>前端专项</td><td>superuedc 插件：需求评审→设计→编码→联调→测试→完成门禁</td></tr>
+      <tr><td>团队 SOP 沉淀</td><td><code>.cospowers/rules|templates</code> 项目侧自有化（首次复制后永不覆盖），各部门可定制</td></tr>
+    </table>
+    <div class="callout key"><strong>5 分钟上手</strong>：① 安装插件（hook 自动初始化 <code>.cospowers/</code>）→ ② <code>/cos-master 给登录页加图形验证码，防暴力破解</code>（立项+推进第一格）→ ③ 之后每次 <code>/cos-master</code> 断点续跑一格 → ④ 全部 done 输出完成报告。</div>
+  </section>
+
+  <section class="card" id="s5">
+    <h2 class="sec">5. V2 → V3 对比分析</h2>
+
+    <h3>5.1 总览对比表</h3>
+    <table>
+      <tr><th style="width:130px">维度</th><th>V2.0.0（单体插件）</th><th>V3.0.0（插件市场）</th></tr>
+      <tr><td><strong>形态</strong></td><td>单体插件（44 skills 一锅端）</td><td>11 个插件独立版本、按需安装</td></tr>
+      <tr><td><strong>路由模型</strong></td><td>brainstorming 自然语言分流（增量A/B/排障）</td><td>确定性 SOP 序列 + stage-state.json 状态机</td></tr>
+      <tr><td><strong>编排粒度</strong></td><td>writing-plans → DAG → subagent 执行</td><td>两层：master 串行调度 + 各阶段内部 PEV</td></tr>
+      <tr><td><strong>质量裁决</strong></td><td>LLM 评分门（evaluator ≥B/80）</td><td>内核脚本退出码硬闸 + 五维评分 + 红线，AI 永不自评</td></tr>
+      <tr><td><strong>状态管理</strong></td><td>会话工件 / Markdown</td><td>digest 校验 JSON 状态机，原子写，可 resume/abort</td></tr>
+      <tr><td><strong>Skill 封装</strong></td><td>44 个 skills 全开放</td><td>仅 4 个公共入口，其余 <code>user-invocable:false</code></td></tr>
+      <tr><td><strong>任务合同</strong></td><td>计划文档（.md）</td><td>冻结三件套（含 <strong>immutable tasks.json</strong>，digest 失配 fail-closed）</td></tr>
+      <tr><td><strong>测试执行</strong></td><td>会话内 TDD + 测试代码生成</td><td>四层 Level（单测/组件/集成/验收）+ 三引擎（千流TP/RobotFramework/testclaw）</td></tr>
+      <tr><td><strong>外部集成</strong></td><td>Daedalus KB、GitLab、SPEC_DEVELOPER</td><td>继承 + 千流 IPD（cosworkflow MCP）、千流 TP/CI/aitest、ferret</td></tr>
+      <tr><td><strong>hooks</strong></td><td>SessionStart 注入 + usage 上报</td><td>sync-template.mjs 幂等初始化（存在即跳过）</td></tr>
+      <tr><td><strong>依赖</strong></td><td>Node + Python hooks</td><td>Node ≥18，全仓零 npm 依赖</td></tr>
+    </table>
+
+    <h3>5.2 五个关键变化（新特性）</h3>
+    <table>
+      <tr><th style="width:250px">变化</th><th>说明</th></tr>
+      <tr><td>① AI 路由 → 确定性编排</td><td>V2 靠 brainstorming 理解意图再分流；V3 把 SOP 序列写死在配置，主控按状态文件机械推进。换来可重复性与可审计性。</td></tr>
+      <tr><td>② LLM 评分 → 脚本裁决</td><td>V2 的 evaluator 也是 LLM，打分有主观性；V3 把"能不能过"收敛到 PEV 内核退出码门禁，评分只影响修复路由。<strong>信任模型的根本转变</strong>。</td></tr>
+      <tr><td>③ 微插件化 + 接口收缩</td><td>44 个全开放 skills 收缩为 4 个公共入口；用户复杂度从"43 个技能怎么选"降为"一条 /cos-master 命令"。</td></tr>
+      <tr><td>④ 不可变任务合同</td><td>tasks.json <code>protocolVersion 3.0 + immutable</code>，planDigest 失配即 fail-closed。计划确认即冻结，执行期漂移在结构上不可能。</td></tr>
+      <tr><td>⑤ 测试平台化</td><td>V2 测试在会话内；V3 四层 Level 可路由到千流 TP / RobotFramework / testclaw 真跑，每轮固定 Pre→Execute→Evidence→verdict。</td></tr>
+    </table>
+
+    <h3>5.3 保留不变的基因</h3>
+    <p><span class="tag green">继承</span>深信服内部平台生态（千流 / TP / Daedalus / IPD）　<span class="tag green">继承</span>spec-commit 式提交纪律（<code>[AI-COMMIT][TYPE]</code> + 保护分支 + MR）　<span class="tag green">继承</span>subagent 隔离 + HARD-GATE 写作风格　<span class="tag green">继承</span>daedalus-knowledge 知识沉淀（强制中文关键词检索）</p>
+
+    <h3>5.4 迁移注意事项</h3>
+    <div class="callout warn">
+      <p>① <strong>安装方式</strong>：V2 单插件安装；V3 需装主插件 + 对应阶段插件，入口 Skill 缺失该阶段会失败。</p>
+      <p>② <strong>配置体系</strong>：V2 单个 config；V3 拆为 <code>.cospowers/stage-config.json</code>（SOP/autorun）+ <code>.cospowers/cospowers.config.json</code>（KB/Token），hook 自动生成、存在即不覆盖。</p>
+      <p>③ <strong>资料陷阱</strong>：V2 仓库内嵌旧副本（<code>cospowers-marketplace/cospowers-marketplace/</code>），且顶层 CLAUDE.md 的"23 core skills"计数已落后实际 44 个目录，引用时以顶层为准。</p>
+      <p>④ <strong>学习成本转移</strong>：V2 要理解 44 个技能的路由；V3 概念更少（SOP/状态文件/PEV）但更深。</p>
+    </div>
+  </section>
+
+  <section class="card" id="s6">
+    <h2 class="sec">6. 附录：V3 各插件详解</h2>
+
+    <h3>6.1 cospowers-master（主控）</h3>
+    <p><code>/cos-master &lt;需求原文或路径&gt; [-sop &lt;id&gt;]</code> = 立项 + 推进一格；再跑即免费断点续跑，需求只解析不落盘。<strong>pilot.mjs</strong> 七步判定（环境自举→解析参数→配置校验→立项/阻塞→读状态→解析需求→分派），永远 exit 0，阻塞以文本输出。<strong>stage_lib.mjs</strong> 状态机：写前校验→原子写→回读核对，reset 需用户确认。autorun 模式由子 Agent 自动续调。自带共享技能：<strong>grilling</strong>（设计树逐轮追问，每问给推荐答案）、<strong>commit</strong>（保护分支/原子提交/MR 授权纪律）、<strong>daedalus-knowledge</strong>（url 缺失返回 unavailable 不降级）。</p>
+
+    <h3>6.2 cospowers-requirements（TR1 用户需求）</h3>
+    <p>原始想法/PRD/附件 → 用户确认 + 质量门通过的 TR1。流程：并发 [discovery + knowledge-search] → ⛔硬关卡 → prepare 预填 Brief → grilling 澄清（"直接处理/必须询问/禁止询问"三档纪律）→ 用户确认 E/F/S 结构 → PEV（plan round 1–4 第 4 轮收敛 → execute 写完整 TR1 → evaluator 五路并发评审分片）。质量门：SEM 语义门 + 34 条 REQ-AI 规则 + R1~R4 红线，≥80 且 A/B；≤3 轮修复；终审后链式加载 TR2。</p>
+
+    <h3>6.3 cospowers-system-requirements（TR2 系统需求）</h3>
+    <p>初始化最严格：一次性绑定全部绝对路径，模板/规则三件套缺失即 blocked、不找副本（宁可阻塞不可脑补）。plan（≤4 Writer 文件所有权 + 依赖 DAG，<code>check-plan.mjs</code> 仅一次修正机会）→ execute（同波 Writer 并行 + Integrator 装配）→ verify（三个 Reviewer 并行各持固定分区，路由优先级 <code>user_decision &gt; repair &gt; finalize</code>）→ ≤2 轮修复 → 发布。</p>
+
+    <h3>6.4 cospowers-draft-solution（方案初稿，最轻量）</h3>
+    <p>下游 PEV 前的用户确认方案方向。evaluator 只查文档合同/来源边界不评分；repair ≤2 轮；用户终审后原子写 <code>draft-solution-ref.json</code> 四坐标。<strong>松耦合关键</strong>：对下游仅是可选参考，目录不存在直接跳过、零影响。</p>
+
+    <h3>6.5 cospowers-overall-design（总体设计）</h3>
+    <p>TR2 → TRD + Design Brief + 总体设计正文（ch02~ch07）+ OpenAPI。<strong>Evidence Registry（EV-NNN）</strong>：只登记设计实际引用的仓库机制事实，逐字 excerpt + SHA-256 digest，每目标 1~3 条防碎片化。<strong>TRD 风险矩阵</strong>：L1 直接落实 / L2 方案权衡 / L3 挑战者模式完整分析（鉴权/敏感数据/跨系统契约等 8 类强制 L3）。修订合同仅 <code>passed | revision_required | blocked</code> 三态，按 owner 精确路由。</p>
+
+    <h3>6.6 cospowers-module-design（模块概要设计）</h3>
+    <p>双输入（overall_design 读 TR3 / evidence 用户直给，权威顺序：用户确认 &gt; 用户文档 &gt; 系统需求 &gt; 代码）、双深度（detail 完整含 FMEA / brief 全编 ch04）。<strong>Execute = 内存 DAG 调度器</strong>：owned_paths 全局互斥、拓扑序单批 ≤5 并行、每文件唯一写者。<strong>FMEA</strong>：17 列标准表（S/O/D + AP 查表），禁 RPN、禁主观 AP。<strong>双质量门</strong>：Module Evaluator（11 机械门 + 5 语义门 + 红线 + 五维加权：技术可行性 35%/可测试性 25%/需求完整性 20%/规范 15%/架构 5%）→ 全部模块 passed 后跑一次 Cross 跨模块一致性评估。</p>
+
+    <h3>6.7 cospowers-micro-design（微型设计）</h3>
+    <p>单模块小改动直达质量门设计说明书。<strong>规模判定三判据</strong>：单模块、无跨模块交互、范围小——rejected 必须建议改走 incremental，<strong>autorun 也不得放行</strong>。<strong>MD-NNN 锚点账本</strong>：每锚点绑定改动位置 + 可执行验证点。质量门：18 条规则不抽样 + 四红线（主表空 / DFX 缺结论 / 占位符 / <strong>锚点守恒破裂</strong>——孤儿需求、幻影设计、悬空用例）+ 五维评分。边界："单模块"以部署与所有权为准，"范围小"看设计复杂度不看行数。</p>
+
+    <h3>6.8 cospowers-decompose（任务分解）</h3>
+    <p>Module Design &gt; Micro Design &gt; 用户事项（优先级冻结）→ 冻结三件套（implementation-plan.md / task-graph.md / <strong>immutable tasks.json</strong>）。<strong>整个 PEV 唯一用户确认点</strong>：Plan 前对高风险权威冲突的单轮合并确认。round 1 collect-all 评审，round 2–4 只复核 delta；≤3 轮修复，round 4 仍失败 → 保守发布并列 <code>accepted-gap:</code>。</p>
+
+    <h3>6.9 cospowers-tdd-loop（编码运行时，v3.2.0）</h3>
+    <p>169 文件 / 23 skills，<strong>仅 4 个公共入口</strong>：cos-tdd-init（plan→确认→apply，planDigest 确认制）、cos-tdd-development（唯一执行入口）、cos-code-review（lint+SDL+覆盖率）、cos-merge-branch。<strong>四层 Level</strong>：L1 单测（RED→GREEN→REFACTOR，拓扑层并行）/ L2 组件 / L3 集成 / L4 验收。<strong>PEV 内核</strong>（787 行零依赖，10 插件共享）：verdict 退出码门禁 + F1 凭证互锁 + C7 收敛守卫。<strong>测试引擎三选一</strong>：千流 TP 平台 / RobotFramework / 本地 testclaw；12 个扩展挂载点（pre/post/finally × L1-L4）。配套 ferret 远程操控、qianliu-ci/tp/aitest。</p>
+
+    <h3>6.10 cospowers-qianliu-ipd（千流 IPD 桥接）</h3>
+    <p>唯一非设计流程插件，内置 <strong>cosworkflow MCP</strong>（读 csc 登录态免凭据）。能力：查询 Epic/Feature/Story/Tech/Task、创建子任务、状态流转（目标导向自动多跳接力）、改派、交付物上传/下载（zip 强制 UTF-8、下载自动修 GBK 乱码）。<strong>关键衔接</strong>：拉需求正文转 Markdown 存入项目 → 按 <code>flow_json</code> 生成/校验 stage-state.json（保留本地进度）→ 推荐清理上下文后断点续跑 cos-master。</p>
+
+    <h3>6.11 examples/example-cospowers-pev（PEV 参考实现）</h3>
+    <p>完整可复制的<strong>单阶段通用 PEV 框架</strong>，是所有阶段插件编排模式的"最小通用内核"。开发新阶段插件 = 复制到 <code>plugins/&lt;name&gt;/</code>，只改 manifest + <code>stage/</code>。核心设计：任务 DAG → 波次并行（"并行是优化不是质量目标"）→ Verify 只读 → <strong>Reviewer 不写 passed，Node.js Verdict 统一裁决</strong> → 修复后完整复验不复用旧结论。CLI 退出码语义化（0/2/3/10/11），业务路由不算命令失败。</p>
+  </section>
+
+  <section class="card" id="s7">
+    <h2 class="sec">7. 总结</h2>
+    <p>Cospowers v3 是一次<strong>"从智能到确定"的架构升级</strong>：V2 证明了 LLM 能理解研发流程并路由工作流，V3 解决的是<strong>工程化落地</strong>——把编排权交给状态机、把裁决权交给脚本、把 AI 限定在语义工作（写作与评审）上，用不可变合同和证据链对抗幻觉，用有界循环对抗失控。它更适合作为团队级研发基础设施推广，而不是个人效率工具；前提是团队接受"SOP 先行、流程约束 AI"的 AI-Native 研发理念。</p>
+    <div class="callout warn" style="margin-top:18px">附注：本报告基于源码快照分析。V3 仓库无 git 历史（正常快照），<code>docs/</code> 目录基本为空，使用时以插件内 USER_MANUAL 和 SKILL.md 为准。</div>
+  </section>
+
+  <footer>CoSpowers v3.0.0 使用说明与 v2.0.0 对比报告 · 生成于 2026-09-09 · 基于源码只读分析</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,720 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>REA (Reverse Engineer Anything) 深度研究报告</title><style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+  }
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style></head><body><div class="toolbar"><span class="tb-title">REA (Reverse Engineer Anything) 深度研究报告</span><span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span><button class="primary" onclick="exportHtml()" title="保存当前编辑内容为新文件（Ctrl+S）">保存并导出 HTML</button><button onclick="window.print()">打印 / 存 PDF</button><button onclick="resetAll()">恢复初始内容</button></div><input type="file" id="fileInput" style="display:none"><div id="flash" style="display:none"></div><nav class="side-nav" id="sideNav"><div class="nav-title">文档导航</div><a href="#s1">一、项目概况</a><a href="#s2">二、解决什么问题</a><a href="#s3">三、技术实现原理</a><div class="nav-sub"><a href="#h-3">架构（分层，见 docs/architecture/architecture.mermaid）</a><a href="#h-4">实测验证（NAS，2026-11-09）</a><a href="#s4">四、应用场景（含竞品协议逆向专题）</a><div class="nav-sub"><a href="#h-6">4.1 专题：竞品协议逆向 —— 结合当前产品现状</a><a href="#s5">五、如何应用（落地指南）</a><div class="nav-sub"><a href="#h-8">本 NAS 落地状态</a><a href="#s6">六、限制与合规</a><a href="#s7">七、工程化落地实战（四个真实实例，2026-11-09 全部实跑）</a><div class="nav-sub"><a href="#h-11">7.1 实例速览</a><a href="#h-12">7.2 场景 → 命令速查表</a><a href="#h-13">7.3 实操坑清单（NAS 实测沉淀）</a></div></nav><div class="page"><div class="meta"><span><b>文档</b>：rea-reverse-engineering-mcp-research-20261109</span><span><b>生成日期</b>：2026-12-01</span><span><b>生成器</b>：Hermes md2html</span></div><div class="doc-head"><h1>REA (Reverse Engineer Anything) 深度研究报告</h1></div><h1>REA (Reverse Engineer Anything) 深度研究报告</h1>
+<div class="lead">调研日期：2026-11-09 ｜ 版本基线：rea-agents v6.8.0 ｜ 结论：<strong>已在 NAS 实装并全链路实测通过</strong></div>
+<section id="s1"><h2>一、项目概况</h2>
+<ul>
+<li><strong>仓库</strong>：https://github.com/morluto/rea （官网 https://rea.tools ，npm 包 <code>rea-agents</code>，MIT 协议）</li>
+<li><strong>体量</strong>：42 万+ star、105k fork、368 贡献者、6350+ commits，TypeScript 90%+，发布节奏快（39 releases）</li>
+<li><strong>一句话定位</strong>：一个 MCP 服务，把逆向工程的全套工具（反编译器、动态调试、运行时观测）统一暴露给 AI Agent——"看到喜欢的功能，弄清它的工作原理，深入到二进制层面"</li>
+</ul>
+<section id="s2"><h2>二、解决什么问题</h2>
+<ol>
+<li><strong>传统逆向工具碎片化</strong>：Hopper/Ghidra/IDA/JEB 各自为战，目标格式繁杂（ELF/PE/Mach-O/APK/固件/ASAR/.NET/BEAM/WASM…）。REA 用一个 MCP server + CLI 统一封装，把"开六个工具查一个功能"变成"问一个一个问题"。</li>
+<li><strong>AI Agent 缺逆向工具</strong>：Agent 想理解无源码应用时没有可靠入口。REA 通过 MCP 注册进 Claude Code/Codex/Cursor/Gemini CLI 等，附带工作流 skill。</li>
+<li><strong>上下文预算问题</strong>（核心创新）：完整分析证据可达数百 MB。REA 三层控制：</li>
+<ul>
+<li>热/冷工具目录：默认只暴露 4 个热工具，其余经 <code>discover_tools</code> 检索加载（<code>src/server/ProgressiveToolCatalog.ts</code>）</li>
+<li>紧凑输入 schema：<code>REA_MCP_INPUT_SCHEMA_PROFILE=compact</code>（预算 13KB，因部分模型函数调用 schema 有 ~13.7KB 上限）</li>
+<li>Retained Evidence + 视图投影：大结果落盘，<code>analysis_view</code> 按 summary/items/pseudocode 分页投影，334MB 结果可压缩成 ~10KB 摘要</li>
+</ul>
+</ol>
+<section id="s3"><h2>三、技术实现原理</h2>
+<h3 id="h-3">架构（分层，见 docs/architecture/architecture.mermaid）</h3>
+<pre><code>CLI 适配器 (src/cli.ts) ─┐
+                         ├─→ 组合根 src/composition/binary.ts（唯一装配点，两入口共享同一套 provider/生命周期/Evidence 语义）
+MCP 适配器 (src/main.ts) ─┘        │
+                              应用层 src/application/binary/（BinarySession、ProviderRouter、SnapshotCache）
+                                   │
+                              领域层 src/domain/（纯函数：Evidence schema、快照、格式声明）</code></pre>
+<ul>
+<li><strong>Provider 抽象</strong>：深分析后端统一为 AnalysisProvider（Hopper=Unix socket 桥、Ghidra=headless Java 桥 <code>bridge/ghidra/ReaGhidraBridge.java</code>、IDA=适配 ida-pro-mcp、Kuna），确定性排序选择、无 fallback。辅助后端：objdump/rizin/gdb（<code>src/composition/auxiliaryAnalysisProviders.ts</code>）。</li>
+<li><strong>Evidence 证据链</strong>（灵魂设计，<code>src/domain/evidence.ts</code>）：每条结果 = strict Zod 记录，含 evidence_id（canonical JSON digest，防篡改）、subject sha256、provider、confidence 三级、authority 五级、limitations/unknowns。结论永远带证据与已知限制。</li>
+<li><strong>会话/快照</strong>：BinarySession 是每个 target 的不可变 deep binding；快照绑定 target digest，可导入重放、可校验（mismatch 即拒绝）。</li>
+<li><strong>工具规模</strong>：102 个 MCP 注册模块、百级工具家族（原生反编译/格式读取/固件/Android/动态调试/浏览器/pcap/sqlite/证据管理）。</li>
+</ul>
+<h3 id="h-4">实测验证（NAS，2026-11-09）</h3>
+<table><thead><tr><th>测试</th><th>结果</th></tr></thead><tbody>
+<tr><td><code>rea inspect-go-binary /volume1/@appstore/ContainerManager/usr/bin/dockerd</code></td><td>✅ 读出 Go 1.20.4、Docker 24.0.2、完整 ldflags/CGO 标志、Synology 定制编译参数，带 sha256</td></tr>
+<tr><td><code>rea analyze /usr/bin/vdir --provider ghidra</code></td><td>✅ Ghidra headless 完成段表/函数/字符串清点</td></tr>
+<tr><td><code>rea decompile /usr/bin/vdir 0x106160</code></td><td>✅ 返回入口函数 C 伪代码 + 全参数 analysis_profile Evidence</td></tr>
+</tbody></table>
+<section id="s4"><h2>四、应用场景（含竞品协议逆向专题）</h2>
+<p>原生二进制逆向（伪代码/汇编/调用图）、Go/Rust 元数据、ELF/PE 静态诊断（加固、证书、导入）、JavaScript/Electron 应用还原、Web/浏览器 CDP 观测、Android APK（JADX/签名校验/adb）、.NET/IL2CPP/PyInstaller、固件提取（Binwalk/UF2/DeviceTree）、pcap/SQLite/信号解码、GPU 代码对象（CUDA/PTX）、模型工件（GGUF/safetensors）、WASM/EVM、Frida 插桩、进程行为捕获，以及 <strong>RL environments</strong>（录制 web 会话→API 转工具→导出 AgentEnv 可训练环境）。官方案例：还原 Windows 计算器 % 键逻辑、Chrome 恐龙游戏速度规则、DX-Ball 声音定位公式（3205 用例全过、63 函数字节完全复现）。</p>
+<h3 id="h-6">4.1 专题：竞品协议逆向 —— 结合当前产品现状</h3>
+<div class="lead">本章为 Boss 定版重点场景（2026-11-09 批复），结合公司产品现状展开。</div>
+<p><strong>产品现状与竞争格局</strong>（锚点：《智算网络场景与交付-内部培训手册》、SONiC NS6820 测试方案）：</p>
+<ul>
+<li>产品线：SONiC NS6820 智算交换机、NMC 管理平台</li>
+<li>竞争格局：NVIDIA Spectrum-X / Arista / Cisco（AI 参考架构线），华为、新华三、锐捷、中兴（国产线），博通/盛科（芯片层）</li>
+<li><strong>核心痛点（手册原文）</strong>：「上游 GPU 和网卡的行为决定了网络需求。NVIDIA GPU + ConnectX 网卡的 RoCE 行为、NCCL 的通信模式，是交换机设计的输入条件。华为昇腾、寒武纪等国产算力平台在协议实现上存在差异，产品通用性需要考虑这些差异」</li>
+<li>现有竞品情报方式：公开技术文档、白皮书、POC 测试用例（"锐捷一本通、RDMA 通关秘籍"式材料）——<strong>全部依赖对方愿意公开的部分</strong></li>
+</ul>
+<p><strong>REA 补齐的三个逆向能力面</strong>：</p>
+<table><thead><tr><th>能力面</th><th>REA 命令链</th><th>竞品情报价值</th></tr></thead><tbody>
+<tr><td><strong>固件面</strong></td><td><code>inspect-firmware-regions</code>（签名候选）→ <code>extract-firmware</code>（提取+溯源）→ <code>analyze</code>/<code>decompile</code></td><td>竞品交换机固件里的私有协议实现：发现协议（如私有 LLDP TLV）、RoCE 非标行为、PFC 策略参数——正是手册里说的「协议实现差异」的直接证据源</td></tr>
+<tr><td><strong>管理平面</strong></td><td><code>inspect-pcap-capture</code>（端点/TLS SNI/协议分布）+ <code>inspect-web-network-capture</code>（HAR/mitmproxy/SAZ）</td><td>竞品 NMC 类管理平台的 REST/RPC/gRPC 接口面：对账我们的 NMC 互操作兼容缺口</td></tr>
+<tr><td><strong>环境重建</strong></td><td><code>capture-web-network-capture</code> → <code>environment-build</code>/<code>environment-serve</code>/<code>environment-compare</code></td><td><strong>REA 独有卖点</strong>：把竞品管理面 API 录制成可回放的确定性环境（Environment Bundle），无需真实竞品设备即可持续做互操作回归测试；<code>environment-compare</code> 还能用探针验证重建保真度</td></tr>
+</tbody></table>
+<p><strong>互操作适配工作流（RoCE 场景示例）</strong>：</p>
+<ol>
+<li>拿竞品驱动/daemon 二进制（授权样本或公开固件包）→ <code>inspect-go-binary</code>/<code>inspect-rust-binary</code> 定性</li>
+<li><code>decompile</code> RoCE/PFC 相关函数 → 对照 RFC 与公开文档，定位非标行为（如 PFC 死锁规避策略、ECN 标记阈值、私有握手报文字段）</li>
+<li>结论回写测试方案：SONiC 侧适配矩阵新增「竞品 X 私有行为 Y」用例</li>
+<li>全程 Evidence 链：每个结论绑定输入 sha256 + evidence_id，可审计、可复核——避免「口头臆测竞品行为」进设计文档</li>
+</ol>
+<p><strong>合规红线（必须先行，此章所有操作的前置条件）</strong>：</p>
+<ul>
+<li>✅ 允许：互操作性开发（各国著作权法普遍的逆向例外）、自有产品兼容性验证、授权安全研究、公开材料分析</li>
+<li>❌ 禁止：直接抄袭代码/协议实现、绕过技术保护措施、逆向产物用于复制竞品功能对外销售</li>
+<li>公司层面：涉及竞品实物固件的提取分析需过法务审批；本手册不构成法律意见</li>
+<li>REA 的证据链机制反而是合规资产：结论可溯源（输入指纹+分析参数+置信度），审计时能证明「结论来自静态观察而非抄袭」</li>
+</ul>
+<section id="s5"><h2>五、如何应用（落地指南）</h2>
+<pre><code># Agent 接入（Claude Code/Codex/Cursor 等）
+npx rea-agents setup        # 多选 agent → 审批配置 → 重启 agent
+
+# 或全局 CLI
+npm install -g rea-agents &amp;&amp; rea --help</code></pre>
+<ul>
+<li><strong>原生深分析需 provider</strong>：Ghidra（免费，REA 只认 12.1.4）/ Hopper / IDA / Kuna；<code>GHIDRA_INSTALL_DIR</code> + JDK 21</li>
+<li><strong>选 provider</strong>：<code>rea capabilities --json</code>；多引擎时 <code>--provider ghidra</code> 或 <code>REA_ANALYSIS_PROVIDER</code></li>
+<li><strong>典型用法</strong>：<code>rea analyze &lt;二进制&gt; --json</code> → <code>rea decompile &lt;路径&gt; &lt;地址&gt;</code> → 大结果用 <code>rea inspect-analysis-view</code> 分页投影</li>
+<li><strong>Prompt 模式</strong>：直接描述目标，如 "Understand how search works in the Notes app, show me the evidence, and build a similar feature for my project"；另有 6 种引导式 MCP prompt（investigate_feature / trace_crash / verify_reconstruction 等）</li>
+</ul>
+<h3 id="h-8">本 NAS 落地状态</h3>
+<ul>
+<li><code>rea-agents</code> v6.8.0 已全局安装（Node 24.22.2 达标），源码在 <code>/volume1/hermes-data/rea-src</code></li>
+<li>工具链：<code>/volume1/hermes-data/rea-tools/</code>（jdk-21.0.13+9、ghidra_12.1.4_PUBLIC）</li>
+<li>使用前置环境变量：</li>
+</ul>
+<pre><code>  export JAVA_HOME=/volume1/hermes-data/rea-tools/jdk-21.0.13+9
+  export PATH=$JAVA_HOME/bin:$PATH
+  export GHIDRA_INSTALL_DIR=/volume1/hermes-data/rea-tools/ghidra_12.1.4_PUBLIC</code></pre>
+<ul>
+<li>实测坑：python zipfile 解压丢可执行位，需 <code>chmod +x support/analyzeHeadless</code> 和 <code>Ghidra/Features/Decompiler/os/linux_x86_64/decompile</code>；<code>rea doctor</code> 显示 host unsupported（Synology 非 apt/dnf/pacman 系）但不影响实际使用</li>
+</ul>
+<section id="s6"><h2>六、限制与合规</h2>
+<ul>
+<li>商业工具（IDA/Hopper/JEB）须合法持有授权；REA 只做编排</li>
+<li>仅限合法研究/教育/互操作/软件保存/自有或授权软件分析；明确禁止绕过 DRM/授权/反作弊（DISCLAIMER.md）</li>
+<li>静态分析零执行零上传，运行时捕获以当前用户权限真实运行目标——只在授权目标上做</li>
+<li>平台依赖：部分能力限 Linux x64；大量能力需调用方自备外部工具（JADX+JDK、adb、tshark、pwntools 等）</li>
+</ul>
+<section id="s7"><h2>七、工程化落地实战（四个真实实例，2026-11-09 全部实跑）</h2>
+<div class="lead">应 Boss 要求从抽象场景落到可复现操作。四份详细实战手册与本章同目录：</div>
+<div class="lead">- <strong>实例 1</strong>：<code>rea-lab-example1-dockerd.md</code> —— Go 二进制零执行体检（供应链审计）</div>
+<div class="lead">- <strong>实例 2</strong>：<code>rea-lab-example2-vdir.md</code> —— stripped ELF 无符号五步工作流</div>
+<div class="lead">- <strong>实例 3</strong>：<code>rea-lab-example3-mcp.md</code> —— 接入 Claude Code，逆向从人工到 Agent 自动化</div>
+<div class="lead">- <strong>实例 4</strong>：<code>rea-lab-example4-source-recovery.md</code> —— Agent 端到端自动恢复二进制源码（行为 100% 等价验证）</div>
+<h3 id="h-11">7.1 实例速览</h3>
+<p><strong>实例 1（dockerd 体检）核心发现</strong>：3 秒读出 Synology 定制铁证——<code>CGO_CFLAGS=-DSYNOPLAT_F_X86_64 -include /usr/syno/include/platformconfig.h</code>、Docker 24.0.2 / Go 1.20.4（落后多轮安全修复，供应链红旗）、完全静态链接 + apparmor tag。零执行、全结构化、evidence_id 可审计。另实测 Ghidra 全量分析 71MB/33,474 Go types 超时（30 分钟 deadline），摸清了大文件边界与两条 remediation 路径（见实例1文档）。</p>
+<p><strong>实例 2（vdir 无符号）核心方法</strong>：stripped 二进制标准五步法——</p>
+<pre><code>inspect（697 函数/487 字符串摸底）
+→ inspect-native-exports（13 个 libc 交互导出，确认无自定义导出）
+→ decompile 入口（__libc_start_main 第一个参数 = main 地址，ABI 约定泄露位置）
+→ decompile main（isatty(1) 彩色输出逻辑，与 coreutils 已知行为吻合，验证反编译质量）
+→ function 深挖（带 analysis_profile，可 rea compare 增量续接）</code></pre>
+<p><strong>实例 3（MCP 接入）核心验证</strong>：<code>rea mcp add --agent claude-code</code> 一条命令注册（229 工具，doctor 全绿）。实弹任务只给一句自然语言指令，Claude Code 自主完成：软链解析（自己踩过我们踩过的坑）→ inspect_go_binary → inspect_analysis_view 分页拉全 120 依赖 → 输出带"局限"声明的中文结论。<strong>REA 的 Evidence 诚实性约束透过 Agent 透传</strong>——这是纯 LLM 分析做不到的。</p>
+<p><strong>实例 4（端到端源码还原）核心成果</strong>：自编 stripped 静态 demo（CRC32+FNV-1a 校验工具，真实源码在手可对照），Claude Code 单轮自主完成二进制→可编译 C 源码：识别 3 个用户函数与全局数据布局、逆推被 GCC 向量化的 CRC 表初始化、标注多项式 0xEDB88320 与 FNV 常量、每函数带地址注释。<strong>还原源码编译后与原二进制 6/6 黑盒用例行为完全等价</strong>（含空文件/不存在/usage 全部错误路径）。最有价值：Agent 主动指出原实现 CRC 跨块合并不符合标准 CRC-32（经 zlib 三方对比证实）——忠实还原行为而非"顺手修正"，且比原作者更懂这段代码。实验产物（源码/二进制/还原码/编译品）归档 <code>lab-example4/</code> 可复现。</p>
+<h3 id="h-12">7.2 场景 → 命令速查表</h3>
+<table><thead><tr><th>你要做的事</th><th>首选命令链</th></tr></thead><tbody>
+<tr><td>不明二进制定性（Go/Rust）</td><td><code>inspect-go-binary</code> / <code>inspect-rust-binary</code> → 秒级</td></tr>
+<tr><td>无符号 ELF 行为分析</td><td>实例 2 五步法</td></tr>
+<tr><td>固件包内容盘点</td><td><code>inspect-firmware-regions</code> → <code>extract-firmware</code></td></tr>
+<tr><td>APK 依赖/签名审计</td><td><code>inspect-android-package</code> → <code>inspect-apk-signature</code></td></tr>
+<tr><td>竞品管理面 API 重建</td><td>pcap/HAR 录制 → <code>environment-build</code> → <code>environment-serve</code>（见 4.1）</td></tr>
+<tr><td>接入 AI Agent</td><td><code>rea mcp doctor</code> → <code>rea mcp add --agent claude-code</code></td></tr>
+<tr><td>端到端源码还原</td><td><code>claude -p "恢复 /path/二进制 源码" --allowedTools "mcp__rea__*,Read,Write"</code>（见实例 4，配合行为验证闭环）</td></tr>
+<tr><td>版本间差异比对</td><td><code>compare</code> / <code>compare-application-versions</code></td></tr>
+<tr><td>大结果分页读取</td><td><code>inspect-analysis-view</code>（summary/items/pseudocode 三档投影）</td></tr>
+</tbody></table>
+<h3 id="h-13">7.3 实操坑清单（NAS 实测沉淀）</h3>
+<ol>
+<li>REA 严格拒绝软链路径 → 一律 <code>readlink -f</code> 后传实体</li>
+<li>python zipfile 解压丢可执行位 → <code>chmod +x</code> analyzeHeadless 与 decompile</li>
+<li>大文件 analyze 是分钟级长跑 → 后台执行+轮询，勿同步等待</li>
+<li>死代理 127.0.0.1:1080 → 下载依赖须 <code>curl --proxy ""</code></li>
+<li>Ghidra 只认 12.1.4（硬编码版本策略），装错版本 provider_unavailable</li>
+<li>会话 Ghidra 工程用后即删 → <strong>保存 Evidence JSON 才是保存分析结果</strong></li>
+<li>大文件（&gt;50MB）Ghidra 默认 30 分钟超时（<code>provider_timeout</code>）→ 调大 <code>REA_GHIDRA_STARTUP_TIMEOUT_MS</code> 或用 <code>REA_GHIDRA_DISABLED_ANALYZERS</code> 降级覆盖；多数审计场景 inspect 层已够用</li>
+<li>版本升级后 <code>rea doctor</code> 先跑一遍 inventory 对账（expected vs observed 工具数）再接 Agent</li>
+<li>NAS <code>/tmp</code> 挂载 noexec → 编译产物放 /tmp 会 Permission denied，测试目录用 /root 下</li>
+<li>NAS 无 gcc → 编译借道 alpine 容器（<code>docker run alpine apk add gcc musl-dev</code>），musl 静态产物宿主机直接可跑</li>
+<li><code>claude -p</code> 默认 endpoint 403 → 须 <code>ANTHROPIC_BASE_URL=https://open.bigmodel.cn/api/anthropic IS_SANDBOX=1</code>（GLM 网关）</li>
+</ol>
+</section></section></section></section></section></section></section><footer>md2html · 生成于 2026-12-01</footer></div><script>
+
+const STORAGE_KEY = 'hermes_doc_rea-reverse-engineering-mcp-research-20261109';
+const ATTACH_KEY  = 'hermes_doc_rea-reverse-engineering-mcp-research-20261109_atts';
+const DEL_KEY     = 'hermes_doc_rea-reverse-engineering-mcp-research-20261109_del';
+const EXPORT_NAME = 'rea-reverse-engineering-mcp-research-20261109.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+
+</script></body></html>

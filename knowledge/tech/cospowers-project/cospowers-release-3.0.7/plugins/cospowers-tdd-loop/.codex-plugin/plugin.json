@@ -1,0 +1,32 @@
+{
+  "name": "cospowers-tdd-loop",
+  "version": "3.3.11",
+  "description": "Project-initialized, evidence-gated multi-level TDD workflow for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "tdd",
+    "coding",
+    "testing",
+    "pev",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers TDD Loop",
+    "shortDescription": "Initialize and run evidence-gated multi-level TDD workflows",
+    "longDescription": "Generate project-level gates, checkers and test configuration, validate them with doctor, then run isolated coding/testing rounds through deterministic evidence gates.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Initialize this project for CoSpowers TDD and show me every item that needs confirmation.",
+      "Run the configured CoSpowers TDD workflow for my frozen tasks."
+    ]
+  }
+}

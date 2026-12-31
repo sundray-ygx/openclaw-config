@@ -1,0 +1,7 @@
+{
+  "name": "cospowers-feature-design",
+  "description": "CoSpowers 3.0 single-entry feature-design workflow merging overall and module design: one feature, one design doc set with scheme confirmation, OpenAPI, FMEA, and checklist-driven PEV quality gates",
+  "version": "3.2.3",
+  "author": {"name": "CoSpowers Team"},
+  "keywords": ["skills", "feature-design", "design", "fmea", "openapi", "workflow"]
+}

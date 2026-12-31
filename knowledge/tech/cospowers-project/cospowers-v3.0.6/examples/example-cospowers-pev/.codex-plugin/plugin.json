@@ -1,0 +1,21 @@
+{
+  "name": "example-cospowers-pev",
+  "version": "1.0.0",
+  "description": "通用、可扩展的 Plan-Execute-Verify 单阶段工作流框架。",
+  "author": {
+    "name": "CoPowers Team"
+  },
+  "skills": "./skills/",
+  "keywords": ["pev", "workflow", "planning", "verification"],
+  "interface": {
+    "displayName": "CoPowers PEV",
+    "shortDescription": "可扩展的高质量 PEV 阶段框架",
+    "longDescription": "通过文件化 Context、DAG Plan、可控并行 Execute、独立 Verify 和定点 Repair 构建稳定的单阶段工作流。",
+    "developerName": "CoPowers Team",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "使用 PEV 框架执行当前阶段任务。"
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "_version": "1.0.2",
+  "_rulesNote": "rules 位点为阶段运行时强制约束，路径相对插件根。各 stage 的 SKILL.md「强制约束（rules 位点，运行时必读）」段落负责在进入阶段工作前 Read；validate-structure.js 校验路径存在，contracts.test.mjs 断言每个位点至少被一个 SKILL.md 引用。",
+  "rules": {
+    "rootCauseTransparency": "references/root-cause-transparency.md",
+    "stopAndAsk": "references/stop-and-ask-detail.md",
+    "redFlags": "references/red-flags-rationalizations.md"
+  },
+  "evaluators": {
+    "bug-investigate": "cospowers-fixbug:bug-investigate-evaluator"
+  }
+}

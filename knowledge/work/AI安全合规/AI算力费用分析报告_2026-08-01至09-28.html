@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>信锐公网 AI 模型费用分析报告</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+<style>
+  :root {
+    --bg:#f6f7f9; --card:#ffffff; --ink:#1a1f2b; --muted:#667085;
+    --line:#e4e7ec; --accent:#2563eb; --red:#dc2626; --amber:#d97706; --green:#16a34a;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+    line-height:1.65; }
+  .wrap { max-width:1080px; margin:0 auto; padding:40px 24px 80px; }
+  header { border-bottom:3px solid var(--accent); padding-bottom:20px; margin-bottom:32px; }
+  h1 { font-size:26px; margin:0 0 8px; letter-spacing:.5px; }
+  h2 { font-size:19px; margin:40px 0 14px; padding-left:12px; border-left:4px solid var(--accent); }
+  h3 { font-size:15px; margin:24px 0 8px; color:#344054; }
+  .meta { color:var(--muted); font-size:13px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:20px 24px; margin:16px 0; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+  .kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin:24px 0; }
+  .kpi { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:16px; }
+  .kpi .v { font-size:24px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; }
+  .kpi .l { font-size:12px; color:var(--muted); margin-top:4px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; margin:10px 0; }
+  th,td { padding:9px 12px; text-align:left; border-bottom:1px solid var(--line); }
+  th { background:#f0f2f5; font-weight:600; color:#344054; white-space:nowrap; }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  tr:hover td { background:#fafbfc; }
+  .pill { display:inline-block; padding:1px 8px; border-radius:20px; font-size:11.5px;
+    font-weight:600; background:#eef2ff; color:#3730a3; }
+  .pill.hot { background:#fee2e2; color:#991b1b; }
+  .pill.ok { background:#dcfce7; color:#166534; }
+  ul { padding-left:20px; } li { margin:6px 0; }
+  .chartbox { background:var(--card); border:1px solid var(--line); border-radius:10px;
+    padding:20px; margin:16px 0; }
+  .chartbox .h { font-size:14px; font-weight:600; margin-bottom:12px; color:#344054; }
+  .legend { font-size:12px; color:var(--muted); margin-top:10px; }
+  .evtlist { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+  .evt { display:flex; gap:10px; align-items:flex-start; font-size:12.5px;
+    line-height:1.7; padding:12px 14px; border-radius:8px; border:1px solid var(--line);
+    background:#fafbfc; cursor:pointer; transition:background .15s, border-color .15s; }
+  .evt:hover, .evt.on { background:#eef4ff; border-color:#bfd3ff; }
+  .evt .dot { flex:0 0 auto; width:11px; height:11px; border-radius:3px; margin-top:5px; }
+  .evt .tx { display:block; }
+  .evt .tx b { display:block; color:#1a1f2b; font-weight:600; font-size:13.5px; margin-bottom:2px; }
+  .evt .dt { display:inline-block; color:var(--muted); font-size:11.5px;
+    font-variant-numeric:tabular-nums; margin-bottom:4px; }
+  .evt .body { display:block; color:#3f4756; }
+  .evt .body b { display:inline; font-weight:600; color:#1a1f2b; }
+  .evt .amt { color:var(--red); font-weight:600; font-variant-numeric:tabular-nums; }
+  .evt.off { opacity:.42; }
+  .banner { background:#fffbeb; border:1px solid #fde68a; border-left:4px solid var(--amber);
+    border-radius:8px; padding:14px 18px; margin:16px 0; font-size:13.5px; }
+  code { background:#f2f4f7; padding:1px 6px; border-radius:5px; font-size:12.5px; }
+  .foot { color:var(--muted); font-size:12px; text-align:center; margin-top:48px;
+    border-top:1px solid var(--line); padding-top:16px; }
+  @media (max-width:760px) { .kpis { grid-template-columns:repeat(2,1fr); } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>信锐公网 AI 模型费用分析报告</h1>
+  <div class="meta">数据区间 2026-08-01 至 2026-09-28（59 天） ·
+    数据源 cost_2026-08-01_2026-09-28_daily.csv · 币种 CNY</div>
+</header>
+
+<div class="kpis">
+  <div class="kpi"><div class="v">91,894.39</div><div class="l">全期总开销 CNY</div></div>
+  <div class="kpi"><div class="v">1,557.53</div><div class="l">区间日均 CNY</div></div>
+  <div class="kpi"><div class="v">4,251.63</div><div class="l">单日峰值（8/17）</div></div>
+  <div class="kpi"><div class="v">3,075.78</div><div class="l">高峰周工作日日均</div></div>
+</div>
+
+<h2>一、趋势图</h2>
+
+<div class="chartbox">
+  <div class="h">日开销趋势 + 7 日移动平均（CNY）· 关联关键事件</div>
+  <canvas id="c1" height="130"></canvas>
+  <div class="legend">蓝柱 = 每日开销 · 橙线 = 7 日移动平均 · 彩色竖线 = 关键事件（点击卡片高亮）</div>
+  <div class="evtlist" id="evtlist"></div>
+</div>
+
+<div class="chartbox">
+  <div class="h">周度开销（周一为起始）</div>
+  <canvas id="c3" height="130"></canvas>
+  <div class="legend">8/17 当周 16,028.39 CNY 为全期最高，占全期总开销 17.4%。</div>
+</div>
+
+<h2>二、时间线：分段量化</h2>
+<div class="card">
+<table>
+<thead><tr><th>区间</th><th class="num">天数</th><th class="num">区间合计</th>
+<th class="num">工作日日均</th><th class="num">周末日均</th><th>关键事件</th></tr></thead>
+<tbody>
+<tr><td>8/1 – 8/16</td><td class="num">16</td><td class="num">12,633.61</td>
+<td class="num">1,103.37</td><td class="num">266.65</td><td>基线波动，价格未调整</td></tr>
+<tr><td>8/17 – 8/21</td><td class="num">5</td><td class="num">15,378.90</td>
+<td class="num"><b>3,075.78</b></td><td class="num">—</td>
+<td><span class="pill hot">全期最强高峰</span> DeepSeek 峰谷定价，涨价约 3 倍</td></tr>
+<tr><td>8/24 – 8/30</td><td class="num">7</td><td class="num">10,570.63</td>
+<td class="num">2,049.57</td><td class="num">161.39</td>
+<td><span class="pill ok">网关生效</span> 8/24 中午回落</td></tr>
+<tr><td>8/31 – 9/2</td><td class="num">3</td><td class="num">6,491.49</td>
+<td class="num">2,163.83</td><td class="num">—</td><td>8/31 末余额 59,293.18</td></tr>
+<tr><td>9/4 – 9/16</td><td class="num">13</td><td class="num">20,542.53</td>
+<td class="num">2,111.62</td><td class="num">384.48</td><td>稳态期，30 人切集团内部模型</td></tr>
+<tr><td>9/17 – 9/24</td><td class="num">8</td><td class="num">19,416.82</td>
+<td class="num"><b>2,937.74</b></td><td class="num">895.20</td>
+<td><span class="pill hot">二次爬升</span> 封禁 + 内部算力紧张，人员回流</td></tr>
+<tr><td>9/25 – 9/28</td><td class="num">4</td><td class="num">3,153.52</td>
+<td class="num">1,435.14</td><td class="num">141.62</td><td>回落，9/28 小幅反弹 2,821.10</td></tr>
+</tbody>
+</table>
+<h3>逐日关键值</h3>
+<ul>
+<li><b>全期单日最高</b>：8/17 — <b>4,251.63</b>；8/18 — 4,121.20</li>
+<li><b>9 月单日最高</b>：9/24 — 3,269.94；9/17 — 3,669.48</li>
+<li><b>全期单日最低</b>：8/30 — 14.48（周日）</li>
+</ul>
+</div>
+
+<h2>三、账户资金台账</h2>
+<div class="card">
+<table>
+<thead><tr><th>时点</th><th class="num">当日开销</th><th class="num">充值/汇款</th>
+<th class="num">期末可用余额</th></tr></thead>
+<tbody>
+<tr><td>截止 8/16 结束</td><td class="num">—</td><td class="num">—</td><td class="num">10,047.59</td></tr>
+<tr><td>截止 8/17 结束</td><td class="num">4,251.63</td><td class="num">—</td><td class="num">5,795.96</td></tr>
+<tr><td>截止 8/18 结束</td><td class="num">4,121.20</td>
+<td class="num">个人 3,000 + 对公 74,800</td><td class="num">79,474.75</td></tr>
+<tr><td>截止 8/31 结束</td><td class="num">1,955.39</td><td class="num">—</td><td class="num">59,293.18</td></tr>
+<tr><td>截止 9/17 结束</td><td class="num">3,669.48</td><td class="num">—</td><td class="num">25,464.67</td></tr>
+<tr><td>截止 9/24 结束</td><td class="num">3,269.94</td><td class="num">—</td><td class="num">9,717.33</td></tr>
+<tr><td>截止 9/28 结束</td><td class="num">2,821.10</td><td class="num">—</td><td class="num"><b>6,563.81</b></td></tr>
+</tbody>
+</table>
+<div class="banner">
+<b>预算耗用推算</b>：8/18 注资后余额 79,474.75，至 8/31 剩余 59,293.18，
+13 天净消耗 <b>20,181.57 CNY</b>（含 8/22-8/23 周末低谷）。
+9/1-9/28 消耗 <b>50,706.35 CNY</b>，9/28 末余额 <b>6,563.81 CNY</b>。
+对公汇款 74,800 即服采预算（部门总预算 166,000，按当时涨价幅度预估约可用 1 个月）。
+</div>
+</div>
+
+<h2>四、根因分析（按事件）</h2>
+
+<h3>事件 1 · DeepSeek API 涨价（8/17）</h3>
+<div class="card">
+<ul>
+<li><b>现象</b>：8/17 飙至 4,251.63，8/17-8/21 工作日日均 3,075.78，为 8/1-8/16 基线 1,103.37 的 <b>2.79 倍</b>。</li>
+<li><b>根因</b>：DeepSeek API 调整计价，引入<b>峰谷定价</b>，工作时段单价大幅上浮，叠加工作日集中调用形成"量价双升"。</li>
+<li><b>应对</b>：
+  <ol>
+  <li>部门总预算 166,000，8/17 观测后预估后天（8/19）耗尽，紧急申请服采预算 <b>74,800</b>，预计支撑 1 个月。
+  <br>审批单：<a href="https://bpmasset.atrust.sangfor.com/Forms/CW/QKSQ/View?ProcInstId=7DAFEBCC78B460D7" target="_blank" rel="noopener">7DAFEBCC78B460D7 ↗</a></li>
+  <li>用户侧额度管控：<b>每人每周限额 300 CNY</b>，遏制非理性/过度调用。</li>
+  <li>与集团协调 AI 算力网关资源，<b>8/24 部署上线</b>。</li>
+  </ol>
+</li>
+</ul>
+</div>
+
+<h3>事件 2 · AI 算力网关接入（8/24 中午）</h3>
+<div class="card">
+<ul>
+<li><b>效果</b>：峰值回落，8/24-8/30 工作日日均降至 <b>2,049.57</b>，较高峰下降 <b>33.4%</b>。</li>
+<li><b>同期关键事项</b>：信锐 AI Code-Review 上线，对接 deepseek-v4-pro，各产线陆续接入（费用基数上移的业务侧因素）。</li>
+</ul>
+</div>
+
+<h3>事件 3 · 9/3 单日抬升（3,057.38）</h3>
+<div class="card">
+<ul>
+<li><b>应对</b>：① 对用个人账号跑 AI SDK 周期任务的同事做性能优化降费，或协调切至集团内部模型；② 对高频使用者协调切换集团内部模型。</li>
+<li><b>累计成果</b>：前后共协调 <b>30 人</b>切换至集团内部模型。</li>
+</ul>
+</div>
+
+<h3>事件 4 · 集团侧封禁导致回流（9/17-9/18）</h3>
+<div class="card">
+<ul>
+<li><b>现象</b>：9/17 冲至 3,669.48 CNY。</li>
+<li><b>根因</b>：集团封禁各办公职场办公座位的研发网访问 <code>newapi-ai.sangfor.com</code>、gitlab、costrict 服务器，物理机无法调用集团内部模型，信锐同事<b>回流至信锐公网模型</b>以保障交付。</li>
+<li><b>缓解</b>：9/18 集团放开限制，当日回落至 2,538.11；9/20 进一步降至 1,637.40。</li>
+</ul>
+</div>
+
+<h3>事件 5 · 集团内部算力紧张再次回流（9/20-9/24）</h3>
+<div class="card">
+<ul>
+<li><b>根因</b>：① 集团某整个网段带宽被打满，<code>new-api</code> 出口延迟升高；② 集团同步进行安全代码合规整改，<b>12 个部门由 A 转 B</b>，算力紧张、内部模型变慢，信锐同事再次回流公网模型。</li>
+<li><b>现象</b>：9/21-9/24 连续四日 2,428.57 → 2,821.78 → 2,898.53 → <b>3,269.94</b>，形成 9 月最高点。</li>
+</ul>
+</div>
+
+<h2>五、周度视图</h2>
+<div class="card">
+<table>
+<thead><tr><th>周起始</th><th class="num">周合计 CNY</th><th class="num">环比</th><th>备注</th></tr></thead>
+<tbody>
+<tr><td>2026-08-03</td><td class="num">5,156.99</td><td class="num">—</td><td>基线周</td></tr>
+<tr><td>2026-08-10</td><td class="num">6,997.89</td><td class="num">+35.7%</td><td>—</td></tr>
+<tr><td>2026-08-17</td><td class="num"><b>16,028.39</b></td><td class="num">+129.0%</td><td><span class="pill hot">涨价高峰周</span></td></tr>
+<tr><td>2026-08-24</td><td class="num">10,570.63</td><td class="num">−34.0%</td><td>网关生效</td></tr>
+<tr><td>2026-08-31</td><td class="num">11,877.49</td><td class="num">+12.4%</td><td>—</td></tr>
+<tr><td>2026-09-07</td><td class="num">12,312.03</td><td class="num">+3.7%</td><td>—</td></tr>
+<tr><td>2026-09-14</td><td class="num">13,899.88</td><td class="num">+12.9%</td><td>封禁 + 整改回流</td></tr>
+<tr><td>2026-09-21</td><td class="num">11,751.24</td><td class="num">−15.5%</td><td>—</td></tr>
+<tr><td>2026-09-28</td><td class="num">2,821.10</td><td class="num">—</td><td>仅 1 个工作日（9/28）</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="foot">报告生成于 2026-09-28 · 数据源 cost_2026-08-01_2026-09-28_daily.csv</div>
+</div>
+
+<script>
+const LABELS = ["2026-08-01", "2026-08-02", "2026-08-03", "2026-08-04", "2026-08-05", "2026-08-06", "2026-08-07", "2026-08-08", "2026-08-09", "2026-08-10", "2026-08-11", "2026-08-12", "2026-08-13", "2026-08-14", "2026-08-15", "2026-08-16", "2026-08-17", "2026-08-18", "2026-08-19", "2026-08-20", "2026-08-21", "2026-08-22", "2026-08-23", "2026-08-24", "2026-08-25", "2026-08-26", "2026-08-27", "2026-08-28", "2026-08-29", "2026-08-30", "2026-08-31", "2026-09-01", "2026-09-02", "2026-09-03", "2026-09-04", "2026-09-05", "2026-09-06", "2026-09-07", "2026-09-08", "2026-09-09", "2026-09-10", "2026-09-11", "2026-09-12", "2026-09-13", "2026-09-14", "2026-09-15", "2026-09-16", "2026-09-17", "2026-09-18", "2026-09-19", "2026-09-20", "2026-09-21", "2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28"];
+const VALS = [388.47, 90.26, 786.54, 1138.26, 1039.88, 1043.58, 700.5, 386.33, 61.91, 961.9, 1110.92, 1131.71, 1902.25, 1218.18, 442.24, 230.68, 4251.63, 4121.21, 2753.98, 2390.4, 1861.68, 497.76, 151.73, 2641.61, 2560.43, 1731.5, 1993.14, 1321.17, 308.31, 14.48, 1955.39, 2584.57, 1951.53, 3057.38, 1635.36, 668.27, 24.99, 2747.3, 2020.17, 2373.52, 2252.69, 2073.69, 633.21, 211.45, 1633.11, 2094.32, 2174.45, 3669.48, 2538.12, 153.0, 1637.4, 2428.57, 2821.78, 2898.53, 3269.94, 49.19, 98.45, 184.79, 2821.1];
+const MA = [388.47,239.36,421.76,600.88,688.68,747.83,741.07,740.76,736.71,761.76,757.86,770.98,893.65,967.6,975.59,999.7,1469.66,1899.7,2131.45,2201.19,2293.12,2301.05,2289.77,2059.77,1836.8,1690.73,1633.98,1556.76,1529.7,1510.09,1412.06,1415.51,1446.94,1598.98,1643.86,1695.28,1696.78,1809.91,1729.29,1789.57,1674.61,1737.23,1732.22,1758.86,1599.69,1610.29,1581.85,1784.25,1850.59,1781.99,1985.7,2099.33,2203.26,2306.7,2249.62,1894.06,1886.27,1678.75,1734.83];
+
+// 关键事件：与「四、根因分析」1:1 对应，正文全文
+const EVENTS = [
+  { d:'2026-08-17', t:'DeepSeek API 涨价', c:'#dc2626', full:
+    `<b>现象</b>：8/17 飙至 <span class="amt">4,251.63</span>，8/17-8/21 工作日日均 <span class="amt">3,075.78</span>，为 8/1-8/16 基线 <span class="amt">1,103.37</span> 的 <span class="amt">2.79 倍</span>。<br>
+     <b>根因</b>：DeepSeek API 调整计价，引入峰谷定价，工作时段单价大幅上浮，叠加工作日集中调用形成“量价双升”。<br>
+     <b>应对</b>：① 部门总预算 <span class="amt">166,000</span>，8/17 观测后预估后天（8/19）耗尽，紧急申请服采预算 <span class="amt">74,800</span>，预计支撑 <span class="amt">1 个月</span>；② 用户侧额度管控：每人每周限额 <span class="amt">300 CNY</span>，遏制非理性/过度调用；③ 与集团协调 AI 算力网关资源，8/24 部署上线。` },
+  { d:'2026-08-24', t:'AI 算力网关接入', c:'#16a34a', full:
+    `<b>效果</b>：峰值回落，8/24-8/30 工作日日均降至 <span class="amt">2,049.57</span>，较高峰下降 <span class="amt">33.4%</span>。<br>
+     <b>同期关键事项</b>：信锐 AI Code-Review 上线，对接 deepseek-v4-pro，各产线陆续接入（费用基数上移的业务侧因素）。` },
+  { d:'2026-09-03', t:'单日抬升：SDK 优化 + 切内部模型', c:'#0891b2', full:
+    `<b>现象</b>：9/3 单日达 <span class="amt">3,057.38</span>。<br>
+     <b>应对</b>：① 对用个人账号跑 AI SDK 周期任务的同事做性能优化降费，或协调切至集团内部模型；② 对高频使用者协调切换集团内部模型。<br>
+     <b>累计成果</b>：前后共协调 <span class="amt">30 人</span>切换至集团内部模型。` },
+  { d:'2026-09-17', t:'集团侧封禁导致回流', c:'#ea580c', full:
+    `<b>现象</b>：9/17 冲至 <span class="amt">3,669.48 CNY</span>。<br>
+     <b>根因</b>：集团封禁各办公职场办公座位的研发网访问 newapi-ai.sangfor.com、gitlab、costrict 服务器，物理机无法调用集团内部模型，信锐同事回流至信锐公网模型以保障交付。<br>
+     <b>缓解</b>：9/18 集团放开限制，当日回落至 <span class="amt">2,538.11</span>；9/20 进一步降至 <span class="amt">1,637.40</span>。` },
+  { d:'2026-09-20', t:'集团内部算力紧张再次回流', c:'#7c3aed', full:
+    `<b>根因</b>：① 集团某整个网段带宽被打满，new-api 出口延迟升高；② 集团同步进行安全代码合规整改，<span class="amt">12 个部门</span>由 A 转 B，算力紧张、内部模型变慢，信锐同事再次回流公网模型。<br>
+     <b>现象</b>：9/21-9/24 连续四日 <span class="amt">2,428.57</span> → <span class="amt">2,821.78</span> → <span class="amt">2,898.53</span> → <span class="amt">3,269.94</span>，形成 9 月最高点。` },
+];
+
+// 自定义插件：在图上为每个事件画一条竖线 + 顶部圆点 + 序号
+let ACTIVE = null;  // 当前高亮事件索引
+const eventLines = {
+  id:'eventLines',
+  afterDatasetsDraw(chart) {
+    const { ctx, chartArea, scales } = chart;
+    const x = scales.x, top = chartArea.top;
+    ctx.save();
+    EVENTS.forEach((e, i) => {
+      const idx = LABELS.indexOf(e.d);
+      if (idx < 0) return;
+      const px = x.getPixelForValue(idx);
+      const on = ACTIVE === null || ACTIVE === i;
+      ctx.globalAlpha = on ? 1 : .22;
+      ctx.strokeStyle = e.c;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.beginPath();
+      ctx.moveTo(px, top);
+      ctx.lineTo(px, chartArea.bottom);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // 顶部序号徽标
+      ctx.fillStyle = e.c;
+      ctx.beginPath();
+      ctx.arc(px, top, 9, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px -apple-system,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(String(i + 1), px, top + 0.5);
+    });
+    ctx.restore();
+  }
+};
+
+new Chart(document.getElementById('c1'), {
+  type:'bar',
+  data:{ labels:LABELS, datasets:[
+    { label:'日开销', data:VALS, backgroundColor:'rgba(37,99,235,.72)',
+       borderRadius:2, order:2 },
+    { label:'7日移动平均', data:MA, type:'line', borderColor:'#f97316',
+       backgroundColor:'transparent', borderWidth:2.5, tension:.35,
+       pointRadius:0, order:1 }
+  ]},
+  options:{ responsive:true, interaction:{mode:'index',intersect:false},
+    layout:{ padding:{ top:22 } },
+    scales:{ y:{ beginAtZero:true, title:{display:true,text:'CNY'},
+        grid:{color:'#eef0f3'} },
+      x:{ ticks:{ maxTicksLimit:16 }, grid:{display:false} } },
+    plugins:{ legend:{display:false},
+      tooltip:{ callbacks:{ label:c=> c.parsed.y==null ? null : ' '+c.dataset.label+': '+c.parsed.y.toLocaleString('en-US',{minimumFractionDigits:2}) } } }
+  },
+  plugins:[eventLines]
+});
+
+// 事件图例列表：点击高亮对应竖线
+(function(){
+  const box = document.getElementById('evtlist');
+  const chart = Chart.getChart('c1');
+  EVENTS.forEach((e, i) => {
+    const el = document.createElement('div');
+    el.className = 'evt';
+    el.innerHTML = `<span class="dot" style="background:${e.c}"></span>`
+      + `<span class="tx"><b>${i+1}. ${e.t}</b>`
+      + `<span class="dt">${e.d}</span>`
+      + `<span class="body">${e.full}</span></span>`;
+    el.onclick = () => {
+      ACTIVE = (ACTIVE === i) ? null : i;
+      box.querySelectorAll('.evt').forEach((x, k) =>
+        x.classList.toggle('off', ACTIVE !== null && ACTIVE !== k));
+      chart.update('none');
+    };
+    box.appendChild(el);
+  });
+})();
+
+const wk = ['08-03','08-10','08-17','08-24','08-31','09-07','09-14','09-21','09-28'];
+const wv = [5156.99,6997.89,16028.39,10570.63,11877.49,12312.03,13899.88,11751.24,2821.10];
+new Chart(document.getElementById('c3'), {
+  type:'bar',
+  data:{ labels:wk, datasets:[{ label:'周合计',
+    data:wv, backgroundColor:wv.map(v=>v>15000?'rgba(220,38,38,.8)':'rgba(37,99,235,.75)'),
+    borderRadius:3 }] },
+  options:{ responsive:true,
+    scales:{ y:{ beginAtZero:true, title:{display:true,text:'CNY'}, grid:{color:'#eef0f3'} },
+      x:{ grid:{display:false} } },
+    plugins:{ legend:{display:false} } }
+});
+</script>
+</body>
+</html>

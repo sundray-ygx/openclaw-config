@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>交换机 2026 年度 OKR 进展汇总</title>
+<style>
+:root{--ink:#1a2233;--ink2:#4a5568;--paper:#f7f4ee;--card:#fffdf8;--green:#1a7f4f;--green-bg:#e6f4ec;--yellow:#b07d10;--yellow-bg:#fdf3dd;--red:#b42318;--red-bg:#fde8e5;--gray:#8a94a6;--blue:#1e5fa8;--accent:#0f4c81}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:14.5px}
+.layout{display:flex;max-width:1360px;margin:0 auto;gap:26px;padding:30px 22px}
+nav{width:240px;flex-shrink:0;position:sticky;top:30px;align-self:flex-start;background:var(--card);border:1px solid #e5e0d5;border-radius:10px;padding:16px 14px;max-height:calc(100vh - 60px);overflow-y:auto}
+nav h3{font-size:11.5px;color:var(--gray);letter-spacing:2px;margin:10px 0 8px}
+nav a{display:block;color:var(--ink2);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px}
+nav a:hover{background:#efe9dd;color:var(--accent)}
+nav .nav-sub{margin:2px 0 6px;padding-left:16px;border-left:2px solid #e5e0d5;margin-left:8px}
+nav .nav-sub a{font-size:12px;color:var(--gray);padding:2px 8px}
+nav .nav-sub a:hover{color:var(--accent)}
+h3{scroll-margin-top:16px}
+main{flex:1;min-width:0}
+header.hero{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:30px 34px;margin-bottom:24px}
+.hero h1{font-size:25px;letter-spacing:1px;margin-bottom:8px}
+.hero .sub{color:var(--ink2);font-size:13px}
+section.card{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:28px 32px;margin-bottom:24px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:14px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+h4{font-size:13.5px;margin:14px 0 6px}
+p{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+th{background:#efe9dd;text-align:left;padding:7px 9px;border:1px solid #e0dacb;font-weight:600}
+td{padding:7px 9px;border:1px solid #e8e2d4;vertical-align:top}
+tr:nth-child(even) td{background:#fbf8f1}
+blockquote{border-left:4px solid var(--accent);background:#e3edf8;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0;font-size:13px;color:var(--ink2)}
+blockquote p{margin:0}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+code{background:#efe9dd;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{color:var(--gray);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:900px){.layout{flex-direction:column}nav{position:static;width:auto;max-height:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="nav-title" style="font-weight:700;font-size:13px;margin-bottom:8px">文档导航</div>
+<a href="#sec-1">总览 · 五O红绿灯</a>
+<a href="#sec-2">① 产品质量（陈金标）</a>
+<div class="nav-sub"><a href="#sec-2-1">1. 目标回顾</a><a href="#sec-2-2">2. 关键进展（截至 11-17）</a><a href="#sec-2-3">3. 可衡量指标面板</a><a href="#sec-2-4">4. 差距判断与年底关键举措</a></div>
+<a href="#sec-3">② 战略投资 · SONiC（张怀志，2026 H2 新增）</a>
+<div class="nav-sub"><a href="#sec-3-1">1. 目标回顾</a><a href="#sec-3-2">2. 关键进展（截至 11-17）</a><a href="#sec-3-3">3. 可衡量指标面板</a><a href="#sec-3-4">4. 差距判断与年底关键举措</a></div>
+<a href="#sec-4">③ 业绩支撑（陈振，2026 H2 新增）</a>
+<div class="nav-sub"><a href="#sec-4-1">1. 目标回顾</a><a href="#sec-4-2">2. 关键进展（截至 11-17）</a><a href="#sec-4-3">3. 可衡量指标面板</a><a href="#sec-4-4">4. 差距判断与年底关键举措</a></div>
+<a href="#sec-5">④ AI-Native 转型（吴亮 / 部门）</a>
+<div class="nav-sub"><a href="#sec-5-1">1. 目标回顾</a><a href="#sec-5-2">2. 关键进展（截至 11-17）</a><a href="#sec-5-3">3. 可衡量指标面板</a><a href="#sec-5-4">4. 差距判断与年底关键举措</a></div>
+<a href="#sec-6">⑤ 组织建设（吴亮）</a>
+<div class="nav-sub"><a href="#sec-6-1">1. 目标回顾</a><a href="#sec-6-2">2. 关键进展（截至 11-17）</a><a href="#sec-6-3">3. 可衡量指标面板</a><a href="#sec-6-4">4. 差距判断与年底关键举措</a></div>
+<a href="#sec-7">附：端到端闭环盘点（客户视角）</a>
+<a href="#sec-8">附：年底冲刺 Top 风险</a>
+</nav>
+<main>
+<header class="hero"><h1>交换机 2026 年度 OKR 进展汇总</h1><div class="sub">年度 OKR 进展汇总 · 基准：2026 H2 OKR · 数据截至刷新材料</div></header>
+<blockquote><p>基准：2026 H2 OKR 终稿；数据截至 2026-11-17 进展刷新材料（Confluence「2026年OKR-11月」）</p><p>呈现口径：每 O 四段式（目标回顾 / 关键进展 / 可衡量指标面板 / 差距判断与年底举措）· 只给红绿灯+指标三元组，不拍脑袋估达成度百分比</p></blockquote>
+<section class="card" id="sec-1"><h2>总览 · 五O红绿灯</h2>
+<table><tr><th>维度</th><th>总负责人</th><th>判断</th><th>一句话说明</th></tr><tr><td>① 产品质量</td><td>陈金标</td><td>🟢</td><td>质量小幅改善（总工单1.48万<em>、-4%，</em>原文1.4.8万已修正），超融合交付问题接近0；KR2 超额达成，KR3 质量版本11月底发布</td></tr><tr><td>② 战略投资（SONiC）</td><td>张怀志</td><td>🟡</td><td>双轨策略清晰、里程碑全部按期启动；12-30功能测试/1-31内部Beta两节点风险高</td></tr><tr><td>③ 业绩支撑</td><td>陈振</td><td>🟡</td><td>融合率捞回42-45%、25G方案打出标杆；4.1亿目标达成情况无总量对账数据</td></tr><tr><td>④ AI-Native 转型</td><td>吴亮（部门）</td><td>🟢</td><td>基建成体系、HCI开发提效50%已达成；e2e转化42.5%因战略调整暂停（非能力不足）</td></tr><tr><td>⑤ 组织建设</td><td>吴亮</td><td>🟡</td><td>五核心岗位人才备份完成；T6+专利12月冲刺，客户走访机制尚未例行化</td></tr></table>
+</section>
+<section class="card" id="sec-2"><h2>① 产品质量（陈金标）</h2>
+<h3 id="sec-2-1">1. 目标回顾</h3>
+<p><strong>O：面向客户业务和客户感知提升产品质量，消除影响客户满意度的关键质量问题，明显提升客户口碑</strong></p>
+<ul><li>KR1：故障界定知识库，覆盖 TOP3 环境类问题，扩充断网类排障知识库</li><li>KR2：标准化交付文档，错配漏配问题减少 20%</li><li>KR3：迭代质量基线版本，解决 top3 软硬结合类故障与冗余健壮性问题</li><li>KR4：热补丁/非转发面补丁式升级（已划掉，SONiC 架构覆盖后移植园区网）</li><li>KR5：（新增）与技服体系共定客户可感知的满意度标准</li></ul>
+<h3 id="sec-2-2">2. 关键进展（截至 11-17）</h3>
+<ul><li><strong>整体质量小幅改善</strong>：硬件侧带返修单号工单 91→228 个（+150.5%），主因 flash 批次问题、属短时突发；总工单 1.48 万<em>、同比 -4%（</em>原文写「1.4.8万」，按合理口径 1.48 万修正）；软件缺陷 102→89 个（-11%）；占销售额 40% 的超融合方向交付质量问题接近 0（月均 8 个→近 3 个月 2 个，占比 10%→3%）</li><li><strong>KR1 排障工具双落地</strong>：Web 排障 Agent 9 月发布总部技服（覆盖约 90% 问题量），9 月完成五项优化（提速、多附件、多信息分析、多芯片平台、合入已知问题库命中即给建议）；数通巡检工具已小范围交付技服</li><li><strong>KR3 质量版本 11 月底发布</strong>：修复 flash 寿命优化、flash 坏块、emmc/cpu 冗余切换、I2C 硬中断、堆叠心跳；NS6820 堆叠可靠性优化已发布半年零复发；flash 寿命方案在网已处理 750+ 台；12C 板卡重启兜底补丁 3.8.3 于 11-6 发布、11-20 转正式推广</li><li><strong>外部质量感知趋稳向好</strong>：软件由"召回多"转为"整体稳定、认可度明显提升"；硬件批次遗留问题收敛但未出清；诉求重心从产品质量转向功能补齐+运维体验</li></ul>
+<h3 id="sec-2-3">3. 可衡量指标面板</h3>
+<table><tr><th>KR</th><th>基准目标值</th><th>当前实测值</th><th>状态</th></tr><tr><td>KR1 排障知识库</td><td>覆盖TOP3环境类问题</td><td>Agent覆盖~90%问题量，23人使用（80%）、85次会话、46%直接定位根因；巡检工具效果待11月底</td><td>🟡</td></tr><tr><td>KR2 错配漏配</td><td>减少20%</td><td>月均8→近3月均2个（-75%），持续下降</td><td>🟢</td></tr><tr><td>KR3 质量基线版本</td><td>11月底发布，27年软硬结合工单-30%</td><td>版本11月底发布（按期）；NS6820堆叠优化✅；flash方案750+台✅；I2C兜底3.8.3已发✅</td><td>🟢</td></tr><tr><td>KR5 满意度标准</td><td>11月底出雏形（SLA/MTTR/MTBF）</td><td>材料中仅列计划口径，未见与技服共定的交付物证据</td><td>🟡</td></tr></table>
+<h3 id="sec-2-4">4. 差距判断与年底关键举措</h3>
+<ul><li><strong>已达标收口</strong>：KR2（-75% 远超 -20% 目标）</li><li><strong>年底可收口</strong>：①KR3 质量版本 11 月底发布 → 12 月盯客户分批升级落地；②排障 Agent/巡检工具效果数据 11 月底给出；③工单关闭流程集成进工具（12 月中）——工单数 -10%、超时率 10%→5%</li><li><strong>需关注</strong>：①KR5 满意度标准 11 月底雏形节点逼近，需确认与技服研讨是否实质启动（Q4 审视时曾为"锚点沉默"项，本刷新仍无交付证据）；②硬件批次问题（flash/黑胶/防雷/40G光口）遗留未出清，5300 POE、HS 返修为 11 月新增关注点；③标准工单超时率上升 5%</li></ul>
+</section>
+<section class="card" id="sec-3"><h2>② 战略投资 · SONiC（张怀志，2026 H2 新增）</h2>
+<h3 id="sec-3-1">1. 目标回顾</h3>
+<p><strong>O：投资 SONiC 可复用架构（能力复用+借鉴），主线自研架构切换并最终实现硬件质量可控和软件源码可控，为切入 AI 智算中心/通用算力中心/数据中心新场景打好能力基础</strong></p>
+<ul><li>双轨策略：OEM 路线承担 2027Q1 对外售卖；自研主线按 4 个迭代推进，2027-01-31 迭代 0 达内部 Beta 标准</li></ul>
+<h3 id="sec-3-2">2. 关键进展（截至 11-17）</h3>
+<ul><li><strong>里程碑全部按期推进</strong>：立项✅、8-20 跑通社区 SONiC✅（质量摸底比预期差，主线定为社区 SONiC 自研）、9-10 月需求+产品策略✅（Leaf&amp;Spine 梳理、"自研+OEM"双轨共用需求与质量基线）；OEM 选型候选锁定 2 家、11 月中评审；OEM 测试验证导入 12-30</li><li><strong>迭代 0 按节奏推进</strong>：核心功能（MLAG/BGP/VRF/LACP/命令行/ROCE/ECMP）测试完成度 71%（5/7），MLAG/BGP/LACP/VRF 已趋稳；二开需求 11-13~11-18 转集成；其他功能覆盖度约 50%</li><li><strong>AI 基座深度自用</strong>（口径见④）：AI 命令行 MLAG 试点 3 天→1 天（全功能口径 10 天→1 天）；AI 排障单周自主修复 19 个缺陷；AI 测试发现 MLAG 30+/BGP 30+/VRF 14 个问题；SONiC 质量提升项目 11 月底完成</li></ul>
+<h3 id="sec-3-3">3. 可衡量指标面板</h3>
+<table><tr><th>里程碑</th><th>时间</th><th>状态</th></tr><tr><td>项目立项 / 技术路线验证 / 需求+产品策略</td><td>2026-08~10</td><td>✅ 已完成</td></tr><tr><td>OEM 选型（候选2家）</td><td>2026-11</td><td>🟡 进行中</td></tr><tr><td>OEM 测试验证导入</td><td>2026-12-30</td><td>🟡 进行中</td></tr><tr><td>迭代0 内部Beta（12-30功能测试→1-15 BUG清零→1-31 Beta）</td><td>2027-01-31</td><td>🔴 风险高</td></tr><tr><td>核心功能测试完成度</td><td>迭代0</td><td>71%（5/7）</td></tr><tr><td>其他功能测试覆盖度</td><td>迭代0</td><td>~50%</td></tr></table>
+<h3 id="sec-3-4">4. 差距判断与年底关键举措</h3>
+<ul><li><strong>年底可收口</strong>：OEM 选型（11 月中评审）→ OEM 测试验证导入（12-30）</li><li><strong>收不了/高风险</strong>：自研迭代 0 两个节点（12-30 功能测试、1-31 内部 Beta）风险高——应对已明确：OEM 成熟商用方案顶上保障短期交付售卖，自研以内部 Beta 为质量门禁</li><li><strong>风险三件套已有预案</strong>：节点风险（OEM 兜底）、质量风险（Beta 门禁=集成测试+两周稳定性）、资源约束（不加人、双轨并行借力上游）</li></ul>
+</section>
+<section class="card" id="sec-4"><h2>③ 业绩支撑（陈振，2026 H2 新增）</h2>
+<h3 id="sec-4-1">1. 目标回顾</h3>
+<p><strong>O：通过深信服场景融合率提升、高质量新建落地、制造业新场景突破，实现交换机高速增长。整体目标 4.1 亿 / 折后 3.7 亿，增长率 41%</strong></p>
+<ul><li>KR1：深信服融合率提升 10%，该场景销售额 1.1 亿</li><li>KR2：制造业战场战略刷新，完成并验证 1-2 个主打方案</li><li>KR3：高质量新建切入，洞察并解决影响商机的核心障碍</li></ul>
+<h3 id="sec-4-2">2. 关键进展（截至 11-17）</h3>
+<ul><li><strong>KR1 融合率捞回</strong>：当前 42-45%（去年约 40%）；NS6820 国产化场景+产品降本约 30%、List 价下调 15.26%，缓解"价格贵"融合障碍；HCI 价值联动版本 12 月底 Beta、1 月底正式发布、4 月切默认发货；100G/200G/400G 导入中，预计 12 月完成 200G/400G 上架；明确"Network for AI"产品主线（控制器走 AI for Network）</li><li><strong>KR2 制造业方案验证成功</strong>：友商扫描结论——全光网非刚需、无线零漫游是刚需；我司主打 25G 带宽升级方案（加量不加价、对比友商有价格优势），已做下普阳钢铁，推广至山东建筑大学等其他行业；客户关注业务可持续性 → 下一步推堆叠平滑升级/热补丁+联合 NMC 以 AI 赋能运维</li><li><strong>KR3 高质量新建</strong>：核心差距确认为缺国产化核心和全光网络；国产化主控已发布可擦边做项目，高端主控+3 张主力线卡 2027Q2/Q3 发布；校园骨干网暂不追，宿舍网走 POF 方案；25G 骨干组网方案业界同档性价比最高</li></ul>
+<h3 id="sec-4-3">3. 可衡量指标面板</h3>
+<table><tr><th>KR</th><th>基准目标值</th><th>当前实测值</th><th>状态</th></tr><tr><td>KR1 融合率</td><td>+10% / 1.1亿</td><td>融合率 42-45%（去年~40%，正向但增幅未到+10pct）；HCI 12月底Beta；200G/400G 12月上架</td><td>🟡</td></tr><tr><td>KR2 制造业方案</td><td>验证成功1-2个主打方案</td><td>25G升级方案✅（普阳钢铁、山东建筑大学），10.20增长点清单+新主打方案节点已兑现</td><td>🟢</td></tr><tr><td>KR3 高质量新建</td><td>障碍洞察+解决</td><td>国产化主控已发布✅；高端主控/线卡顺延2027Q2/Q3；25G方案落地✅</td><td>🟢</td></tr><tr><td>总目标</td><td>4.1亿/折后3.7亿（+41%）</td><td>刷新材料无销售总量对账数据</td><td>❓</td></tr></table>
+<h3 id="sec-4-4">4. 差距判断与年底关键举措</h3>
+<ul><li><strong>年底可收口</strong>：①HCI 价值联动 12 月底 Beta；②200G/400G 产品 12 月上架</li><li><strong>顺延项</strong>：100G 上架初定 2027Q1（元脉未发布）；高端国产化主控+主力线卡 2027Q2/Q3</li><li><strong>需关注</strong>：4.1 亿年度总目标在刷新材料中<strong>无达成率对账数据</strong>，需从销售口径补总量数据后再判红绿</li></ul>
+</section>
+<section class="card" id="sec-5"><h2>④ AI-Native 转型（吴亮 / 部门）</h2>
+<h3 id="sec-5-1">1. 目标回顾</h3>
+<p><strong>O：团队 AI-Native 开发，以 4 个场景化案例牵引，实际解决过去困扰效率的问题，过程中构建最佳实践和部门 AI-Native 组织能力</strong></p>
+<ul><li>一：基础建设（CICD+白盒单测、流程化、案例资产化、质量兜底）</li><li>二：端到端项目提效（HCI 价值联动、新硬件适配、智算交换机、质量不劣化）</li></ul>
+<h3 id="sec-5-2">2. 关键进展（截至 11-17）</h3>
+<ul><li><strong>M1 全流程嵌入（H1）✅ 已达成</strong>；<strong>M2 CICD 打通基本达成</strong>：单测/安全扫描/AI codereview/静态扫描集成流水线，覆盖 HCI 联动、质量版本、SONiC、锋速适配全部 4 类在研项目；AI 生成白盒用例覆盖 14 个关键模块（盛科/锋速双平台），HCI 新增/改动业务覆盖率 90%+；NS6820/HCI 自测阶段拦截 20+ 问题</li><li><strong>新硬件适配试点达成</strong>：HS3000RU-10X-PWR-SI-8T 适配周期从 6 个月压缩到 2.5 人月（-58%）；正复制推广到国产化线卡（目标 -50%）</li><li><strong>HCI 价值联动版本</strong>：开发整体（设计+编码）提效 50% 已达成（设计+20%、编码自测+65%），测试阶段 +10%；12-10 二轮度量验证端到端综合提效 ≥50%</li><li><strong>智算交换机（战略项目）AI 全流程自用</strong>：AI 命令行 MLAG 试点 3 天→1 天、全功能口径 10 天→1 天（提效 90%）；AI 排障单周自主修复 19 个缺陷（≈1-2 人，当前提效 50%，目标 10 个/天、提效 90%，预计 11 月达成；原文②节另有「8个/天」口径，以④节 10个/天为准）；AI 测试设计用例 3524 个、发现有效 bug 75 个（效能+90%）；DFX 专项 492 用例、bug 95 个（+70%）；AI 功能开发全流程 VRF 试点 11-20 跑通，提效 70% 目标 11 月底达成</li><li><strong>质量不劣化证据</strong>：HCI 案例 bug 比 5.x:1 → 9:1 以上，缺陷率/返工率不劣于基线</li></ul>
+<h3 id="sec-5-3">3. 可衡量指标面板</h3>
+<table><tr><th>里程碑</th><th>基准目标值</th><th>当前实测值</th><th>状态</th></tr><tr><td>M1 全流程嵌入（H1）</td><td>人均效率+30%</td><td>已达成</td><td>🟢</td></tr><tr><td>M2 CICD+白盒（Q4）</td><td>覆盖率&lt;90%阻断/通过率≥95%</td><td>4类项目全覆盖、HCI覆盖率90%+、拦截20+问题</td><td>🟢</td></tr><tr><td>M2.1 e2e案例转化</td><td>9.30 ≥50%；12月 ≥90%</td><td>8500条/42.5%、通过率95%——转化量未达标（9月起人员转投智算，战略调整暂停）；已兑现NS6820测试效率+20%、HS项目人工-70%</td><td>🟡</td></tr><tr><td>M3/M4 工具与业务流</td><td>≥50%成员开发skill；标准发布</td><td>3条业务流试点验证、智算全流程完成度80%；固化11月底、标准12月</td><td>🟡</td></tr><tr><td>端到端综合提效</td><td>≥50%（12.10验证）</td><td>HCI开发侧50%已达成；端到端（含测试/发布）12-10二轮验证</td><td>🟡</td></tr><tr><td>智算AI排障</td><td>10个/天、提效90%（11月）</td><td>19个/周（≈1-2人）、提效50%；11月达成目标</td><td>🟡</td></tr></table>
+<h3 id="sec-5-4">4. 差距判断与年底关键举措</h3>
+<ul><li><strong>已达标收口</strong>：M1、M2、新硬件适配周期 -58%、HCI 开发侧 50%</li><li><strong>年底可收口</strong>：①业务流固化开箱即用（11 月底）；②《sw-AICoding 应用标准》发布（12 月）；③智算 AI 排障 10 个/天（11 月）；④AI 功能开发全流程 70%（11 月底）；⑤端到端 50% 二轮验证（12-10）；⑥质量保障方案文档+上线后严重问题对比（12 月）</li><li><strong>收不了/降级</strong>：e2e 存量转化 42.5% 未达 90%——9 月起人员转投智算（战略调整）；已改口径：SONiC 迭代 0 冲刺 7000 条/80%（12 月）+ 常规项目组承接至 12000 条（2027Q1），属目标合理顺延而非能力缺口</li></ul>
+</section>
+<section class="card" id="sec-6"><h2>⑤ 组织建设（吴亮）</h2>
+<h3 id="sec-6-1">1. 目标回顾</h3>
+<p><strong>O：构建以客户为中心、梯队有后劲的攻坚型团队</strong></p>
+<ul><li>KR1：核心岗位季度走访客户，需求转化为产品公共需求 ≥2 项/季度</li><li>KR2：T6 及以上人员每人至少转化一篇技术专利</li><li>KR3：关键岗位 1:2 后备、人才盘点、IDP 培养计划</li></ul>
+<h3 id="sec-6-2">2. 关键进展（截至 11-17）</h3>
+<ul><li><strong>KR1</strong>：H2 核心岗位完成智算交换机销售通路与客户需求调研，支撑价值立项；智算需求效果制成培训文档反哺团队</li><li><strong>KR2</strong>：四位高 T 攻坚已有三项落地——刘玉训 SONiC 国产超融合性能优化基本完成（对齐浪潮规格）、彭雨林 Flash 读写优化已在 11 月质量版本落地、李鑫 SONiC AI 测试执行全流程、陈保光 BGP 模块质量收敛已趋稳；专利 12 月冲刺</li><li><strong>KR3</strong>：五个核心岗位（核心业务/TL/TSE/技术支持/新硬件适配）人才备份完成且备份人力可接手工作</li></ul>
+<h3 id="sec-6-3">3. 可衡量指标面板</h3>
+<table><tr><th>KR</th><th>基准目标值</th><th>当前实测值</th><th>状态</th></tr><tr><td>KR1 客户走访</td><td>≥2项公共需求/季度</td><td>智算调研支撑立项✅；例行季度走访机制未成体系</td><td>🟡</td></tr><tr><td>KR2 T6+专利</td><td>每人≥1篇</td><td>技术攻坚3项落地✅；专利产出12月冲刺</td><td>🟡</td></tr><tr><td>KR3 人才后备</td><td>1:2后备+盘点+IDP</td><td>5核心岗位备份完成✅；剩余岗位（PM/架构师/AI布道师/测试经理）进行中；人才地图绘制中（原文未标注完成节点）</td><td>🟢</td></tr></table>
+<h3 id="sec-6-4">4. 差距判断与年底关键举措</h3>
+<ul><li><strong>已达标收口</strong>：KR3 五核心岗位备份</li><li><strong>年底可收口</strong>：①专利任务 12 月冲刺；②剩余岗位人才备份；③部门人才地图绘制中（三方输入：擅长业务/成长规划/AI 业务需求；原文未标注完成节点）</li><li><strong>需关注</strong>：KR1"季度走访+公共需求 ≥2 项/季"的例行机制未常态化，本年仅智算专项调研一次实证，建议年底前把走访机制写进例行日程</li></ul>
+</section>
+<section class="card" id="sec-7"><h2>附：端到端闭环盘点（客户视角）</h2>
+<table><tr><th>链条</th><th>环节</th><th>状态</th></tr><tr><td>质量链</td><td>问题发现→工具排障/巡检→修复（质量版本）→客户交付（flash 750+台/3.8.3灰度）→感知（技服回访）</td><td>工具→修复段已闭合；<strong>感知段依赖 KR5 满意度标准（未闭环）</strong></td></tr><tr><td>SONiC 链</td><td>立项→路线验证→需求→迭代0开发→测试→内部Beta→售卖</td><td>头部至开发已走通；<strong>12-30/1-31 两节点为当前瓶颈</strong>，OEM 并行兜底</td></tr><tr><td>业绩链</td><td>需求洞察（制造业Job）→方案（25G）→标杆客户→推广→融合率</td><td>标杆段已走通（普阳钢铁）；<strong>融合率提升与总量对账数据缺失</strong></td></tr><tr><td>AI 链</td><td>基建（CICD/单测）→业务流固化→项目应用（HCI/适配/智算）→质量不劣化→标准发布</td><td>应用段已走通且质量有证据；<strong>标准发布（12月）为收尾节点</strong></td></tr><tr><td>组织链</td><td>攻坚任务→技术落地→专利/备份→人才地图</td><td>技术落地段强实证；<strong>专利转化与走访例行化为短板</strong></td></tr></table>
+</section>
+<section class="card" id="sec-8"><h2>附：年底冲刺 Top 风险</h2>
+<ol><li><strong>SONiC 迭代 0 双节点（12-30 功能测试 / 1-31 内部 Beta）</strong>——自评风险高，OEM 兜底已就位，需每周盯</li><li><strong>KR5 客户满意度标准</strong>——11 月底雏形节点，刷新材料仍无交付证据（连续两个审视周期沉默）</li><li><strong>业绩总量对账缺失</strong>——4.1 亿目标无达成率数据，无法给红绿灯</li><li><strong>12C 重启兜底补丁推广</strong>——11-20 转正式推广，客户分批升级落地需盯</li><li><strong>硬件批次遗留问题未出清</strong>——flash/黑胶/防雷/40G光口 + 11 月新增 5300 POE、HS 返修</li></ol>
+</section>
+<footer>生成于 Hermes · 数据以各线分册 md 为准</footer>
+</main>
+</div>
+</body>
+</html>

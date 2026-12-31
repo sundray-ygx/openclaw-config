@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>周期性计划与复盘机制全景（2026-09-14）</title>
+<style>
+  :root { color-scheme: light; }
+  body { font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+         max-width: 1080px; margin: 0 auto; padding: 32px 40px 80px;
+         color: #1f2328; background: #ffffff; line-height: 1.7; }
+  h1 { font-size: 1.7em; border-bottom: 3px solid #366AB5; padding-bottom: 10px; color: #184199; }
+  h2 { font-size: 1.3em; color: #184199; border-left: 5px solid #366AB5; padding-left: 12px; margin-top: 2em; }
+  h3 { font-size: 1.1em; color: #366AB5; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; font-size: 0.92em; }
+  th, td { border: 1px solid #d0d7de; padding: 8px 12px; text-align: left; vertical-align: top; }
+  th { background: #366AB5; color: #fff; font-weight: 600; white-space: nowrap; }
+  tbody tr:nth-child(even) { background: #f6f8fa; }
+  code { background: #f0f3f7; border: 1px solid #e1e4e8; border-radius: 4px;
+          padding: 1px 5px; font-size: 0.9em; font-family: "SF Mono", Consolas, monospace; }
+  pre { background: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px; padding: 14px 18px; overflow-x: auto; }
+  pre code { background: none; border: none; padding: 0; font-size: 0.88em; line-height: 1.55; }
+  blockquote { border-left: 4px solid #9ec3e8; background: #f0f6ff; margin: 1em 0;
+                padding: 10px 18px; border-radius: 0 8px 8px 0; }
+  blockquote p { margin: 0; font-size: 0.95em; color: #2b4a75; }
+  del { color: #888; }
+  hr { border: none; border-top: 1px solid #d0d7de; margin: 2em 0; }
+  footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #d0d7de;
+            font-size: 0.85em; color: #888; }
+</style>
+</head>
+<body>
+<h1>周期性计划与复盘机制全景（2026-09-14）</h1>
+<blockquote><p>用途：作为定时时间点调整决策的依据文档。数据经 26 个 cron 任务清单 + periodic-planning / periodic-review 两份 skill 文档交叉核对。<br>关联 skill：<code>productivity/periodic-planning</code>、<code>productivity/periodic-review</code><br>级联铁律与级联Ⅳ机制详见 skill 文档，本文档聚焦「任务清单 + 时间点 + 依赖关系」。</p></blockquote>
+<hr>
+<h2>一、级联总图（复盘→计划→批复落库）</h2>
+<pre><code>
+日：  每晚 22:00 日反思 ──→ 22:30 日安排滚动修正 ──→ 次日 08:00 早报展示
+周：  周五 19:30 周复盘首发 ──→ 22:10 周计划起草 ──→ 周日 21:30 周末复盘提醒 → 22:00 日反思 → 22:15 周复盘完整版更新 ──→ 22:30 周计划复核（批复落库 deadline=周日 22:30，含7天日安排）
+月：  月末 22:00 月复盘 ──→ 23:30 月计划起草 ──→ 批复落库批(落库+回查+次月7天日安排+周计划向后复核)
+季：  季末 22:30 季复盘 ──→ 23:00 季计划起草 ──→ 批复落库(季首前)
+年：  12/31 23:00 年复盘 ──→ 23:10 年计划(单会话三连 23:10年→23:25季→23:40月) ──→ 跨年批复 → 1/1 落库
+</code></pre>
+<p>三条级联铁律：</p>
+<ul>
+<li><strong>Ⅰ 复盘→计划</strong>：每个周期的计划起草紧跟同周期复盘之后（计划消费复盘的「下周期行动建议」）</li>
+<li><strong>Ⅱ 上级→下级</strong>：年→季→月→周→日逐层递进，上层输出=下层直接输入</li>
+<li><strong>Ⅲ 就绪时点</strong>：计划必须在周期开始前定好（周计划周日22:30前落库〔2026-09-14 起，原周一12:00〕、月计划次月1号前、季计划季首前）</li>
+<li><strong>级联Ⅳ 上层落库→下层复核</strong>：月计划落库批检查已落库周计划覆盖差异→推复核卡不直改；周计划起草显式消费当月月计划</li>
+</ul>
+<hr>
+<h2>二、每日链（3 个任务）</h2>
+<table>
+<thead><tr><th>任务</th><th>cron 时间点</th><th>job_id</th><th>机制内容</th><th>数据来源</th><th>处理策略</th></tr></thead>
+<tbody>
+<tr><td>早报 morning-briefing</td><td>每天 08:00</td><td>5a8d236f9706</td><td>推送早报（no_agent 纯脚本）</td><td>日复盘页「今天安排」字段</td><td>只读展示，展示昨晚 22:30 修正结果</td></tr>
+<tr><td>日反思 daily-reflection</td><td>每晚 22:00</td><td>6df1cbff8e20</td><td>生成当日反思，写入日复盘页</td><td>当日会话（session_search）、日安排、待办库</td><td>AI 生成；实测约 7 分钟跑完</td></tr>
+<tr><td>日安排滚动修正</td><td>每晚 22:30</td><td>b6b0e8771fa2</td><td>据日复盘修正明日安排；纪要→待办建议</td><td>22:00 日反思+待办库+企微日程+当日会话承诺</td><td>直写+回复可改；纪要只建议不直写</td></tr>
+</tbody></table>
+<p>日安排修正的三分支：</p>
+<ul>
+<li>普通日：修正明日安排（顺延/新增待办/手术式保留）</li>
+<li>周日：周计划复核分支（周计划 vs 周末新增待办/日程/日反思，有变化推复核卡）</li>
+<li>月末末天：次月 1 号简版分支（月计划尚未批复，只出周计划+待办并标注待补全）</li>
+</ul>
+<hr>
+<h2>三、每周链（周五晚为主）</h2>
+<table>
+<thead><tr><th>任务</th><th>cron 时间点</th><th>job_id</th><th>机制内容</th><th>数据来源</th><th>处理策略</th></tr></thead>
+<tbody>
+<tr><td>周复盘首发 weekly-review</td><td>周五 19:30</td><td>c94ba5f4353c</td><td>本周复盘初版（W40=本周）</td><td>本周日复盘、周计划、待办库</td><td>AI 生成初版；周末可补，周一更新版刷新</td></tr>
+<tr><td>微信资讯导入</td><td>周五 20:00</td><td>69529749ac8b</td><td>资讯周度入库（周边任务）</td><td>微信资讯</td><td>脚本导入+提炼</td></tr>
+<tr><td>周计划起草</td><td>周五 22:10</td><td>75202c8dbe48</td><td>下周计划草稿+合理性诊断推卡</td><td>周复盘「下周建议」+当日日反思+当月月计划（消费显式化）+下周待办+企微日程</td><td>AI 起草≠写入；周末批复后落库+产 7 天日安排</td></tr>
+<tr><td>周复盘完整版更新</td><td>周日 22:15</td><td>f590e89b228b</td><td>刚完结周全量重算（offset 0=周日视角；2026-09-14 由周一12:00前置，repin glm-5.3-flash）</td><td>周计划+全周 7 天日复盘（含周末）</td><td>覆盖写入+「🔄 更新版」卡片；校验+读回核验</td></tr>
+<tr><td>周末复盘提醒</td><td>周六日 21:30</td><td>aeeb5d21a122</td><td>watchdog：查当日「今日复盘&amp;反思」是否已填，未填才推飞书卡（no_agent 纯脚本）</td><td>日复盘页当日字段</td><td>已填静默零打扰；未填提醒 Boss 当晚补齐</td></tr>
+<tr><td><del>周五回顾提醒 weekly-reminder</del></td><td>周五 17:00</td><td><del>b3ff0d04495f</del></td><td><strong>已删除（2026-09-14 批复）</strong>：功能被周末提醒+周计划链取代</td><td>-</td><td>-</td></tr>
+</tbody></table>
+<p>周计划链关键时序：22:10 起草距 22:00 日反思仅 10 分钟，已有「等 3 分钟重试×2」兜底；<strong>批复落库 deadline=周日 22:30 前</strong>（2026-09-14 调整，原为周一 12:00）；周日链条 21:30 提醒 → 22:00 日反思 → 22:15 完整版 → 22:30 复核，批复依据=含周末数据的完整版周复盘。</p>
+<hr>
+<h2>四、每月链</h2>
+<table>
+<thead><tr><th>任务</th><th>cron 时间点</th><th>job_id</th><th>机制内容</th><th>数据来源</th><th>处理策略</th></tr></thead>
+<tbody>
+<tr><td>月复盘 periodic-review-monthly</td><td>月末 28-31 窗口 22:00</td><td>c71bcef473a6</td><td>复盘当月（offset 0），GRAI 五节+健康统计+里程碑/教训上浮</td><td>月计划+当月全部周复盘+日复盘+健康打卡库</td><td>手术式写入+读回核验；非末天 guard 静默，窗口内失败次晚自然重试</td></tr>
+<tr><td>月计划起草</td><td>月末 28-31 窗口 23:30</td><td>772a5c340243</td><td>下月计划草稿+六项诊断推卡</td><td>季度计划（上层）+当月月复盘行动建议+目标/KR 库</td><td>批复落库批=落库+回查+同产次月 7 天日安排+周计划向后复核</td></tr>
+</tbody></table>
+<p>注意：月末复盘对象=当前自然月（offset 0 迁移后语义）；窗口模式兜底「末天失败次晚重试」，所以窗口内时刻调整不影响重试逻辑。</p>
+<hr>
+<h2>五、每季链</h2>
+<table>
+<thead><tr><th>任务</th><th>cron 时间点</th><th>job_id</th><th>机制内容</th><th>数据来源</th><th>处理策略</th></tr></thead>
+<tbody>
+<tr><td>季复盘 periodic-review-quarterly</td><td>季末 28-31 窗口（3/6/9/12月）22:30</td><td>94f20499bcb1</td><td>复盘当季，策略层 GRAI</td><td>季度计划+3 篇月复盘（含月度 AI 复盘）+周复盘摘要+健康聚合</td><td>同月复盘管道</td></tr>
+<tr><td>季计划起草</td><td>季末 23:00</td><td>1d64dccf22af</td><td>下季计划草稿（主题句+季级举措+KR 布局建议）</td><td>年计划（上层）+季复盘行动建议</td><td>批复后季首前落库</td></tr>
+</tbody></table>
+<p>✅ 风险已解决（2026-09-14）：季复盘→季计划间隔由 10 分钟（22:30→22:40）拉开到 30 分钟（→23:00），季计划起草时季复盘（读 3 篇月复盘+健康聚合）大概率已完成；月计划相应后移至 23:30，保证消费当晚季计划草稿的窗口。</p>
+<hr>
+<h2>六、年度之夜（12/31 特殊编排）</h2>
+<table>
+<thead><tr><th>任务</th><th>cron 时间点</th><th>job_id</th><th>机制内容</th></tr></thead>
+<tbody>
+<tr><td>年复盘</td><td>12/31 23:00</td><td>ad2f249c865b</td><td>复盘当年（战略层 GRAI），读 4 篇季复盘+12 篇月计划摘要+全年健康聚合</td></tr>
+<tr><td>年计划三连</td><td>12/31 23:10</td><td>4bc53d856191</td><td>单会话连出年(23:10)→季(23:25)→月(23:40) 三份草稿，一张卡一批批复；跨年批复→1/1 落库；止于月不出周/日草稿</td></tr>
+</tbody></table>
+<p>撞点让路：12/31 当晚，普通月计划 cron（772a5c340243）与季计划 cron（1d64dccf22af）由 guard 静默让路，避免双跑撞车。<strong>时间点调整时此让路分支必须保留。</strong></p>
+<hr>
+<h2>七、时序红线（任何调整不能破坏）</h2>
+<ol>
+<li><strong>复盘→计划先后</strong>：每个计划起草必须排在其同周期复盘之后（数据依赖）</li>
+<li><strong>就绪 deadline</strong>：周计划周日 22:30 前落库（2026-09-14 起，原周一 12:00）；月计划次月 1 号前；季计划季首前；日安排次日 08:00 早报前</li>
+<li><strong>间隔余量</strong>：上游执行时长+留缓冲。已知实测：日反思约 7 分钟；月复盘读全月数据更重</li>
+<li><strong>窗口+guard 模式</strong>：月/季任务放 28-31 窗口、末天 guard。调整的是窗口内时刻，窗口本身（28-31/3,6,9,12）是重试兜底机制，一般不动</li>
+<li><strong>12/31 让路分支</strong>：月/季计划 cron 的 guard 含 12/31 静默让路，任何调整不得删除</li>
+<li><strong>prompt 内嵌时间同步</strong>：任务名（如「季计划起草（季末22:40）」）和 prompt 正文硬编码时间点（如「今晚 22:00 daily-reflection」）必须随 cron 调度同步修改，否则 guard 判断错位</li>
+</ol>
+<hr>
+<h2>八、现存风险点（时间点调整的候选靶子）</h2>
+<table>
+<thead><tr><th>#</th><th>风险</th><th>现状</th><th>建议</th></tr></thead>
+<tbody>
+<tr><td>1</td><td><del>季复盘→季计划仅 10 分钟</del></td><td>✅ 已解决（2026-09-14）：季计划 22:40→23:00，间隔 30 分钟</td><td>已执行</td></tr>
+<tr><td>2</td><td><del>9/30 晚叠加负载</del></td><td>✅ 已缓解：新链 22:00 双→22:30 双→23:00 季计划→23:30 月计划，相邻撞点消除</td><td>已执行</td></tr>
+<tr><td>3</td><td>周计划 22:10 距日反思 10 分钟</td><td>等待 3 分钟重试×2 兜底仍在，实测零事故</td><td>保持不动</td></tr>
+</tbody></table>
+<hr>
+<h2>九、周边任务（同处周期体系，供时间点避让参考）</h2>
+<table>
+<thead><tr><th>任务</th><th>时间点</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td>定时任务健康巡检</td><td>每天 09:00</td><td>只告警 24h 新失败+漏跑</td></tr>
+<tr><td>知识库自动归档</td><td>每天 01:00</td><td>脚本任务</td></tr>
+<tr><td>课程资料自动归入</td><td>周一 04:00</td><td>脚本任务</td></tr>
+<tr><td>月度系统健康巡检</td><td>每月 1 号 14:00</td><td>告警型</td></tr>
+<tr><td>知识体系季度盘点</td><td>季初首日 10:00（1/4/7/10 月）</td><td>与季计划落库（季首前）时间无冲突</td></tr>
+<tr><td>租金提醒/季报/年报</td><td>25/27 日 09:00、季首/年初 10:00</td><td>独立财务域</td></tr>
+<tr><td>系统安全审计</td><td>周日 04:00</td><td>独立</td></tr>
+</tbody></table>
+<hr>
+<h2>十、调整决策记录（待 Boss 批复后填写）</h2>
+<table>
+<thead><tr><th>#</th><th>任务</th><th>原时间点</th><th>新时间点</th><th>批复日期</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>季计划起草</td><td>季末 22:40</td><td>季末 23:00</td><td>2026-09-14</td></tr>
+<tr><td>2</td><td>月计划起草</td><td>月末 23:10</td><td>月末 23:30</td><td>2026-09-14</td></tr>
+<tr><td>3</td><td>周复盘更新版（原 monday-update）</td><td>周一 12:00 / offset -1</td><td>周日 22:15 / offset 0（改名「周复盘完整版更新（周日22:15）」）</td><td>2026-09-14</td></tr>
+<tr><td>4</td><td>周末复盘提醒（新增，no_agent watchdog）</td><td>无</td><td>周六日 21:30</td><td>2026-09-14</td></tr>
+<tr><td>5</td><td>周计划落库 deadline 语义</td><td>周一 12:00 前</td><td>周日 22:30 前</td><td>2026-09-14</td></tr>
+<tr><td>6</td><td>weekly-reminder 删除</td><td>周五 17:00（暂停中）</td><td>已删除</td><td>2026-09-14</td></tr>
+<tr><td>7</td><td>模型通道修复（执行中发现的同类缺陷）</td><td>月/季/年复盘+原 monday-update 共 4 任务 pin volcengine deepseek-v4-flash-260425（9/14 实测 503 无可用通道，8/24 亦曾失败）</td><td>全部 repin custom:new-api glm-5.3-flash（走网关 fallback 链）</td><td>2026-09-14（同类缺陷一并修复，当日汇报）</td></tr>
+</tbody></table>
+<blockquote><p><strong>2026-09-14 执行备注</strong>：原周一 12:00 任务当班遇 volcengine 通道 503，当日手动补跑 W37 周复盘完整版成功（61 块写入+独立读回 61/61 非空验证，效率 B+），随后任务完成改造。周日新链条首跑=2026-09-20（W38 完整版）；周末提醒首跑=2026-09-19（周六）21:30。</p></blockquote>
+<footer>Generated by 小群 · 2026-09-14 12:34 · Source: periodic-cycle-overview-2026-09-14.md</footer>
+</body>
+</html>

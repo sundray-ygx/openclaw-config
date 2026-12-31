@@ -43,14 +43,7 @@ curl -s http://127.0.0.1:3000/api/status
 ```
 
 - [ ] 管理后台（先经 nginx 或 SSH 隧道访问）确认：渠道 3 条全启用、令牌 8 条存在
-- [ ] 渠道 1/2 的 base_url 指向 **ECS 本地 bridge**（`http://172.17.0.1:8081/zai`、`http://172.17.0.1:8081/volc`）
-
-> ⚠️ **2026-09-27 执行修正（重要）**：本文档原写"渠道 1/2 改为上游公网直连"是**错误的**。
-> new-api(type=1) 固定拼接 `/v1/chat/completions`，直连 z.ai/ark 的 base_url 会拼出
-> `/paas/v4/v1/chat/completions` → 上游 404。ECS 上本就存在 bridge
-> `/etc/nginx/conf.d/newapi-upstream.conf`（监听 docker0 172.17.0.1:8081），
-> 它把 `/zai/v1/`→`api.z.ai/api/coding/paas/v4/`、`/volc/v1/`→`ark.../api/coding/v3/`。
-> 因此正确配置是走 bridge，bridge 必须保留。
+- [ ] 渠道 1/2 的 base_url 已改为上游直连（z.ai / ark 公网地址），NAS 上的 bridge 在 ECS 不存在
 
 ## 第 3 步：nginx upstream 切换（域名指向 ECS 本地）
 
@@ -73,9 +66,7 @@ nginx -t && systemctl reload nginx
 3. 脚本逻辑（与 NAS 侧同构，已实战验证）：
    - 探活 `127.0.0.1:3000/api/status`，连续 2 次失败 → sed nginx 3000→3100 + reload（域名回落 NAS 热备）+ 飞书红卡
    - 恢复探测成功 → 绿卡提示人工切回（`sed` 3100→3000 + reload），不自动切回防抖动
-4. 飞书推送：ECS 侧改造为复用**现有飞书应用机器人**（tenant_access_token + im/v1/messages，
-   与 `scripts/backup/nas_backup.sh` 同一套凭证），不再需要自定义 webhook 占位。
-5. 前置依赖：ECS 上 `newapi-upstream.conf`（8081 bridge）必须在位，否则渠道 1/2 会 404。
+4. 飞书推送：脚本内用自定义机器人 webhook（附 webhook 地址占位，见脚本头部 FEISHU_WEBHOOK 变量，请填入）
 
 - [ ] 手动演练：`docker stop new-api` → 5-10 分钟内应收到红卡且 `curl https://api.ygxpro.online/api/status` 仍 200（走 NAS）
 - [ ] `docker start new-api` → 收到绿卡 → 执行脚本内给出的切回命令 → 确认 200

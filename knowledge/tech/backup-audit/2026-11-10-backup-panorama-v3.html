@@ -1,0 +1,742 @@
+<!DOCTYPE html><html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>备份机制全景报告（2026-11-10 优化后终版 · v4）</title><style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+  }
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style></head><body><div class="toolbar"><span class="tb-title">备份机制全景报告（2026-11-10 优化后终版 · v4）</span><span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span><button class="primary" onclick="exportHtml()" title="保存当前编辑内容为新文件（Ctrl+S）">保存并导出 HTML</button><button onclick="window.print()">打印 / 存 PDF</button><button onclick="resetAll()">恢复初始内容</button></div><input type="file" id="fileInput" style="display:none"><div id="flash" style="display:none"></div><nav class="side-nav" id="sideNav"><div class="nav-title">文档导航</div><a href="#s1">1. 运行业务清单（备份需求出发点）</a><div class="nav-sub"><a href="#h-1">NAS 侧业务（8 容器 + DSM 服务）</a><a href="#h-2">ECS 侧业务</a><a href="#s2">2. 目录树 × 备份标注</a><div class="nav-sub"><a href="#h-4">NAS 侧</a><a href="#h-5">ECS 侧</a><a href="#s3">3. MECE 映射矩阵（业务→资产→机制，全遍历无交叉遗漏）</a><a href="#s4">4. 风险清单（v4 状态）</a><a href="#s5">5. 备份体系架构图</a><a href="#s6">6. 每日时序图（备份链 24h 视角）</a><a href="#s7">7. 决策项（v4 已全部关闭）</a></nav><div class="page"><div class="meta"><span><b>文档</b>：2026-11-10-backup-panorama-v3</span><span><b>生成日期</b>：2026-11-10</span><span><b>生成器</b>：Hermes md2html</span></div><div class="doc-head"><h1>备份机制全景报告（2026-11-10 优化后终版 · v4）</h1></div><h1>备份机制全景报告（2026-11-10 优化后终版 · v4）</h1>
+<div class="lead">视角：以<strong>正在运行的业务</strong>所依赖的配置/数据为基准做 MECE 完整性校验，而非以备份机制为起点。</div>
+<div class="lead">本版新增：业务级目录树标注、业务→资产→机制映射矩阵、时序图。</div>
+<div class="lead">v4 更新（2026-11-10 晚）：D1 nas-critical-backup 上线（4 项零备份资产清零）、D2 证实 DSM 配置备份早已启用、N2 v5.2 镜像链加固、E1 v5.1、复审 A/C 批复项落地。<strong>全部 🔴 零备份资产已清零。</strong></div>
+<section id="s1"><h2>1. 运行业务清单（备份需求出发点）</h2>
+<h3 id="h-1">NAS 侧业务（8 容器 + DSM 服务）</h3>
+<table><thead><tr><th>业务</th><th>关键数据</th><th>数据位置</th><th>大小</th><th>不可再生性</th></tr></thead><tbody>
+<tr><td><strong>Hermes Agent</strong>（对话/知识/自动化中枢）</td><td>会话库/知识库/技能/脚本/项目</td><td>/root/.hermes + /volume1/hermes-data</td><td>1.1G库+1.9G树</td><td>🔴 极高（日积月累）</td></tr>
+<tr><td><strong>Vaultwarden</strong>（密码管理，全家凭据）</td><td>db.sqlite3</td><td>/volume1/docker/vaultwarden/data</td><td>5.1M</td><td>🔴 极高（不可重输）</td></tr>
+<tr><td><strong>new-api</strong>（LLM 网关，所有 AI 流量入口）</td><td>one-api.db（渠道/令牌/额度）</td><td>/volume1/docker/newapi/data</td><td>13.8M</td><td>🔴 高（渠道配置+消费记录）</td></tr>
+<tr><td><strong>Jellyfin</strong>（家庭影音）</td><td>观看记录/海报/配置（媒体本体可再生）</td><td>/volume1/docker/jellyfin/config</td><td>1G</td><td>🟡 中（配置可重调）</td></tr>
+<tr><td><strong>survhl×2</strong>（监控集锦 AI 管线）</td><td>断点缓存/参数（源录像可再生）</td><td>/volume1/homes/ygx/tools</td><td>187M</td><td>🟢 低-中</td></tr>
+<tr><td><strong>iptv-api</strong>（直播源聚合）</td><td>订阅配置/输出</td><td>/volume1/docker/iptv-api</td><td>17M</td><td>🟢 低（可重配）</td></tr>
+<tr><td><strong>projects-console</strong>（项目控制台）</td><td>data（在 hermes-data 内✓）</td><td>/root/.hermes/projects/*/data</td><td>—</td><td>🔴 随 Hermes 树</td></tr>
+<tr><td><strong>ZeroTier</strong>（异地组网）</td><td>身份/网络成员配置</td><td>/var/lib/zerotier-one</td><td>&lt;1M</td><td>🔴 高（身份丢失=重新入网）</td></tr>
+<tr><td><strong>frpc</strong>（对外服务隧道）</td><td>frpc.toml</td><td>/volume1/Frp</td><td>14M</td><td>🔴 高（14 条服务映射）</td></tr>
+<tr><td><strong>DSM 系统</strong>（套件配置/用户/共享文件夹）</td><td>系统配置库</td><td>DSM 内部</td><td>~1G</td><td>🟡 中（重配耗时）</td></tr>
+<tr><td><strong>监控录像</strong>（安防证据）</td><td>H.265 片段</td><td>/volume2/surveillance</td><td>200G</td><td>🟡 中（安防价值）</td></tr>
+<tr><td><strong>家庭照片</strong>（人生数据）</td><td>照片+手机备份</td><td>/volume1/photo(66G)+homes/ygx/Photos(69G，另一份相簿)</td><td>135G</td><td>🔴 不可再生</td></tr>
+<tr><td><strong>音乐库</strong>（91G）</td><td>—</td><td>/volume1/music</td><td>91G</td><td>🟢 可重收集（Boss 定版不备）</td></tr>
+<tr><td><strong>影音库</strong>（867G）</td><td>—</td><td>/volume2/media</td><td>867G</td><td>🟢 可重下载</td></tr>
+<tr><td><strong>books</strong>（22G）</td><td>电子书</td><td>/volume1/books</td><td>22G</td><td>🟢 低</td></tr>
+<tr><td><strong>ISO</strong>（15G）</td><td>系统 ISO</td><td>/volume1/homes/ygx/ISO</td><td>15G</td><td>🟢 可重下</td></tr>
+</tbody></table>
+<h3 id="h-2">ECS 侧业务</h3>
+<table><thead><tr><th>业务</th><th>关键数据</th><th>位置</th><th>大小</th><th>不可再生性</th></tr></thead><tbody>
+<tr><td><strong>OpenClaw</strong>（ECS Agent）</td><td>workspace 全量</td><td>~/.openclaw/workspace</td><td>927M</td><td>🔴 高</td></tr>
+<tr><td><strong>Hermes-ECS</strong>（scheduler+default 双 profile）</td><td>config/skills/会话库×2</td><td>/root/.hermes</td><td>2.4G</td><td>🔴 高</td></tr>
+<tr><td><strong>new-api-ECS</strong>（对外 API 网关）</td><td>one-api.db 一致性快照</td><td>/opt/new-api/data</td><td>83M</td><td>🔴 高</td></tr>
+<tr><td><strong>frps</strong>（NAS 全部对外服务入口）</td><td>frps.toml+二进制</td><td>/root/frp_0.60.0</td><td>44M</td><td>🔴 高</td></tr>
+<tr><td><strong>sing-box</strong>（ECS 代理）</td><td>config.json</td><td>/etc/sing-box</td><td>1.2M</td><td>🟡 中</td></tr>
+<tr><td><strong>A2 链副本</strong></td><td>NAS hermes-config GitHub 拉取</td><td>/opt/backups + /root/hermes-config</td><td>1.1G</td><td>🟢 可再生</td></tr>
+</tbody></table>
+<section id="s2"><h2>2. 目录树 × 备份标注</h2>
+<h3 id="h-4">NAS 侧</h3>
+<pre><code>/volume1/（1.8T，43%已用 754G）
+├── aliyun_backup/                  ← 【备份体系自身落点】
+│   ├── server-backup/                 E1 每日 tar（ECS 02:00 生成，15项）+ N2 镜像源
+│   │   ├── hermes-data-weekly/        N3 每周 tar（周日04:00，593M，留8周）
+│   │   └── critical-backup/           ★D1 NAS关键数据每日tar（02:15，~2.6M，留14天，N2自动镜像=异地化）
+│   └── nas-recovery/                  灾备协作区（任务书/结果/runbook）
+├── hermes-data/                    ← 🔴 核心，N3 周备异地（7树，周日04:00）
+│   ├── knowledge/  projects/  memory/  scripts/  cron-live/  secrets/
+│   ├── docker-config-export/          N6 容器配置快照（周日03:45→随N3异地）
+│   ├── notion-mirror/                 N4 Notion全库镜像（每日02:30，3.5G）→随N3异地
+│   └── state-db-backups/              N5 会话库小时快照（留24份，本地）
+├── docker/                         ← 🟡→✅ 关键数据已入 D1 链
+│   ├── vaultwarden/data/              🔴→✅ db.sqlite3 D1每日sqlite3快照（integrity ok）
+│   ├── newapi/data/one-api.db         🔴→✅ D1每日sqlite3快照
+│   ├── ZeroTier/                      🔴→✅ D1身份+networks.d入包（容器卷,非/var/lib）
+│   ├── jellyfin/{config,cache}/       🟡 config未备（缓存不必,N6有inspect可重建）
+│   └── iptv-api/ ...                  🟢 低价值未备（可重配）
+├── Frp/frpc.toml                   🔴→✅ D1每日入包（3份toml）
+├── photo/ 66G                      🔴⚠️ USB预案就绪待插盘（C7）
+├── homes/ygx/
+│   ├── Photos/ 69G                 🔴⚠️ 同上（相簿第二份，与photo不同内容）
+│   ├── highlights/ 11G             🟢 可再生（survhl输出，源录像在volume2；D3批复不处理）
+│   ├── ISO/ 15G                    🟢 可重下，不备
+│   └── tools/ 187M                 🟡 survhl断点缓存（丢失=重跑当日集锦）
+├── books/ 22G  music/ 91G          🟢 定版不备
+├── claude-data/ 37M images/ 204M   🟢 低
+├── @config_backup/ 51KB            ✅ D2证实: DSM配置自动备份已启用（每日13~23点随机时,synoconfbkp autobackup）
+└── @database/pgsql 911M            DSM系统库（数据层,配置层由@config_backup覆盖）
+/volume2/（1.8T，81%已用 1.4T ⚠️）
+├── surveillance/ 200G              🟡 录像仅单卷（volume2 81%满，见R4）
+└── media/ 867G                     🟢 可重下载</code></pre>
+<h3 id="h-5">ECS 侧</h3>
+<pre><code>/root/
+├── .openclaw/workspace/ 927M       🔴 ✅ E1每日tar(05项) + E2 GitHub(23:30)
+├── .hermes/ 2.4G
+│   ├── config.yaml/auth/.env/skills/cron   🔴 ✅ E1(09项)
+│   ├── state.db default 55M        🔴 ✅ E1 v5.1新增(10b项,sqlite3一致性快照)
+│   └── profiles/scheduler 76M      🔴 ✅ E1(10项,含其state.db)
+├── .ssh/                           🔴 ✅ E1 v5.1新增(11b项,ssh.tar)
+├── .acme.sh/                       🟡 ✅ E1 v5.1新增
+├── .backup-creds.env               ✅ NAS本地有份（设计不随tar走frp链）
+├── frp_0.60.0/ 44M                 🔴 ✅ E1(02项,frps/frpc+toml)
+├── .nvm + hermes运行时 ~6G         🟢 可重装✅ O3 runbook有重建步骤
+/opt/new-api/data 83M               🔴 ✅ E1(08项,sqlite3快照+credentials)
+/etc/{sing-box,nginx,systemd×6,cron.d}  ✅ E1(01/07/11/11b项)
+/opt/backups/hermes-config 558M     🟢 E3 GitHub拉取副本（可再生）
+/var/lib/zerotier-one(NAS)          🔴❌ 见§3矩阵</code></pre>
+<section id="s3"><h2>3. MECE 映射矩阵（业务→资产→机制，全遍历无交叉遗漏）</h2>
+<p><strong>完整性判定原则</strong>：每个 🔴 资产至少一条自动机制 + 一条异地副本；每个 🟡 至少一条机制。</p>
+<table><thead><tr><th>业务资产</th><th>本地快照</th><th>异地副本</th><th>判定</th></tr></thead><tbody>
+<tr><td>Hermes 配置/技能/知识</td><td>N1 git(03:00)</td><td>GitHub ✅</td><td>✅ 双保险</td></tr>
+<tr><td>Hermes 会话库</td><td>N5 小时快照(24份)</td><td>N3 周备(异地) + E1每日tar</td><td>✅</td></tr>
+<tr><td>Hermes 记忆/项目/脚本</td><td>N1(指针)</td><td>N3 周备异地 ✅</td><td>✅（git 不含内容，由 N3 兜底——双轨互补无重复）</td></tr>
+<tr><td>Notion 全库</td><td>N4 每日镜像</td><td>N3 随包异地 ✅</td><td>✅</td></tr>
+<tr><td>ECS OpenClaw workspace</td><td>E1 每日 tar→NAS</td><td>E2 GitHub ✅</td><td>✅</td></tr>
+<tr><td>ECS Hermes 双 profile</td><td>E1 每日 tar(含 sqlite3 快照)</td><td>N2 镜像落地NAS ✅</td><td>✅</td></tr>
+<tr><td>ECS new-api/frps/sing-box/nginx</td><td>E1 每日 tar</td><td>N2 镜像 ✅</td><td>✅</td></tr>
+<tr><td>Docker 容器重建参数</td><td>N6 inspect→N3异地</td><td>—</td><td>✅ 配置层</td></tr>
+<tr><td><strong>Vaultwarden 密码库</strong></td><td>✅ D1 sqlite3快照(02:15,ok)</td><td>✅ N2镜像异地</td><td>✅（v3发现→v4清零）</td></tr>
+<tr><td><strong>NAS new-api one-api.db</strong></td><td>✅ D1 sqlite3快照</td><td>✅ N2镜像异地</td><td>✅</td></tr>
+<tr><td><strong>frpc.toml（NAS）</strong></td><td>✅ D1 入包(3份toml)</td><td>✅ N2镜像异地</td><td>✅</td></tr>
+<tr><td><strong>ZeroTier 身份</strong></td><td>✅ D1 入包(容器卷)</td><td>✅ N2镜像异地</td><td>✅</td></tr>
+<tr><td><strong>DSM 系统配置</strong></td><td>✅ @config_backup 每日自动（13~23点随机时）</td><td>⚠️ 建议人工导出 dss 留异地一份</td><td>✅（v4证实已启用）</td></tr>
+<tr><td>photo+Photos 135G</td><td>❌</td><td>⚠️ USB 预案待盘</td><td>🟡 已批待执行</td></tr>
+<tr><td>监控录像 200G</td><td>❌</td><td>❌</td><td>🟡 单卷（安防证据，见§4-R4）</td></tr>
+<tr><td>music/media/ISO/books</td><td>—</td><td>—</td><td>🟢 定版不备（可重收集）✅ 无遗漏</td></tr>
+</tbody></table>
+<p><strong>MECE 核验结论（v4）</strong>：不重复 ✅（git 管配置文本 / N3 管数据内容 / N2 管 ECS 数据+critical，三轨边界清晰；唯一潜在重复是 ECS tar 里 hermes-config 与 GitHub 重叠——刻意冗余，属异构介质双保险，保留）。<strong>遗漏 4 项 🔴 已全部清零</strong>（v3 发现 vaultwarden/new-api/frpc/zerotier 零备份，v4 由 D1 链兜住并随 N2 自动异地化）。现存唯一未闭环：photo/Photos 135G（USB 预案待插盘）、监控录像单卷（D4 批复不处理）。</p>
+<section id="s4"><h2>4. 风险清单（v4 状态）</h2>
+<table><thead><tr><th>级</th><th>项</th><th>v4 状态</th></tr></thead><tbody>
+<tr><td>~~🔴 R1~~</td><td>~~4 个 NAS 业务资产零备份~~</td><td>✅ <strong>已清零</strong>（D1 nas-critical-backup.sh 上线，实弹验证 integrity ok）</td></tr>
+<tr><td>🟡 R2</td><td>/volume2 81% 满（346G 剩）</td><td>维持（D4 批复不处理；surveillance 轮转依赖 DSM 套件策略）</td></tr>
+<tr><td>~~🟡 R3~~</td><td>~~DSM 系统配置无导出~~</td><td>✅ <strong>已澄清</strong>（@config_backup 每日自动备份本就启用；建议人工导出 dss 留异地一份）</td></tr>
+<tr><td>🟡 R4</td><td>监控录像无第二副本</td><td>维持（D3 批复不处理）</td></tr>
+<tr><td>🟢 R5</td><td>N2/E1 修复后首个生产夜</td><td>明晨 03:00 后核验（预期：critical-backup + ECS 15 项 tar 全部镜像到位）</td></tr>
+</tbody></table>
+<section id="s5"><h2>5. 备份体系架构图</h2>
+<pre><code>                        ┌─────────────────────────────────────────┐
+                        │              GitHub（真异地·文本类）      │
+                        │  hermes-config(N1)  openclaw-config(E2)  │
+                        └───────────▲──────────────────▲──────────┘
+                                    │ 03:00 push       │ 23:30 sync
+┌───────────────────────────────────┼──────────────────┼──────────────────────┐
+│ NAS (Synology, /volume1)          │                  │                      │
+│                                   │                  │                      │
+│  /root/.hermes ──N1──► 卷侧bare库 ┘                  │                      │
+│  /volume1/hermes-data/                               │                      │
+│    ├── N5 小时快照（本地）                             │                      │
+│    ├── N4 Notion镜像(每日02:30)                       │                      │
+│    └── N3 周备tar(周日04:00,593M,留8周) ──PUT────────┼──────────────────┐   │
+│       ▲(N6 docker-config 03:45 打包入内)             │                  │   │
+│  /volume1/aliyun_backup/  ◄──E1 每日tar(02:00)──────┘                  │   │
+│    ├── ★D1 critical-backup(02:15,vw/newapi/frp/zerotier,2.6M)          │   │
+│    ▲ N2 每日镜像(03:00拉回,14天,tmp+HEAD校验,失败黄卡)                    │   │
+│  [photo/Photos 135G ──C7──► USB外置盘（预案，待插盘）]                    │   │
+└───────────┬───────────────────────────────────────────────────────────┼───┘
+            │ frps隧道(5005回环,14条服务代理)                              │
+┌───────────▼───────────────────────────────────────────────────────────┼───┐
+│ ECS (阿里云 47.119.177.194)                                            │   │
+│  nas_backup.sh v5.1(02:00,15项,65M) ──WebDAV PUT──────────────────────►┘   │
+│     含: workspace/hermes双profile(含default state.db!)/new-api DB/        │
+│          frps/sing-box/nginx/6unit/.ssh/acme/cron.d/digest清单             │
+│  E3 GitHub拉取副本(03:40全量+05:00 sparse) ◄──GitHub                       │
+│  E4 恢复runbook(118行,双落点)                                              │
+└────────────────────────────────────────────────────────────────────────────┘</code></pre>
+<section id="s6"><h2>6. 每日时序图（备份链 24h 视角）</h2>
+<pre><code>02:00  ECS  nas_backup v5.1: 15项tar 65M → WebDAV→NAS ──失败推飞书红卡
+02:15  NAS  ★D1 critical-backup: vw/newapi db快照+frp+zerotier → server-backup/critical-backup/
+02:30  NAS  Notion 全库镜像 → hermes-data/notion-mirror
+03:00  NAS  N1 git push /root/.hermes → bare库 → GitHub
+03:00  NAS  N2 拉取镜像(server-backup全树含critical-backup,14天窗口,tmp+HEAD校验,失败黄卡)
+03:40  ECS  E3a GitHub 全量拉取 → /opt/backups(558M副本)
+03:45  NAS  N6 docker inspect 全容器导出(留4份)
+04:00  NAS  [周日] N3 hermes-data 7树tar 593M → WebDAV 留8周
+05:00  ECS  E3b GitHub sparse拉取 → /root/hermes-config
+09:00-22:00  Hermes 业务(日反思/周复盘/健康巡检等,数据持续写入)
+23:30  ECS  E2 workspace → GitHub openclaw-config
+每小时 NAS  N5 state.db 快照滚动(留24)</code></pre>
+<section id="s7"><h2>7. 决策项（v4 已全部关闭）</h2>
+<table><thead><tr><th>#</th><th>项</th><th>批复</th><th>结果</th></tr></thead><tbody>
+<tr><td>D1</td><td>补 4 项零备份资产</td><td>同意</td><td>✅ nas-critical-backup.sh 上线，02:15 cron，实弹全绿（integrity ok），随 N2 自动异地化</td></tr>
+<tr><td>D2</td><td>DSM Config Backup</td><td>同意+步骤</td><td>✅ 实查证实<strong>早已启用</strong>（每日 13~23 点自动）；剩人工动作：控制面板→更新和还原→配置备份→导出 .dss 存异地一份</td></tr>
+<tr><td>D3</td><td>highlights 随包异地</td><td>不处理</td><td>关闭</td></tr>
+<tr><td>D4</td><td>volume2 容量预警</td><td>不处理</td><td>关闭</td></tr>
+<tr><td>—</td><td>photo/Photos→USB</td><td>已批</td><td>⏳ 待插盘（photo-usb-sync.sh 预案就绪）</td></tr>
+<tr><td>—</td><td>OSS 异地化</td><td>先不执行</td><td>⏳ 待开户后重启</td></tr>
+<tr><td>—</td><td>复审 A1-A4+C6</td><td>全执行</td><td>✅ N2 v5.2（weekly排除/tmp-rename/HEAD校验/14天窗口）实弹 byte 级一致</td></tr>
+</tbody></table>
+<hr>
+<p><em>v1→v4 演进：v3 业务视角复检发现 4 项漏网 → v4 D1/D2 清零关闭。产出：NAS 小群 📨 2026-11-10。数据来源：本机实测 + ECS 协作区双回写（nas-audit-ecs-result / nas-ecs-fix-result-20261110.md）。</em></p>
+</section></section></section></section></section></section></section><footer>md2html · 生成于 2026-11-10</footer></div><script>
+
+const STORAGE_KEY = 'hermes_doc_2026-11-10-backup-panorama-v3';
+const ATTACH_KEY  = 'hermes_doc_2026-11-10-backup-panorama-v3_atts';
+const DEL_KEY     = 'hermes_doc_2026-11-10-backup-panorama-v3_del';
+const EXPORT_NAME = '2026-11-10-backup-panorama-v3.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+
+</script></body></html>

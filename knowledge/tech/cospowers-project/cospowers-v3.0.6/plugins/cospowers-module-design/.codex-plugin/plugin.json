@@ -1,0 +1,31 @@
+{
+  "name": "cospowers-module-design",
+  "version": "3.0.11",
+  "description": "CoSpowers 3.0 module design workflow for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "module-design",
+    "fmea",
+    "database-design",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Module Design",
+    "shortDescription": "Create and evaluate detailed module designs",
+    "longDescription": "Run module option selection and detailed design from TR3 and OpenAPI inputs, including database and FMEA analysis and quality gates.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create the module design from the confirmed TR3 and OpenAPI.",
+      "Evaluate the current module designs and cross-module consistency."
+    ]
+  }
+}

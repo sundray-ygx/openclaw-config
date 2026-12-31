@@ -1,0 +1,11 @@
+{
+  "_version": "3.0.5",
+  "templates": {
+    "solutionBrief": ".cospowers/templates/0-draft-solution/solution-brief-template.md",
+    "draftSolution": ".cospowers/templates/0-draft-solution/draft-solution-template.md"
+  },
+  "rules": {
+    "authoring": "skills/cos-draft-solution/references/authoring-rules.md",
+    "knowledgeBaseDiscovery": "skills/cos-draft-solution/references/knowledge-base-discovery.md"
+  }
+}

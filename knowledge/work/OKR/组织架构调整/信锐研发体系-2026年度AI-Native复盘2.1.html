@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年度 AI-Native 复盘</title>
+<meta name="description" content="2026 年度 AI-Native 系统性复盘：先自证进展、再暴露真问题。">
+<style>
+:root{
+  --navy:#0F2A5C; --primary:#1E40AF; --primary-600:#1D4ED8; --blue:#3B82F6;
+  --accent:#D97706; --accent-soft:#FEF3C7; --accent-ink:#92400E;
+  --bg:#F4F7FC; --card:#FFFFFF;
+  --ink:#0F172A; --ink2:#475569; --ink3:#64748B;
+  --muted:#E9EEF6; --border:#DBE4F2; --border-strong:#C7D5EC;
+  --green:#15803D; --green-bg:#E7F6EC; --green-line:#86D3A5;
+  --yellow:#B45309; --yellow-bg:#FEF3C7; --yellow-line:#F3CE7A;
+  --red:#B91C1C; --red-bg:#FDE8E6; --red-line:#F0A9A3;
+  --radius:16px; --radius-sm:10px;
+  --shadow:0 1px 2px rgba(15,42,92,.05),0 10px 30px rgba(15,42,92,.07);
+  --shadow-sm:0 1px 2px rgba(15,42,92,.05),0 4px 12px rgba(15,42,92,.05);
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+  --font-num:"SF Mono",ui-monospace,"Roboto Mono","JetBrains Mono",Menlo,Consolas,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-sans);
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.78;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:#BFD3F5;color:var(--navy)}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* ---------- progress bar ---------- */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--blue),var(--accent));z-index:120;transition:width .12s linear}
+
+/* ---------- layout ---------- */
+.layout{display:flex;gap:30px;max-width:1400px;margin:0 auto;padding:34px 26px 70px;align-items:flex-start}
+.sidebar{
+  width:262px;flex-shrink:0;position:sticky;top:22px;
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:var(--shadow-sm);padding:18px 14px;max-height:calc(100vh - 44px);overflow-y:auto;
+}
+.sidebar::-webkit-scrollbar{width:7px}
+.sidebar::-webkit-scrollbar-thumb{background:#D5DEEC;border-radius:9px}
+.toc-title{font-size:11px;letter-spacing:2.5px;color:var(--ink3);font-weight:700;margin:4px 8px 12px;text-transform:uppercase}
+.sidebar .group{font-size:11.5px;color:var(--accent-ink);font-weight:700;letter-spacing:.5px;margin:16px 8px 6px;padding-bottom:5px;border-bottom:1px dashed var(--border-strong)}
+.sidebar a{display:block;color:var(--ink2);font-size:13px;line-height:1.5;padding:5px 10px;border-radius:8px;border-left:2px solid transparent;transition:background .15s,color .15s,border-color .15s}
+.sidebar a:hover{background:var(--muted);color:var(--navy);text-decoration:none}
+.sidebar a.active{background:#EEF4FF;color:var(--primary);border-left-color:var(--primary);font-weight:600}
+.sidebar a.sub{padding-left:22px;font-size:12.3px;color:var(--ink3)}
+main{flex:1;min-width:0;max-width:1080px}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:#fff;border-radius:22px;padding:46px 46px 40px;
+  background:linear-gradient(135deg,#0B2149 0%,#163E86 46%,#1E50B8 100%);
+  box-shadow:0 22px 60px rgba(15,42,92,.32);margin-bottom:26px;
+}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+.hero::before{width:420px;height:420px;right:-140px;top:-170px;background:radial-gradient(circle,rgba(59,130,246,.55),transparent 68%)}
+.hero::after{width:320px;height:320px;right:90px;bottom:-190px;background:radial-gradient(circle,rgba(217,119,6,.34),transparent 70%)}
+.hero .eyebrow{position:relative;display:inline-flex;align-items:center;gap:9px;font-size:12.5px;letter-spacing:2px;font-weight:600;color:#BFD3F5;text-transform:uppercase;margin-bottom:18px}
+.hero .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(217,119,6,.22)}
+.hero h1{position:relative;font-size:clamp(26px,3.4vw,40px);line-height:1.28;font-weight:800;letter-spacing:.5px;margin-bottom:14px}
+.hero h1 .thin{font-weight:400;color:#C9DAF7}
+.hero .lede{position:relative;max-width:820px;color:#DCE7FA;font-size:15px;line-height:1.8;margin-bottom:24px}
+.hero .meta{position:relative;display:flex;flex-wrap:wrap;gap:9px 10px;margin-bottom:28px}
+.hero .meta .chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:#EAF1FD;background:rgba(255,255,255,.11);border:1px solid rgba(255,255,255,.2);padding:6px 13px;border-radius:999px;backdrop-filter:blur(4px)}
+.hero .meta .chip b{color:#fff;font-weight:700}
+.kpi{position:relative;display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:26px;padding-top:24px;border-top:1px solid rgba(255,255,255,.16)}
+.kpi .cell .num{font-family:var(--font-num);font-size:30px;font-weight:700;color:#fff;line-height:1;font-variant-numeric:tabular-nums}
+.kpi .cell .num small{font-size:14px;font-weight:600;color:var(--accent);margin-left:2px}
+.kpi .cell .lab{font-size:12.5px;color:#B9CCEC;margin-top:8px;letter-spacing:.3px}
+.hero .actions{position:relative;display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;padding:11px 20px;border-radius:10px;border:1px solid transparent;cursor:pointer;transition:transform .15s,box-shadow .15s,background .15s;font-family:inherit}
+.btn:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
+.btn-primary{background:#B45309;color:#fff;box-shadow:0 8px 20px rgba(180,83,9,.35)}
+.btn-primary:hover{background:#92400E;transform:translateY(-1px);text-decoration:none;color:#fff}
+.btn-ghost{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.32)}
+.btn-ghost:hover{background:rgba(255,255,255,.2);text-decoration:none;color:#fff}
+.btn svg{width:16px;height:16px}
+
+/* ---------- generic sections ---------- */
+section.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:32px 36px;margin-bottom:22px;scroll-margin-top:24px}
+section.layer-head{background:transparent;border:none;box-shadow:none;padding:34px 4px 10px;margin-bottom:6px}
+.layer-tag{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--primary);background:#EEF4FF;border:1px solid #D5E2FA;padding:5px 13px;border-radius:999px;margin-bottom:14px}
+.layer-tag.gold{color:var(--accent-ink);background:var(--accent-soft);border-color:#F6D88C}
+.layer-head h2{font-size:clamp(22px,2.4vw,29px);font-weight:800;color:var(--navy);letter-spacing:.5px;line-height:1.35;border:none;padding:0;margin:0 0 10px}
+.layer-head p{color:var(--ink2);font-size:14.5px;max-width:860px}
+
+h2.sec{font-size:19.5px;font-weight:700;color:var(--navy);margin-bottom:14px;padding-left:14px;border-left:4px solid var(--primary);line-height:1.4;scroll-margin-top:24px}
+h3{font-size:15.5px;font-weight:700;color:var(--navy);margin:22px 0 10px;scroll-margin-top:24px}
+p{margin-bottom:12px}
+p:last-child{margin-bottom:0}
+strong{color:#0B1F45;font-weight:700}
+code{font-family:var(--font-num);font-size:.87em;background:#EDF2FA;color:#1E3A8A;padding:1.5px 6px;border-radius:5px;border:1px solid #E0E8F5}
+ul,ol{padding-left:20px;margin:4px 0 12px}
+li{margin-bottom:8px;padding-left:2px}
+li:last-child{margin-bottom:0}
+li::marker{color:var(--primary)}
+
+/* ---------- callouts ---------- */
+.callout{border-radius:12px;padding:16px 20px;font-size:13.6px;line-height:1.75;margin:16px 0;border:1px solid}
+.callout p{margin:0 0 6px}
+.callout p:last-child{margin:0}
+.callout .ct{display:block;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;margin-bottom:6px}
+.callout.concl{background:#EEF4FF;border-color:#D5E2FA;border-left:4px solid var(--primary)}
+.callout.concl .ct{color:var(--primary)}
+.callout.note{background:#FAFBFC;border-color:var(--border);border-left:4px solid var(--ink3)}
+.callout.note .ct{color:var(--ink3)}
+
+/* ---------- three-step core logic ---------- */
+.logic{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
+.logic .step{position:relative;background:linear-gradient(180deg,#FBFCFE,#F2F6FD);border:1px solid var(--border);border-radius:14px;padding:22px 20px 20px}
+.logic .step .n{font-family:var(--font-num);font-size:13px;font-weight:700;color:var(--primary);background:#E3EDFD;border-radius:8px;padding:2px 9px;display:inline-block;margin-bottom:12px}
+.logic .step h4{font-size:15px;font-weight:700;color:var(--navy);margin-bottom:8px}
+.logic .step p{font-size:13.3px;color:var(--ink2);margin:0;line-height:1.72}
+.logic .step::after{content:"";position:absolute;left:20px;bottom:0;height:3px;width:46px;border-radius:3px 3px 0 0;background:var(--primary)}
+.logic .step.g::after{background:var(--green)}
+.logic .step.a::after{background:var(--accent)}
+
+/* ---------- tables ---------- */
+.tbl{width:100%;overflow-x:auto;margin:16px 0 4px;border-radius:12px;border:1px solid var(--border)}
+.tbl table{width:100%;border-collapse:collapse;font-size:13px;min-width:640px;background:var(--card)}
+.tbl thead th{background:#EEF3FB;color:var(--navy);text-align:left;font-weight:700;font-size:12.3px;letter-spacing:.2px;padding:12px 14px;border-bottom:1px solid var(--border-strong);white-space:nowrap;position:sticky;top:0}
+.tbl td{padding:12px 14px;border-bottom:1px solid #EDF1F8;vertical-align:top;line-height:1.65}
+.tbl tbody tr:last-child td{border-bottom:none}
+.tbl tbody tr:nth-child(even){background:#FAFCFF}
+.tbl tbody tr:hover{background:#F2F7FF}
+.tbl td:first-child{font-weight:600;color:var(--navy);white-space:nowrap}
+.tbl td b{color:#0B1F45}
+.tbl-note{margin-top:12px;font-size:12.5px;color:var(--ink3);line-height:1.7}
+
+/* ---------- RAG badges ---------- */
+.rag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;line-height:1.5;white-space:nowrap;border:1px solid transparent}
+.rag .dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.rag.g{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}
+.rag.g .dot{background:var(--green)}
+.rag.y{color:var(--yellow);background:var(--yellow-bg);border-color:var(--yellow-line)}
+.rag.y .dot{background:var(--yellow)}
+.rag.r{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+.rag.r .dot{background:var(--red)}
+
+/* ---------- row action icons + example/comment dialogs ---------- */
+.row-actions{white-space:nowrap;text-align:right;width:40px}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;font:inherit;color:var(--ink3);background:#F5F8FE;border:1px solid var(--border);border-radius:8px;cursor:pointer;position:relative;transition:color .15s,background .15s,border-color .15s}
+.icon-btn svg{width:15px;height:15px}
+.icon-btn:hover{color:var(--primary);background:#E7EFFE;border-color:#C7D9F7}
+.icon-btn:focus-visible{outline:3px solid #BFD3F5;outline-offset:2px}
+.has-cmt{position:absolute;top:-3px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--accent);border:1.5px solid #fff}
+@keyframes dpop{from{opacity:0;transform:translateY(10px) scale(.98)}to{opacity:1;transform:none}}
+.dim-pop{position:fixed;z-index:130;width:min(440px,92vw);max-height:70vh;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 50px rgba(15,42,92,.28);overflow:hidden;animation:dpop .16s ease-out}
+.dim-pop[hidden]{display:none}
+.dim-dialog__head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 24px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#F7FAFF,#fff)}
+.dim-dialog__head h3{margin:0;font-size:16.5px}
+.dim-dialog__x{font:inherit;font-size:22px;line-height:1;color:var(--ink3);background:transparent;border:none;cursor:pointer;padding:2px 9px;border-radius:8px}
+.dim-dialog__x:hover{background:var(--muted);color:var(--navy)}
+.dim-dialog__body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:20px 24px 24px}
+.dim-dialog__body ul{list-style:none;padding:0;margin:0}
+.ex{display:flex;gap:12px;padding:13px 0;border-bottom:1px dashed var(--border)}
+.ex:first-child{padding-top:0}
+.ex:last-child{padding-bottom:0;border-bottom:none}
+.ex-tag{flex-shrink:0;align-self:flex-start;font-size:11px;font-weight:800;letter-spacing:.3px;padding:2px 9px;border-radius:7px;border:1px solid;white-space:nowrap}
+.ex-tag.g{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}
+.ex-tag.y{color:var(--yellow);background:var(--yellow-bg);border-color:var(--yellow-line)}
+.ex-tag.r{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+.ex p{margin:0;font-size:13.4px;line-height:1.7;color:var(--ink2)}
+.ex p b{color:#0B1F45}
+.cmt-fab{position:fixed;right:24px;bottom:24px;z-index:112;display:inline-flex;align-items:center;gap:7px;height:44px;padding:0 16px;border-radius:999px;border:none;background:var(--primary);color:#fff;font:inherit;font-size:13.5px;font-weight:700;cursor:pointer;box-shadow:0 10px 24px rgba(15,42,92,.3);transition:background .15s,transform .15s}
+.cmt-fab:hover{background:var(--primary-600);transform:translateY(-1px)}
+.cmt-fab:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
+.cmt-fab svg{width:17px;height:17px}
+.cmt-fab .has-cmt{top:7px;right:9px}
+.cmt-panel{position:fixed;right:24px;bottom:80px;z-index:112;width:min(360px,calc(100vw - 40px));background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 18px 50px rgba(15,42,92,.28);overflow:hidden;animation:dpop .16s ease-out}
+.cmt-panel[hidden]{display:none}
+.cmt-panel__head{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--border);background:linear-gradient(180deg,#F7FAFF,#fff)}
+.cmt-panel__head h3{margin:0;font-size:14.5px;color:var(--navy)}
+.cmt-panel__body{padding:14px 16px 16px}
+.cmt-panel textarea{width:100%;min-height:130px;resize:vertical;font:inherit;font-size:13.5px;line-height:1.7;color:var(--ink);background:#FAFCFF;border:1px solid var(--border-strong);border-radius:10px;padding:12px 14px}
+.cmt-panel textarea:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(30,64,175,.12)}
+.cmt-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+.cmt-foot .hint{font-size:12px;color:var(--ink3)}
+.cmt-btn{font-family:inherit;font-size:13px;font-weight:700;padding:8px 18px;border-radius:9px;border:1px solid transparent;cursor:pointer}
+.cmt-btn.ghost{background:#fff;border-color:var(--border-strong);color:var(--ink2);margin-right:8px}
+.cmt-btn.ghost:hover{background:var(--muted)}
+.cmt-btn.primary{background:var(--primary);color:#fff}
+.cmt-btn.primary:hover{background:var(--primary-600)}
+.cmt-btn:focus-visible{outline:3px solid #BFD3F5;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){.dim-dialog[open]{animation:none}}
+
+/* ---------- status pills in heatmap ---------- */
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 10px;border-radius:999px;white-space:nowrap;border:1px solid}
+.pill.hi{color:var(--red);background:var(--red-bg);border-color:var(--red-line)}
+.pill.mid{color:var(--yellow);background:var(--yellow-bg);border-color:var(--yellow-line)}
+.pill.lo{color:var(--ink2);background:var(--muted);border-color:#D5DEEC}
+.pill.dec{color:#7C2D12;background:#FFEDD5;border-color:#F6C795}
+.pill.help{color:#1E3A8A;background:#E3EDFD;border-color:#BFD3F5}
+.pill.self{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}
+
+/* ---------- evidence-strength tags (事实 / 判断 / 建议) ---------- */
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;letter-spacing:.4px;padding:2px 9px;border-radius:7px;border:1px solid;white-space:nowrap;vertical-align:middle;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.tag.ev{color:#1E3A8A;background:#E3EDFD;border-color:#BFD3F5}
+.tag.jd{color:#5B21B6;background:#F1EAFE;border-color:#D6C6F7}
+.tag.pr{color:#0F766E;background:#E6F5F3;border-color:#A7DAD4}
+.tag.ev::before{content:"●";font-size:9px}
+.tag.jd::before{content:"◆";font-size:9px}
+.tag.pr::before{content:"▲";font-size:9px}
+h2.sec .tag,.layer-head h2 .tag{margin-left:8px;vertical-align:middle}
+.legend-bar{display:flex;align-items:center;gap:8px 18px;flex-wrap:wrap;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 20px;margin:0 0 20px;box-shadow:var(--shadow-sm)}
+.legend-bar .lg-title{font-size:11px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:var(--ink3)}
+.legend-bar .lg-item{display:inline-flex;align-items:center;gap:7px;font-size:12.3px;color:var(--ink2)}
+.legend-bar .lg-item b{color:var(--ink);font-weight:700}
+.legend-bar .lg-note{margin-left:auto;font-size:12px;color:var(--ink3)}
+@media(max-width:760px){.legend-bar .lg-note{margin-left:0;width:100%}}
+
+/* ---------- field blocks (现状/差距/希望) ---------- */
+.field{border-radius:12px;padding:18px 22px;margin:14px 0;border:1px solid var(--border);background:#FCFDFF;border-left-width:4px;border-left-style:solid}
+.field--now{border-left-color:var(--primary);background:#F7FAFF}
+.field--gap{border-left-color:var(--red);background:#FFFAFA}
+.field--ask{border-left-color:var(--accent);background:#FFFCF5}
+.field__label{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;margin-bottom:10px}
+.field--now .field__label{color:var(--primary)}
+.field--gap .field__label{color:var(--red)}
+.field--ask .field__label{color:var(--accent-ink)}
+.field ul{margin:0;padding-left:19px}
+.field li{font-size:13.8px;line-height:1.72;margin-bottom:7px}
+.field .lead{font-size:13.8px;font-weight:600;color:var(--navy);margin:0 0 8px}
+
+/* ---------- diagnostic 4-field grid ---------- */
+.diag{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.diag .cell{border:1px solid var(--border);border-radius:12px;padding:16px 18px;background:#FCFDFF}
+.diag .cell .lbl{display:inline-flex;align-items:center;gap:7px;font-size:11.5px;font-weight:800;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px}
+.diag .cell p{font-size:13.5px;line-height:1.72;margin:0}
+.diag .c-now{border-top:3px solid var(--primary)}
+.diag .c-now .lbl{color:var(--primary)}
+.diag .c-prob{border-top:3px solid var(--red)}
+.diag .c-prob .lbl{color:var(--red)}
+.diag .c-root{border-top:3px solid var(--accent)}
+.diag .c-root .lbl{color:var(--accent-ink)}
+.diag .c-eff{border-top:3px solid var(--navy)}
+.diag .c-eff .lbl{color:var(--navy)}
+
+/* ---------- ask cards ---------- */
+.ask{position:relative;border:1px solid var(--border-strong);border-radius:16px;background:linear-gradient(180deg,#FFFFFF,#F8FBFF);box-shadow:var(--shadow-sm);padding:28px 30px;margin:20px 0;overflow:hidden}
+.ask::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,var(--primary),var(--blue))}
+.ask__head{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.ask__num{font-family:var(--font-num);font-size:15px;font-weight:800;color:#fff;background:var(--primary);width:40px;height:40px;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 6px 16px rgba(30,64,175,.3)}
+.ask__head h3{margin:0;font-size:18px;color:var(--navy);flex:1;min-width:200px;border:none;padding:0}
+.ask__meta{display:grid;gap:0}
+.ask__row{display:grid;grid-template-columns:92px 1fr;gap:14px;padding:11px 0;border-top:1px solid #EDF1F8}
+.ask__row:first-child{border-top:none}
+.ask__row dt{font-size:12.3px;font-weight:800;color:var(--ink3);letter-spacing:.5px;padding-top:2px}
+.ask__row dd{font-size:13.8px;line-height:1.75;color:var(--ink)}
+.ask__row dd ul{margin:4px 0 0;padding-left:18px}
+.ask__row dd li{font-size:13.4px;margin-bottom:6px}
+.ask__row.bound{border:1px dashed var(--accent);border-left:4px solid var(--accent);background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin-top:8px}
+.ask__row.bound dt{color:var(--accent-ink)}
+.ask__row.bound dd strong{color:var(--accent-ink)}
+
+/* ---------- appendix summary list ---------- */
+.sumlist{display:grid;gap:10px;margin-top:6px}
+.sumlist .item{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:14px 18px;border:1px solid var(--border);border-radius:11px;background:#FCFDFF}
+.sumlist .item .who{font-weight:700;color:var(--navy);font-size:13.6px}
+.sumlist .item .who span{display:block;font-family:var(--font-num);font-size:11px;color:var(--ink3);font-weight:500;margin-top:2px}
+.sumlist .item .txt{font-size:13.5px;color:var(--ink2);line-height:1.7}
+
+/* ---------- appendix: maturity levels ---------- */
+.mat{margin:6px 0 24px}
+.mat__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.mat__col{border:1px solid var(--border);border-radius:12px;padding:14px 16px;background:#FCFDFF}
+.mat__col .lv{display:inline-flex;align-items:center;font-family:var(--font-num);font-size:11.5px;font-weight:800;letter-spacing:.5px;padding:2px 9px;border-radius:7px;margin-bottom:9px;border:1px solid}
+.mat__col.l1 .lv{color:var(--ink2);background:var(--muted);border-color:#D5DEEC}
+.mat__col.l2 .lv{color:var(--yellow);background:var(--yellow-bg);border-color:var(--yellow-line)}
+.mat__col.l3 .lv{color:var(--green);background:var(--green-bg);border-color:var(--green-line)}
+.mat__col ul{padding-left:17px;margin:0}
+.mat__col li{font-size:12.8px;line-height:1.65;color:var(--ink2);margin-bottom:6px}
+.mat__col li:last-child{margin-bottom:0}
+@media(max-width:760px){.mat__grid{grid-template-columns:1fr}}
+
+/* ---------- footer ---------- */
+footer.page-foot{max-width:1080px;margin:6px auto 0;color:var(--ink3);font-size:12.3px;text-align:center;padding:22px 20px 10px;line-height:1.8}
+footer.page-foot .line{height:1px;background:linear-gradient(90deg,transparent,var(--border-strong),transparent);margin:0 0 16px}
+
+/* ---------- back to top ---------- */
+.to-top{position:fixed;right:132px;bottom:24px;width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;border:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,42,92,.3);opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s;z-index:110}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}
+.to-top:hover{background:var(--primary)}
+.to-top:focus-visible{outline:3px solid #FDE68A;outline-offset:2px}
+.to-top svg{width:20px;height:20px}
+
+/* ---------- reveal motion ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .layout{flex-direction:column;padding:20px 16px 60px;gap:18px}
+  .sidebar{position:static;width:100%;max-height:none;order:-1}
+  main{max-width:none;width:100%}
+  .hero{padding:34px 26px 30px}
+  .kpi{grid-template-columns:repeat(2,1fr);gap:16px 12px}
+  .logic{grid-template-columns:1fr}
+  .diag{grid-template-columns:1fr}
+  section.card{padding:24px 20px}
+}
+@media(max-width:640px){
+  body{font-size:14.5px}
+  .hero{padding:28px 20px 26px;border-radius:18px}
+  .hero h1{font-size:25px}
+  .kpi .cell .num{font-size:25px}
+  .ask{padding:22px 18px}
+  .ask__row{grid-template-columns:1fr;gap:3px}
+  .ask__row dt{padding-top:0}
+  .sumlist .item{grid-template-columns:1fr;gap:4px}
+  .sidebar{padding:14px 12px}
+}
+
+/* ---------- print ---------- */
+@media print{
+  :root{--bg:#fff;--card:#fff}
+  @page{size:A4;margin:14mm}
+  body{background:#fff;font-size:11.5px;line-height:1.6}
+  .progress,.sidebar,.to-top,.cmt-fab,.cmt-panel,.hero .actions,.hero::before,.hero::after{display:none!important}
+  .layout{display:block;padding:0;max-width:none}
+  main{max-width:none}
+  .hero{box-shadow:none;border-radius:12px;padding:24px;background:#0F2A5C!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .kpi{grid-template-columns:repeat(2,1fr)}
+  section.card,.ask,.logic .step,.field,.diag .cell{box-shadow:none;break-inside:avoid}
+  section.layer-head{break-before:page;padding-top:0}
+  section.layer-head:first-of-type{break-before:auto}
+  .reveal{opacity:1!important;transform:none!important}
+  a{color:inherit;text-decoration:none}
+  .tbl{overflow:visible;break-inside:avoid}
+  .tbl table{min-width:0;font-size:10.5px}
+  .tbl thead th{position:static}
+  .mat__col{break-inside:avoid}
+  .mat__grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  *{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<a href="#overview" style="position:absolute;left:-9999px;top:0;background:#fff;padding:10px 16px;z-index:200" onfocus="this.style.left='10px'" onblur="this.style.left='-9999px'">跳到正文</a>
+
+<div class="layout">
+  <!-- ================= SIDEBAR ================= -->
+  <nav class="sidebar" aria-label="文档导航">
+    <div class="toc-title">文档导航</div>
+    <a href="#overview">总览</a>
+
+    <div class="group">Layer 1 · 进展复盘</div>
+    <a href="#s10" class="sub">1.0 七线进展仪表盘</a>
+    <a href="#s10b" class="sub">1.0b 四维进展仪表盘</a>
+    <a href="#s11" class="sub">1.1 战略与场景</a>
+    <a href="#s12" class="sub">1.2 能力底座</a>
+    <a href="#s13" class="sub">1.3 组织与人才</a>
+    <a href="#s14" class="sub">1.4 变革管理</a>
+
+    <div class="group">Layer 2 · 协同问题诊断</div>
+    <a href="#s21" class="sub">2.1 组织层协同</a>
+    <a href="#s22" class="sub">2.2 个人层协同</a>
+    <a href="#s23" class="sub">2.3 人机协同层</a>
+    <a href="#s24" class="sub">2.4 治理与度量层</a>
+    <a href="#s25" class="sub">2.5 协同问题热力图</a>
+
+    <div class="group">Layer 3 · 借鉴建议</div>
+    <a href="#s3" class="sub">3. 不足总结与借鉴建议</a>
+
+    <div class="group">附录</div>
+    <a href="#appendix" class="sub">A · AI-Native 成熟度体系</a>
+
+  </nav>
+
+  <main>
+    <!-- ================= HERO ================= -->
+    <header class="hero" id="overview">
+      <div class="eyebrow"><span class="dot"></span>年度复盘</div>
+      <h1>2026 年度<br><span class="thin">AI-Native 复盘</span></h1>
+      <div class="kpi" aria-label="关键数字">
+        <div class="cell"><div class="num">6</div><div class="lab">业务线参评</div></div>
+        <div class="cell"><div class="num">4</div><div class="lab">评估维度</div></div>
+      </div>
+    </header>
+
+    <!-- ================= CONTENT LEGEND ================= -->
+    <div class="legend-bar reveal" role="note" aria-label="内容证据强度图例">
+      <span class="lg-title">内容图例</span>
+      <span class="lg-item"><span class="tag ev">事实</span><b>可溯源</b>到原始 OKR 分册 / 项目复盘</span>
+      <span class="lg-item"><span class="tag jd">判断</span><b>归纳判断</b>，基于事实但非原始数据</span>
+      <span class="lg-item"><span class="tag pr">建议</span><b>提案 / 待决策</b>，时间与对接人待确认</span>
+    </div>
+
+    <!-- ================= LAYER 1 ================= -->
+    <div class="layer-head reveal" id="layer1">
+      <span class="layer-tag">Layer 1</span>
+      <h2>AI-Native 进展复盘</h2>
+    </div>
+
+    <section class="card reveal" id="s10" aria-labelledby="s10-h">
+      <h2 class="sec" id="s10-h">1.0 七线进展仪表盘<span class="tag jd">判断</span></h2>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>业务线</th><th>判断</th><th>AI 进展</th><th>当前状态 <span class="tag jd">判断</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><td>NMC</td><td><span class="rag g"><span class="dot"></span>良好</span></td><td>AI 已用在需求、设计、编码、测试全流程；不中断业务的大版本，人力少花约三分之一</td><td><b>有落地</b>，效果有数字证明</td></tr>
+            <tr><td>交换机</td><td><span class="rag g"><span class="dot"></span>良好</span></td><td>AI 已用在需求、设计、编码、测试全流程；但复盘发现，收益主要来自写代码这一环</td><td><b>有落地</b>，贯穿全过程，项目级复盘最完整</td></tr>
+            <tr><td>综合管理部</td><td><span class="rag g"><span class="dot"></span>良好</span></td><td>建立AI-Native成熟度体系，协助各业务线提供质量和AI研发流程的公共能力</td><td><b>AI公共能力供给方</b>，协助解决遇到的问题</td></tr>
+            <tr><td>硬件研发部</td><td><span class="rag y"><span class="dot"></span>关注</span></td><td>AI 还只是个人辅助工具，没进业务流程</td><td><b>AI 用得浅</b></td></tr>
+            <tr><td>无线</td><td><span class="rag y"><span class="dot"></span>关注</span></td><td>AI 提升了内部研发效率，也做出了产品功能</td><td><b>内部研发效率达标</b>，但端到端提效不明显</td></tr>
+            <tr><td>IPSIP</td><td><span class="rag y"><span class="dot"></span>关注</span></td><td>AI 投入让给了产品交付，质量建设暂停，AI 工程化一般</td><td><b>停留在AI基建</b></td></tr>
+            <tr><td>会议主机 AM</td><td><span class="rag r"><span class="dot"></span>风险</span></td><td>AI 有投入，但说不清效果</td><td><b>AI 有建设没达到目标</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout concl" style="margin-top:18px">
+        <span class="ct">整体现状 <span class="tag jd">判断</span></span>
+        <p>NMC、交换机已经把 AI 用出了效果；综管主要提供公共能力；无线、IPSIP、会议主机、硬件还停留在试点或打基础阶段，各自有资源让位或效果说不清的问题。</p>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s10b" aria-labelledby="s10b-h">
+      <h2 class="sec" id="s10b-h">1.0b 四维进展仪表盘<span class="tag jd">判断</span></h2>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>维度</th><th>整体判断 <span class="tag jd">判断</span></th><th>关键数据（跨线）</th><th>待集团输入项</th><th aria-label="操作"></th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>战略与场景
+                <template id="ex-strategy">
+                  <ul>
+                    <li class="ex"><span class="ex-tag y">口径不一</span><p><b>提效数字各算各的</b>：NMC 50.6%、交换机 HCI +50%、无线缺陷周期 −30% 口径不同，无法横向比较；个人自测提效 50%+，但版本周期没缩短（无线）。</p></li>
+                  </ul>
+                </template>
+              </td>
+              <td><span class="rag y"><span class="dot"></span>关注</span></td>
+              <td><b>提效（口径各异）</b>：NMC 无损大版本提效50.6%；交换机 HCI 版本端到端提效50%；无线在AI Native 引入时两个版本已处于转集成阶段，缺陷修复周期缩短30%；IPSIP 引入AI后项目整体投入人力减少了18.96%<br><b>业务价值延伸</b>：NMC AI 运维智能体（DCP2 立项）；交换机智算 AI 全流程自用</td>
+              <td>AI-Native 项目提效量化框架（投入→提效的口径与算法）、跨公司共性复盘</td>
+              <td class="row-actions">
+                <button class="icon-btn" type="button" aria-haspopup="dialog" data-dim="ex-strategy" data-title="问题点" title="看实例" aria-label="查看战略与场景的具体实例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td>能力底座
+                <template id="ex-base">
+                  <ul>
+                    <li class="ex"><span class="ex-tag r">卡验证</span><p><b>“生成快、验证慢”</b>：交换机自测 + 缺陷预防占编码段 59%、测试执行 807 条全人工；NMC TDD 死锁、TD 修复验证靠人工；无线门禁拦截率仅 13.3%。</p></li>
+                    <li class="ex"><span class="ex-tag y">会臆想</span><p><b>知识库不够就靠编</b>：缺模块级细节时 AI 编出 Redis TTL、LLDP 多邻居；cmockery 单测框架 cospowers 3.0 不支持。</p></li>
+                    <li class="ex"><span class="ex-tag y">各线自建</span><p><b>平台工具各线自成一套</b>：TD AI 排障工具、AI 测试平台各产线自研，缺统一质量保障与过程可追溯；测试平台未适配灵测，缺完整闭环、统一度量与复盘；AI-Native 平台人员同步靠手动，度量数据缺失。</p></li>
+                  </ul>
+                </template>
+              </td>
+              <td><span class="rag y"><span class="dot"></span>关注</span></td>
+              <td><b>已成形</b>：cospowers 3.0 全产线覆盖率 87%、AI CodeReview 闭环率 80%；交换机 CICD 4 类项目全覆盖、HCI 覆盖 90%+<br><b>仍待解</b>：度量看板数据仍在校准（人员同步靠手动致数据缺失）；TD 排障 / AI 测试平台各线自建未统一；各产线 AI 工程化底座存在场景化差异</td>
+              <td>标准复用、工具平台开放（TD 排障 / 测试平台 / 灵测适配）、自建 vs 复用边界、主数据自动同步</td>
+              <td class="row-actions">
+                <button class="icon-btn" type="button" aria-haspopup="dialog" data-dim="ex-base" data-title="问题点" title="看实例" aria-label="查看能力底座的具体实例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td>组织与人才
+                <template id="ex-org">
+                  <ul>
+                    <li class="ex"><span class="ex-tag r">被挤占</span><p><b>布道师让位于项目</b>：交换机落 SONiC、无线换人、IPSIP 赶进度，AI-Native 成熟度曾连续两个月零升档。</p></li>
+                    <li class="ex"><span class="ex-tag y">传不到</span><p><b>个人提效传不到组织</b>：个人自测提效 50%+，但版本周期没缩短（无线）；深度用户成果未扩散（NMC）。</p></li>
+                    <li class="ex"><span class="ex-tag y">缺尺子</span><p><b>激励缺一把尺子</b>：会议主机想奖励“AI 用得好”的人，却没有个人使用指标，“用得好”也没有定义。</p></li>
+                  </ul>
+                </template>
+              </td>
+              <td><span class="rag y"><span class="dot"></span>关注</span></td>
+              <td><b>已建机制</b>：AI 效能组 / CoE 雏形（布道师网络、成熟度 L1-L3、合规与成本治理）；AI 双重奖励（个人 20 + 团队 17 进初评）；cospowers 强制入口 + CICD 门禁<br><b>仍待解</b>：布道师被挤占、成熟度曾 2 个月零升档；个人 / 部门 AI 使用无量化</td>
+              <td>组织模式、布道师编制保障、个人 AI 使用量化与激励</td>
+              <td class="row-actions">
+                <button class="icon-btn" type="button" aria-haspopup="dialog" data-dim="ex-org" data-title="问题点" title="看实例" aria-label="查看组织与人才的具体实例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+            <tr>
+              <td>变革管理
+                <template id="ex-change">
+                  <ul>
+                    <li class="ex"><span class="ex-tag r">在让位</span><p><b>资源让位四案例</b>：长线 KR 给短线让路、IPSIP 稳定性专项暂停 AI、无线漫游粘滞冲刺顺延；布道师被拉进项目甚至被迫更换。</p></li>
+                    <li class="ex"><span class="ex-tag y">新代价</span><p><b>AI 产物变多，评审吃掉精力</b>（NMC、交换机）；长项目周期下变革节奏对不上；引入时两个版本已进集成（无线）。</p></li>
+                  </ul>
+                </template>
+              </td>
+              <td><span class="rag y"><span class="dot"></span>关注</span></td>
+              <td><b>已建成</b>：IPD 四套标准流程覆盖全类型、在研项目全量上系统；智恒星全程走通、无损大版本全流程按期发布<br><b>仍存在</b>：资源让位；AI 产物评审成本上升、长项目周期下变革节奏对不上</td>
+              <td>变革方法论、度量自动化、跨线风险共治</td>
+              <td class="row-actions">
+                <button class="icon-btn" type="button" aria-haspopup="dialog" data-dim="ex-change" data-title="问题点" title="看实例" aria-label="查看变革管理的具体实例"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s11" aria-labelledby="s11-h">
+      <h2 class="sec" id="s11-h">1.1 战略与场景进展</h2>
+      <div class="field field--now">
+        <div class="field__label">信锐现状</div>
+        <ul>
+          <li>AI 场景当前<b>以研发提效为主战场</b>：需求→设计→编码→测试的全流程 AI 化（cospowers 为统一入口），已产生可验证收益——NMC 无损大版本提效 50.6%、交换机 HCI 开发侧 50%、IPSIP 3.7.13.2 人力 −18.96%、无线缺陷修复周期 −30%。</li>
+          <li><b>少数场景已向业务价值延伸</b>：NMC AI 运维智能体（DCP2 立项）；交换机智算 AI 全流程自用</li>
+        </ul>
+      </div>
+      <div class="field field--gap">
+        <div class="field__label">差距</div>
+        <ul>
+          <li><b>价值验证参差不齐</b>：缺少系统化的度量，各个产线有各自的度量，没有标准化。</li>
+          <li><b>业务侧 AI 场景稀缺</b>：绝大多数 AI 场景在研发工具链，真正嵌入客户产品 / 业务流程的 AI 功能少（会议纪要、AIoT 告警均因人力 / 资源未落地）。</li>
+        </ul>
+      </div>
+      <div class="field field--ask">
+        <div class="field__label">希望集团输入</div>
+        <ul>
+          <li>一套<b>AI-Native 项目提效量化框架</b>：统一“投入了什么（模型 / 工具 / 人力）→ 项目提效多少（人力、周期、质量）”的度量口径与算法——基线怎么定、按项目还是按版本、AI 贡献如何从其他因素中剥离，让各线提效数字可横向比较、可复核；</li>
+          <li>组织<b>跨公司共性场景复盘</b>（如“AI-Native复盘”“测试执行 AI 化”在各线重复投入 / 重复踩坑）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s12" aria-labelledby="s12-h">
+      <h2 class="sec" id="s12-h">1.2 能力底座进展</h2>
+      <div class="field field--now">
+        <div class="field__label">信锐现状</div>
+        <ul>
+          <li><b>共享底座已成形（综管供给）</b>：cospowers 3.0 全产线接入（覆盖率 87%）、CICD 硬门禁、AI 度量看板（90%完成度）、知识库、合规内网模型迁移（交换机 / 无线 / NMC 已迁）。</li>
+          <li><b>最强底座的样板是 NMC 和 交换机</b>：cospowers 唯一入口 + AI 资产仓库 + CICD 硬门禁 + 已有 7 类度量（项目数据 / 会话收集 / 代码采纳 / TD 修复 / 费用 / 知识库覆盖率与质量）。</li>
+          <li><b>工程化有硬指标</b>：交换机 CICD 4 类项目全覆盖、HCI 覆盖 90%+；无线提效基建全链投运（AI 审查真问题率 93.7%、根因判对 67.7%）；IPSIP CICD 贯通。</li>
+        </ul>
+      </div>
+      <div class="field field--gap">
+        <div class="field__label">差距（本年度最关键的共性短板）</div>
+        <ul>
+          <li><b>“能生成、验证成本高”</b>：AI 红利高度集中在“生成”环节，<b>审查 / 验证 / 测试执行压缩不了</b>——交换机复盘（自测 + 缺陷预防占编码段 59%、测试执行 807 条全人工）、NMC（TDD 死锁、TD 修复验证靠人工）、无线（门禁拦截率仅 13.3%）。</li>
+          <li><b>知识库粒度不足 + 臆想填补</b>：知识库缺模块级细节 / 设计模式 / 编码规范，AI 在信息不足时臆想（Redis TTL、LLDP 多邻居）；大型知识库难更新维护。</li>
+          <li><b>度量粒度粗</b>：无法以 skill/rules 为粒度量化基建成长，识别“有效 / 高效 / 无效付出”；成熟度评估依赖人工填写。</li>
+          <li><b>工具本地化适配缺失</b>：嵌入式产品形态、cmockery 单测框架（cospowers 3.0 不支持）、tc 弱网 / 友商对比等场景缺适配；集团通用工具未沉淀“产线本地化”路径。</li>
+          <li><b>平台 / 工具“各线自建、缺统一闭环”</b>：TD AI 排障工具、AI 测试平台由各产线自行开发——TD 工具缺统一的质量保障与过程可追溯，测试平台未适配灵测，缺完整闭环、统一度量与复盘。</li>
+        </ul>
+      </div>
+      <div class="field field--ask">
+        <div class="field__label">希望集团输入</div>
+        <ul>
+          <li><b>标准复用清单</b>（知识库形态 / 更新维护、评测体系、度量口径卡）；</li>
+          <li><b>工具平台开放与适配指引</b>（测试执行 AI 化 auto-test/testclaw、cospec、人类读物工具、知识库对接）；</li>
+          <li>明确<b>“信锐自建 vs 复用集团”的边界</b>，避免重复造轮子。但同时又怎么配合好集团做各产线的实际业务场景适配。</li>
+          <li><b>工具 / 平台的统一与适配决策</b>：TD AI 排障工具是否收口统一、如何配套质量保障与过程可追溯；AI 测试平台是否统一适配灵测——给出“统一 / 适配 / 各线自建”的取舍标准，并配套统一度量与复盘闭环；</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s13" aria-labelledby="s13-h">
+      <h2 class="sec" id="s13-h">1.3 组织与人才进展</h2>
+      <div class="field field--now">
+        <div class="field__label">信锐现状</div>
+        <ul>
+          <li><b>组织形态</b>：综管已具“AI 效能组 / CoE”雏形（AI 布道师、成熟度评估 L1-L3、合规与成本治理）；各产品线以<b>布道师 + 项目主管 / 架构师兼任</b>方式落地。</li>
+          <li><b>机制</b>：AI 双重奖励（个人 20 + 团队 17 进初评）；cospowers 强制入口 + CICD 门禁。</li>
+        </ul>
+      </div>
+      <div class="field field--gap">
+        <div class="field__label">差距</div>
+        <ul>
+          <li><b>布道师被项目挤占，成熟度升档停滞</b>：综管明确根因——交换机落 SONiC、无线换人、IPSIP 赶进度，<b>升档连续多周 0</b>，属跨产线资源问题，综管单线无法自解。</li>
+          <li><b>“个人提效→组织能力”断层</b>：个人自测提效 50%+，但版本周期未缩短（无线反馈）；产品侧 AI 转型“缺引导、靠个人摸索、无组织交流”（无线反馈）。</li>
+          <li><b>能力鸿沟与深度用户孤岛</b>：团队成员 AI 能力差异大；深度用户成果未扩散；推广依赖线下访谈（NMC 反馈）。</li>
+          <li><b>个人 AI 使用无法量化、激励缺标准</b>（会议主机反馈）：想奖励“AI 用得好”的人，但缺个人使用行为指标、“用得好”无定义；抽象经验难传授、难复制。</li>
+        </ul>
+      </div>
+      <div class="field field--ask">
+        <div class="field__label">希望集团输入</div>
+        <ul>
+          <li><b>组织模式策略建议</b>：布道师 / AI 效能组织的<b>编制与考核保障</b>（避免被项目挤占）；</li>
+          <li><b>人才画像与分层培训体系</b>，以及“个人提效→组织能力”的传导方法；</li>
+          <li><b>个人 AI 使用量化与激励机制</b>（指标设计 + “用得好”的判定 + 奖励方式）与抽象经验的可传授方法。</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s14" aria-labelledby="s14-h">
+      <h2 class="sec" id="s14-h">1.4 变革管理进展</h2>
+      <div class="field field--now">
+        <div class="field__label">信锐现状</div>
+        <ul>
+          <li><b>流程底座已建成</b>：综管 IPD 四套标准流程覆盖全类型、所有在研项目全量上系统；完成交换机/NMC/无线三个产线研发人员AI合规内网迁移。</li>
+          <li><b>标杆样本</b>：智恒星走完“立项→开发→发布→质量运营”全程；无损大版本全流程首次走通并按期发布。</li>
+        </ul>
+      </div>
+      <div class="field field--gap">
+        <div class="field__label">差距</div>
+        <ul>
+          <li><b>资源让位是最大延期根因（结构性现象）</b>：AI-Native成熟度存在两个月零升档——四线四案例，均为“长线 KR 给短线让路、IPSIP 稳定性专项暂停AI投入、IPSIP AIoT 研发零投入、无线漫游粘滞冲刺顺延、存在AI布道师落入到项目中，甚至因此更换AI布道师”。</li>
+          <li><b>变革节奏与流程重构不匹配</b>：项目周期长，AI-Native 引入时当前两个版本已处转集成（无线反馈）；评审成本随 AI 产物量上升反而吃掉精力（NMC 反馈）；存在 “AI 效率 vs 人效率鸿沟”。</li>
+          <li><b>文化渗透不足</b>：消息不看、学习成本高、培训完不用 / 用了不深（NMC 反馈）。</li>
+          <li><b>风险与阻力</b>：度量悬空（无尺子项仍存：硬件周期缩短 / AI 工具实效、会议主机组织建设全 KR、交换机 KR5）；硬件批次 / 可靠性问题跨线出现（供应链与导入标准系统性缺口）。</li>
+        </ul>
+      </div>
+      <div class="field field--ask">
+        <div class="field__label">希望集团输入</div>
+        <ul>
+          <li><b>变革方法论</b>：如何做“流程重构”而非“工具叠加”，如何管理“AI 产物量大→评审成本上升”；</li>
+          <li><b>度量自动化方案</b>（把成熟度 / 提效做成“流程副产品”，免人工填写）；</li>
+          <li><b>跨公司风险共治</b>（供应链批次、导入标准）。</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= LAYER 2 ================= -->
+    <div class="layer-head reveal" id="layer2">
+      <span class="layer-tag">Layer 2</span>
+      <h2>组织 · 个人 · AI 协同问题诊断</h2>
+    </div>
+
+    <section class="card reveal" id="s21" aria-labelledby="s21-h">
+      <h2 class="sec" id="s21-h">2.1 组织层协同：组织与 AI 的协同</h2>
+      <div class="diag">
+        <div class="cell c-now"><div class="lbl">现状</div><p>综管作为横向 AI 效能组织，建底座、定标准、做度量；产品线以布道师 + 兼岗落地。IPD 流程已成体系。</p></div>
+        <div class="cell c-prob"><div class="lbl">问题</div><p>① 布道师 / AI 效能角色被业务项目挤占；② 成熟度升档停滞，变革责任事实上落在 AI 效能组单肩挑；③ 业务团队与 AI 团队的投入边界不清（资源让位）。</p></div>
+        <div class="cell c-root"><div class="lbl">根因</div><p>AI 效能角色<b>未纳入刚性编制与考核</b>，在“短线 vs 长线 KR”冲突中天然被牺牲；跨产线资源协调机制缺失。</p></div>
+        <div class="cell c-eff"><div class="lbl">影响</div><p>底座建了但用不深；长线质量 / 能力建设存在让位；成熟度无法升档，AI 转型“有动作、难成势”。</p></div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s22" aria-labelledby="s22-h">
+      <h2 class="sec" id="s22-h">2.2 个人层协同：个人与 AI 的协同</h2>
+      <div class="diag">
+        <div class="cell c-now"><div class="lbl">现状</div><p>个人普遍使用 AI（文档产出、编码），深度用户已达 50%+ 自测提效；但整体使用深度不一。</p></div>
+        <div class="cell c-prob"><div class="lbl">问题</div><p>① 能力鸿沟大，团队整体 AI 能力参差；② <b>个人提效传导不到版本周期</b>（无线实证）；③ 深度用户孤岛化、成果不扩散；④ 培训完不用、用了不深，推广靠线下访谈；⑤ <b>激励与考核缺位</b>——AI 使用未纳入绩效，想奖励“用得好”却无指标与标准，经验抽象难传授（会议主机实证）。</p></div>
+        <div class="cell c-root"><div class="lbl">根因</div><p>缺“组织级 AI 能力”建设路径（个人会 ≠ 组织会）；缺把个人产出标准化、可复用的机制；缺个人 AI 使用度量与正向激励的设计；推广方式无强制 / 无嵌入工作流。</p></div>
+        <div class="cell c-eff"><div class="lbl">影响</div><p>AI 投入的边际收益递减；个体英雄主义，组织能力不沉淀；好经验无法复制、差实践无约束。</p></div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s23" aria-labelledby="s23-h">
+      <h2 class="sec" id="s23-h">2.3 人机协同层：个人 · AI · 流程的协同</h2>
+      <div class="diag">
+        <div class="cell c-now"><div class="lbl">现状</div><p>AI 已深度嵌入需求→设计→编码→测试的多数节点（cospowers 统一入口），但各节点“手动触发、未自动拉通”（无线、IPSIP、NMC 共认）。</p></div>
+        <div class="cell c-prob"><div class="lbl">问题</div><p>① <b>任务分工不清</b>：AI 生成、人兜底，但“兜底标准”缺失——AI 设计“形似不可执行”（交换机）、假绿 19 处、AI 文档不可读（NMC）；② <b>协同界面不深</b>：多为独立工具，未到“系统内嵌 / Agent 自动执行”；③ <b>质量与信任</b>：AI 输出不稳导致返工 / 弃用；④ <b>反馈闭环断</b>：度量靠人填、一线反馈难回流到 AI 迭代。</p></div>
+        <div class="cell c-root"><div class="lbl">根因</div><p>缺<b>人机协同 SOP 与责任界定</b>（出错谁担责）；缺“可执行设计 / 可验证生成”的判据与门禁；AI 产物与人类评审节奏未对齐。</p></div>
+        <div class="cell c-eff"><div class="lbl">影响</div><p>AI 提效被“人工审查 / 返工”吃掉；质量风险（臆想、假绿）流入交付；人机责任模糊阻碍规模化。</p></div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s24" aria-labelledby="s24-h">
+      <h2 class="sec" id="s24-h">2.4 治理与度量层（贯穿上述三层）</h2>
+      <div class="diag">
+        <div class="cell c-now"><div class="lbl">现状</div><p>度量在收敛但口径未统一——同一项目提效基线出现过 64% / 81%、145 / 84.5 / 80 多版本（交换机）；成熟度靠人工填。</p></div>
+        <div class="cell c-prob"><div class="lbl">问题</div><p>① <b>度量口径不统一 / 悬空</b>（无尺子指标仍在：硬件周期缩短 / AI 工具实效、会议主机组织建设、交换机 KR5、会议主机引发率 / 吞吐）；② <b>治理滞后于应用</b>（合规迁移刚起步、尚未覆盖全流程）；③ <b>风险管控</b>：依赖风险（工具 / 集团平台）、技能断层风险。</p></div>
+        <div class="cell c-root"><div class="lbl">根因</div><p>度量被当“结项报告”而非“过程仪表”；缺自动化度量基建（skill/rules 粒度）；治理随应用补位。</p></div>
+        <div class="cell c-eff"><div class="lbl">影响</div><p>年终验收易分歧；无法证明 AI 长期价值；规模化扩张的治理底座不牢。</p></div>
+      </div>
+    </section>
+
+    <section class="card reveal" id="s25" aria-labelledby="s25-h">
+      <h2 class="sec" id="s25-h">2.5 协同问题热力图（三层 × 严重度）<span class="tag jd">判断</span></h2>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>协同问题</th><th>层</th><th>严重度</th><th>协调事项</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>布道师被项目挤占、成熟度升档停滞</td><td>组织层</td><td><span class="pill hi">高</span></td><td>编制与资源协调</td></tr>
+            <tr><td>资源让位：长线 KR 给短线让路</td><td>组织层</td><td><span class="pill hi">高</span></td><td>优先级机制</td></tr>
+            <tr><td>个人提效→版本周期传导断层</td><td>个人层</td><td><span class="pill hi">高</span></td><td>方法论</td></tr>
+            <tr><td>深度用户孤岛、推广靠线下</td><td>个人层</td><td><span class="pill mid">中</span></td><td>推广 / 培训体系</td></tr>
+            <tr><td>个人 AI 使用无法量化、激励无标准</td><td>个人层</td><td><span class="pill mid">中</span></td><td>指标与激励机制</td></tr>
+            <tr><td>设计“形似不可执行”、假绿、AI 文档不可读</td><td>人机协同层</td><td><span class="pill hi">高</span></td><td>判据 / 工具</td></tr>
+            <tr><td>TDD 死锁、TD 环境验证、测试执行无 AI</td><td>人机协同层</td><td><span class="pill hi">高</span></td><td>联合课题</td></tr>
+            <tr><td>度量口径不统一、无尺子指标</td><td>治理度量层</td><td><span class="pill hi">高</span></td><td>标准统一</td></tr>
+            <tr><td>合规迁移未全覆盖</td><td>治理度量层</td><td><span class="pill mid">中</span></td><td>标准复用</td></tr>
+            <tr><td>硬件批次 / 可靠性跨线问题</td><td>治理度量层</td><td><span class="pill mid">中</span></td><td>供应链共治</td></tr>
+            <tr><td>知识库粒度不足、更新维护难</td><td>人机协同层</td><td><span class="pill hi">高</span></td><td>形态 / 方案</td></tr>
+            <tr><td>工具本地化适配缺失（嵌入式 / 单测框架）</td><td>人机协同层</td><td><span class="pill mid">中</span></td><td>工具平台开放</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= LAYER 3 ================= -->
+    <div class="layer-head reveal" id="layer3">
+      <span class="layer-tag">Layer 3</span>
+      <h2>做得不足，以及希望集团给到的借鉴与建议</h2>
+    </div>
+
+    <section class="card reveal" id="s3" aria-labelledby="s3-h">
+      <h2 class="sec" id="s3-h">3. 不足总结与借鉴建议<span class="tag pr">建议</span></h2>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>#</th><th>我们做得不够好</th><th>希望集团的借鉴 / 建议</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>复盘与对标：各线进展两极，内部视角易“自证”，缺外部基准</td><td>跨公司基线与最佳实践；复盘方法论与对标机制</td></tr>
+            <tr><td>2</td><td>验证侧 AI 化：能生成、难验证，TDD 死锁、TD 环境验证与测试执行仍靠人工</td><td>已验证的验证侧 AI 方案、工具选型与落地经验</td></tr>
+            <tr><td>3</td><td>人机协同：缺可执行设计判据、假绿门禁与人机责任界定</td><td>判据、SOP、门禁与责任划分的参考做法</td></tr>
+            <tr><td>4</td><td>度量体系：口径不统一、靠人填，仍有“无尺子”指标</td><td>度量口径卡、自动化评估与数据看板的实践</td></tr>
+            <tr><td>5</td><td>标准与工具：知识库、单测框架、测试执行等重复投入</td><td>集团工具平台与标准清单；“自建 vs 复用”的判断建议</td></tr>
+            <tr><td>6</td><td>组织与激励：布道师被项目挤占，个人 AI 使用无法量化、激励缺标准</td><td>组织模式、编制保障与激励机制的可借鉴做法</td></tr>
+            <tr><td>7</td><td>常态化协同：多靠临时沟通，缺固定复盘与成果复用节奏</td><td>协同机制、节奏与成果沉淀方式的建议</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ================= APPENDIX ================= -->
+    <div class="layer-head reveal" id="layer-appendix">
+      <span class="layer-tag gold">附录</span>
+      <h2>附录 · AI-Native 成熟度评估体系</h2>
+    </div>
+
+    <section class="card reveal" id="appendix" aria-labelledby="appendix-h">
+      <h2 class="sec" id="appendix-h">A.1 什么是 AI-Native 成熟度体系</h2>
+      <p>AI-Native 成熟度体系把「AI-Native」这个方向拆成 <b>六个可观察、可描述的维度</b>，每个维度按 <b>L1（起步）→ L2（展开）→ L3（成熟）</b> 三个等级刻画典型特征。团队可以据此自评所处档位、找出短板、对齐下一阶段的改进目标。</p>
+      <div class="callout note">
+        <span class="ct">怎么读</span>
+        <p><b>L1 起步</b>：AI 以点状、个人化使用为主，产出很少进入正式交付物；<b>L2 展开</b>：AI 已进入多个正式环节，但环节之间仍靠人工串接，端到端不稳定；<b>L3 成熟</b>：AI 覆盖研发主链路，形成从任务接收到结果回传的自闭环。</p>
+        <p>评估不追求精确打分，重点在于统一语言、暴露差距、对齐改进方向。</p>
+      </div>
+
+      <h3>六个维度总览</h3>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>#</th><th>维度</th><th>关注的核心问题</th><th>L3 的标志性状态</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>AI-Native 覆盖度</td><td>AI 用得多广，是否进入研发主链路</td><td>覆盖研发主链路，过半模块 / 需求链路可在低人工介入下运行，具备自闭环能力</td></tr>
+            <tr><td>2</td><td>AI 在关键环节的提效</td><td>提效深不深，是否进入核心环节</td><td>AI Agent 持续承担主力执行，A 类场景几乎全 AI，编码测试闭环达标</td></tr>
+            <tr><td>3</td><td>AI 工程化建设</td><td>harness engineering 是否成体系</td><td>完整 harness engineering，多场景稳定复用并对外输出，黑灯工厂打通</td></tr>
+            <tr><td>4</td><td>质量控制能力</td><td>AI 产出是否被系统性地管住</td><td>关键链路自动校验 / 门禁 / 定位 / 修复回归，高风险自动转人工</td></tr>
+            <tr><td>5</td><td>合规与成本治理</td><td>效果、成本、安全能否平衡</td><td>场景分层，数据分级、模型路由、权限、审计、沙箱隔离齐备并持续优化</td></tr>
+            <tr><td>6</td><td>交付与业务成果</td><td>提效是否转化为交付结果</td><td>A1 按周交付，A2 端到端提效 100% / 周期 −40%，B 类 50% / −25%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="sec">A.2 六个维度的 L1–L3 分级标准</h2>
+
+      <h3>维度 1 · AI-Native 覆盖度</h3>
+      <div class="mat">
+        <div class="mat__grid">
+          <div class="mat__col l1">
+            <span class="lv">L1 · 起步</span>
+            <ul>
+              <li>团队多数成员已开始使用 AI，但主要集中在编码、单测、文档等单点环节；</li>
+              <li>使用方式以对话式交互为主，依赖个人习惯；</li>
+              <li>AI 输出很少直接进入正式流程和交付物。</li>
+            </ul>
+          </div>
+          <div class="mat__col l2">
+            <span class="lv">L2 · 展开</span>
+            <ul>
+              <li>团队核心角色均已常态化使用 AI；</li>
+              <li>AI 已进入需求、设计、开发、测试、发布中的多个正式环节；</li>
+              <li>AI 输出可进入团队流程，但环节之间仍靠人工串接，端到端不稳定。</li>
+            </ul>
+          </div>
+          <div class="mat__col l3">
+            <span class="lv">L3 · 成熟</span>
+            <ul>
+              <li>AI 已覆盖研发主链路，多数角色默认先用 AI 再人工补充；</li>
+              <li>超过一半的模块或需求链路可在低人工介入下运行；</li>
+              <li>AI 已具备从任务接收、执行到结果回传的自闭环能力。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>维度 2 · AI 在关键环节的提效</h3>
+      <div class="mat">
+        <div class="mat__grid">
+          <div class="mat__col l1">
+            <span class="lv">L1 · 起步</span>
+            <ul>
+              <li>AI 主要用于代码补全、简单代码生成、基础测试案例生成等轻量场景；</li>
+              <li>AI 生成内容主要集中在低风险、非核心部分；</li>
+              <li>提效主要体现在个人层面，对需求开发测试整体周期影响有限。</li>
+            </ul>
+          </div>
+          <div class="mat__col l2">
+            <span class="lv">L2 · 展开</span>
+            <ul>
+              <li>在部分场景中，代码和测试资产已可由 AI 大量生成，人负责核心逻辑和关键质量把关；</li>
+              <li>A 类场景 AI 生成代码和自动化占比达到一半，B 类场景接近 1/3；</li>
+              <li>编码和测试阶段已形成可重复的效率提升，端到端开始可见。</li>
+            </ul>
+          </div>
+          <div class="mat__col l3">
+            <span class="lv">L3 · 成熟</span>
+            <ul>
+              <li>AI Agent 已在需求拆解、方案生成、编码、测试、修复、回归等环节持续承担主力执行工作；</li>
+              <li>A 类场景几乎全部由 AI 生成代码和自动化，B 类场景大部分由 AI 生成；</li>
+              <li>AI Coding 与 AI 测试已形成闭环，编码测试阶段 A 类和 B 类完全达到研发体系目标。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>维度 3 · AI 工程化建设</h3>
+      <div class="mat">
+        <div class="mat__grid">
+          <div class="mat__col l1">
+            <span class="lv">L1 · 起步</span>
+            <ul>
+              <li>团队对 harness engineering 有认知，但建设薄弱；</li>
+              <li>已有 prompts、skills、经验做法等零散资产，但主要掌握在个人手里；</li>
+              <li>缺少统一沉淀、版本管理、维护和复用机制。</li>
+            </ul>
+          </div>
+          <div class="mat__col l2">
+            <span class="lv">L2 · 展开</span>
+            <ul>
+              <li>已建设部分 prompts、skills、knowledge、tools、workflow；</li>
+              <li>团队开始有共享资产、公共方法和固定流程；</li>
+              <li>部分环节已接入工具链，但工程资产仍是局部建设，未形成贯通。</li>
+            </ul>
+          </div>
+          <div class="mat__col l3">
+            <span class="lv">L3 · 成熟</span>
+            <ul>
+              <li>已具备较完整的 harness engineering，包括 tools 接入、任务编排、状态管理、知识供给、上下文治理、结果校验、质量门禁、观测评估与持续优化；</li>
+              <li>在部门内多个场景稳定复用，并向其他团队输出实践；</li>
+              <li>已有黑灯工厂实践，并在实际模块链路中打通。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>维度 4 · 质量控制能力</h3>
+      <div class="mat">
+        <div class="mat__grid">
+          <div class="mat__col l1">
+            <span class="lv">L1 · 起步</span>
+            <ul>
+              <li>AI 产出主要靠人工 review、人工测试和人工兜底；</li>
+              <li>有基础代码检查、测试验证或经验性筛查；</li>
+              <li>质量控制更多依赖个人经验，而不是系统机制。</li>
+            </ul>
+          </div>
+          <div class="mat__col l2">
+            <span class="lv">L2 · 展开</span>
+            <ul>
+              <li>质量控制处于小范围探索阶段，AI 产出已接入部分 AI review、静态检查、测试门禁或流水线校验；</li>
+              <li>已开始形成发现问题、定位问题、修复问题、回归验证的半闭环；</li>
+              <li>关键场景仍需大量人工介入，稳定性和覆盖率有限。</li>
+            </ul>
+          </div>
+          <div class="mat__col l3">
+            <span class="lv">L3 · 成熟</span>
+            <ul>
+              <li>AI 产出已纳入较完善的质量控制体系；</li>
+              <li>多个关键链路具备自动校验、自动测试、质量门禁、缺陷定位、修复回归能力；</li>
+              <li>已明确 AI 处理边界，高风险和核心场景可自动转人工审核和放行。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>维度 5 · 合规与成本治理</h3>
+      <div class="mat">
+        <div class="mat__grid">
+          <div class="mat__col l1">
+            <span class="lv">L1 · 起步</span>
+            <ul>
+              <li>模型使用主要追求效果，缺少成本意识和明确约束；</li>
+              <li>对敏感信息、模型边界、API 使用规范仅有基础认知；</li>
+              <li>缺少成体系的权限、审计、留痕和成本治理机制。</li>
+            </ul>
+          </div>
+          <div class="mat__col l2">
+            <span class="lv">L2 · 展开</span>
+            <ul>
+              <li>具备基本成本意识，能够按场景粗粒度区分模型能力与成本；</li>
+              <li>对模型权限、敏感信息、API 使用、日志留痕、成本统计等已有明确规则；</li>
+              <li>整体基本可控，但策略深度、执行一致性和自动化治理仍不足。</li>
+            </ul>
+          </div>
+          <div class="mat__col l3">
+            <span class="lv">L3 · 成熟</span>
+            <ul>
+              <li>对内部 AI 使用场景有清晰分层，能够在效果、成本、安全之间做平衡；</li>
+              <li>已具备数据分级、模型路由、权限控制、审计追踪、必要沙箱隔离等机制；</li>
+              <li>对语义路由、模型选型和风险边界有持续优化能力。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <h3>维度 6 · 交付与业务成果</h3>
+      <div class="mat">
+        <div class="mat__grid">
+          <div class="mat__col l1">
+            <span class="lv">L1 · 起步</span>
+            <ul>
+              <li>局部任务提效明显，但端到端整体提效有限；</li>
+              <li>团队交付方式基本未变，业务成果主要体现在个人效率提升；</li>
+              <li>AI 对版本节奏、项目周期、质量指标影响不明显。</li>
+            </ul>
+          </div>
+          <div class="mat__col l2">
+            <span class="lv">L2 · 展开</span>
+            <ul>
+              <li>A1 类团队已具备按月稳定交付能力；</li>
+              <li>A2 类和 B 类团队端到端已有一定提效，版本无延期；</li>
+              <li>项目周期开始缩短，但总体仍在 10% 以内。</li>
+            </ul>
+          </div>
+          <div class="mat__col l3">
+            <span class="lv">L3 · 成熟</span>
+            <ul>
+              <li>A1 类团队已具备按周交付能力，并快速完成客户侧的价值验证和迭代；</li>
+              <li>A2 类团队端到端提效达到 100%，项目周期缩短 40% 左右；</li>
+              <li>B 类团队端到端提效达到 50%，项目周期缩短 25% 左右。</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="page-foot">
+      <div class="line"></div>
+      <p>2026 年度 AI-Native 复盘 ｜ 数据截至 2026-11-19</p>
+    </footer>
+  </main>
+</div>
+
+<button class="to-top" id="toTop" type="button" aria-label="回到顶部" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
+<div class="dim-pop" id="dimPop" role="dialog" aria-labelledby="dimPopTitle" hidden>
+  <div class="dim-dialog__head">
+    <h3 id="dimPopTitle"></h3>
+    <button class="dim-dialog__x" type="button" aria-label="关闭">×</button>
+  </div>
+  <div class="dim-dialog__body"></div>
+</div>
+
+<button class="cmt-fab" id="cmtFab" type="button" aria-controls="cmtPanel" aria-expanded="false" title="评论">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/></svg>
+  <span>评论</span>
+  <span class="has-cmt" hidden></span>
+</button>
+<div class="cmt-panel" id="cmtPanel" role="dialog" aria-labelledby="cmtPanelTitle" hidden>
+  <div class="cmt-panel__head">
+    <h3 id="cmtPanelTitle">评论</h3>
+    <button class="dim-dialog__x" type="button" id="cmtClose" aria-label="关闭">×</button>
+  </div>
+  <div class="cmt-panel__body">
+    <textarea id="cmtText" placeholder="写下你的观察、疑问或补充事例……"></textarea>
+    <div class="cmt-foot">
+      <span class="hint">仅保存在本机浏览器，不上传</span>
+      <span>
+        <button class="cmt-btn ghost" type="button" id="cmtClear">清空</button>
+        <button class="cmt-btn primary" type="button" id="cmtSave">保存</button>
+      </span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var progress = document.getElementById('progress');
+  var toTop = document.getElementById('toTop');
+
+  // scroll progress + back-to-top visibility
+  function onScroll(){
+    var h = document.documentElement;
+    var scrolled = h.scrollTop || document.body.scrollTop;
+    var max = h.scrollHeight - h.clientHeight;
+    progress.style.width = (max > 0 ? (scrolled / max) * 100 : 0) + '%';
+    toTop.classList.toggle('show', scrolled > 600);
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  // reveal on enter
+  var reveals = document.querySelectorAll('.reveal');
+  if (reduce || !('IntersectionObserver' in window)) {
+    reveals.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); ro.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -40px 0px'});
+    reveals.forEach(function(el){ ro.observe(el); });
+  }
+
+  // scrollspy
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.sidebar a'));
+  var linkMap = {};
+  navLinks.forEach(function(a){ linkMap[a.getAttribute('href').slice(1)] = a; });
+  var targets = Array.prototype.slice.call(document.querySelectorAll('section[id], article[id], header[id]'));
+  if ('IntersectionObserver' in window && targets.length) {
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          navLinks.forEach(function(a){ a.classList.remove('active'); });
+          var l = linkMap[e.target.id];
+          if (l) l.classList.add('active');
+        }
+      });
+    }, {rootMargin:'-20% 0px -70% 0px', threshold:0});
+    targets.forEach(function(t){ spy.observe(t); });
+  }
+
+  // dimension examples popover (anchored at the eye icon)
+  var dimPop = document.getElementById('dimPop');
+  if (dimPop) {
+    var dimTitle = document.getElementById('dimPopTitle');
+    var dimBody = dimPop.querySelector('.dim-dialog__body');
+    function hidePop(){ dimPop.hidden = true; }
+    document.querySelectorAll('[data-dim]').forEach(function(btn){
+      btn.addEventListener('click', function(e){
+        e.stopPropagation();
+        var tpl = document.getElementById(btn.getAttribute('data-dim'));
+        if (!tpl) return;
+        dimTitle.textContent = btn.getAttribute('data-title') || '具体实例';
+        dimBody.innerHTML = tpl.innerHTML;
+        dimBody.scrollTop = 0;
+        var r = btn.getBoundingClientRect();
+        dimPop.style.visibility = 'hidden';
+        dimPop.hidden = false;
+        var left = Math.min(r.left, window.innerWidth - dimPop.offsetWidth - 8);
+        var top = Math.min(r.top, window.innerHeight - dimPop.offsetHeight - 8);
+        dimPop.style.left = Math.max(8, left) + 'px';
+        dimPop.style.top = Math.max(8, top) + 'px';
+        dimPop.style.visibility = '';
+      });
+    });
+    dimPop.querySelector('.dim-dialog__x').addEventListener('click', hidePop);
+    document.addEventListener('click', function(e){
+      if (dimPop.hidden) return;
+      if (dimPop.contains(e.target) || e.target.closest('[data-dim]')) return;
+      hidePop();
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') hidePop(); });
+    window.addEventListener('resize', hidePop);
+    window.addEventListener('scroll', hidePop, {passive:true});
+  }
+
+  // global comment widget (localStorage)
+  var cmtFab = document.getElementById('cmtFab');
+  var cmtPanel = document.getElementById('cmtPanel');
+  if (cmtFab && cmtPanel) {
+    var CM_KEY = 'ainativeReview:comment:global';
+    var cmtText = document.getElementById('cmtText');
+    var cmtDot = cmtFab.querySelector('.has-cmt');
+    function lsGet(k){ try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } }
+    function lsSet(k,v){ try { v ? localStorage.setItem(k,v) : localStorage.removeItem(k); } catch(e){} }
+    function setDot(){ cmtDot.hidden = !lsGet(CM_KEY); }
+    function openCmt(){
+      cmtText.value = lsGet(CM_KEY);
+      cmtPanel.hidden = false;
+      cmtFab.setAttribute('aria-expanded','true');
+      cmtText.focus();
+    }
+    function closeCmt(){
+      cmtPanel.hidden = true;
+      cmtFab.setAttribute('aria-expanded','false');
+    }
+    cmtFab.addEventListener('click', function(e){
+      e.stopPropagation();
+      cmtPanel.hidden ? openCmt() : closeCmt();
+    });
+    document.getElementById('cmtSave').addEventListener('click', function(){
+      lsSet(CM_KEY, cmtText.value.trim());
+      setDot();
+      closeCmt();
+    });
+    document.getElementById('cmtClear').addEventListener('click', function(){ cmtText.value=''; cmtText.focus(); });
+    document.getElementById('cmtClose').addEventListener('click', closeCmt);
+    document.addEventListener('click', function(e){
+      if (cmtPanel.hidden) return;
+      if (cmtPanel.contains(e.target) || cmtFab.contains(e.target)) return;
+      closeCmt();
+    });
+    document.addEventListener('keydown', function(e){ if (e.key === 'Escape') closeCmt(); });
+    setDot();
+  }
+})();
+</script>
+</body>
+</html>

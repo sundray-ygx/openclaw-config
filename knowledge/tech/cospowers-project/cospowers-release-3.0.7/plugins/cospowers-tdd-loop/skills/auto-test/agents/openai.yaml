@@ -1,0 +1,5 @@
+interface:
+  display_name: "CoSpowers 单次测试"
+  short_description: "选择一个测试执行引擎并运行一次测试，只返回结构化结果与原始证据"
+policy:
+  allow_implicit_invocation: false

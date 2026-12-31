@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>综合管理部OKR月报 · 2026年12月（精简版）</title>
+<style>
+  :root{
+    --ink:#1a1a1a; --ink-2:#3d3d3d; --ink-3:#6b6b6b;
+    --line:#d8d8d8; --line-2:#ececec;
+    --accent:#1a4d8f; --accent-bg:#eef3fa;
+    --warn:#b3261e; --warn-bg:#fdecea;
+    --ok:#2e7d32; --ok-bg:#e8f5e9;
+    --amber:#b45309; --amber-bg:#fef3c7;
+    --violet:#6d28d9; --violet-bg:#f3eefe;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; padding:28px 16px;
+    background:#f4f5f7; color:var(--ink);
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB","Source Han Sans SC",sans-serif;
+    font-size:15px; line-height:1.85;
+  }
+  .page{
+    max-width:960px; margin:0 auto; background:#fff;
+    padding:44px 52px 40px; border-radius:2px;
+    box-shadow:0 2px 14px rgba(0,0,0,.09);
+  }
+
+  /* ---------- 页眉 ---------- */
+  .doc-head{border-bottom:2.5px solid var(--accent); padding-bottom:16px; margin-bottom:6px;}
+  .doc-head h1{margin:0 0 6px; font-size:24px; font-weight:700; line-height:1.4; color:var(--accent); letter-spacing:.5px;}
+  .doc-head .sub{font-size:13.5px; color:var(--ink-3); margin:0;}
+  .meta{
+    display:flex; flex-wrap:wrap; gap:6px 28px;
+    margin:14px 0 28px; padding:11px 15px;
+    background:var(--accent-bg); border-left:3px solid var(--accent);
+    font-size:13px; color:var(--ink-2); line-height:1.7;
+  }
+  .meta span b{font-weight:600; color:var(--ink);}
+
+  /* ---------- 章节 ---------- */
+  section{margin-bottom:32px;}
+  h2{font-size:18px; margin:0 0 12px; padding-left:11px; font-weight:700; border-left:4px solid var(--accent); line-height:1.5;}
+  h2 .limit{font-size:12px; font-weight:400; color:var(--ink-3); margin-left:9px; letter-spacing:0;}
+  h3{font-size:15px; margin:22px 0 8px; font-weight:700; color:var(--ink-2);}
+  section p{margin:0 0 11px; text-align:justify; text-justify:inter-ideograph;}
+  section p:last-child{margin-bottom:0;}
+
+  /* ---------- 一句话概述 ---------- */
+  .lead{
+    background:#f8fafc; border:1px solid var(--line-2); border-left:3px solid var(--accent);
+    padding:14px 18px; margin:0 0 18px; font-size:14px; line-height:1.85;
+  }
+  .lead b{color:var(--accent);}
+
+  /* ---------- 指标条 ---------- */
+  .kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px; margin:16px 0 22px;}
+  .kpi{background:#fff; border:1px solid var(--line); border-top:3px solid var(--accent); border-radius:3px; padding:12px 14px;}
+  .kpi .v{font-size:22px; font-weight:800; color:var(--accent); line-height:1.2; font-variant-numeric:tabular-nums;}
+  .kpi .k{font-size:12.5px; color:var(--ink-3); margin-top:3px;}
+
+  /* ---------- 总览表 ---------- */
+  table{width:100%; border-collapse:collapse; font-size:13px; line-height:1.65; margin:12px 0;}
+  caption{caption-side:top; text-align:left; font-size:12.5px; color:var(--ink-3); padding-bottom:6px;}
+  th,td{border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top;}
+  thead th{background:#f0f3f7; font-weight:600; color:var(--ink-2); white-space:nowrap;}
+  tbody tr:nth-child(even){background:#fafbfc;}
+  td.num{text-align:center; white-space:nowrap; font-variant-numeric:tabular-nums;}
+  table.kv td:first-child{white-space:nowrap; color:var(--ink-2); background:#fafbfc; width:190px;}
+
+  code{background:#f1f3f6; padding:1px 5px; border-radius:3px; font-family:"Cascadia Mono","Consolas","Courier New",monospace; font-size:12.5px; color:#8a3b12;}
+
+  /* ---------- 工作块卡片 ---------- */
+  .block{
+    border:1px solid var(--line); border-radius:4px; margin:20px 0; overflow:hidden;
+    page-break-inside:avoid;
+  }
+  .block > .bh{
+    display:flex; align-items:center; gap:12px; padding:11px 16px;
+    background:linear-gradient(90deg,var(--accent-bg),#fff 70%); border-bottom:1px solid var(--line);
+  }
+  .block > .bh .no{
+    width:28px; height:28px; border-radius:7px; background:var(--accent); color:#fff;
+    font-weight:800; font-size:14px; display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .block > .bh h3{margin:0; font-size:15.5px; color:var(--ink);}
+  .block > .bh .tag{margin-left:auto; font-size:11.5px; padding:2px 9px; border-radius:20px; white-space:nowrap; font-weight:600;}
+  .t-ai{background:var(--violet-bg); color:var(--violet);}
+  .t-auto{background:var(--ok-bg); color:var(--ok);}
+  .t-mix{background:var(--amber-bg); color:var(--amber);}
+  .block > .bd{padding:14px 16px 16px;}
+  .block > .bd p{margin:0 0 10px;}
+
+  /* 流程条 */
+  .flow{display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin:10px 0 12px;}
+  .flow .st{
+    background:#f0f3f7; border:1px solid var(--line); border-radius:20px;
+    padding:3px 12px; font-size:12.5px; color:var(--ink-2); white-space:nowrap;
+  }
+  .flow .st.hot{background:var(--accent-bg); border-color:#bcd0ea; color:var(--accent); font-weight:600;}
+  .flow .ar{color:var(--ink-3); font-size:12px;}
+
+  ul.tight{margin:6px 0 12px; padding-left:22px;}
+  ul.tight li{margin-bottom:6px;}
+
+  .note{margin:12px 0; padding:10px 14px; font-size:12.5px; line-height:1.75; background:#fbfbfb; border:1px solid var(--line-2); border-left:3px solid #c9c9c9; color:var(--ink-2);}
+  .note b{color:var(--ink);}
+  .note.warn{background:var(--warn-bg); border-left-color:var(--warn);}
+  .note.warn b{color:var(--warn);}
+  .note.ok{background:var(--ok-bg); border-left-color:var(--ok);}
+  .note.ok b{color:var(--ok);}
+
+  /* ---------- 大图 ---------- */
+  .fig{margin:16px 0 20px; page-break-inside:avoid;}
+  .fig figcaption{font-size:12.5px; color:var(--ink-3); margin-bottom:7px;}
+  .fig svg{display:block; width:100%; height:auto;}
+
+  footer{margin-top:34px; padding-top:14px; border-top:1px solid var(--line); font-size:12px; color:var(--ink-3); line-height:1.8;}
+
+  /* ================= 编辑 / 附件 交互层 ================= */
+  .toolbar{
+    position:sticky;top:0;z-index:100;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",sans-serif;
+  }
+  .toolbar .tb-title{font-weight:700;font-size:.95rem;margin-right:auto;color:var(--ink)}
+  .toolbar button{
+    font:inherit;font-size:.82rem;padding:6px 12px;border:1px solid var(--line);border-radius:8px;
+    background:#fff;color:var(--ink-2);cursor:pointer;transition:.15s;
+  }
+  .toolbar button:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-bg)}
+  .toolbar button.primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .toolbar button.primary:hover{background:#123a6b}
+  .toolbar .hint{font-size:.75rem;color:var(--ink-3)}
+
+  [contenteditable]:focus{outline:2px dashed var(--accent);outline-offset:3px;border-radius:4px;background:#f7faff}
+
+  /* 仅当该行处于编辑状态（被点中）时才显示上传/删除按钮 */
+  .edit-row{position:relative}
+  .row-actions{
+    position:absolute;right:-2px;top:50%;transform:translateY(-50%);
+    display:flex;gap:4px;opacity:0;pointer-events:none;transition:.15s;z-index:5;
+  }
+  .edit-row.editing > .row-actions{opacity:1;pointer-events:auto}
+  .pin-btn,.del-btn{
+    width:24px;height:24px;border-radius:7px;border:1px solid var(--line);background:#fff;
+    cursor:pointer;font-size:.8rem;line-height:1;display:flex;align-items:center;justify-content:center;
+    padding:0;transition:.15s;
+  }
+  .pin-btn{color:var(--accent)}
+  .pin-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .del-btn{color:#b3261e;font-size:.85rem}
+  .del-btn:hover{background:var(--warn-bg);color:#b3261e;border-color:#f0b3b0}
+  .edit-row[data-deleted="1"],tr[data-deleted="1"],li[data-deleted="1"],.note[data-deleted="1"]{display:none!important}
+
+  /* 行内附件小胶囊 */
+  .attach-chip{
+    display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:1px 7px 1px 8px;
+    background:var(--accent-bg);border:1px solid #c7d7f7;border-radius:20px;
+    font-size:.76rem;color:var(--accent);vertical-align:middle;cursor:pointer;white-space:nowrap;
+    text-decoration:none;font-weight:500;
+  }
+  .attach-chip:hover{background:#dbe7fe;border-color:var(--accent)}
+  .attach-chip .ci{font-size:.72rem}
+  .attach-chip .cn{max-width:180px;overflow:hidden;text-overflow:ellipsis}
+  .attach-chip .cx{
+    border:none;background:transparent;color:#7c9bd6;cursor:pointer;font-size:.85rem;line-height:1;
+    padding:0 2px;border-radius:50%;
+  }
+  .attach-chip .cx:hover{color:#b3261e;background:var(--warn-bg)}
+
+  .saved-flash{
+    position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:#0f172a;color:#fff;padding:10px 22px;border-radius:24px;font-size:.85rem;
+    max-width:min(680px,90vw);text-align:center;line-height:1.6;
+    opacity:0;transition:.25s;pointer-events:none;z-index:200;box-shadow:0 6px 20px rgba(0,0,0,.25);
+  }
+  .saved-flash.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+
+
+  /* ---------- 左侧章节导航 ---------- */
+  .side-nav{
+    position:fixed;left:22px;top:92px;width:190px;z-index:80;
+    padding:13px 10px;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);
+    border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;
+    box-shadow:0 5px 18px rgba(20,50,90,.10);
+    max-height:calc(100vh - 112px);overflow-y:auto;overscroll-behavior:contain;
+  }
+  .side-nav::-webkit-scrollbar{width:5px}
+  .side-nav::-webkit-scrollbar-thumb{background:#c9d6e8;border-radius:3px}
+  .side-nav{scrollbar-width:thin;scrollbar-color:#c9d6e8 transparent}
+  .side-nav .nav-o{display:flex;align-items:center;font-weight:700;color:var(--ink);cursor:pointer}
+  .side-nav .nav-o .caret{display:inline-block;margin-left:auto;font-size:10px;color:var(--ink-3);transition:transform .18s}
+  .side-nav .nav-group.collapsed .caret{transform:rotate(-90deg)}
+  .side-nav .nav-group.collapsed .nav-kr-wrap{display:none}
+  .side-nav .nav-kr-wrap{overflow:hidden}
+  .side-nav .nav-kr{font-size:11.5px;padding:3px 7px 3px 20px;margin:1px 0;color:var(--ink-3);position:relative}
+  .side-nav .nav-kr::before{content:'';position:absolute;left:10px;top:50%;width:6px;height:1px;background:#d8e1ee}
+  .side-nav .nav-kr.active{background:var(--accent-bg);color:var(--accent);font-weight:600}
+  .side-nav a.nav-o.active{background:var(--accent);color:#fff}
+  .side-nav .nav-title{font-size:12px;font-weight:800;color:var(--accent);padding:3px 9px 9px;}
+  .side-nav .nav-sub{margin:1px 0 7px 9px;padding-left:7px;border-left:1px solid #d8e1ee;}
+  .side-nav .nav-sub a{font-size:11.5px;padding:4px 7px;margin:1px 0;color:var(--ink-3);}
+  .side-nav a{display:block;padding:6px 9px;margin:2px 0;border-radius:6px;color:var(--ink-2);font-size:12.5px;line-height:1.45;text-decoration:none;transition:.15s;}
+  .side-nav a:hover{background:var(--accent-bg);color:var(--accent);}
+  .side-nav a.active{background:var(--accent);color:#fff;font-weight:700;}
+  @media(max-width:1200px){.side-nav{left:8px;width:156px}.page{margin-left:178px;margin-right:16px}}
+  @media(max-width:900px){.side-nav{position:sticky;top:0;left:auto;width:auto;margin:0 auto 12px;display:flex;gap:3px;overflow:auto;white-space:nowrap;border-left:0;border-top:3px solid var(--accent)}.side-nav .nav-title{display:none}.side-nav a{display:inline-block}.page{margin:0 auto}}
+  @media print{.side-nav{display:none}.page{margin:0 auto}}
+
+  /* ---------- 探索测试可视化 ---------- */
+  .visual-card{border:1px solid var(--line);border-radius:8px;background:linear-gradient(135deg,#fbfdff,#f7f9fc);padding:16px 14px;margin:16px 0 22px;box-shadow:0 3px 12px rgba(26,77,143,.06);}
+  .visual-card figcaption{font-size:12.5px;color:var(--ink-3);margin:0 0 9px;text-align:left;}
+  .visual-card svg{width:100%;height:auto;display:block;}
+  .metric-visual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 22px;}
+  .metric-card{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:8px;padding:15px 16px;background:#fff;min-height:104px;}
+  .metric-card .mc-label{font-size:12px;color:var(--ink-3);margin-bottom:8px;}
+  .metric-card .mc-value{font-size:27px;font-weight:800;color:var(--accent);line-height:1.05;}
+  .metric-card .mc-note{font-size:11.5px;color:var(--ink-3);margin-top:6px;}
+  .metric-card .mc-dot{position:absolute;right:14px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--accent);}
+  .metric-card.ok .mc-dot{background:var(--ok);}
+  .metric-card.warn .mc-dot{background:var(--amber);}
+  .metric-card.fail .mc-dot{background:var(--warn);}
+  .metric-card .mc-line{height:4px;border-radius:4px;background:var(--line-2);margin-top:12px;overflow:hidden;}
+  .metric-card .mc-line span{display:block;height:100%;border-radius:4px;background:var(--accent);}
+  .metric-card.ok .mc-line span{background:var(--ok);}
+  .metric-card.warn .mc-line span{background:var(--amber);}
+  .metric-card.fail .mc-line span{background:var(--warn);}
+  @media(max-width:700px){.metric-visual{grid-template-columns:repeat(2,minmax(0,1fr));}}
+  @media print{.visual-card{box-shadow:none}.metric-card{break-inside:avoid}}
+
+  /* ---------- 打印 ---------- */
+  @page{size:A4; margin:15mm 14mm;}
+  @media print{
+    body{background:#fff; padding:0; font-size:12.5px; line-height:1.7;}
+    .page{box-shadow:none; max-width:none; padding:0; border-radius:0;}
+    .toolbar{display:none}
+    .row-actions{display:none!important}
+    [contenteditable]:focus{outline:none;background:transparent}
+    h2,h3{page-break-after:avoid;}
+    table,.block,.kpis{page-break-inside:avoid;}
+    .doc-head h1{font-size:20px;}
+    thead th,.block > .bh{background:#f0f3f7!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+    .block > .bh .no{background:var(--accent)!important; -webkit-print-color-adjust:exact; print-color-adjust:exact;}
+  }
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <span class="tb-title">综合管理部OKR月报 · 2026年12月（精简版）</span>
+  <span class="hint">全页文字可直接点击编辑 · 点中任意一行，行尾出现 📎 上传附件、✕ 删除该行 · 改动暂存本机浏览器，需点「保存并导出 HTML」才写入文件</span>
+  <button class="primary" onclick="exportHtml()" title="保存当前编辑内容为新文件（Ctrl+S）">保存并导出 HTML</button>
+  <button onclick="window.print()">打印 / 存 PDF</button>
+  <button onclick="resetAll()">恢复初始内容</button>
+</div>
+<input type="file" id="fileInput" style="display:none">
+<nav class="side-nav" id="sideNav"><div class="nav-title">月报导航</div><a class="nav-ch" href="#s1">一、本月核心盘面</a><div class="nav-sub"><a href="#s1-1">AI-Native（孙若淮）🟢</a></div><div class="nav-sub"><a href="#s1-2">质量运营（李进）🟢</a></div><div class="nav-sub"><a href="#s1-3">IPD与项目管理（严国贤）🟢</a></div><div class="nav-sub"><a href="#s1-4">测试中心（张鹏）🟢</a></div><a class="nav-ch" href="#s2">二、本月亮点 Top3</a><a class="nav-ch" href="#s3">三、本月风险 Top3</a><a class="nav-ch" href="#s4">四、关键卡点一览</a><a class="nav-ch" href="#s5">五、各O核心进展</a><div class="nav-group"><a class="nav-o" href="#s5-1"><span>O1 AI-Native组织能力 — 孙若淮 ｜ 🟢</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s5-2">KR1 六维成熟度评估与赋能🟢</a><a class="nav-kr" href="#s5-3">KR2 AI工程化底座🟢</a><a class="nav-kr" href="#s5-4">KR3 AI激励机制🟡</a></div></div><div class="nav-group"><a class="nav-o" href="#s5-5"><span>O2 质量运营 — 李进 ｜ 🟢</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s5-6">KR1 兜底/共性/大客户问题运营🟢</a><a class="nav-kr" href="#s5-7">KR2 质量运营会议+工具运营🟢</a><a class="nav-kr" href="#s5-8">KR3 外部质量感知🟢</a></div></div><div class="nav-group"><a class="nav-o" href="#s5-9"><span>O3 IPD+项目管理+OneTrack — 严国贤</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s5-10">KR1 IPD流程与数据治理🟢</a><a class="nav-kr" href="#s5-11">KR2 项目管理赋能🟢</a><a class="nav-kr" href="#s5-12">KR3 QCC持续改进🟡</a></div></div><div class="nav-group"><a class="nav-o" href="#s5-13"><span>O4 全链路质量防护与AI驱动测试体系（测试中心OK</span><span class="caret">▾</span></a><div class="nav-kr-wrap"><a class="nav-kr" href="#s5-14">KR1 稳定性测试与质量主动暴露🟢</a><a class="nav-kr" href="#s5-15">KR2 AI驱动测试提效🟢</a><a class="nav-kr" href="#s5-16">KR3 DFX测试体系+质量卡点规范🟡</a></div></div><a class="nav-ch" href="#s6">六、待决策事项</a><a class="nav-ch" href="#s7">七、1月关键里程碑</a><a class="nav-ch" href="#s8">八、Q4季度主线视角</a></nav>
+<div class="page">
+<div class="meta"><span><b>报告月份</b>：2026年12月</span><span><b>文档版本</b>：v1.0</span><span><b>编制日期</b>：2026-12-21</span></div>
+<div class="doc-head"><h1>综合管理部OKR月报·精简版（2026年12月）</h1></div>
+<p><strong>月份：</strong> 2026年12月 ｜ <strong>日期：</strong> 2026-12-21 ｜ <strong>整体评分：</strong> 🟢 正常推进</p>
+<div class="lead"><strong>三句话看本月</strong>：①AI-Native激励收口+成熟度突破（<strong>按小组H2复盘增量修订</strong>）——双奖申报7个奖项、Q4获奖名单已确定待正式发文（错开公司&amp;研发体系奖项去重），<strong>SW已达L3+NMC复核通过L3（W1221两线达成✅）、AP所有指标达L2复核冲刺</strong>，CI/CD接入率100%超额+REA逆向扩面三产线（SW ECN复刻完成/ICE预研收官/IPSIP加入）+UI Demo 2.0外网发布；②质量运营工具落地兑现——兜底92%维持（信誉楼闭环获客户满意）、<strong>巡检V2.0.9发布+纪元平台集成</strong>、<strong>数通排障工具三合一融合进技服试点</strong>、<strong>大客户回访收官（67份有效调研已交付产品线）</strong>；③测试冲刺+效能实证——SONIC累计<strong>5800+条/220bug</strong>（LACP 517/27+聚合覆盖率73%）、灵测skill封装完成（UI自动化效率40个/天）、发布项基线800+条、自愈35→6人/天；关注点：NAC KA修复率82%→元旦前93%预期（大幅收敛）、AP插件验收调整至1月中旬（培训已完成）、<strong>AI-Native维度度量未结项（采纳率计算规则待定）</strong>。</div>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+<section id="s1"><h2>一、本月核心盘面</h2>
+<div class="visual-card"><figcaption>O 级红绿灯总览（2026年12月）</figcaption>
+<svg viewBox="0 0 884 100" role="img" aria-label="O级红绿灯总览"><g font-family="Microsoft YaHei, sans-serif"><rect x="20" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="120" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O1 AI-Native组织能力</text><text x="120" y="66" font-size="11" fill="#536273" text-anchor="middle">孙若淮 · 🟢</text><rect x="236" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="336" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O2 质量运营</text><text x="336" y="66" font-size="11" fill="#536273" text-anchor="middle">李进 · 🟢</text><rect x="452" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="552" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O3 IPD+项目管理+OneT</text><text x="552" y="66" font-size="11" fill="#536273" text-anchor="middle">严国贤 · 🟢</text><rect x="668" y="18" width="200" height="64" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-opacity=".45"/><text x="768" y="44" font-size="14" font-weight="700" fill="#2e7d32" text-anchor="middle">O4 全链路质量防护与AI驱动测</text><text x="768" y="66" font-size="11" fill="#536273" text-anchor="middle">张鹏 · 🟢</text></g></svg></div>
+
+<div class="block" id="s1-1"><div class="bh"><div class="no">1</div><h3>AI-Native（孙若淮）🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<ul class="tight"><li>✅ 【激励双奖】最佳实践奖评选收口中 → 申报7个奖项（研发体系奖2/团队奖4/个人奖1）；Q4获奖名单已确定、待正式发文；结合公司&amp;研发体系申报情况错开去重避免重复获奖</li><li>✅ 【成熟度】<strong>SW已达L3+NMC复核通过L3 ✅（W1221两线达成）</strong>——架构梳理90%主要业务满足、缺口待列计划；<strong>AP所有指标达L2、复核冲刺中</strong>（架构梳理完成、环境问题与AI基建处理中）</li><li>✅ 【工程底座】CI/CD接入率100%超额、全流程打通+流水线模板就绪；Cospowers 4产线接入3.0；《REA逆向最佳实践》推广；UI Demo 2.0外网发布</li><li>🟡 【度量缺口】项目维度看板每日自动采集✅；AI-Native维度未结项（采纳率计算规则待定、测试/质量运营维度未实现）</li><li>✅ 【模型安全】代码合规白名单放开 → csc限内网模型、csc_codex/csc_dsh可申请外网；进入常态化监测；内网算力正常</li><li>✅ 【工程底座】REA逆向三产线扩面 → SW华为AI ECN在RS6800 Demo功能复刻完成、进入验证收尾；元脉ICE对接协议验收通过、预研结束；新增IPSIP逆向需求对接；AP分析出漫游及时性/准确性/稳定性三维度可优化点待实测</li><li>🟡 【度量体系】指标口径修订 → <strong>项目维度看板已完成每日自动采集✅；AI-Native维度未结项——采纳率（硅基含量）计算规则有问题未解决、测试/质量运营维度度量均未实现</strong>；下一步拉通产线输出标准化计算规则</li><li>🟡 【工程底座】AP用例skill+插件验收 → 内网模型退化延续；插件验收因产线人力不足延后（时间待定）；新转换路径应对：用AP已有测试点转自然语言用例流程取材≥50个跨模块用例、批量验证80%转换率</li></ul>
+</div></div>
+<div class="block" id="s1-2"><div class="bh"><div class="no">2</div><h3>质量运营（李进）🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<ul class="tight"><li>✅ 【兜底运营】兜底高位稳定 → <strong>51个闭环47个（92%维持，W1221）</strong>；<strong>信誉楼兜底闭环获客户满意</strong>；共性19个/<strong>决策率100%（W1221刷新）</strong></li><li>✅ 【共性修复】三大高风险修复收敛 → TS框flash <strong>75%/76%（81客户/165台）</strong>；<strong>NAC-6300H KA修复率82%、元旦前预期93%（W1221）</strong>；WIFI7 AP flash 75%/76%</li><li>✅ 【大客户】豪迈GKA元旦升级保障 → 无线需升级/交换机不升级，已组织无线/NMC研发与一线需求对齐及升级方案初评（含定制迁移功能）</li><li>✅ 【工具运营】巡检统一V2.0.9发布 → <strong>2026-12-25发布（解决技服反馈+新增巡检扣分/交换机巡检方案）</strong>；<strong>已集成深信服纪元平台（全量+轻量版）、可扩大技服范围</strong>；下一步二维码认证适配3.17.B</li><li>✅ 【工具运营】数通统一排障工具三合一融合 → <strong>无线控制器+AP+交换机融合完成（W1221）、12-26已通知远程服务中心技服试点</strong>；atrust对外发布申请中</li><li>✅ 【回访系统】回访收官 → 工单回访报告已输出5产品线；<strong>大客户回访设备型号明细→产品线归属映射完成、下周汇总2026全年结果</strong>；典型问题月报月底与交付中心主管对齐</li><li>✅ 【大客户】华勤复盘落地 → 4产线整改内容全部输出（无线12.2/IPSIP 12.4/交换机12.9/NMC 12.9），举措过程可视（责任人/截止时间/交付物）</li></ul>
+</div></div>
+<div class="block" id="s1-3"><div class="bh"><div class="no">3</div><h3>IPD与项目管理（严国贤）🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<ul class="tight"><li>✅ 【项目管理】优秀项目奖发布+申报收集完成 → 正式完成评选及研发体系宣贯发布；<strong>研发项目体系奖励申报收集完成、下周完成体系项目奖励评选</strong></li><li>✅ 【IPD流程】<strong>四模板定版+全量覆盖</strong> → <strong>四个标准化项目交付流程模板定版（盒子瀑布/R版本/硬件开发/硬件R版本，覆盖全类型）；软硬件流程融合发布使用；23项目全量IPD系统管理（主线7/R16）端到端闭环；需求管理0→1（超8项目进入立项需求阶段）</strong></li><li>✅ 【IPD流程】差距分析三维完成 → <strong>建设完善度/运行成熟度/组织支持引导力度</strong>；差距要点：硬件PCN未发布→硬件质量无法精细化管理、Beta运营缺监督决策机制、流程本地化不足（照搬深信服模板）、激励偏结果导向产品线流程改进产出少——<strong>均转2027承接</strong></li><li>✅ 【组织赋能】角色认知工作坊 → 每产品线1-2次、累计20+人次，初步梳理各阶段角色责任划分；<strong>OneTrack 4产品线均完成可落地里程碑目标制定+首次进展更新</strong></li><li>✅ 【IPD流程】华勤复盘方案输出 → 4产线整改内容全部输出，后续按复盘产出方案调整及落地计划安排</li><li>✅ 【灯塔项目】智恒星持续加速 → 36→<strong>40家</strong>客户（Beta18/转交付2/交付20），新增4家（含许继电器等）；硬件工艺整改分开推进</li><li>✅ 【流程审计】审计扩容 → <strong>新增AP新硬件适配（ap-5937-sr-R）进入发布审计</strong>；<strong>智算交换机项目沙盘设计和评审完成</strong>；TR3-2评B；NAC3.17.0B预发布13客户+3.16.10集群3客户申请</li><li>🟡 【流程审计】集群β维持2027Q1 → 5个β客户需断网升级窗口；无线体验Beta第6周无严重问题、需扩大客户落地运营范围</li><li>🟡 【QCC课题】新硬件周期统计 → 硬件/计划确定完成、交换机完成；无线延期未完成</li></ul>
+</div></div>
+<div class="block" id="s1-4"><div class="bh"><div class="no">4</div><h3>测试中心（张鹏）🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<ul class="tight"><li>✅ 【AI测试】SONIC冲刺 → 累计5600+案例（目标7000条）、发现bug 205个；<strong>LACP设计460/执行350条、发现17个问题（超预计300节奏）</strong>；下周mac/arp</li><li>✅ 【AI测试】NMC一体化效能实证 → 发布项自动化基线800+条；端到端自愈方案完成，工作量<strong>35→6人/天</strong>；累计发现10个TD；工具调度平台成标准方案可供无线复制</li><li>✅ 【AI测试】灵测UI效能实证 → 总计1311条/完成811条；<strong>灵测skill封装改造完成、AI-agent项目试点中（月底出试点数据）</strong>；<strong>UI自动化效率可达40个/天、人工仅需审核报告成本</strong>；3.17.0B2整轮验证暂未开始（优先3.16.5补齐）</li><li>🟡 【AI测试】AI案例设计 → 试点2模块（智能拓扑/告警降噪）测试步骤编写中，提效数据待统计</li><li>🟡 【无线提效】插件验收延后 → ap-testcase-plugin新增数据采集功能；<strong>验收因产线人力不足延后（时间待定）</strong>；API全量转换代码已提交待审核；新硬件案例自动化67%</li><li>✅ 【交付端】智恒星质量验证 → 40家批量交付期价值运营持续、无严重质量问题反馈新增</li></ul>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+  </section>
+<section id="s2"><h2>二、本月亮点 Top3</h2>
+<table><thead><tr><th>#</th><th>亮点</th><th>关键数据</th><th>所属</th></tr></thead><tbody><tr><td>1</td><td>【激励双奖】双奖评选进入发文收口</td><td>Q4获奖名单已确定待正式发文+错开去重——限期决策机制兑现落地</td><td>O1/KR3</td></tr><tr><td>2</td><td>【成熟度+底座】SW+NMC双线L3达成+CI/CD 100%超额</td><td>SW L3（HCI）/NMC复核通过L3（W1221）；CI/CD接入率100%、Cospowers 4产线3.0、REA最佳实践文档+UI Demo 2.0</td><td>O1/KR1+KR2</td></tr><tr><td>3</td><td>【AI测试】测试冲刺+效能实证+工具落地兑现</td><td>SONIC 5800+/220bug、<strong>AI案例设计效率实锤84-91条/天（2.4-2.6倍）</strong>、发布项基线800+/TD 18个、自愈35→6人/天；巡检V2.0.9发布、<strong>大客户回访67份收官</strong>、兜底92%维持</td><td>O4/KR2+O2/KR2</td></tr></tbody></table>
+  </section>
+<section id="s3"><h2>三、本月风险 Top3</h2>
+<table><thead><tr><th>#</th><th>风险</th><th>关键事实</th><th>所属</th></tr></thead><tbody><tr><td>1</td><td>【共性修复】🟢 NAC KA修复率82%大幅收敛</td><td>W1221刷新82%、预计元旦前修复26台→93%；冲刺元旦窗口收口</td><td></td><td>O2/KR1</td></tr><tr><td>2</td><td>【工程底座】🟡 AP用例skill退化+插件验收延后</td><td>内网模型退化延续；插件验收因产线人力不足延后（时间待定）；新转换路径（取材≥50跨模块用例验证80%转换率）应对中</td><td>O1/KR2</td></tr><tr><td>3</td><td>【AI测试】🟡 SONIC 7000条目标冲刺承压</td><td>总数5600+、缺口约1400条；LACP 350条超计划推进、下周mac/arp接续</td><td>O4/KR2</td></tr></tbody></table>
+  </section>
+<section id="s4"><h2>四、关键卡点一览</h2>
+<table><thead><tr><th>#</th><th>卡点</th><th>根因</th><th>对策</th></tr></thead><tbody><tr><td>1</td><td>【共性修复】NAC KA修复率待刷新</td><td>执行障碍已干预、修复计划全覆盖</td><td>按修复计划周度核查推进率；刷新后复核风险等级</td></tr><tr><td>2</td><td>【工程底座】AP用例skill退化+插件验收延后</td><td>内网模型生成能力差异+产线人力不足</td><td>新转换路径批量验证80%转换率；AP测试团队辅助推动上游</td></tr><tr><td>3</td><td>【AI测试】SONIC缺口约1400条</td><td>人力部分占用</td><td>mac/arp模块接续、保持周度节奏</td></tr><tr><td>4</td><td>【QCC课题】新硬件周期统计无线延期</td><td>统计投入不足</td><td>跟踪无线补齐统计（体系项目奖励评选下周收口）</td></tr><tr><td>5</td><td>【AI测试】AI-agent 25个/天效率目标未验证</td><td>自动化方案设计阶段</td><td>方案落地后整轮验证（灵测skill试点月底出数据可参考）</td></tr></tbody></table>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+  </section>
+<section id="s5"><h2>五、各O核心进展</h2>
+
+<div class="block" id="s5-1"><div class="bh"><div class="no">1</div><h3>O1 AI-Native组织能力 — 孙若淮 ｜ 🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<div class="lead">O级一句话：激励收口+成熟度破局兑现——双奖Q4名单确定待发文，<strong>SW+NMC双线L3达成（W1221）/AP L2复核冲刺</strong>，CI/CD 100%超额+LOOP&amp;RSI门禁对齐启动，<strong>合规口径刷新（禁海外模型+A/B仓分级）</strong>；AP插件验收调至1月中旬，度量AI维度未结项但数据清洗完成。</div>
+</div></div>
+<div class="block" id="s5-2"><div class="bh"><div class="no">2</div><h3>KR1 六维成熟度评估与赋能（权重40%）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<div class="lead">KR一句话：<strong>SW已达L3+NMC复核通过L3（W1221两线达成）</strong>；<strong>AP所有指标达L2、复核冲刺</strong>（架构梳理完成、缺口待列计划）；<strong>合规口径刷新：原则禁海外模型、A/B仓分级管控</strong>。</div>
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>6维成熟度评估</td><td><strong>SW已达L3；NMC复核通过L3 ✅（W1221）</strong>——架构梳理90%主要业务满足、缺口待列计划；<strong>AP所有指标达L2、复核冲刺中</strong></td><td>🟢 SW/NMC达成<br>🟡 AP冲刺</td></tr><tr><td>2</td><td>AI代码安全合规</td><td><strong>白名单放开</strong>：csc限内网模型、csc_codex/csc_dsh可申请外网；常态化监测；算力正常</td><td>🟢 常态化</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-3"><div class="bh"><div class="no">3</div><h3>KR2 AI工程化底座（权重35%）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<div class="lead">KR一句话：度量体系签字定版、REA逆向扩面（SW ECN闭环/ICE启动/AP固件解包）、CI/CD模板落地推进；AP用例skill内网模型退化应对中。</div>
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>效能度量平台</td><td>推动各产线PMO和测试经理<strong>签字确定最终版</strong>；项目主管会强调数据正确性；链路度量打通进行中</td><td>🟢 定版收口</td></tr><tr><td>2</td><td>REA逆向分析</td><td>SW：AI ECN在RS6800 Demo功能复刻完成、验证收尾；元脉ICE对接协议验收通过、预研结束；新增IPSIP逆向对接；AP：漫游三维度可优化点+LM/TPC测量方式实测对比</td><td>🟢 三产线扩面</td></tr><tr><td>3</td><td>CI/CD标准化</td><td>推进AP/SW/NMC流水线模板落地；SDL安全扫描v3.0孵化</td><td>🟢 推进</td></tr><tr><td>4</td><td>cospowers工作流</td><td>全产线流程嵌入正常运转；AP定制项目验证</td><td>🟢 运转</td></tr><tr><td>5</td><td>AP测试赋能</td><td>插件新增数据采集功能；<strong>验收因产线人力不足延后（时间待定）</strong>；API全量转换代码待产线审核；用例skill退化→新路径取材≥50跨模块用例验证80%转换率</td><td>🟡 验收延后</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-4"><div class="bh"><div class="no">4</div><h3>KR3 AI激励机制（权重25%）🟡</h3><span class="tag t-mix">项</span></div><div class="bd">
+<div class="lead">KR一句话：双奖破局——<strong>Q4获奖名单已确定、待正式发文</strong>（申报7奖项，错开去重）；黑客松方案与集团推进；变革运营（周会/月度对齐/看板）常态化。</div>
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>AI-Native最佳实践奖评选</td><td><strong>Q4获奖名单已确定、待正式发文</strong>（申报7奖项：研发体系奖2/团队奖4/个人奖1，错开公司&amp;研发体系去重）</td><td>🟡 待发文</td></tr><tr><td>2</td><td>AI-Native文化建设</td><td>与集团变革组沟通方案；与集团HR/IT讨论黑客松比赛方案</td><td>🟡 筹备</td></tr></tbody></table>
+<p><strong>→ O1下月</strong>：NMC 复核 12-28 定档 L3；AP 冲刺 L3；最佳实践奖正式发文；AP新转换路径批量验证+插件验收交接；采纳率计算规则标准化+测试/质量运营度量维度补齐</p>
+</div></div>
+<div class="block" id="s5-5"><div class="bh"><div class="no">5</div><h3>O2 质量运营 — 李进 ｜ 🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<div class="lead">O级一句话：兜底92%高位+共性决策率100%+<strong>NAC KA 82%大幅收敛</strong>+<strong>大客户回访收官（67份有效）</strong>+巡检V2.0.9发布+排障工具三合一进试点。</div>
+</div></div>
+<div class="block" id="s5-6"><div class="bh"><div class="no">6</div><h3>KR1 兜底/共性/大客户问题运营（权重40%）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>兜底问题闭环</td><td><strong>50个闭环46个（92%维持）</strong>；未闭环4个（2高2低）；华勤遗留收窄至2个出包/观察中；<strong>信誉楼闭环获客户满意认可</strong></td><td>🟢 高位稳定</td></tr><tr><td>2</td><td>共性问题修复</td><td>共性19个/<strong>决策率100%</strong>；TS框75%/76%；<strong>NAC KA 82%→元旦前93%预期</strong>；WIFI7 AP 75%/76%</td><td>🟢 大幅收敛</td></tr><tr><td>3</td><td>大客户问题运营</td><td>华勤复盘4产线整改跟踪；<strong>新增豪迈GKA元旦升级保障（需求对齐+方案初评、含定制迁移功能）</strong></td><td>🟢 常态<br>🟡 豪迈升级保障</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-7"><div class="bh"><div class="no">7</div><h3>KR2 质量运营会议+工具运营（权重35%）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>月度质量运营会议</td><td>累计8次/241待办；工单数据已给4产品线+硬件研发部；下周组织11月质量运营会议</td><td>🟢 常态化</td></tr><tr><td>2</td><td>巡检工具统一</td><td><strong>V2.0.9发布（12-25）+纪元平台集成、可扩大技服范围</strong>；二维码认证排下版本</td><td>✅ V2.0.9发布</td></tr><tr><td>3</td><td>排障工具与agent</td><td><strong>三合一融合完成（12-26通知远程服务中心技服试点）</strong>；atrust发布申请中</td><td>🟢 融合完成</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-8"><div class="bh"><div class="no">8</div><h3>KR3 外部质量感知（权重25%）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>回访系统运营</td><td>工单回访报告已输出5产品线（低分加权算法）</td><td>✅ 已输出</td></tr><tr><td>2</td><td>大客户回访执行</td><td><strong>归属映射完成</strong>、下周汇总2026全年回访结果给5产品线</td><td>🟢 收官中</td></tr></tbody></table>
+<p><strong>→ O2下月</strong>：NAC KA元旦前收口（93%）；巡检V2.0.9扩大技服范围+二维码认证；排障工具试点跟进+atrust发布</p>
+</div></div>
+<div class="block" id="s5-9"><div class="bh"><div class="no">9</div><h3>O3 IPD+项目管理+OneTrack — 严国贤 ｜ 🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<div class="lead">O级一句话：华勤复盘4产线落地+优秀项目奖发布+体系奖初评完成+智算进TR2需求评审+<strong>智恒星45家加速（40→45）</strong>+AP新硬件适配进入发布审计；新硬件统计无线延期。</div>
+</div></div>
+<div class="block" id="s5-10"><div class="bh"><div class="no">10</div><h3>KR1 IPD流程与数据治理（权重40%）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>IPD流程建设与审计</td><td><strong>23项目全量（主线7/R16）端到端闭环；四模板定版（全类型覆盖）+软硬件融合发布；需求管理0→1（超8项目）；差距分析三维完成（PCN/Beta机制/本地化/激励引导转2027）；IPD指标概览看板推动+公开项目数据看板</strong>；智算交换机项目沙盘设计和评审完成</td><td>🟢 四模板定版<br>🟢 差距三维完成</td></tr><tr><td>2</td><td>流程阶段审计</td><td><strong>AP新硬件适配（ap-5937-sr-R）进入发布审计</strong>；TR3-2评B；NAC3.17.0B预发布13客户+3.16.10集群3客户；无线Beta第6周无严重问题需扩面；集群β维持2027Q1</td><td>🟢 审计扩容</td></tr><tr><td>3</td><td>华勤复盘落地</td><td>4产线整改输出；持续跟踪改进落地、<strong>重点推进大客户定制质量改进方案落地</strong></td><td>🟢 落地推进</td></tr><tr><td>4</td><td>灯塔项目运营</td><td><strong>智恒星45家（本周新增5家，W1221；21家已在新版本）</strong>；PD8屏蔽罩虚焊整改转设备实物处理阶段</td><td>🟢 持续加速</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-11"><div class="bh"><div class="no">11</div><h3>KR2 项目管理赋能（权重35%）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>项目激励评选</td><td><strong>正式完成评选及研发体系宣贯发布</strong></td><td>✅ 发布完成</td></tr><tr><td>2</td><td>项目申报收集</td><td><strong>研发项目体系奖励申报收集完成</strong>；下周完成体系项目奖励评选</td><td>🟢 收集完成</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-12"><div class="bh"><div class="no">12</div><h3>KR3 QCC持续改进（权重25%）🟡</h3><span class="tag t-mix">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>QCC课题推进</td><td>常态跟进（本期无新增记载）</td><td>🟡 常态</td></tr><tr><td>2</td><td>新硬件效能课题</td><td>硬件/计划确定完成、交换机完成统计；<strong>无线延期未完成</strong></td><td>🟡 部分延期</td></tr></tbody></table>
+<p><strong>→ O3下月</strong>：大客户定制质量改进方案落地；体系项目奖励评选完成；<strong>IPD差距三维改进方向落地（硬件PCN推动/Beta运营标准化机制/流程本地化/激励引导机制）</strong>；AP新硬件发布审计；新硬件统计无线补齐</p>
+</div></div>
+<div class="block" id="s5-13"><div class="bh"><div class="no">13</div><h3>O4 全链路质量防护与AI驱动测试体系（测试中心OKR）— 张鹏 ｜ 🟢</h3><span class="tag t-auto">节</span></div><div class="bd">
+<div class="lead">O级一句话：SONIC <strong>5800+/220bug</strong>（LACP 517/27+覆盖率73%）+<strong>AI案例效率实锤84-91条/天（2.4-2.6倍）</strong>+灵测skill已发布+发布项基线800+/TD 18个+自愈35→6人/天；AP验收调至1月中旬（培训已完成）。</div>
+</div></div>
+<div class="block" id="s5-14"><div class="bh"><div class="no">14</div><h3>KR1 稳定性测试与质量主动暴露（对应xls O1/KR1+KR2）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>交付端质量验证</td><td>智恒星40家批量交付期价值运营持续、无严重质量问题反馈新增</td><td>🟢 持续</td></tr><tr><td>2</td><td>稳定性专项</td><td>本期三期周报未列示；基线：故障库24/8/30、TOP月均4、复现7成2</td><td>🟡 待刷新</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-15"><div class="bh"><div class="no">15</div><h3>KR2 AI驱动测试提效（对应xls O2/KR1）🟢</h3><span class="tag t-auto">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>NMC一体化方案</td><td><strong>发布项基线800+条；自愈35→6人/天；累计发现10个TD；工具调度平台成标准方案</strong></td><td>🟢 效能实证</td></tr><tr><td>2</td><td>灵测UI自动化</td><td>总计1311条/<strong>完成811条</strong>；<strong>灵测skill封装完成、效率40个/天（人工仅需审核报告）</strong>；3.17.0B2整轮验证暂未开始（优先3.16.5补齐）</td><td>🟢 效能实证</td></tr><tr><td>3</td><td>SONIC测试扩面</td><td><strong>累计5600+条（目标7000）/bug 205个</strong>；<strong>LACP设计460/执行350条/发现17问题（超预计300节奏）</strong>；下周mac/arp</td><td>🟢 冲刺<br>🟡 承压</td></tr><tr><td>4</td><td>AI案例设计</td><td>试点2模块测试步骤编写中，提效数据待统计</td><td>🟡 试点中</td></tr><tr><td>5</td><td>无线全流程提效</td><td>插件新增数据采集功能；<strong>验收因产线人力不足延后</strong>；API全量转换待审核；新路径取材≥50用例验证80%转换率；新硬件67%</td><td>🟡 验收延后</td></tr></tbody></table>
+</div></div>
+<div class="block" id="s5-16"><div class="bh"><div class="no">16</div><h3>KR3 DFX测试体系+质量卡点规范（对应xls O1/KR3+O2/KR2）🟡</h3><span class="tag t-mix">项</span></div><div class="bd">
+<table><thead><tr><th>#</th><th>关键举措</th><th>核心成果</th><th>状态</th></tr></thead><tbody><tr><td>1</td><td>DFX测试体系</td><td>本期三期周报未列示新增；基线：插件110+/19有效TD</td><td>🟡 待刷新</td></tr><tr><td>2</td><td>AI自动化门禁</td><td>本期三期周报未列示新增；基线：门禁50%+计划重制</td><td>🟡 待刷新</td></tr><tr><td>3</td><td>自愈效率</td><td>效能实证见KR2（35→6人/天）</td><td>🟢 效能实证</td></tr></tbody></table>
+<p><strong>→ O4下月</strong>：SONIC 7000条收口（mac/arp接续）；灵测UI月底试点数据+3.17.0B2整轮验证；AI-agent 25个/天验证；专项数据末周刷新</p>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+</div></div>
+  </section>
+<section id="s6"><h2>六、待决策事项</h2>
+<table><thead><tr><th>#</th><th>事项</th><th>建议方案</th><th>决策时间</th></tr></thead><tbody><tr><td>—</td><td>本期（W1130/W1207/W1214）无新增待决策事项</td><td>11月三项已处置：双奖去重收尾、智算沙盘评审完成、集群β明确2027Q1</td><td>—</td></tr></tbody></table>
+<div class="lead">红黑事件：三期周报红黑事件栏目均&quot;本周无&quot;；候选已单独呈报待Boss决策。</div>
+  </section>
+<section id="s7"><h2>七、1月关键里程碑</h2>
+<table><thead><tr><th>O</th><th>KR</th><th>里程碑</th><th>时间</th></tr></thead><tbody><tr><td>O1</td><td>KR1</td><td>NMC 复核 12-28 定档 L3；AP 冲刺 L3（环境+AI基建）</td><td>12月底-1月</td></tr><tr><td>O1</td><td>KR3</td><td>最佳实践奖正式发文</td><td>12月底</td></tr><tr><td>O2</td><td>KR1</td><td>NAC KA按修复计划核查推进率（修复率刷新）；豪迈元旦升级保障</td><td>12月-1月</td></tr><tr><td>O2</td><td>KR2</td><td>巡检V2.0.9扩大技服范围+二维码认证排版；排障工具试点跟进+atrust发布</td><td>1月</td></tr><tr><td>O2</td><td>KR3</td><td>2026全年大客户回访结果按产品线汇总输出</td><td>12月底</td></tr><tr><td>O3</td><td>KR1</td><td>大客户定制质量改进方案落地；体系项目奖励评选完成；<strong>IPD差距三维改进方向启动（PCN/Beta机制/本地化/激励引导）</strong>；AP新硬件发布审计</td><td>12月底-1月</td></tr><tr><td>O4</td><td>KR2</td><td>SONIC 7000条收口（mac/arp接续）；灵测UI月底试点数据+3.17.0B2整轮验证</td><td>12月-1月</td></tr><tr><td>O4</td><td>KR2</td><td>AI-agent自动化效率稳定25个/天验证</td><td>12月</td></tr></tbody></table>
+  </section>
+<section id="s8"><h2>八、Q4季度主线视角</h2>
+<table><thead><tr><th>维度</th><th>9月（打样度量）</th><th>10月（规模复制启动）</th><th>11月（卡点破局+数据沉淀）</th><th>12月（收口+评审）</th></tr></thead><tbody><tr><td>AI-Native</td><td>门禁954次、<strong>SW已达L3</strong></td><td>迁移全量、双奖7奖项</td><td>CI/CD 100%超额、REA最佳实践、<strong>AI度量维度未结项</strong></td><td><strong>激励收口+成熟度突破</strong>：双奖Q4名单确定待发文、SW L3/NMC 12-28复核/AP冲刺、CI/CD 100%、Cospowers 4产线3.0、UI Demo 2.0</td></tr><tr><td>IPD</td><td>规格基线920、赋能闭环</td><td>硬件审计、双奖申报、工作坊</td><td>看板发布、OneTrack、激励评审、智恒星批量交付</td><td><strong>复盘落地+激励发布+审计扩容</strong>：四模板定版+软硬件融合+需求0→1+23项目全量（主线7/R16）+差距三维完成；华勤复盘4产线、优秀项目奖发布+申报收集完成、智算沙盘评审、智恒星40家、AP新硬件进审计；<strong>差距三要点转2027（PCN/Beta机制+本地化/激励引导）</strong></td></tr><tr><td>质量运营</td><td>兜底86%、工具交付</td><td>兜底87%、大客户10家</td><td>兜底87%稳定、回访系统上线、大客户233条</td><td><strong>数据高位+工具落地兑现+回访收官</strong>：兜底92%维持、共性决策率100%、<strong>NAC KA 82%大幅收敛</strong>、巡检V2.0.9发布+纪元集成、排障工具三合一进试点、<strong>大客户回访67份收官交付</strong></td></tr><tr><td>测试中心</td><td>TD占比31.6%、无线攻坚重启</td><td>1073收官、门禁上架</td><td>一体化700条收口、灵测UI 303破零、SONIC ACL 1000条</td><td><strong>冲刺+效能实证</strong>：SONIC 5800+/220bug、<strong>AI案例效率84-91条/天（2.4-2.6倍）</strong>、灵测skill已发布、发布项基线800+/TD 18个、自愈35→6人/天</td></tr></tbody></table>
+<p><strong>季度经验教训</strong>：①&quot;硬跟踪+硬节点+限期决策&quot;机制双向验证——11月双奖延期触发限期决策后12月进入颁奖收口；②模型切换必须配基线回归验证——AP用例skill内网模型退化与11月SONIC切换同源教训；③修复攻坚执行障碍需分层干预+修复计划锚点——NAC KA从三类障碍到修复计划全覆盖验证有效</p>
+<hr style="border:none;border-top:1px solid var(--line-2);margin:18px 0">
+<p>*精简版 v1.1 ｜ 2026-12-21（W1214增量修订） ｜ 数据与完整版一致，细节见《综合管理部OKR月报-12月》完整版*</p>
+  </section>
+<footer>
+  综合管理部OKR月报 · 2026年12月（精简版） · 文档版本 v1.0 · 编制时间 2026-12-21
+</footer>
+</div>
+<div class="saved-flash" id="flash">已自动保存到本机浏览器</div>
+<script>
+
+const STORAGE_KEY = 'okr_report_2026_12_brief';
+const ATTACH_KEY  = 'okr_report_2026_12_brief_atts';
+const DEL_KEY     = 'okr_report_2026_12_brief_del';
+const EXPORT_NAME = '综合管理部OKR月报-12月-新模板+精简版.html';
+
+/* ========== 1. 全页文字可编辑 ==========
+   除交互控件与 SVG（图内文字不可编辑，避免破坏图形）外，
+   所有承载文字的元素置为 contenteditable。 */
+const NON_EDITABLE = new Set(['SCRIPT','STYLE','BUTTON','INPUT','TEXTAREA','SELECT','A','LABEL']);
+
+function inSvg(el){
+  return !!(el.closest && el.closest('svg'));
+}
+function hasDirectText(el){
+  for(const n of el.childNodes){
+    if(n.nodeType === 3 && n.textContent.trim() !== '') return true;
+  }
+  return false;
+}
+function markEditable(root){
+  root.querySelectorAll('*').forEach(el => {
+    if(NON_EDITABLE.has(el.tagName)) return;
+    if(inSvg(el)) return;
+    if(el.classList && el.classList.contains('attach-chip')) return;
+    if(hasDirectText(el)) el.setAttribute('contenteditable','true');
+  });
+}
+
+function assignKeys(){
+  document.querySelectorAll('[contenteditable="true"]').forEach((n,i) => {
+    if(!n.dataset.editKey) n.dataset.editKey = 'k' + i;
+  });
+}
+const editableNodes = () => Array.from(document.querySelectorAll('[contenteditable="true"]'));
+/* 采集纯文字：剔除注入的 UI（行按钮、附件胶囊），只留用户文字 */
+const collectText = () => editableNodes().map(n => {
+  const clone = n.cloneNode(true);
+  clone.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+  return { key: n.dataset.editKey, html: clone.innerHTML };
+});
+let initialTextSnapshot = null;
+
+/* ========== 2. 行尾上传/删除入口 ========== */
+const EXT_ICO = {html:'🌐',htm:'🌐',doc:'📄',docx:'📄',xls:'📊',xlsx:'📊',ppt:'📽',pptx:'📽',
+  pdf:'📕',md:'📝',txt:'📝',png:'🖼',jpg:'🖼',jpeg:'🖼',zip:'🗜',rar:'🗜'};
+function fileExt(n){ const m=/\.([^.]+)$/.exec(n); return m?m[1].toLowerCase():''; }
+function humanSize(b){ if(b<1024)return b+' B'; if(b<1048576)return (b/1024).toFixed(1)+' KB'; return (b/1048576).toFixed(2)+' MB'; }
+function escapeHtml(s){ return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function actionsOf(row){
+  if(row.tagName === 'TR') return row.querySelector('.row-actions');
+  return row.querySelector(':scope > .row-actions');
+}
+function chipsOf(row){
+  if(row.tagName === 'TR') return row.querySelectorAll('.attach-chip');
+  return row.querySelectorAll(':scope > .attach-chip');
+}
+
+function setupRow(node){
+  if(node.dataset.rowReady) return;
+  node.dataset.rowReady = '1';
+  node.classList.add('edit-row');
+
+  const actions = document.createElement('span');
+  actions.className = 'row-actions';
+  actions.setAttribute('contenteditable','false');
+
+  const upBtn = document.createElement('button');
+  upBtn.className = 'pin-btn'; upBtn.type = 'button';
+  upBtn.title = '在这一行后面上传附件';
+  upBtn.innerHTML = '📎'; upBtn.setAttribute('contenteditable','false');
+  upBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); pickFileFor(node); });
+
+  const delBtn = document.createElement('button');
+  delBtn.className = 'del-btn'; delBtn.type = 'button';
+  delBtn.title = '删除这一行';
+  delBtn.innerHTML = '✕'; delBtn.setAttribute('contenteditable','false');
+  delBtn.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); deleteRow(node); });
+
+  actions.appendChild(upBtn);
+  actions.appendChild(delBtn);
+
+  if(node.tagName === 'TR'){
+    const lastCell = node.lastElementChild;
+    if(lastCell){ lastCell.style.position = 'relative'; lastCell.appendChild(actions); }
+    else node.appendChild(actions);
+  }else{
+    node.appendChild(actions);
+  }
+}
+
+/* ---------- 删除 / 恢复整行 ---------- */
+function deleteRow(node){
+  const preview = (node.textContent || '').trim().slice(0, 24);
+  if(!confirm('删除这一行？\n\n「' + (preview || '(空行)') + '」\n\n（可在「恢复初始内容」中找回）')) return;
+  node.setAttribute('data-deleted','1');
+  saveDeletedRows(); scheduleSave();
+  flash('已删除该行 · 点「恢复初始内容」可找回', 1800);
+}
+function saveDeletedRows(){
+  const keys = Array.from(document.querySelectorAll('.edit-row[data-deleted="1"]')).map(r => rowKey(r)).filter(Boolean);
+  try{ localStorage.setItem(DEL_KEY, JSON.stringify(keys)); }catch(e){}
+}
+function loadDeletedRows(){
+  let keys = null;
+  try{ keys = JSON.parse(localStorage.getItem(DEL_KEY) || 'null'); }catch(e){}
+  if(!Array.isArray(keys) || !keys.length) return;
+  const set = new Set(keys);
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(set.has(rowKey(row))) row.setAttribute('data-deleted','1');
+  });
+}
+
+/* ========== 3. 附件：行内小胶囊 ========== */
+function rowKey(rowNode){
+  if(rowNode.dataset.editKey) return rowNode.dataset.editKey;
+  const inner = rowNode.querySelector('[contenteditable="true"]');
+  if(inner && inner.dataset.editKey) return inner.dataset.editKey;
+  if(!rowNode.dataset.rowKey) rowNode.dataset.rowKey = 'r' + Math.random().toString(36).slice(2,9);
+  return rowNode.dataset.rowKey;
+}
+
+let currentPickerRow = null;
+function pickFileFor(node){
+  currentPickerRow = node;
+  const inp = document.getElementById('fileInput');
+  inp.value = '';
+  inp.click();
+}
+
+function insertChip(rowNode, meta){
+  const chip = document.createElement('a');
+  chip.className = 'attach-chip';
+  chip.href = meta.dataUrl;
+  chip.setAttribute('download', meta.name);
+  chip.dataset.attach = '1';
+  chip.dataset.attachId = meta.id;
+  chip.setAttribute('contenteditable','false');
+  chip.title = meta.name + ' · ' + humanSize(meta.size) + '（点击下载）';
+  chip.innerHTML =
+    '<span class="ci">' + (EXT_ICO[fileExt(meta.name)] || '📎') + '</span>' +
+    '<span class="cn">' + escapeHtml(meta.name) + '</span>' +
+    '<button class="cx" type="button" title="删除附件">✕</button>';
+  chip.querySelector('.cx').addEventListener('click', ev => {
+    ev.preventDefault(); ev.stopPropagation();
+    if(!confirm('删除附件「' + meta.name + '」？')) return;
+    chip.remove(); saveInlineAtts(); scheduleSave();
+  });
+  const actions = actionsOf(rowNode);
+  if(actions) actions.parentElement.insertBefore(chip, actions);
+  else rowNode.appendChild(chip);
+}
+
+/* ========== 4. 附件持久化（按行键存 Base64） ========== */
+function saveInlineAtts(){
+  const data = {};
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const chips = chipsOf(row);
+    if(!chips.length) return;
+    data[rowKey(row)] = Array.from(chips).map(c => ({
+      id: c.dataset.attachId,
+      name: c.getAttribute('download') || '',
+      href: c.getAttribute('href')
+    }));
+  });
+  try{ localStorage.setItem(ATTACH_KEY, JSON.stringify(data)); }
+  catch(e){ flash('附件较大，本机暂存失败（导出仍可用）', 2600); }
+}
+function loadInlineAtts(){
+  let data = null;
+  try{ data = JSON.parse(localStorage.getItem(ATTACH_KEY) || 'null'); }catch(e){}
+  if(!data) return;
+  document.querySelectorAll('.edit-row').forEach(row => {
+    const key = rowKey(row);
+    const items = data[key];
+    if(!Array.isArray(items) || !items.length) return;
+    const existing = new Set(Array.from(chipsOf(row)).map(c => c.dataset.attachId));
+    items.forEach(it => {
+      if(!it || !it.href || existing.has(it.id)) return;
+      insertChip(row, { id: it.id, name: it.name, size: dataUrlSize(it.href), dataUrl: it.href });
+    });
+  });
+}
+function dataUrlSize(u){ const c=u.indexOf(','); if(c<0)return 0; return Math.floor((u.length-c-1)*3/4); }
+
+/* ========== 5. 暂存 / 载入 / 恢复 ========== */
+let saveTimer = null;
+function scheduleSave(){
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try{
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText()));
+      saveInlineAtts();
+      flash('已暂存到本机浏览器 · 点「保存并导出 HTML」写入文件', 1400);
+    }catch(e){ console.warn('暂存失败', e); }
+  }, 400);
+}
+function flash(msg, ms){
+  const f = document.getElementById('flash');
+  if(msg !== undefined) f.innerHTML = msg;
+  f.classList.add('show');
+  clearTimeout(flash._t);
+  flash._t = setTimeout(() => f.classList.remove('show'), ms || 1600);
+}
+function applyText(arr){
+  if(!Array.isArray(arr)) return;
+  const byKey = {};
+  arr.forEach(it => { if(it && it.key) byKey[it.key] = it.html; });
+  editableNodes().forEach(n => {
+    const k = n.dataset.editKey;
+    if(k && Object.prototype.hasOwnProperty.call(byKey, k)){
+      const tmp = document.createElement('div');
+      tmp.innerHTML = byKey[k];
+      tmp.querySelectorAll('.row-actions, .attach-chip').forEach(el => el.remove());
+      n.innerHTML = tmp.innerHTML;
+    }
+  });
+  document.querySelectorAll('.edit-row').forEach(row => {
+    row.classList.remove('editing');
+    row.querySelectorAll('.row-actions').forEach(a => a.remove());
+    row.dataset.rowReady = '';
+    setupRow(row);
+  });
+}
+function loadText(){
+  let d=null; try{ d=JSON.parse(localStorage.getItem(STORAGE_KEY)||'null'); }catch(e){}
+  applyText(d);
+}
+function resetAll(){
+  if(!confirm('确定恢复为初始内容？本机已保存的编辑、删除的行与上传的附件都将被清除。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(ATTACH_KEY);
+  localStorage.removeItem(DEL_KEY);
+  applyText(JSON.parse(initialTextSnapshot));
+  document.querySelectorAll('.edit-row').forEach(row => {
+    chipsOf(row).forEach(c => c.remove());
+    row.removeAttribute('data-deleted');
+    if(row.tagName === 'TR') row.querySelectorAll('td,th').forEach(c => c.removeAttribute('data-deleted'));
+  });
+  flash('已恢复为初始内容', 1600);
+}
+
+/* ========== 6. 导出 ========== */
+function exportHtml(){
+  try{ localStorage.setItem(STORAGE_KEY, JSON.stringify(collectText())); saveInlineAtts(); }catch(e){}
+  const clone = document.documentElement.cloneNode(true);
+  clone.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+  const html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  const blob = new Blob([html], {type:'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = EXPORT_NAME;
+  document.body.appendChild(a); a.click(); a.remove();
+  flash('已导出 <b>' + EXPORT_NAME + '</b>（一般保存在「下载」文件夹）<br>'
+      + '该文件已内嵌全部编辑内容与附件，可直接替换原文件对外发送', 5200);
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/* ========== 7. 初始化 ========== */
+document.addEventListener('keydown', e => {
+  if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's'){ e.preventDefault(); exportHtml(); }
+});
+
+(function init(){
+  markEditable(document.body);
+
+  // 表格行以 <tr> 为「一行」单位；其余以 li / .note / h1-h4 / 卡片标题等为行
+  document.querySelectorAll('tbody tr').forEach(setupRow);
+  document.querySelectorAll('li, .note, h1, h2, h3, h4, footer').forEach(setupRow);
+
+  assignKeys();
+  initialTextSnapshot = JSON.stringify(collectText());
+
+  // 编辑链接/胶囊内文字时阻止跳转
+  document.addEventListener('click', e => {
+    const ed = e.target.closest('[contenteditable="true"]');
+    if(ed && ed.closest('a')) e.preventDefault();
+  });
+
+  // 仅点中某一行时才显示该行的上传/删除按钮；点到别处即隐藏
+  document.addEventListener('click', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    document.querySelectorAll('.edit-row.editing').forEach(r => { if(r !== row) r.classList.remove('editing'); });
+    if(row) row.classList.add('editing');
+  });
+  document.addEventListener('focusout', e => {
+    const row = e.target.closest && e.target.closest('.edit-row');
+    if(!row) return;
+    setTimeout(() => { if(!row.contains(document.activeElement)) row.classList.remove('editing'); }, 0);
+  });
+  document.addEventListener('click', e => {
+    if(!e.target.closest || !e.target.closest('.edit-row')){
+      document.querySelectorAll('.edit-row.editing').forEach(r => r.classList.remove('editing'));
+    }
+  });
+
+  // 先恢复文字（会重建行内容），再挂附件与删除标记
+  loadText();
+  loadInlineAtts();
+  loadDeletedRows();
+  document.querySelectorAll('.edit-row').forEach(row => {
+    if(!actionsOf(row)){ row.dataset.rowReady=''; setupRow(row); }
+  });
+
+  document.getElementById('fileInput').addEventListener('change', e => {
+    const file = e.target.files && e.target.files[0];
+    const row = currentPickerRow;
+    e.target.value = '';
+    if(!file || !row) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      insertChip(row, {
+        id: 'f' + Date.now().toString(36) + Math.random().toString(36).slice(2,6),
+        name: file.name, size: file.size, dataUrl: reader.result
+      });
+      saveInlineAtts(); scheduleSave();
+      flash('已在该行后添加附件「' + escapeHtml(file.name) + '」', 2200);
+    };
+    reader.readAsDataURL(file);
+  });
+
+  editableNodes().forEach(n => n.addEventListener('input', scheduleSave));
+})();
+
+/* ---------- 左侧导航滚动联动 ---------- */
+(function(){
+  const nav=document.getElementById('sideNav');
+  if(!nav)return;
+  const links=[...nav.querySelectorAll('a')];
+  const sections=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function activate(){
+    const y=window.scrollY+130;
+    let current=sections[0];
+    sections.forEach(s=>{if(s.offsetTop<=y)current=s});
+    links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+current.id));
+  }
+  links.forEach(a=>a.addEventListener('click',e=>{
+    const target=document.querySelector(a.getAttribute('href'));
+    if(target){e.preventDefault();target.scrollIntoView({behavior:'smooth',block:'start'});history.replaceState(null,'','#'+target.id)}
+  }));
+  /* O级分组折叠：点 O 名 = 折叠/展开（若需跳转按住 Ctrl/Cmd 或点 caret） */
+  nav.querySelectorAll('.nav-o').forEach(o=>{
+    o.addEventListener('click',e=>{
+      if(e.metaKey||e.ctrlKey)return;
+      e.preventDefault();
+      o.closest('.nav-group').classList.toggle('collapsed');
+    });
+  });
+  /* 折叠时如 active 项被隐藏，自动展开所在组 */
+  const revealActive=()=>{
+    const act=nav.querySelector('a.active.nav-kr');
+    if(act&&act.offsetParent===null)act.closest('.nav-group').classList.remove('collapsed');
+  };
+  new MutationObserver(revealActive).observe(nav,{attributes:true,subtree:true,attributeFilter:['class']});
+  window.addEventListener('scroll',activate,{passive:true});
+  window.addEventListener('resize',activate);
+  activate();
+})();
+
+
+</script>
+</body>
+</html>

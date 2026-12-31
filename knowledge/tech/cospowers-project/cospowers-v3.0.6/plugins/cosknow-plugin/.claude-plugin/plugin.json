@@ -1,0 +1,19 @@
+{
+  "name": "cosknow",
+  "version": "2.5.3",
+  "description": "AI-driven knowledge base management — init, publish, sync, and query knowledge repos for any codebase",
+  "author": {
+    "name": "CosKnow",
+    "url": "https://github.com/zgsm-sangfor/CosKnow"
+  },
+  "homepage": "https://github.com/zgsm-sangfor/CosKnow/tree/v2",
+  "repository": "https://github.com/zgsm-sangfor/CosKnow.git",
+  "license": "MIT",
+  "keywords": [
+    "knowledge-base",
+    "documentation",
+    "code-analysis",
+    "rag",
+    "graphify"
+  ]
+}

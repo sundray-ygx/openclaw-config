@@ -1,0 +1,32 @@
+{
+  "name": "cospowers-overall-design",
+  "version": "3.0.8",
+  "description": "CoSpowers 3.0 overall architecture and OpenAPI design workflow for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "overall-design",
+    "architecture",
+    "trd",
+    "openapi",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Overall Design",
+    "shortDescription": "Create and evaluate overall architecture designs",
+    "longDescription": "Run the CoSpowers overall-design workflow covering architecture, OpenAPI, design execution, and independent quality evaluation.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create the overall design and OpenAPI from the confirmed requirements.",
+      "Evaluate and improve the current overall design."
+    ]
+  }
+}

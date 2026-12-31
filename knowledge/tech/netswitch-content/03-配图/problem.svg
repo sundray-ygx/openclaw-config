@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#101A2E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1440" fill="url(#bg2)"/>
+
+  <text x="80" y="118" fill="#5B7CFA" font-size="28" letter-spacing="4">01 · 根因</text>
+  <text x="78" y="216" fill="#FFFFFF" font-size="74" font-weight="700">为什么会漂移？</text>
+  <text x="80" y="278" fill="#8FA6D6" font-size="32">两块网卡各有一条默认路由，度量值小的赢</text>
+
+  <rect x="80" y="322" width="920" height="452" rx="22" fill="#151F34" stroke="#2A3752" stroke-width="2"/>
+  <text x="122" y="384" fill="#DCE6F8" font-size="34" font-weight="700">以前：两条默认路由并存</text>
+
+  <text x="122" y="450" fill="#61759B" font-size="26">网卡</text>
+  <text x="360" y="450" fill="#61759B" font-size="26">默认路由</text>
+  <text x="640" y="450" fill="#61759B" font-size="26">下一跳</text>
+  <text x="840" y="450" fill="#61759B" font-size="26">度量</text>
+  <line x1="122" y1="474" x2="958" y2="474" stroke="#2A3752" stroke-width="2"/>
+
+  <text x="122" y="530" fill="#CFDCF5" font-size="28">无线</text>
+  <text x="360" y="530" fill="#CFDCF5" font-size="28">0.0.0.0/0</text>
+  <text x="640" y="530" fill="#CFDCF5" font-size="28">192.0.2.1</text>
+  <text x="840" y="530" fill="#CFDCF5" font-size="28">100</text>
+
+  <text x="122" y="596" fill="#FF9F9F" font-size="28">有线</text>
+  <text x="360" y="596" fill="#FF9F9F" font-size="28">0.0.0.0/0</text>
+  <text x="640" y="596" fill="#FF9F9F" font-size="28">10.10.20.1</text>
+  <text x="840" y="596" fill="#FF9F9F" font-size="28">20</text>
+
+  <rect x="122" y="628" width="836" height="2" fill="#2A3752"/>
+  <text x="122" y="692" fill="#EF4444" font-size="32" font-weight="700">20 &lt; 100，有线赢</text>
+  <text x="122" y="742" fill="#8FA6D6" font-size="28">于是所有上网流量，都跑去了一条不通外网的路</text>
+
+  <rect x="80" y="806" width="920" height="150" rx="22" fill="#1E1720" stroke="#5A2A33" stroke-width="2"/>
+  <text x="122" y="866" fill="#FFB4B4" font-size="32" font-weight="700">删掉它？一分钟内自己回来</text>
+  <text x="122" y="920" fill="#A8899A" font-size="27">每次链路重置 / 待机唤醒 / 租约续期，DHCP 都把网关重新装一遍</text>
+
+  <rect x="80" y="1000" width="920" height="330" rx="22" fill="#10201A" stroke="#1F4A38" stroke-width="2"/>
+  <text x="122" y="1062" fill="#9BE7C0" font-size="34" font-weight="700">现在：让系统拒绝安装</text>
+
+  <rect x="122" y="1096" width="836" height="86" rx="12" fill="#0A1611"/>
+  <text x="150" y="1152" fill="#7BE3AE" font-size="28" font-family="Consolas, Menlo, monospace">IgnoreDefaultRoutes = Enabled</text>
+
+  <text x="122" y="1236" fill="#C9E6D8" font-size="28">这块网卡上不再产生默认路由——不是删，是不装</text>
+  <text x="122" y="1288" fill="#7E9E8F" font-size="26">这才是从「追着改」变成「一开始就不允许」</text>
+
+  <text x="80" y="1400" fill="#4A5C7E" font-size="26">IP 均为示例</text>
+</svg>

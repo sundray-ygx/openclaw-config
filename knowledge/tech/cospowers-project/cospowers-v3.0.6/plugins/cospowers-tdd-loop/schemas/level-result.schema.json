@@ -1,0 +1,28 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Deterministic TDD level result",
+  "type": "object",
+  "required": ["workflowRunId", "level", "runId", "round", "verdictExitCode", "sourceIdentity", "identity", "progressDigest"],
+  "additionalProperties": false,
+  "properties": {
+    "workflowRunId": {"type": "string", "minLength": 1},
+    "level": {"enum": ["L1", "L2"]},
+    "runId": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "verdictExitCode": {"enum": [0, 1, 2, 3, 10]},
+    "sourceIdentity": {"type": "string", "minLength": 1},
+    "identity": {
+      "type": "object",
+      "required": ["tasksDigest", "gateDigest", "checkerDigest"],
+      "additionalProperties": false,
+      "properties": {
+        "tasksDigest": {"type": "string", "minLength": 1},
+        "gateDigest": {"type": "string", "minLength": 1},
+        "checkerDigest": {"type": "string", "minLength": 1}
+      }
+    },
+    "progressDigest": {"type": "string", "minLength": 1},
+    "fragmentsPath": {"type": "string", "minLength": 1},
+    "verdictProofPath": {"type": "string", "minLength": 1}
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "cospowers-system-requirements",
+  "version": "3.2.18",
+  "description": "CoSpowers TR2 system-requirements workflow for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "requirements",
+    "system-requirements",
+    "tr2",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers System Requirements",
+    "shortDescription": "Create and evaluate TR2 system requirements",
+    "longDescription": "Run the CoSpowers TR2 workflow with scoped context, coordinated writers, candidate integration, and checklist-based evaluation.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create the TR2 system requirements from the confirmed TR1.",
+      "Evaluate and finalize the current system requirements."
+    ]
+  }
+}

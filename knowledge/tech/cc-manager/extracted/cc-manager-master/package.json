@@ -1,0 +1,30 @@
+{
+  "name": "cc_remote_ctrl",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "pytest tests/",
+    "test:ui": "pytest tests/ --headed",
+    "test:debug": "pytest tests/ --headed --slowmo=500"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "ansi-to-html": "^0.7.2",
+    "docx": "^9.6.1",
+    "express": "^5.2.1",
+    "node-notifier": "^10.0.1",
+    "node-pty": "^1.1.0",
+    "sql.js": "^1.14.1",
+    "uuid": "^13.0.0",
+    "ws": "^8.20.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.49",
+    "playwright": "1.49"
+  }
+}

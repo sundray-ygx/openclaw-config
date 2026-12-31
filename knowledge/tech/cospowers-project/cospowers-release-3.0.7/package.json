@@ -1,0 +1,15 @@
+{
+  "name": "cospowers-v3",
+  "version": "3.0.7",
+  "private": true,
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "test": "node --test",
+    "changelog": "node scripts/update-changelog.mjs",
+    "check:versions": "node scripts/check-plugin-versions.mjs",
+    "bump:versions": "node scripts/bump-plugin-versions.mjs",
+    "quality-gate": "node scripts/quality-gate.mjs"
+  }
+}

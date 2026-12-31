@@ -1,0 +1,787 @@
+#!/usr/bin/env node
+/* pev —— PEV 框架的确定性 CLI(Node.js,零依赖:仅用内置 fs/path/crypto/process)。
+ * 子命令即命门脚本。从 Python 版逐一对齐移植:退出码语义/fail-closed 命门/F1 凭证互锁
+ * 全部保持不变。运行:node <此文件> <子命令> ...  (无需编译、无 node_modules)。 */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+const crypto = require('crypto');
+
+// ── 基础工具 ─────────────────────────────────────────────────────────────
+function die(msg, code) {
+  process.stderr.write(String(msg) + '\n');
+  process.exit(code);
+}
+
+function atomicWrite(p, data) {
+  const dir = path.dirname(path.resolve(p)) || '.';
+  fs.mkdirSync(dir, { recursive: true });
+  const tmp = path.join(dir, '.pev-tmp-' + process.pid + '-' + Date.now());
+  try {
+    const fd = fs.openSync(tmp, 'w');
+    try {
+      fs.writeFileSync(fd, data, { encoding: 'utf8' });
+      fs.fsyncSync(fd);
+    } finally {
+      fs.closeSync(fd);
+    }
+    fs.renameSync(tmp, p);
+  } catch (e) {
+    try { fs.unlinkSync(tmp); } catch (_) { /* ignore */ }
+    throw e;
+  }
+}
+
+function readJson(p) {
+  // 抛错语义对齐 Python:文件不可读/JSON 非法都抛异常,由调用点 fail-closed 处理。
+  return JSON.parse(fs.readFileSync(p, 'utf8'));
+}
+
+function readText(p) {
+  return fs.readFileSync(p, 'utf8');
+}
+
+function existsNonEmpty(p) {
+  try { return fs.statSync(p).size > 0; } catch (_) { return false; }
+}
+
+function isPlainObject(v) {
+  return v !== null && typeof v === 'object' && !Array.isArray(v);
+}
+
+// 规范化 JSON(递归排序对象键、紧凑分隔符),对齐 Python json.dumps(sort_keys=True,
+// separators=(",",":"), ensure_ascii=False)。用于 gate 哈希与深比较。
+function canonicalJson(v) {
+  if (Array.isArray(v)) return '[' + v.map(canonicalJson).join(',') + ']';
+  if (isPlainObject(v)) {
+    const keys = Object.keys(v).sort();
+    return '{' + keys.map(k => JSON.stringify(k) + ':' + canonicalJson(v[k])).join(',') + '}';
+  }
+  return JSON.stringify(v);
+}
+
+function deepEqual(a, b) {
+  return canonicalJson(a) === canonicalJson(b);
+}
+
+// Python round():四舍六入五成双(round-half-to-even),对齐聚合分数
+function pyRound(x, ndigits) {
+  const m = Math.pow(10, ndigits);
+  const y = x * m;
+  const f = Math.floor(y);
+  const diff = y - f;
+  let r;
+  if (diff > 0.5) r = f + 1;
+  else if (diff < 0.5) r = f;
+  else r = (f % 2 === 0) ? f : f + 1;
+  return r / m;
+}
+
+// ── 极简 argparse(错误一律 exit 2,对齐 Python argparse)────────────────────
+function argErr(ctx, msg) {
+  process.stderr.write(`pev ${ctx}: error: ${msg}\n`);
+  process.exit(2);
+}
+
+/* parseArgs(ctx, argv, positionals, options)
+ *  positionals: [{name, choices?, optional?}]
+ *  options: { '--flag': {dest, type?('int'), choices?, storeTrue?, required?, default?} } */
+function parseArgs(ctx, argv, positionals, options) {
+  const out = {};
+  for (const spec of Object.values(options)) {
+    if (spec.storeTrue) out[spec.dest] = false;
+    else out[spec.dest] = ('default' in spec) ? spec.default : null;
+  }
+  const pos = [];
+  for (let i = 0; i < argv.length; i++) {
+    let tok = argv[i];
+    if (tok.startsWith('--')) {
+      let val = null, hasEq = false;
+      const eq = tok.indexOf('=');
+      if (eq !== -1) { val = tok.slice(eq + 1); tok = tok.slice(0, eq); hasEq = true; }
+      const spec = options[tok];
+      if (!spec) argErr(ctx, `unrecognized argument: ${tok}`);
+      if (spec.storeTrue) { out[spec.dest] = true; continue; }
+      if (!hasEq) {
+        if (i + 1 >= argv.length) argErr(ctx, `argument ${tok}: expected one value`);
+        val = argv[++i];
+      }
+      if (spec.type === 'int') {
+        if (!/^-?\d+$/.test(val)) argErr(ctx, `argument ${tok}: invalid int value: '${val}'`);
+        val = parseInt(val, 10);
+      }
+      if (spec.choices && !spec.choices.includes(val)) {
+        argErr(ctx, `argument ${tok}: invalid choice: '${val}' (choose from ${spec.choices.join(', ')})`);
+      }
+      out[spec.dest] = val;
+    } else {
+      pos.push(tok);
+    }
+  }
+  // 定位参数
+  let pi = 0;
+  for (const p of positionals) {
+    if (pi >= pos.length) {
+      if (p.optional) { out[p.name] = ('default' in p) ? p.default : null; continue; }
+      argErr(ctx, `the following arguments are required: ${p.name}`);
+    }
+    const v = pos[pi++];
+    if (p.choices && !p.choices.includes(v)) {
+      argErr(ctx, `argument ${p.name}: invalid choice: '${v}' (choose from ${p.choices.join(', ')})`);
+    }
+    out[p.name] = v;
+  }
+  if (pi < pos.length) argErr(ctx, `unrecognized arguments: ${pos.slice(pi).join(' ')}`);
+  // 必填选项
+  for (const [flag, spec] of Object.entries(options)) {
+    if (spec.required && (out[spec.dest] === null || out[spec.dest] === undefined)) {
+      argErr(ctx, `the following arguments are required: ${flag}`);
+    }
+  }
+  return out;
+}
+
+// ── F1 通过凭证互锁 ──────────────────────────────────────────────────────
+// verdict 判 PASS 才产凭证,mark-complete 必须验凭证才推进状态。tamper-evident
+// (挡无意绕过 + 留审计痕迹),非 tamper-proof——故意用 sha256 而非 HMAC(零依赖 + 无密钥分发)。
+function sha256(s) {
+  return crypto.createHash('sha256').update(Buffer.from(s, 'utf8')).digest('hex');
+}
+function gateHash(gatePath) {
+  const gate = readJson(gatePath);
+  return sha256(canonicalJson(gate));
+}
+function proofToken(runId, stage, rnd, gh) {
+  return sha256(`${runId}|${stage}|${rnd}|${gh}`);
+}
+
+// ── doctor ───────────────────────────────────────────────────────────────
+function cmdDoctor() {
+  const major = parseInt(process.versions.node.split('.')[0], 10);
+  if (!(major >= 14)) die(`node too old: ${process.versions.node} < 14`, 10);
+  // 命门前提:一个能 shell out 的 shell —— 校验器(verifiers/*.sh)靠它跑。探不到硬失败。
+  const paths = (process.env.PATH || '').split(path.delimiter);
+  const exts = process.platform === 'win32' ? ['', '.exe'] : [''];
+  const hasShell = ['sh', 'bash'].some(sh =>
+    paths.some(d => exts.some(ext => { try { fs.accessSync(path.join(d, sh + ext), fs.constants.X_OK); return true; } catch (_) { return false; } })));
+  if (!hasShell) die('no POSIX shell (sh/bash) on PATH —— 无法调校验器,命门失效', 10);
+  try { fs.accessSync(process.cwd(), fs.constants.W_OK); }
+  catch (_) { die(`workspace not writable: ${process.cwd()}`, 10); }
+  process.stdout.write(`doctor: node ${process.versions.node} OK; shell OK; workspace writable OK\n`);
+  return 0;
+}
+
+// ── state ─────────────────────────────────────────────────────────────────
+function cmdState(argv) {
+  const a = parseArgs('state', argv,
+    [{ name: 'action', choices: ['init', 'arm-round', 'set-phase', 'set-status', 'mark-complete', 'bump-replan', 'assert-complete'] }],
+    {
+      '--path': { dest: 'path', required: true },
+      '--stage': { dest: 'stage' },
+      '--run-id': { dest: 'run_id' },
+      '--max-rounds': { dest: 'max_rounds', type: 'int', default: 3 },
+      '--max-replans': { dest: 'max_replans', type: 'int', default: 2 },
+      '--target': { dest: 'target', type: 'int', default: null },
+      '--phase': { dest: 'phase', choices: ['plan', 'execute', 'verify'], default: null },
+      '--status': { dest: 'status', choices: ['running', 'waiting-user', 'completed', 'technical-failed'], default: null },
+      '--proof': { dest: 'proof', default: null },
+      '--gate': { dest: 'gate', default: null },
+    });
+
+  if (a.action === 'init') {
+    if (fs.existsSync(a.path)) return 0; // 幂等:不覆盖已有台账
+    const st = {
+      protocolVersion: '3.0', stage: a.stage, runId: a.run_id,
+      status: 'running', currentPhase: 'plan',
+      round: 0, max_rounds: a.max_rounds,
+      replan_count: 0, max_replans: a.max_replans,
+      attempts: {}, incidents: [],
+    };
+    atomicWrite(a.path, JSON.stringify(st, null, 2));
+    return 0;
+  }
+
+  let st;
+  try { st = readJson(a.path); }
+  catch (e) {
+    // 台账损坏/不可读:assert-complete 读不出「completed」→ 码 2 拒串;其余写操作 → die(10),
+    // 绝不逃逸成 1(=RETRY 会误导编排器烧轮次)。
+    if (a.action === 'assert-complete') return 2;
+    die(`state 台账不可读(${a.path}): ${e.message}`, 10);
+  }
+
+  if (a.action === 'arm-round') {
+    if (a.target === null) die('arm-round 需 --target <轮次>(无裸自增模式)', 10);
+    if (a.target < 0) die(`arm-round --target 不可为负: ${a.target}`, 10);
+    if (st.round !== a.target) st.round = a.target;
+    atomicWrite(a.path, JSON.stringify(st, null, 2));
+    return 0;
+  }
+  if (a.action === 'set-phase') {
+    if (a.phase === null) die('set-phase 需 --phase <plan|execute|verify>', 10);
+    st.currentPhase = a.phase;
+    atomicWrite(a.path, JSON.stringify(st, null, 2));
+    return 0;
+  }
+  if (a.action === 'mark-complete') {
+    // F1 互锁:必须携带 verdict 产出的通过凭证 + 当时那道门,校验通过才置 completed。
+    if (!a.proof) die('mark-complete 需 --proof <verdict-pass.json>(F1 互锁:无凭证不推进状态)', 10);
+    if (!a.gate) die('mark-complete 需 --gate <gate.json>(校验凭证绑定的是当时那道门)', 10);
+    let pj;
+    try { pj = readJson(a.proof); } catch (e) { die(`通过凭证不可读: ${e.message}`, 10); }
+    let gh;
+    try { gh = gateHash(a.gate); } catch (e) { die(`gate 不可读: ${e.message}`, 10); }
+    const rnd = st.round;
+    if (pj.runId !== st.runId || pj.stage !== st.stage || pj.round !== rnd)
+      die('凭证与 state 的 runId/stage/round 不一致,拒绝推进(F1)', 10);
+    if (pj.gateHash !== gh)
+      die('凭证绑定的 gateHash 与当前 gate 不符(换门重放?),拒绝推进(F1)', 10);
+    if (pj.proof !== proofToken(st.runId, st.stage, rnd, gh))
+      die('凭证 proof 字段被篡改,拒绝推进(F1)', 10);
+    st.status = 'completed';
+    atomicWrite(a.path, JSON.stringify(st, null, 2));
+    return 0;
+  }
+  if (a.action === 'set-status') {
+    if (a.status === null) die('set-status 需 --status <running|waiting-user|completed|technical-failed>', 10);
+    st.status = a.status;
+    atomicWrite(a.path, JSON.stringify(st, null, 2));
+    return 0;
+  }
+  if (a.action === 'bump-replan') {
+    st.replan_count = (st.replan_count || 0) + 1;
+    atomicWrite(a.path, JSON.stringify(st, null, 2));
+    return st.replan_count > st.max_replans ? 2 : 0;
+  }
+  if (a.action === 'assert-complete') {
+    // 跨阶段接缝的确定性闸:status 只可能由 F1 互锁的 mark-complete 置成 completed,不可伪造。
+    return st.status === 'completed' ? 0 : 2;
+  }
+  die(`unknown state action: ${a.action}`, 10);
+}
+
+// ── context ────────────────────────────────────────────────────────────────
+function cmdContext(argv) {
+  const a = parseArgs('context', argv,
+    [{ name: 'action', choices: ['write-outputs', 'check-inputs', 'check-complete'] }],
+    {
+      '--handoff': { dest: 'handoff' },
+      '--context': { dest: 'context' },
+      '--stage-inputs': { dest: 'stage_inputs' },
+      '--outputs': { dest: 'outputs' },
+      '--inputs': { dest: 'inputs' },
+      '--strict': { dest: 'strict', storeTrue: true },
+    });
+
+  if (a.action === 'write-outputs') {
+    const h = readJson(a.handoff);
+    const ctx = fs.existsSync(a.context) ? readJson(a.context) : { protocolVersion: '3.0', available: {} };
+    if (!ctx.available) ctx.available = {};
+    const outs = h.outputs || {};
+    for (const k of Object.keys(outs)) ctx.available[k] = outs[k]; // 只写路径;覆盖写=幂等
+    atomicWrite(a.context, JSON.stringify(ctx, null, 2));
+    return 0;
+  }
+
+  if (a.action === 'check-inputs') {
+    const want = JSON.parse(a.stage_inputs);
+    const ctx = fs.existsSync(a.context) ? readJson(a.context) : { available: {} };
+    const avail = ctx.available || {};
+    const missing = Object.keys(want).filter(k => !(k in avail));
+    if (missing.length) {
+      process.stderr.write(`check-inputs: 缺料 ${JSON.stringify(missing)}\n`);
+      return a.strict ? 3 : 0; // 软门:非 strict 放行
+    }
+    return 0;
+  }
+
+  if (a.action === 'check-complete') {
+    // fail-closed:handoff 不可读/结构畸形 = 无法核对完整性 = 不放行(码 3),绝不裸崩成 1。
+    let h;
+    try { h = readJson(a.handoff); }
+    catch (e) { process.stderr.write(`check-complete: handoff 不可读: ${e.message}\n`); return 3; }
+    // fail-closed:--outputs/--inputs 畸形(非 JSON 或非对象)= 无法核对完整性 = 不放行(码 3),绝不裸崩成 1。
+    let outs, ins;
+    try { outs = JSON.parse(a.outputs); ins = JSON.parse(a.inputs); }
+    catch (e) { process.stderr.write(`check-complete: --outputs/--inputs 非合法 JSON: ${e.message}\n`); return 3; }
+    if (!isPlainObject(outs) || !isPlainObject(ins)) { process.stderr.write('check-complete: --outputs/--inputs 必须为 JSON 对象\n'); return 3; }
+    if (!isPlainObject(h)) { process.stderr.write('check-complete: handoff 非 JSON 对象\n'); return 3; }
+    const declared = h.outputs || {};
+    if (!isPlainObject(declared)) { process.stderr.write('check-complete: handoff.outputs 必须为对象\n'); return 3; }
+    const cov = ('coverage' in h) ? h.coverage : [];
+    if (!Array.isArray(cov) || cov.some(c => !isPlainObject(c))) {
+      process.stderr.write('check-complete: handoff.coverage 必须为对象数组\n'); return 3;
+    }
+    const problems = [];
+    for (const k of Object.keys(outs)) { // ① 产出齐备 + 非空
+      const p = declared[k];
+      if (!p || !fs.existsSync(p) || !existsNonEmpty(p)) problems.push(`output 缺失/空: ${k}`);
+    }
+    for (const k of Object.keys(declared)) { // ② 可读(挡二进制/编码坏产物)
+      try { readText(declared[k]); } catch (_) { problems.push(`不可读: ${k}`); }
+    }
+    const covered = new Set(cov.map(c => c.input));
+    for (const u of Object.keys(ins)) { // ③ 覆盖完整
+      if (!covered.has(u)) problems.push(`上游诉求未认领: ${u}`);
+    }
+    if (problems.length) {
+      process.stderr.write('check-complete FAILED:\n  ' + problems.join('\n  ') + '\n');
+      return 3;
+    }
+    return 0;
+  }
+  die(`unknown context action: ${a.action}`, 10);
+}
+
+// ── 裁决统一出口 ─────────────────────────────────────────────────────────
+function noVerdict(msg) {
+  process.stderr.write(`NO_VERDICT: ${msg}\n`);
+  process.stdout.write('NO_VERDICT\n');
+  return 3;
+}
+
+// ── 门原语注册表(扩展性脊柱,单一事实源)──────────────────────────────────
+// 新增一种 gate 原语 = 在此加一条 {required, eval}。verdict(裁决)、stage-lint(必填键校验)、
+// 合法集全部从这张表派生。eval 返回 [ok, unruleable];unruleable=true 表示证据不可裁 → NO_VERDICT。
+function numericMetric(frag, metric) {
+  const metrics = frag.metrics || {};
+  if (!(metric in metrics)) return [null, true];
+  const v = metrics[metric];
+  if (typeof v !== 'number' || !Number.isFinite(v)) return [null, true]; // bool/str/None → 不可裁
+  return [v, false];
+}
+
+const PRIMITIVES = {
+  pass_true: {
+    required: ['checker'],
+    eval: (frag) => [frag.pass === true, !('pass' in frag)],
+  },
+  metric_true: {
+    required: ['checker', 'metric'],
+    eval: (frag, rule) => {
+      const metrics = frag.metrics || {};
+      if (!(rule.metric in metrics)) return [false, true];
+      return [metrics[rule.metric] === true, false];
+    },
+  },
+  metric_max: {
+    required: ['checker', 'metric', 'value'],
+    eval: (frag, rule) => { const [v, bad] = numericMetric(frag, rule.metric); return bad ? [false, true] : [v <= rule.value, false]; },
+  },
+  metric_min: {
+    required: ['checker', 'metric', 'value'],
+    eval: (frag, rule) => { const [v, bad] = numericMetric(frag, rule.metric); return bad ? [false, true] : [v >= rule.value, false]; },
+  },
+  metric_range: {
+    required: ['checker', 'metric', 'lo', 'hi'],
+    eval: (frag, rule) => { const [v, bad] = numericMetric(frag, rule.metric); return bad ? [false, true] : [rule.lo <= v && v <= rule.hi, false]; },
+  },
+};
+
+function evalRule(frag, rule) {
+  const spec = PRIMITIVES[rule && rule.type];
+  if (!spec) return [false, true]; // 未知原语 = 不可裁(NO_VERDICT),绝不裸崩
+  return spec.eval(frag, rule);
+}
+
+function validateFragment(fr) {
+  // F2 运行时结构校验(手写,零依赖)。返回 null=合法,否则错因字符串。
+  if (!isPlainObject(fr)) return '片段非 JSON 对象';
+  const c = fr.checker;
+  if (typeof c !== 'string' || !c.trim()) return 'checker 必须为非空字符串';
+  if ('pass' in fr && typeof fr.pass !== 'boolean') return 'pass 存在时必须为布尔';
+  if ('metrics' in fr) {
+    const m = fr.metrics;
+    if (!isPlainObject(m)) return 'metrics 必须为对象';
+    for (const k of Object.keys(m)) {
+      const v = m[k];
+      // 只允许扁平标量:数/bool/str;禁嵌套对象/数组
+      if (!(typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string')) {
+        return `metrics[${k}] 必须为扁平标量(数/bool/str)`;
+      }
+    }
+  }
+  if ('findings' in fr && !Array.isArray(fr.findings)) return 'findings 必须为数组';
+  return null;
+}
+
+const GATE_TOP_KEYS = ['required', 'rules', 'max_rounds', 'human_review'];
+
+function validateGate(gate) {
+  // gate 结构校验 —— stage-lint(构建期)与 verdict(运行期)共用同一把尺(单一事实源)。
+  if (!isPlainObject(gate)) return 'gate 必须为 JSON 对象';
+  for (const k of Object.keys(gate)) { // 闭合顶层键:挡 score_min 等废弃/拼写错键
+    if (!GATE_TOP_KEYS.includes(k)) return `gate.json 含未知键: ${k}(仅允许 ${GATE_TOP_KEYS.join(',')})`;
+  }
+  if ('required' in gate && !Array.isArray(gate.required))
+    return 'gate.required 必须为数组(写成对象会被误当 checker 集侥幸放行)';
+  const rules = gate.rules;
+  if (rules !== undefined && rules !== null) {
+    if (!Array.isArray(rules)) return 'gate.rules 必须为数组';
+    for (const r of rules) {
+      if (!isPlainObject(r)) return `gate.rules 每条须为对象: ${JSON.stringify(r)}`;
+      const t = r.type;
+      if (!(t in PRIMITIVES)) return `gate.rules 用了未知原语 type: ${t}`;
+      for (const key of PRIMITIVES[t].required) {
+        if (!(key in r)) return `gate.rules ${t} 缺 ${key} 键: ${JSON.stringify(r)}`;
+      }
+    }
+  }
+  return null;
+}
+
+function listRoundFrags(dir) {
+  // 返回排序后的 *.json 全路径,对齐 sorted(glob(...))
+  let names;
+  try { names = fs.readdirSync(dir); } catch (_) { return []; }
+  return names.filter(n => n.endsWith('.json')).sort().map(n => path.join(dir, n));
+}
+
+function loadRoundFrags(fragmentsDir, rnd) {
+  // C7 只读加载某轮片段 → {checker: frag};best-effort:坏片段跳过,无有效则 null。
+  if (rnd < 1) return null;
+  const roundDir = path.join(fragmentsDir, `round-${rnd}`);
+  if (!fs.existsSync(roundDir) || !fs.statSync(roundDir).isDirectory()) return null;
+  const out = {};
+  for (const fp of listRoundFrags(roundDir)) {
+    let fr;
+    try { fr = readJson(fp); } catch (_) { continue; }
+    if (isPlainObject(fr) && typeof fr.checker === 'string' && validateFragment(fr) === null) {
+      out[fr.checker] = fr;
+    }
+  }
+  return Object.keys(out).length ? out : null;
+}
+
+function clearProof(p) {
+  if (p && fs.existsSync(p)) { try { fs.unlinkSync(p); } catch (_) { /* ignore */ } }
+}
+
+// ── verdict ────────────────────────────────────────────────────────────────
+function cmdVerdict(argv) {
+  const a = parseArgs('verdict', argv, [], {
+    '--fragments-dir': { dest: 'fragments_dir', required: true },
+    '--state': { dest: 'state', required: true },
+    '--gate': { dest: 'gate', required: true },
+    '--proof-out': { dest: 'proof_out', default: null },
+    '--prev-fragments-dir': { dest: 'prev_fragments_dir', default: null },
+  });
+
+  // 开局先清同路径旧凭证:此后只有本次判 PASS 才会重新写出。任何非 PASS 结局
+  // ——RETRY / EXHAUSTED / REGRESSED,以及 fail-closed 提前返回的 NO_VERDICT
+  // ——都不留凭证,mark-complete 无从复用上一次的 PASS。放在参数解析之后、
+  // 一切可能提前 return 的校验之前,才盖得住 noVerdict() 那些早退路径。
+  clearProof(a.proof_out);
+
+  let st;
+  try { st = readJson(a.state); } catch (e) { return noVerdict(`state 不可读: ${e.message}`); }
+  // F6 fail-closed:round/max_rounds 缺失或非整数 → NO_VERDICT(Number.isInteger 天然排除 bool/float/str)
+  const rnd = st.round, maxRounds = st.max_rounds;
+  if (!Number.isInteger(rnd) || !Number.isInteger(maxRounds))
+    return noVerdict('state 缺 round/max_rounds 或非整数,拒绝按默认轮次裁决');
+
+  let gate;
+  try { gate = readJson(a.gate); } catch (e) { return noVerdict(`gate 不可读: ${e.message}`); }
+  const badGate = validateGate(gate);
+  if (badGate) return noVerdict(`gate 结构非法: ${badGate}`);
+  const required = gate.required || [];
+  const rules = gate.rules || [];
+  if (!required.length) return noVerdict('gate.required 为空/缺失,拒绝零证据放行');
+
+  const roundDir = path.join(a.fragments_dir, `round-${rnd}`);
+  const frags = {};
+  for (const fp of listRoundFrags(roundDir)) {
+    let fr;
+    try { fr = readJson(fp); } catch (e) { return noVerdict(`片段不可读(${path.basename(fp)}): ${e.message}`); }
+    if (!isPlainObject(fr) || !('checker' in fr)) return noVerdict(`片段缺 checker 键: ${path.basename(fp)}`);
+    const bad = validateFragment(fr);
+    if (bad) return noVerdict(`片段结构非法(${path.basename(fp)}): ${bad}`);
+    const c = fr.checker;
+    if (c in frags && (fr.pass !== frags[c].pass || !deepEqual(fr.metrics, frags[c].metrics)))
+      return noVerdict(`同名 checker=${c} 存在冲突证据,拒绝侥幸裁决`);
+    frags[c] = fr;
+  }
+
+  const missing = [];
+  for (const c of required) if (!(c in frags)) missing.push(c);
+  for (const r of rules) if ('checker' in r && !(r.checker in frags) && !missing.includes(r.checker)) missing.push(r.checker);
+  if (missing.length) return noVerdict(`本轮(round ${rnd})缺片段 ${JSON.stringify(Array.from(new Set(missing)).sort())}`);
+
+  const ruled = new Set(rules.map(r => r.checker));
+  const effective = rules.slice();
+  for (const c of required) if (!ruled.has(c)) effective.push({ checker: c, type: 'pass_true' });
+
+  const failed = [];
+  for (const rule of effective) {
+    const [ok, unruleable] = evalRule(frags[rule.checker], rule);
+    if (unruleable) return noVerdict(`${rule.checker} 缺/非数值 metric ${rule.metric}`);
+    if (!ok) failed.push(rule);
+  }
+  for (const rule of effective) {
+    process.stderr.write(`  rule ${JSON.stringify(rule)} -> ${failed.includes(rule) ? 'FAIL' : 'ok'}\n`);
+  }
+
+  if (failed.length) {
+    // 旧凭证已在开局统一清除,此处不必再清。
+    // C7 收敛守卫(opt-in):本轮 fail 规则在上一轮曾 ok = 非单调回归 → EXHAUSTED 交人。
+    if (a.prev_fragments_dir) {
+      const prev = loadRoundFrags(a.prev_fragments_dir, rnd - 1);
+      if (prev !== null) {
+        for (const rule of failed) {
+          const c = rule.checker;
+          if (!(c in prev)) continue;
+          const [prevOk, prevBad] = evalRule(prev[c], rule);
+          if (!prevBad && prevOk) {
+            process.stderr.write(`REGRESSED: ${c} 上一轮通过本轮回归,非单调,交人\n`);
+            process.stdout.write('REGRESSED\n'); return 2;
+          }
+        }
+      }
+    }
+    if (rnd < maxRounds) { process.stdout.write('RETRY\n'); return 1; }
+    process.stdout.write('EXHAUSTED\n'); return 2;
+  }
+
+  // PASS:仅在显式 --proof-out 时产凭证
+  if (a.proof_out) {
+    const gh = gateHash(a.gate);
+    const pj = { runId: st.runId, stage: st.stage, round: rnd, gateHash: gh, proof: proofToken(st.runId, st.stage, rnd, gh) };
+    atomicWrite(a.proof_out, JSON.stringify(pj, null, 2));
+  }
+  process.stdout.write('PASS\n'); return 0;
+}
+
+// ── aggregate(C5 反造假聚合)─────────────────────────────────────────────
+function cmdAggregate(argv) {
+  const a = parseArgs('aggregate', argv, [], {
+    '--spec': { dest: 'spec', required: true },
+    '--judgment': { dest: 'judgment', required: true },
+    '--checker': { dest: 'checker', required: true },
+  });
+
+  let spec, jud;
+  try { spec = readJson(a.spec); jud = readJson(a.judgment); }
+  catch (e) { die(`aggregate 读取输入失败: ${e.message}`, 10); }
+
+  const items = spec.items, weights = spec.weights, deductions = spec.deductions, flagsCfg = spec.flags;
+  if (!Array.isArray(items) || !isPlainObject(weights) || !isPlainObject(deductions) || !Array.isArray(flagsCfg))
+    die('spec 结构不完整(需 items[]/weights{}/deductions{}/flags[])', 10);
+  for (const it of items) if (!isPlainObject(it) || !('id' in it)) die(`spec.items 每项须为含 id 的对象: ${JSON.stringify(it)}`, 10);
+
+  const jitems = jud.items, jflags = jud.flags;
+  if (!isPlainObject(jitems) || !isPlainObject(jflags)) die('judgment 必须含 items{} 与 flags{} 两个对象', 10);
+
+  const cfgIds = new Set(items.map(it => it.id));
+  const jiKeys = new Set(Object.keys(jitems));
+  if (canonicalJson(Array.from(cfgIds).sort()) !== canonicalJson(Array.from(jiKeys).sort())) {
+    const miss = Array.from(cfgIds).filter(x => !jiKeys.has(x)).sort();
+    const extra = Array.from(jiKeys).filter(x => !cfgIds.has(x)).sort();
+    die(`item 判定集与 spec 不一致 缺=${JSON.stringify(miss)} 多=${JSON.stringify(extra)}`, 10);
+  }
+  const flagSet = new Set(flagsCfg);
+  const jfKeys = new Set(Object.keys(jflags));
+  if (canonicalJson(Array.from(flagSet).sort()) !== canonicalJson(Array.from(jfKeys).sort()))
+    die(`flag 判定集与 spec 不一致 需=${JSON.stringify(Array.from(flagSet).sort())} 得=${JSON.stringify(Array.from(jfKeys).sort())}`, 10);
+
+  for (const [k, v] of [...Object.entries(jitems), ...Object.entries(jflags)])
+    if (typeof v !== 'boolean') die(`判定 ${k} 取值必须为布尔,得到 ${JSON.stringify(v)}`, 10);
+
+  const dimScore = {}; for (const d of Object.keys(weights)) dimScore[d] = 100.0;
+  const sevCount = {}; for (const s of Object.keys(deductions)) sevCount[s] = 0;
+  const findings = [];
+  for (const it of items) {
+    const rid = it.id, dim = it.dimension, sev = it.severity;
+    if (!(dim in dimScore)) die(`item ${rid} 维度 ${dim} 不在 weights 中`, 10);
+    if (!(sev in deductions)) die(`item ${rid} severity ${sev} 无对应扣分`, 10);
+    if (jitems[rid] === true) continue;
+    const ded = deductions[sev];
+    if (typeof ded !== 'number' || !Number.isFinite(ded)) die(`severity ${sev} 扣分非数值`, 10);
+    dimScore[dim] -= ded;
+    sevCount[sev] += 1;
+    findings.push({ id: rid, dimension: dim, severity: sev, detail: it.check || '' });
+  }
+  for (const d of Object.keys(dimScore)) if (dimScore[d] < 0) dimScore[d] = 0.0;
+
+  let weighted = 0.0;
+  for (const [d, w] of Object.entries(weights)) {
+    if (typeof w !== 'number' || !Number.isFinite(w)) die(`weights[${d}] 非数值`, 10);
+    weighted += dimScore[d] * w;
+  }
+  weighted = pyRound(weighted, 2);
+
+  const metrics = { weightedScore: weighted };
+  for (const [sev, n] of Object.entries(sevCount)) metrics[`${sev}Count`] = n;
+  for (const [name, hit] of Object.entries(jflags)) {
+    metrics[name] = hit;
+    if (hit === false) findings.push({ id: name, dimension: 'flag', severity: 'Critical', detail: `flag ${name} 未满足` });
+  }
+
+  const fragment = { checker: a.checker, metrics: metrics, findings: findings };
+  process.stdout.write(JSON.stringify(fragment) + '\n'); // 只吐证据;结论交给 verdict
+  return 0;
+}
+
+// ── launch ───────────────────────────────────────────────────────────────
+function cmdLaunch(argv) {
+  const a = parseArgs('launch', argv,
+    [{ name: 'action', choices: ['recover', 'prepare'] }],
+    {
+      '--phase-dir': { dest: 'phase_dir' },
+      '--run-id': { dest: 'run_id' },
+      '--attempt': { dest: 'attempt', type: 'int', default: 1 },
+      '--max-attempts': { dest: 'max_attempts', type: 'int', default: 3 },
+      '--envelope-out': { dest: 'envelope_out' },
+      '--stage': { dest: 'stage' },
+      '--phase': { dest: 'phase' },
+      '--round': { dest: 'round', type: 'int', default: 1 },
+      '--artifact-root': { dest: 'artifact_root' },
+      '--inputs': { dest: 'inputs', default: '{}' },
+    });
+
+  if (a.action === 'recover') {
+    const result = path.join(a.phase_dir, 'result.json');
+    const ckpt = path.join(a.phase_dir, 'checkpoint.json');
+    if (fs.existsSync(result)) {
+      const r = readJson(result);
+      if (r.runId === a.run_id && (r.attempt || 0) <= a.attempt) { process.stdout.write('consume-result\n'); return 0; }
+    }
+    if (fs.existsSync(ckpt)) { process.stdout.write('resume-checkpoint\n'); return 0; }
+    if (a.attempt <= a.max_attempts) { process.stdout.write('restart-phase\n'); return 0; }
+    process.stdout.write('technical-failure\n'); return 10;
+  }
+  if (a.action === 'prepare') {
+    const env = {
+      protocolVersion: '3.0', stage: a.stage, phase: a.phase,
+      runId: a.run_id, attempt: a.attempt, round: a.round,
+      artifactRoot: a.artifact_root, inputs: JSON.parse(a.inputs),
+    };
+    if (a.phase_dir) {
+      env.checkpointPath = path.join(a.phase_dir, 'checkpoint.json');
+      env.resultPath = path.join(a.phase_dir, 'result.json');
+    }
+    atomicWrite(a.envelope_out, JSON.stringify(env, null, 2));
+    return 0;
+  }
+  die(`unknown launch action: ${a.action}`, 10);
+}
+
+// ── handoff ──────────────────────────────────────────────────────────────
+function loadOrInitHandoff(p, phase, runId) {
+  if (fs.existsSync(p)) return readJson(p);
+  return { protocolVersion: '3.0', phase: phase, runId: runId, outputs: {}, decisions: [], coverage: [], open_questions: [] };
+}
+
+function cmdHandoff(argv) {
+  const a = parseArgs('handoff', argv,
+    [
+      { name: 'action', choices: ['add-output', 'add-coverage', 'add-decision'] },
+      { name: 'a' }, { name: 'b' }, { name: 'c', optional: true, default: null },
+    ],
+    {
+      '--handoff': { dest: 'handoff', required: true },
+      '--phase': { dest: 'phase' },
+      '--run-id': { dest: 'run_id' },
+    });
+
+  const doc = loadOrInitHandoff(a.handoff, a.phase, a.run_id);
+  if (a.action === 'add-output') {
+    doc.outputs[a.a] = a.b;
+  } else if (a.action === 'add-coverage') {
+    doc.coverage = (doc.coverage || []).filter(c => c.input !== a.a);
+    doc.coverage.push({ input: a.a, coveredBy: a.b });
+  } else if (a.action === 'add-decision') {
+    doc.decisions.push({ id: a.a, what: a.b, why: a.c });
+  } else {
+    die(`unknown handoff action: ${a.action}`, 10);
+  }
+  atomicWrite(a.handoff, JSON.stringify(doc, null, 2));
+  return 0;
+}
+
+// ── stage-lint ──────────────────────────────────────────────────────────
+function parseStageMd(text) {
+  const m = text.match(/^---\s*\n([\s\S]*?)\n---/m);
+  if (!m) return {};
+  const body = m[1];
+  const out = {};
+  let cur = null;
+  for (const raw of body.split('\n')) {
+    if (!raw.trim()) continue;
+    const indented = raw[0] === ' ' || raw[0] === '\t';
+    const idx = raw.trim().indexOf(':');
+    let key, val;
+    if (idx === -1) { key = raw.trim(); val = ''; }
+    else { key = raw.trim().slice(0, idx).trim(); val = raw.trim().slice(idx + 1).trim(); }
+    if (!indented) {
+      if (val) { out[key] = val; cur = null; }
+      else { out[key] = {}; cur = key; }
+    } else if (cur) {
+      out[cur][key] = val;
+    }
+  }
+  return out;
+}
+
+function cmdStageLint(argv) {
+  const a = parseArgs('stage-lint', argv, [], { '--stage-dir': { dest: 'stage_dir', required: true } });
+  const d = a.stage_dir;
+  const smd = path.join(d, 'STAGE.md');
+  const problems = [];
+  if (!fs.existsSync(smd)) die(`lint: STAGE.md 缺失: ${smd}`, 11);
+  const meta = parseStageMd(readText(smd));
+  for (const f of ['stage', 'stage_kind', 'inputs', 'outputs']) if (!(f in meta)) problems.push(`缺必填字段: ${f}`);
+  if (!['interactive', 'autonomous'].includes(meta.stage_kind)) problems.push(`stage_kind 非法: ${meta.stage_kind}`);
+  if (meta.stage_kind === 'interactive') {
+    if (!fs.existsSync(path.join(d, 'prompts', 'clarify.md'))) problems.push('interactive 阶段缺 prompts/clarify.md(澄清话术声明式注入点)');
+  }
+  const gatePath = path.join(d, 'gate.json');
+  let checkers = [];
+  if (!fs.existsSync(gatePath)) {
+    problems.push(`缺 gate.json: ${gatePath}`);
+  } else {
+    const gate = readJson(gatePath);
+    const structErr = validateGate(gate);
+    if (structErr) {
+      problems.push(structErr);
+    } else {
+      const required = gate.required || [];
+      const rules = gate.rules || [];
+      if (!required.length) problems.push('gate.required 为空(无证据即放行会破命门)');
+      checkers = required.concat(rules.filter(r => 'checker' in r).map(r => r.checker));
+    }
+  }
+  for (const checker of checkers) {
+    const has = fs.existsSync(path.join(d, 'verifiers', checker + '.sh')) ||
+                fs.existsSync(path.join(d, 'checklists', checker + '.md'));
+    if (!has) problems.push(`gate 引用的 checker 无对应 verifier/checklist: ${checker}`);
+  }
+  if (problems.length) {
+    process.stderr.write('stage-lint FAILED:\n  ' + problems.join('\n  ') + '\n');
+    return 11;
+  }
+  process.stdout.write('stage-lint OK\n');
+  return 0;
+}
+
+// ── main ────────────────────────────────────────────────────────────────
+function main(argv) {
+  const cmd = argv[0];
+  const rest = argv.slice(1);
+  const table = {
+    doctor: cmdDoctor,
+    state: cmdState,
+    context: cmdContext,
+    verdict: cmdVerdict,
+    aggregate: cmdAggregate,
+    launch: cmdLaunch,
+    handoff: cmdHandoff,
+    'stage-lint': cmdStageLint,
+  };
+  if (!cmd || !(cmd in table)) {
+    process.stderr.write(`pev: error: invalid choice: '${cmd || ''}' (choose from ${Object.keys(table).join(', ')})\n`);
+    process.exit(2);
+  }
+  return table[cmd](rest);
+}
+
+process.exit(main(process.argv.slice(2)));

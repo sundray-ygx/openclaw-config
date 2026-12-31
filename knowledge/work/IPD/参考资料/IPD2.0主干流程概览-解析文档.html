@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPD2.0 主干流程概览 — 解析文档</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: #f5f7fa;
+    color: #1a2332;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 30px 20px;
+    display: flex;
+    gap: 30px;
+  }
+  /* 侧边导航 */
+  .sidebar {
+    width: 260px;
+    flex-shrink: 0;
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    background: #fff;
+    border-radius: 10px;
+    padding: 20px 16px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .sidebar h3 {
+    font-size: 14px;
+    color: #4a5a75;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #366AB5;
+    font-weight: 600;
+  }
+  .sidebar ul { list-style: none; }
+  .sidebar li { margin: 4px 0; }
+  .sidebar a {
+    color: #4a5a75;
+    text-decoration: none;
+    font-size: 13.5px;
+    display: block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    transition: all 0.2s;
+  }
+  .sidebar a:hover {
+    background: #e8f0fe;
+    color: #366AB5;
+  }
+  .sidebar .h2-item { font-weight: 500; }
+  .sidebar .h3-item { padding-left: 22px; font-size: 13px; }
+
+  /* 主内容 */
+  .content {
+    flex: 1;
+    background: #fff;
+    border-radius: 10px;
+    padding: 40px 48px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    min-width: 0;
+  }
+
+  /* 标题 */
+  .content h1 {
+    font-size: 28px;
+    color: #184199;
+    border-bottom: 3px solid #366AB5;
+    padding-bottom: 14px;
+    margin-bottom: 24px;
+    font-weight: 700;
+  }
+  .content h2 {
+    font-size: 22px;
+    color: #184199;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid #366AB5;
+    font-weight: 600;
+  }
+  .content h3 {
+    font-size: 18px;
+    color: #2c5aa0;
+    margin-top: 24px;
+    margin-bottom: 12px;
+    font-weight: 600;
+  }
+  .content h4 {
+    font-size: 16px;
+    color: #3a4a66;
+    margin-top: 18px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+
+  /* 段落 */
+  .content p { margin: 10px 0; }
+  .content blockquote {
+    background: #f0f5ff;
+    border-left: 4px solid #366AB5;
+    padding: 12px 16px;
+    margin: 14px 0;
+    border-radius: 0 6px 6px 0;
+    color: #3a4a66;
+    font-size: 14px;
+  }
+  .content strong { color: #184199; font-weight: 600; }
+
+  /* 表格 */
+  .content table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .content th {
+    background: linear-gradient(135deg, #366AB5, #184199);
+    color: #fff;
+    padding: 12px 14px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 13.5px;
+  }
+  .content td {
+    padding: 10px 14px;
+    border-bottom: 1px solid #e8edf3;
+    vertical-align: top;
+  }
+  .content tr:nth-child(even) td { background: #f9fbfd; }
+  .content tr:hover td { background: #eef4ff; }
+
+  /* 列表 */
+  .content ul, .content ol { margin: 10px 0; padding-left: 24px; }
+  .content li { margin: 4px 0; }
+
+  /* 代码块 */
+  .content code {
+    background: #f0f3f7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "SF Mono", Consolas, monospace;
+    font-size: 13px;
+    color: #c7254e;
+  }
+  .content pre {
+    background: #1a2332;
+    color: #e0e6ed;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 14px 0;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+  .content pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+
+  /* 分隔线 */
+  .content hr {
+    border: none;
+    border-top: 1px solid #e0e6ed;
+    margin: 28px 0;
+  }
+
+  /* 待确认标记 */
+  .warning-tag {
+    display: inline-block;
+    background: #fff4e5;
+    color: #d48806;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 500;
+  }
+
+  /* 优化扩展位 */
+  .optimize-slot {
+    background: #f6ffed;
+    border: 1px dashed #52c41a;
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin: 10px 0;
+    font-size: 13.5px;
+    color: #389e0d;
+  }
+
+  /* 页脚 */
+  .footer {
+    text-align: center;
+    color: #8492a6;
+    font-size: 12px;
+    margin-top: 30px;
+    padding-top: 16px;
+    border-top: 1px solid #e8edf3;
+  }
+
+  /* 响应式 */
+  @media (max-width: 900px) {
+    .container { flex-direction: column; }
+    .sidebar { width: 100%; position: static; }
+    .content { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <!-- 侧边导航 -->
+  <nav class="sidebar">
+    <h3>📋 目录导航</h3>
+    <ul>
+      <li class="h2-item"><a href="#一、流程总览">一、流程总览</a></li>
+      <li class="h3-item"><a href="#11-整体框架">1.1 整体框架</a></li>
+      <li class="h3-item"><a href="#12-关键要素体系">1.2 关键要素体系</a></li>
+      <li class="h3-item"><a href="#13-横向分层结构">1.3 横向分层结构</a></li>
+      <li class="h2-item"><a href="#二、各阶段详解">二、各阶段详解</a></li>
+      <li class="h3-item"><a href="#21-阶段一产品战略--产品规划阶段">2.1 产品战略/规划</a></li>
+      <li class="h3-item"><a href="#22-阶段二立项阶段">2.2 立项阶段</a></li>
+      <li class="h3-item"><a href="#23-阶段三计划阶段">2.3 计划阶段</a></li>
+      <li class="h3-item"><a href="#24-阶段四迭代开发阶段">2.4 迭代开发</a></li>
+      <li class="h3-item"><a href="#25-阶段五验证阶段">2.5 验证阶段</a></li>
+      <li class="h3-item"><a href="#26-阶段六预发布beta阶段">2.6 预发布Beta</a></li>
+      <li class="h3-item"><a href="#27-阶段七广泛销售--运营阶段">2.7 广泛销售&运营</a></li>
+      <li class="h2-item"><a href="#三、关键评审节点矩阵">三、评审节点矩阵</a></li>
+      <li class="h3-item"><a href="#31-dcp-商业决策评审共8个">3.1 DCP评审</a></li>
+      <li class="h3-item"><a href="#32-tr-技术评审共9个">3.2 TR评审</a></li>
+      <li class="h3-item"><a href="#33-专项评审汇总">3.3 专项评审</a></li>
+      <li class="h2-item"><a href="#四、评审点与阶段对照总表">四、对照总表</a></li>
+      <li class="h2-item"><a href="#五、待确认与备注">五、待确认与备注</a></li>
+    </ul>
+  </nav>
+
+  <!-- 主内容 -->
+  <div class="content">
+    <h1 id="ipd20">IPD2.0 主干流程概览 — 解析文档</h1>
+<blockquote>
+<p><strong>文档版本</strong>：v1.0
+<strong>解析日期</strong>：2026-08-28
+<strong>图源</strong>：<code>IPD2.0主干流程概览.png</code>（1712×766px，横向宽幅流程图）
+<strong>解析方式</strong>：多模态模型（doubao-seed-2-0-pro）三轮解析 + 交叉验证
+<strong>用途</strong>：基于各关键节点进行说明与优化的基础文档</p>
+</blockquote>
+<hr />
+<h2 id="_1">一、流程总览</h2>
+<h3 id="11">1.1 整体框架</h3>
+<p>IPD2.0 主干流程从<strong>客户需求</strong>输入开始，到<strong>客户满意</strong>输出结束，共划分为 <strong>7 个大阶段</strong>、<strong>8 个 DCP 决策评审点</strong>、<strong>9 个 TR 技术评审点</strong>。</p>
+<pre><code>客户需求 → 产品战略/规划 → 立项 → 计划 → 迭代开发 → 验证 → 预发布Beta → 广泛销售&amp;运营 → 客户满意
+</code></pre>
+<h3 id="12">1.2 关键要素体系</h3>
+<table>
+<thead>
+<tr>
+<th>要素类别</th>
+<th style="text-align: center;">数量</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DCP（决策评审点）</strong></td>
+<td style="text-align: center;">8个</td>
+<td>DCP0~DCP6（DCP2分2-1/2-2两步），商业决策</td>
+</tr>
+<tr>
+<td><strong>TR（技术评审点）</strong></td>
+<td style="text-align: center;">9个</td>
+<td>TR1~TR7（TR3分-1/-2，TR5有-A），技术评审</td>
+</tr>
+<tr>
+<td><strong>SR（服务评审）</strong></td>
+<td style="text-align: center;">2个</td>
+<td>SR1 服务计划、SR3 服务预发布</td>
+</tr>
+<tr>
+<td><strong>MR（营销评审）</strong></td>
+<td style="text-align: center;">2个</td>
+<td>MR1 市场营销计划、MR3 市场营销预发布</td>
+</tr>
+<tr>
+<td><strong>技术专项评审</strong></td>
+<td style="text-align: center;">3个</td>
+<td>技术需求设计、项目沙盘、交付cleanroom验收</td>
+</tr>
+<tr>
+<td><strong>阶段</strong></td>
+<td style="text-align: center;">7个</td>
+<td>产品战略/规划 → 立项 → 计划 → 迭代开发 → 验证 → 预发布Beta → 广泛销售&amp;运营</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13">1.3 横向分层结构</h3>
+<p>图中采用横向分层布局（从上到下）：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">层级</th>
+<th>名称</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">第1层</td>
+<td><strong>主流程与决策评审层</strong></td>
+<td>DCP、TR 核心评审点与阶段主流程</td>
+</tr>
+<tr>
+<td style="text-align: center;">第2层</td>
+<td><strong>专项评审层</strong></td>
+<td>技术类专项评审、服务类评审、营销类评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">第3层</td>
+<td><strong>交付件层</strong></td>
+<td>各阶段对应的输出文档与物料</td>
+</tr>
+<tr>
+<td style="text-align: center;">第4层</td>
+<td><strong>流程支撑层</strong></td>
+<td>流程模板、最佳实践、应知应会全览</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>⚠️ 图中未标注 IPMT、PDT、LMT 等角色或组织结构。</p>
+</blockquote>
+<h3 id="14">1.4 全景描述</h3>
+<ul>
+<li><strong>输入端</strong>：客户需求</li>
+<li><strong>输出端</strong>：客户满意</li>
+<li><strong>底部标注</strong>：「流程模板、最佳实践、应知应会全览」</li>
+<li><strong>图例样式</strong>：DCP 为黄色背景标签，TR 为红色三角标识，专项评审为白色矩形标签</li>
+<li><strong>阶段时长</strong>：图中未标注各阶段周期/时间</li>
+</ul>
+<hr />
+<h2 id="_2">二、各阶段详解</h2>
+<h3 id="21">2.1 阶段一：产品战略 / 产品规划阶段</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起止</strong></td>
+<td>客户需求输入 → DCP1（年度规划BP）</td>
+</tr>
+<tr>
+<td><strong>阶段目标</strong></td>
+<td>完成产品战略规划和年度规划，明确产品方向</td>
+</tr>
+<tr>
+<td><strong>核心活动</strong></td>
+<td>产品战略制定、产品规划</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键评审点：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+<th style="text-align: center;">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">DCP0</td>
+<td>产品规划（SP）</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+<tr>
+<td style="text-align: center;">DCP1</td>
+<td>年度规划（BP）</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交付件：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>交付件名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>产品SPBP战略规划</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>产品规格基线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>专项评审：</strong> 无</p>
+<blockquote>
+<p>📌 <strong>后续优化扩展位</strong>
+- 优化方向：
+- 现状问题：
+- 改进建议：</p>
+</blockquote>
+<hr />
+<h3 id="22">2.2 阶段二：立项阶段</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起止</strong></td>
+<td>DCP1 后 → DCP2-2（立项决策）</td>
+</tr>
+<tr>
+<td><strong>阶段目标</strong></td>
+<td>完成用户需求和系统需求分析，通过立项决策</td>
+</tr>
+<tr>
+<td><strong>核心活动</strong></td>
+<td>用户需求评审、系统需求评审、技术需求设计、项目沙盘评审</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键评审点：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+<th style="text-align: center;">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">DCP2-1</td>
+<td>立项决策</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+<tr>
+<td style="text-align: center;">TR1</td>
+<td>用户需求评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">TR2</td>
+<td>系统需求评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">DCP2-2</td>
+<td>立项决策</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交付件：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>交付件名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>项目立项决策报告</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>总体设计说明书（引言、技术需求设计、设计目标）</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>用户需求规格说明书</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>系统需求规格说明书</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>项目沙盘与计划</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>服务洞察与计划</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td>市场营销计划</td>
+</tr>
+</tbody>
+</table>
+<p><strong>专项评审：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类别</th>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">技术类</td>
+<td style="text-align: center;">—</td>
+<td>技术需求设计评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">技术类</td>
+<td style="text-align: center;">—</td>
+<td>项目沙盘评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">服务类</td>
+<td style="text-align: center;">SR1</td>
+<td>服务计划评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">营销类</td>
+<td style="text-align: center;">MR1</td>
+<td>市场营销计划评审</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📌 <strong>后续优化扩展位</strong>
+- 优化方向：
+- 现状问题：
+- 改进建议：</p>
+</blockquote>
+<hr />
+<h3 id="23">2.3 阶段三：计划阶段</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起止</strong></td>
+<td>DCP2-2（立项决策） → DCP3（项目计划决策）</td>
+</tr>
+<tr>
+<td><strong>阶段目标</strong></td>
+<td>完成总体设计和测试策略，制定项目计划</td>
+</tr>
+<tr>
+<td><strong>核心活动</strong></td>
+<td>总体设计评审、测试基线建设评审</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键评审点：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+<th style="text-align: center;">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">TR3-1</td>
+<td>总体设计评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">TR3-2</td>
+<td>测试基线建设评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">DCP3</td>
+<td>项目计划决策</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交付件：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>交付件名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>项目计划</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>总体设计说明书</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>总体测试策略</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>迭代需求（用户&amp;系统需求）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>专项评审：</strong> 无</p>
+<blockquote>
+<p>📌 <strong>后续优化扩展位</strong>
+- 优化方向：
+- 现状问题：
+- 改进建议：</p>
+</blockquote>
+<hr />
+<h3 id="24">2.4 阶段四：迭代开发阶段</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起止</strong></td>
+<td>DCP3（项目计划决策） → TR5（迭代退出&amp;终测完成评审）</td>
+</tr>
+<tr>
+<td><strong>阶段目标</strong></td>
+<td>按迭代完成开发和模块测试，达到退出标准</td>
+</tr>
+<tr>
+<td><strong>核心活动</strong></td>
+<td>迭代准入、迭代开发、迭代退出校验</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键评审点：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+<th style="text-align: center;">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">TR4</td>
+<td>迭代准入评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">TR5</td>
+<td>迭代退出&amp;终测完成评审 ⚠️待确认</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交付件：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>交付件名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>模块设计说明书</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>模块测试方案</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>代码</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>测试用例</td>
+</tr>
+</tbody>
+</table>
+<p><strong>专项评审：</strong> 无</p>
+<blockquote>
+<p>📌 <strong>后续优化扩展位</strong>
+- 优化方向：
+- 现状问题：
+- 改进建议：</p>
+</blockquote>
+<hr />
+<h3 id="25">2.5 阶段五：验证阶段</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起止</strong></td>
+<td>TR5 后 → DCP4（Beta发布决策）</td>
+</tr>
+<tr>
+<td><strong>阶段目标</strong></td>
+<td>完成集成测试、系统测试，达到Beta发布标准</td>
+</tr>
+<tr>
+<td><strong>核心活动</strong></td>
+<td>集成测试、系统测试、版本拟发布校验、交付cleanroom验收</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键评审点：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+<th style="text-align: center;">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">TR5-A</td>
+<td>集成测试完成评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">TR6</td>
+<td>版本预发布评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">交付cleanroom验收</td>
+<td>交付cleanroom验收</td>
+<td style="text-align: center;">技术专项</td>
+</tr>
+<tr>
+<td style="text-align: center;">DCP4</td>
+<td>Beta发布决策</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交付件：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>交付件名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>集成测试报告</td>
+</tr>
+</tbody>
+</table>
+<p><strong>专项评审：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类别</th>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">技术类</td>
+<td style="text-align: center;">—</td>
+<td>交付cleanroom验收</td>
+</tr>
+<tr>
+<td style="text-align: center;">服务类</td>
+<td style="text-align: center;">SR3</td>
+<td>服务预发布评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">营销类</td>
+<td style="text-align: center;">MR3</td>
+<td>市场营销预发布评审</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📌 <strong>后续优化扩展位</strong>
+- 优化方向：
+- 现状问题：
+- 改进建议：</p>
+</blockquote>
+<hr />
+<h3 id="26-beta">2.6 阶段六：预发布Beta阶段</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起止</strong></td>
+<td>DCP4（Beta发布决策） → DCP6（默认发货决策）</td>
+</tr>
+<tr>
+<td><strong>阶段目标</strong></td>
+<td>Beta版本外部验证，完成上市准备，正式发布</td>
+</tr>
+<tr>
+<td><strong>核心活动</strong></td>
+<td>Beta版本外部验证、上市准备、正式发布校验</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键评审点：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">评审</th>
+<th>名称</th>
+<th style="text-align: center;">性质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">TR7</td>
+<td>正式发布评审</td>
+<td style="text-align: center;">技术评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">DCP5</td>
+<td>上市发布决策</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+<tr>
+<td style="text-align: center;">DCP6</td>
+<td>默认发货决策</td>
+<td style="text-align: center;">商业决策</td>
+</tr>
+</tbody>
+</table>
+<p><strong>交付件：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>交付件名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>产品包（完整）</td>
+</tr>
+<tr>
+<td style="text-align: center;">↳</td>
+<td>系统-测试报告</td>
+</tr>
+<tr>
+<td style="text-align: center;">↳</td>
+<td>beta开局验证报告</td>
+</tr>
+<tr>
+<td style="text-align: center;">↳</td>
+<td>研发发布文档</td>
+</tr>
+<tr>
+<td style="text-align: center;">↳</td>
+<td>软件包</td>
+</tr>
+<tr>
+<td style="text-align: center;">↳</td>
+<td>服务装备&amp;工具</td>
+</tr>
+<tr>
+<td style="text-align: center;">↳</td>
+<td>营销装备</td>
+</tr>
+</tbody>
+</table>
+<p><strong>专项评审：</strong> 无</p>
+<blockquote>
+<p>📌 <strong>后续优化扩展位</strong>
+- 优化方向：
+- 现状问题：
+- 改进建议：</p>
+</blockquote>
+<hr />
+<h3 id="27">2.7 阶段七：广泛销售 &amp; 运营阶段</h3>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>起止</strong></td>
+<td>DCP6（默认发货决策） → 产品生命周期结束</td>
+</tr>
+<tr>
+<td><strong>阶段目标</strong></td>
+<td>大规模销售与产品运营，实现客户满意</td>
+</tr>
+<tr>
+<td><strong>核心活动</strong></td>
+<td>广泛销售、产品运营、生命周期管理</td>
+</tr>
+</tbody>
+</table>
+<p><strong>关键评审点：</strong> 无</p>
+<p><strong>交付件：</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>交付件名称</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>版本运营报告</td>
+</tr>
+</tbody>
+</table>
+<p><strong>专项评审：</strong> 无</p>
+<blockquote>
+<p>📌 <strong>后续优化扩展位</strong>
+- 优化方向：
+- 现状问题：
+- 改进建议：</p>
+</blockquote>
+<hr />
+<h2 id="_3">三、关键评审节点矩阵</h2>
+<h3 id="31-dcp-8">3.1 DCP 商业决策评审（共8个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th style="text-align: center;">DCP</th>
+<th>名称</th>
+<th style="text-align: center;">所属阶段</th>
+<th style="text-align: center;">决策层级</th>
+<th>核心决策内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">DCP0</td>
+<td>产品规划（SP）</td>
+<td style="text-align: center;">产品战略/规划</td>
+<td style="text-align: center;">商业决策</td>
+<td>产品战略规划评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">DCP1</td>
+<td>年度规划（BP）</td>
+<td style="text-align: center;">产品战略/规划</td>
+<td style="text-align: center;">商业决策</td>
+<td>年度产品规划评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">DCP2-1</td>
+<td>立项决策</td>
+<td style="text-align: center;">立项阶段</td>
+<td style="text-align: center;">商业决策</td>
+<td>立项初审</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">DCP2-2</td>
+<td>立项决策</td>
+<td style="text-align: center;">立项阶段</td>
+<td style="text-align: center;">商业决策</td>
+<td>立项终审</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">DCP3</td>
+<td>项目计划决策</td>
+<td style="text-align: center;">计划阶段</td>
+<td style="text-align: center;">商业决策</td>
+<td>项目计划批准</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">DCP4</td>
+<td>Beta发布决策</td>
+<td style="text-align: center;">验证阶段</td>
+<td style="text-align: center;">商业决策</td>
+<td>Beta版本发布批准</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">DCP5</td>
+<td>上市发布决策</td>
+<td style="text-align: center;">预发布Beta</td>
+<td style="text-align: center;">商业决策</td>
+<td>正式上市批准</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">DCP6</td>
+<td>默认发货决策</td>
+<td style="text-align: center;">预发布Beta</td>
+<td style="text-align: center;">商业决策</td>
+<td>默认发货状态批准</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📌 <strong>DCP 后续优化扩展位</strong>
+- 各DCP准入准出标准优化：
+- DCP决策效率提升：
+- 减少/合并DCP的可能性：</p>
+</blockquote>
+<hr />
+<h3 id="32-tr-9">3.2 TR 技术评审（共9个）</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th style="text-align: center;">TR</th>
+<th>名称</th>
+<th style="text-align: center;">所属阶段</th>
+<th style="text-align: center;">评审性质</th>
+<th>核心评审内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">TR1</td>
+<td>用户需求评审</td>
+<td style="text-align: center;">立项阶段</td>
+<td style="text-align: center;">技术评审</td>
+<td>用户需求完整性、准确性</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">TR2</td>
+<td>系统需求评审</td>
+<td style="text-align: center;">立项阶段</td>
+<td style="text-align: center;">技术评审</td>
+<td>系统需求规格评审</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">TR3-1</td>
+<td>总体设计评审</td>
+<td style="text-align: center;">计划阶段</td>
+<td style="text-align: center;">技术评审</td>
+<td>系统总体方案设计</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">TR3-2</td>
+<td>测试基线建设评审</td>
+<td style="text-align: center;">计划阶段</td>
+<td style="text-align: center;">技术评审</td>
+<td>测试总体策略与基线</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">TR4</td>
+<td>迭代准入评审</td>
+<td style="text-align: center;">迭代开发</td>
+<td style="text-align: center;">技术评审</td>
+<td>迭代启动条件检查</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">TR5</td>
+<td>迭代退出&amp;终测完成评审 ⚠️待确认</td>
+<td style="text-align: center;">迭代开发</td>
+<td style="text-align: center;">技术评审</td>
+<td>迭代完成与转测试准入</td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">TR5-A</td>
+<td>集成测试完成评审</td>
+<td style="text-align: center;">验证阶段</td>
+<td style="text-align: center;">技术评审</td>
+<td>集成测试通过与转系统测试</td>
+</tr>
+<tr>
+<td style="text-align: center;">8</td>
+<td style="text-align: center;">TR6</td>
+<td>版本预发布评审</td>
+<td style="text-align: center;">验证阶段</td>
+<td style="text-align: center;">技术评审</td>
+<td>版本发布前质量评估</td>
+</tr>
+<tr>
+<td style="text-align: center;">9</td>
+<td style="text-align: center;">TR7</td>
+<td>正式发布评审</td>
+<td style="text-align: center;">预发布Beta</td>
+<td style="text-align: center;">技术评审</td>
+<td>正式发布技术就绪确认</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>📌 <strong>TR 后续优化扩展位</strong>
+- 各TR评审标准/检查单优化：
+- TR评审效率提升：
+- TR与DCP的协同机制优化：</p>
+</blockquote>
+<hr />
+<h3 id="33">3.3 专项评审汇总</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">类别</th>
+<th style="text-align: center;">评审编号</th>
+<th>名称</th>
+<th style="text-align: center;">所属阶段</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">技术专项</td>
+<td style="text-align: center;">—</td>
+<td>技术需求设计评审</td>
+<td style="text-align: center;">立项阶段</td>
+</tr>
+<tr>
+<td style="text-align: center;">技术专项</td>
+<td style="text-align: center;">—</td>
+<td>项目沙盘评审</td>
+<td style="text-align: center;">立项阶段</td>
+</tr>
+<tr>
+<td style="text-align: center;">技术专项</td>
+<td style="text-align: center;">—</td>
+<td>交付cleanroom验收</td>
+<td style="text-align: center;">验证阶段</td>
+</tr>
+<tr>
+<td style="text-align: center;">服务评审</td>
+<td style="text-align: center;">SR1</td>
+<td>服务计划评审</td>
+<td style="text-align: center;">立项阶段</td>
+</tr>
+<tr>
+<td style="text-align: center;">服务评审</td>
+<td style="text-align: center;">SR3</td>
+<td>服务预发布评审</td>
+<td style="text-align: center;">验证阶段</td>
+</tr>
+<tr>
+<td style="text-align: center;">营销评审</td>
+<td style="text-align: center;">MR1</td>
+<td>市场营销计划评审</td>
+<td style="text-align: center;">立项阶段</td>
+</tr>
+<tr>
+<td style="text-align: center;">营销评审</td>
+<td style="text-align: center;">MR3</td>
+<td>市场营销预发布评审</td>
+<td style="text-align: center;">验证阶段</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">四、评审点与阶段对照总表</h2>
+<pre><code>阶段 →      产品战略/规划   立项阶段    计划阶段    迭代开发     验证阶段     预发布Beta   广泛销售&amp;运营
+           ───────────  ──────────  ──────────  ──────────  ──────────  ───────────  ──────────────
+DCP        DCP0 DCP1    DCP2-1/2-2    DCP3         —          DCP4       DCP5 DCP6        —
+TR           —          TR1 TR2    TR3-1/3-2   TR4 TR5    TR5-A TR6      TR7            —
+技术专项      —        技术需求设计    —           —        cleanroom      —             —
+                      项目沙盘评审
+SR           —           SR1         —           —          SR3           —             —
+MR           —           MR1         —           —          MR3           —             —
+交付件      SPBP/规格基线  7项         4项         4项         1项          产品包(6项)    1项
+</code></pre>
+<hr />
+<h2 id="_5">五、待确认与备注</h2>
+<h3 id="51">5.1 ⚠️ 待人工确认项</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">#</th>
+<th>项目</th>
+<th>位置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>TR5 完整名称</td>
+<td>迭代开发阶段末</td>
+<td>疑似"迭代退出&amp;终测完成评审"，"终测"二字清晰度待确认</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>图是否有正式标题</td>
+<td>图顶部</td>
+<td>图内未明确标注标题，当前名称来自外部文件名</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>DCP2-1 与 DCP2-2 的区别</td>
+<td>立项阶段</td>
+<td>名称都是"立项决策"，具体分工差异需查制度文件</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>各阶段标准周期</td>
+<td>全图</td>
+<td>图中未标注阶段时长/周期</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 解析说明</h3>
+<ul>
+<li><strong>解析方法</strong>：使用多模态模型进行三轮独立解析（整体框架 → 逐阶段细节 → 交叉验证），取两轮以上一致的结果作为最终结论</li>
+<li><strong>清晰度评估</strong>：原图 1712×766px，中等清晰度，大部分文字可辨认，小字和重叠区域有模糊</li>
+<li><strong>局限性</strong>：图片解析无法100%替代人工识图，关键节点建议人工复核原图确认</li>
+<li><strong>版本说明</strong>：本文档为 v1.0 初始解析版，后续基于人工校验可迭代更新</li>
+</ul>
+<hr />
+<p><em>文档生成：2026-08-28 | 基于 IPD2.0主干流程概览.png 解析</em></p>
+    <div class="footer">
+      文档版本：v1.0 | 生成日期：2026-08-28 | 基于 IPD2.0 主干流程概览图解析
+    </div>
+  </div>
+</div>
+
+<script>
+// 平滑滚动
+document.querySelectorAll('.sidebar a').forEach(a => {
+  a.addEventListener('click', function(e) {
+    e.preventDefault();
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  });
+});
+</script>
+</body>
+</html>

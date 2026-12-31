@@ -1,0 +1,7 @@
+phase: plan
+entrySkill: plan-tdd-loop
+lifecycle: long-running
+exploration: strong
+checkpoint: false
+loadContextFrom: task-envelope
+atomicResult: true

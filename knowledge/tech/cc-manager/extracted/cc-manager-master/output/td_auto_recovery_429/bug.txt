@@ -1,0 +1,109 @@
+=== NMC 问题排查记录 ===
+TD号/问题简称: auto_recovery_429
+创建时间: 2026-03-27 16:20
+状态: 排查中
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【1. 问题描述】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+当 Claude Code 遇到 API 限流（429 错误）时，会显示类似：
+```
+⎿  429 {"type":"error","error":{"type":"api_error","message":"Error code: 429 - {'error': {'code':
+     'coding_plan_cluster_rate_limited', 'message': 'The current model is experiencing high demand', 'type':
+     'rate_limit_exceeded'}, 'id': 'as-csimi8pwqt'}"}}
+     Retrying in 15 seconds… (attempt 6/10) · API_TIMEOUT_MS=600000ms, try increasing it
+```
+
+用户期望：
+1. 自动执行 ESC 退出等待重试
+2. 如果有输入提示框 → 直接 Enter 继续
+3. 如果没有输入提示 → 输入 "继续" 然后 Enter
+
+目标：加速从 429 限流中恢复，而非等待 15 秒重试。
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【2. 问题相关业务逻辑】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+项目架构（基于代码确认）：
+- `server.js`: 主服务文件，包含 Session 类
+- Session 类通过 `node-pty` 管理 PTY 进程
+- `handleOutput(data)`: 处理 PTY 输出，第 298-333 行
+- `analyzeOutput(data)`: 分析输出内容，第 351-375 行
+- `sendInput(input)`: 向 PTY 发送输入，第 377-384 行
+
+关键代码路径：
+- server.js:279 - `this.ptyProcess.onData((data) => this.handleOutput(data))`
+- server.js:351 - `analyzeOutput(data)` 当前只检测完成状态
+
+现有输出检测模式（server.js:354-359）：
+```javascript
+const completedPatterns = [
+  /task completed/i,
+  /done!/i,
+  /finished/i,
+  /success/i
+];
+```
+
+发送输入方式：
+```javascript
+this.ptyProcess.write(input);  // 第 379 行
+```
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【3. 确定排查内容】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+核心假设：在 `analyzeOutput()` 或 `handleOutput()` 中添加 API_TIMEOUT_MS 检测，
+触发后发送 ESC + Enter 或 "继续\n" 来加速恢复。
+
+排查范围：
+- server.js:351-375 analyzeOutput() 方法
+- server.js:377-384 sendInput() 方法
+
+排查方法：代码分析 + 功能实现
+
+排除项：无需修改前端代码，纯后端逻辑
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【4. 问题分析】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+[第1轮 - 2026-03-27 16:20]
+发现：
+1. 已有 `analyzeOutput()` 方法用于分析 PTY 输出
+2. 已有 `sendInput()` 方法可以发送输入到 PTY
+3. Session 构造函数需要添加恢复状态变量
+
+用户确认：
+- 触发条件：`API_TIMEOUT_MS`
+- 动作：统一发送 ESC + "继续" + Enter
+- 无需配置化
+
+[第2轮 - 2026-03-27 16:25]
+实现完成：
+1. Session 构造函数添加 `lastRecoveryTime` 和 `recoveryCooldown` (5秒)
+2. 新增 `_checkApiTimeout(data)` 方法，检测 `API_TIMEOUT_MS`
+3. 在 `analyzeOutput()` 末尾调用 `_checkApiTimeout()`
+4. 冷却机制防止频繁触发
+
+代码改动位置：
+- server.js:234-237 - 添加恢复状态变量
+- server.js:378-406 - 添加 `_checkApiTimeout()` 方法
+
+结论：代码实现完成，待测试验证
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【5. 下一步排查方向】
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+需要测试验证：
+1. 重启服务器
+2. 触发一个 PTY 会话
+3. 模拟或等待 429 错误
+4. 观察是否自动发送恢复序列
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+【6. 根因总结】（排查完成后填写）
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+根因：
+根因代码位置：
+修复方案：
+修复验证：

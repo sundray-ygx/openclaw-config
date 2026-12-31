@@ -1,0 +1,20 @@
+{
+  "_version": "3.0.7",
+  "templates": {
+    "micro-design": ".cospowers/templates/5-micro-design/micro-design-template.md",
+    "micro-design-brief": ".cospowers/templates/5-micro-design/micro-design-brief-template.md"
+  },
+  "rules": {
+    "confirmedScopeContract": ".cospowers/rules/5-micro-design/rules/confirmed-scope-contract.md",
+    "authoring": ".cospowers/rules/5-micro-design/rules/authoring-rules.md",
+    "scaleBoundary": ".cospowers/rules/5-micro-design/rules/scale-boundary.md",
+    "evaluationChecklists": [
+      ".cospowers/rules/5-micro-design/checklists/dfx-baseline.md",
+      ".cospowers/rules/5-micro-design/checklists/design-doc-standards.md",
+      ".cospowers/rules/5-micro-design/checklists/test-case-quality.md"
+    ]
+  },
+  "evaluators": {
+    "micro-design": "cospowers-micro-design:micro-design-evaluator"
+  }
+}

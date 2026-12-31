@@ -1,0 +1,322 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "enum": ["passed", "failed", "blocked"]
+    },
+    "module": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": ["full", "scoped-rereview"]
+    },
+    "mechanicalChecks": {
+      "type": "array",
+      "minItems": 11,
+      "maxItems": 11,
+      "uniqueItems": true,
+      "items": {"$ref": "#/$defs/mechanical"},
+      "allOf": [
+        {"contains": {"properties": {"id": {"const": "PRE-01"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-02"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-03"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-04"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-05"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-06"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-07"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-08"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-09"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-10"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "PRE-11"}}, "required": ["id"]}}
+      ]
+    },
+    "score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "grade": {
+      "enum": ["A", "B", "C", "D", "F"]
+    },
+    "semanticGate": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/semantic"},
+      "allOf": [
+        {"contains": {"properties": {"id": {"const": "SEM-01"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "SEM-02"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "SEM-03"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "SEM-04"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "SEM-05"}}, "required": ["id"]}}
+      ]
+    },
+    "scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["requiredRuleIds", "completedRuleIds", "complete"],
+      "properties": {
+        "requiredRuleIds": {"$ref": "#/$defs/strings"},
+        "completedRuleIds": {"$ref": "#/$defs/strings"},
+        "complete": {"type": "boolean"}
+      }
+    },
+    "redlines": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {"$ref": "#/$defs/redline"},
+      "allOf": [
+        {"contains": {"properties": {"id": {"const": "R1"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "R2"}}, "required": ["id"]}},
+        {"contains": {"properties": {"id": {"const": "R3"}}, "required": ["id"]}}
+      ]
+    },
+    "fmea": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["applicable", "passed", "completedRuleIds", "highRiskItems"],
+      "properties": {
+        "applicable": {"type": "boolean"},
+        "passed": {"type": "boolean"},
+        "completedRuleIds": {"$ref": "#/$defs/strings"},
+        "highRiskItems": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {"$ref": "#/$defs/dimension"}
+    },
+    "findings": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/finding"}
+    },
+    "reviewRounds": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "blockers": {
+      "$ref": "#/$defs/strings"
+    },
+    "inspectedScope": {
+      "$ref": "#/$defs/strings"
+    }
+  },
+  "oneOf": [
+    {
+      "required": [
+        "module",
+        "mode",
+        "score",
+        "grade",
+        "reviewRounds",
+        "mechanicalChecks",
+        "semanticGate",
+        "scan",
+        "redlines",
+        "fmea",
+        "dimensions",
+        "findings"
+      ],
+      "properties": {
+        "status": {"const": "passed"},
+        "score": {"minimum": 80},
+        "grade": {"enum": ["A", "B"]},
+        "scan": {
+          "properties": {"complete": {"const": true}}
+        },
+        "fmea": {
+          "properties": {"passed": {"const": true}}
+        },
+        "semanticGate": {
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/semantic"},
+              {"properties": {"passed": {"const": true}}}
+            ]
+          }
+        },
+        "mechanicalChecks": {
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/mechanical"},
+              {"properties": {"passed": {"const": true}}}
+            ]
+          }
+        },
+        "redlines": {
+          "items": {
+            "allOf": [
+              {"$ref": "#/$defs/redline"},
+              {"properties": {"passed": {"const": true}}}
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "grade": {"const": "A"},
+                "score": {"minimum": 95}
+              }
+            },
+            {
+              "properties": {
+                "grade": {"const": "B"},
+                "score": {"minimum": 80, "exclusiveMaximum": 95}
+              }
+            }
+          ]
+        },
+        {
+          "not": {
+            "properties": {
+              "findings": {
+                "contains": {
+                  "type": "object",
+                  "required": ["severity", "status"],
+                  "properties": {
+                    "severity": {"enum": ["Critical", "Error"]},
+                    "status": {"const": "open"}
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "not": {"anyOf": [{"required": ["blockers"]}, {"required": ["inspectedScope"]}]}
+    },
+    {
+      "required": [
+        "module",
+        "mode",
+        "mechanicalChecks",
+        "findings"
+      ],
+      "properties": {
+        "status": {"const": "failed"},
+        "findings": {"minItems": 1}
+      },
+      "not": {"anyOf": [{"required": ["blockers"]}, {"required": ["inspectedScope"]}]}
+    },
+    {
+      "required": ["mode", "blockers", "inspectedScope"],
+      "properties": {
+        "status": {"const": "blocked"},
+        "blockers": {"minItems": 1}
+      },
+      "not": {
+        "anyOf": [
+          {"required": ["score"]},
+          {"required": ["grade"]},
+          {"required": ["reviewRounds"]},
+          {"required": ["mechanicalChecks"]},
+          {"required": ["semanticGate"]},
+          {"required": ["scan"]},
+          {"required": ["redlines"]},
+          {"required": ["fmea"]},
+          {"required": ["dimensions"]},
+          {"required": ["findings"]}
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "strings": {
+      "type": "array",
+      "items": {"type": "string"},
+      "uniqueItems": true
+    },
+    "mechanical": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "details"],
+      "properties": {
+        "id": {"enum": ["PRE-01", "PRE-02", "PRE-03", "PRE-04", "PRE-05", "PRE-06", "PRE-07", "PRE-08", "PRE-09", "PRE-10", "PRE-11"]},
+        "passed": {"type": "boolean"},
+        "details": {"type": "string", "minLength": 1}
+      }
+    },
+    "semantic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "details", "evidenceRefs"],
+      "properties": {
+        "id": {"enum": ["SEM-01", "SEM-02", "SEM-03", "SEM-04", "SEM-05"]},
+        "passed": {"type": "boolean"},
+        "details": {"type": "string"},
+        "evidenceRefs": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "redline": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "passed", "details"],
+      "properties": {
+        "id": {"enum": ["R1", "R2", "R3"]},
+        "passed": {"type": "boolean"},
+        "details": {"type": "string"}
+      }
+    },
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "weight", "score", "deductions"],
+      "properties": {
+        "name": {
+          "enum": [
+            "technical_feasibility",
+            "testability",
+            "requirements_completeness",
+            "standards_compliance",
+            "architecture_quality"
+          ]
+        },
+        "weight": {"type": "number"},
+        "score": {"type": "number"},
+        "deductions": {"$ref": "#/$defs/strings"}
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "ruleId",
+        "severity",
+        "route",
+        "status",
+        "file",
+        "location",
+        "excerpt",
+        "problem",
+        "evidence",
+        "dimension",
+        "repair"
+      ],
+      "properties": {
+        "id": {"type": "string"},
+        "ruleId": {"type": "string"},
+        "severity": {"enum": ["Critical", "Error", "Warning"]},
+        "file": {"type": "string"},
+        "location": {"type": "string"},
+        "excerpt": {"type": "string"},
+        "problem": {"type": "string"},
+        "evidence": {"type": "string"},
+        "dimension": {"type": "string"},
+        "repair": {"type": "string"},
+        "route": {"enum": ["execute_repair", "user_decision"]},
+        "status": {"enum": ["open", "addressed"]}
+      }
+    }
+  }
+}

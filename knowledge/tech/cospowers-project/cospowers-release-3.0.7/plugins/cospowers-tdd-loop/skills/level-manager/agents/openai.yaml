@@ -1,0 +1,5 @@
+interface:
+  display_name: "Level Manager"
+  short_description: "Help with Level Manager tasks"
+policy:
+  allow_implicit_invocation: false

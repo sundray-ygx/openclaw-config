@@ -1,0 +1,45 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PEV stage plan",
+  "comment": "Plan 环节产出的任务清单。这是一份【松描述】:给想读/改 plan 的人一个结构参照,不是栅栏。要不要冻结版本、要不要原地改,是各阶段自己的策略,框架不强加。真正判『Plan 过没过』的是完成状态 / verdict / check-complete,不是这份 schema。未列出的字段一律允许(各阶段可按需加)。",
+  "type": "object",
+  "required": ["protocolVersion", "runId", "tasks"],
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "runId": {"type": "string"},
+    "planVersion": {"type": "integer", "minimum": 1,
+      "comment": "可选。想给计划编版本就写;要不要『改计划=出新版本』由阶段自己决定,框架不强制。"},
+    "immutable": {"type": "boolean",
+      "comment": "可选。某阶段若想把定稿计划冻结给下游对账,可置 true;框架不强制、也不禁止原地改。"},
+    "requirementsBaselinePath": {"type": "string",
+      "comment": "可选。上游基线路径(需求阶段惯例;别的阶段可不用或换名)。"},
+    "requirementsBaselineDigest": {"type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "comment": "可选。若锚了上游基线的 contentDigest,则须是合法 sha256(有就校验格式,没有也行)。"},
+    "createdAt": {"type": "string"},
+    "contextReferences": {"type": "array", "items": {"type": "string"}},
+    "tasks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "objective", "outputs", "status"],
+        "properties": {
+          "id": {"type": "string",
+            "comment": "任务稳定标识(如 TASK-001);Execute 的任务记录 taskId 与之对齐。"},
+          "objective": {"type": "string"},
+          "inputs": {"type": "array", "items": {"type": "string"},
+            "comment": "可选。本任务读的产物路径。"},
+          "outputs": {"type": "array", "items": {"type": "string"},
+            "comment": "本任务产的产物路径;Execute 据此产、check-complete 据此核齐备。"},
+          "dependencies": {"type": "array", "items": {"type": "string"},
+            "comment": "可选。先决任务 id。"},
+          "instructions": {"type": "array", "items": {"type": "string"}},
+          "acceptance": {"type": "array", "items": {"type": "string"},
+            "comment": "可选但推荐。可观察验收判据;有则 Verify 照它对账。"},
+          "status": {"enum": ["pending", "in_progress", "completed", "blocked"]}
+        }
+      }
+    }
+  }
+}

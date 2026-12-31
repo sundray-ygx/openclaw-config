@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoSpowers 代码终检"
+  short_description: "默认增量检查并修复代码规范与安全问题，也支持全仓扫描"
+  default_prompt: "Use $cos-code-review to incrementally review and fix the modified code, then report affected-module coverage."

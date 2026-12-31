@@ -1,0 +1,25 @@
+{
+  "protocolVersion": "1.0",
+  "id": "example-stage",
+  "name": "PEV 示例阶段",
+  "mode": "interactive",
+  "delivery": "artifact",
+  "maxRepairRounds": 2,
+  "inputs": {
+    "request": "用户提供的目标、材料或上游产物"
+  },
+  "outputs": {
+    "result": "result.md"
+  },
+  "execution": {
+    "parallel": true,
+    "integration": "auto"
+  },
+  "quality": {
+    "checklist": "checklist.md",
+    "blockingSeverities": ["critical", "error"],
+    "checks": [
+      "checks/output-readable.mjs"
+    ]
+  }
+}

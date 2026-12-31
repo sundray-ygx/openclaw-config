@@ -55,7 +55,7 @@ RAM 子账号 `acme-dns`（仅 AliyunDNSFullAccess 权限）已创建。
 
 ```bash
 # 设置环境变量（acme.sh 会自动持久化到 ~/.acme.sh/account.conf）
-export Ali_Key="LTAI_REDACTED"
+export Ali_Key="LTAI5t9ycnjvUcGEDQMVGBJV"
 export Ali_Secret="ClOgEwdu02ezLDzAccx7aaJIJLSoVX"
 ```
 

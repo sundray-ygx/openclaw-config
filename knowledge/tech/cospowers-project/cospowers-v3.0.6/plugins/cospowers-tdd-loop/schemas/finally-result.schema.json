@@ -1,0 +1,27 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Level post-completion finalization result",
+  "type": "object",
+  "required": ["workflowRunId", "level", "runId", "round", "actionId", "outcome", "sourceIdentity", "checksPassed"],
+  "additionalProperties": false,
+  "properties": {
+    "workflowRunId": {"type": "string", "minLength": 1},
+    "level": {"enum": ["L1", "L2"]},
+    "runId": {"type": "string", "minLength": 1},
+    "round": {"type": "integer", "minimum": 1},
+    "actionId": {"type": "string", "minLength": 1},
+    "outcome": {"enum": ["completed", "waiting_user", "technical_failed"]},
+    "sourceIdentity": {"type": "string", "minLength": 1},
+    "checksPassed": {"type": "boolean"}
+  },
+  "allOf": [
+    {
+      "if": {"properties": {"outcome": {"const": "completed"}}},
+      "then": {"properties": {"checksPassed": {"const": true}}}
+    },
+    {
+      "if": {"properties": {"outcome": {"enum": ["waiting_user", "technical_failed"]}}},
+      "then": {"properties": {"checksPassed": {"const": false}}}
+    }
+  ]
+}

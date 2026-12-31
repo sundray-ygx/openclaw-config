@@ -1,0 +1,14 @@
+{
+  "name": "cospowers-decompose",
+  "version": "3.0.7",
+  "description": "将完整 Feature Design、Module Design、Micro Design 或用户直接事项拆解为 implementation-plan.md、task-graph.md 与 immutable tasks.json。",
+  "author": {
+    "name": "costrict"
+  },
+  "keywords": [
+    "cospowers",
+    "decompose",
+    "agent-orchestration",
+    "task-dag"
+  ]
+}

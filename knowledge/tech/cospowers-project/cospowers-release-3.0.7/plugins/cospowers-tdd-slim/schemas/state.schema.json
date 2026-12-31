@@ -1,0 +1,543 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "tdd-slim run state",
+  "type": "object",
+  "required": [
+    "protocol",
+    "run",
+    "source",
+    "createdAt",
+    "config",
+    "tasks",
+    "order",
+    "finally"
+  ],
+  "properties": {
+    "protocol": {
+      "const": "tdd-slim/1"
+    },
+    "run": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "tasksPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "createdAt": {
+      "type": "string"
+    },
+    "config": {
+      "type": "object"
+    },
+    "order": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "tasks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "id",
+          "status",
+          "round",
+          "task"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "pending",
+              "before",
+              "running",
+              "passed",
+              "blocked",
+              "technical_failed",
+              "waiting"
+            ]
+          },
+          "round": {
+            "type": "integer"
+          },
+          "beforeDone": {
+            "type": "boolean"
+          },
+          "task": {
+            "type": "object"
+          },
+          "changedFiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "round": {
+                  "type": "integer"
+                },
+                "startedAt": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "steps": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/stepRecord"
+                  }
+                },
+                "changedFiles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "outsideScope": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "这一轮 coder 改的参考范围（writeScope）之外的文件"
+                },
+                "merge": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/definitions/overlap"
+                  },
+                  "description": "有这一项就是合并轮：收口时和别的改动撞上的文件"
+                }
+              }
+            }
+          },
+          "startedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "endedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "before": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/stepRecord"
+            }
+          },
+          "maxRounds": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "这个 task 的轮数上限；续跑（--extend）后写入，缺省用 config.maxRounds"
+          },
+          "guidance": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/guidance"
+            }
+          },
+          "extensions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/extension"
+            }
+          },
+          "outsideScope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "各轮累计的参考范围之外的改动，拆解漏拆的信号"
+          },
+          "overlaps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/definitions/overlap"
+            },
+            "description": "收口三方合并时撞上的文件，历次累计"
+          },
+          "pendingMerge": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/definitions/overlap"
+            },
+            "description": "还没交给 coder 的合并记录（合并轮、阻塞后续跑的下一轮 brief 带上）"
+          },
+          "wt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "task 当前的 worktree；收口时撞上了换底，换成旁边新建的 <task>~n；收口放回主树后为 null"
+          },
+          "wtTried": {
+            "type": "boolean",
+            "description": "建过 worktree（或判定了就地执行）；续跑、重试时拨回 false，advance 时重建"
+          },
+          "settleRetry": {
+            "type": "boolean",
+            "description": "收口撞上了要换底、新 worktree 建不出来而技术失败：旧 worktree 留着，只有 --retry 回到收口再换底，期间不按没通过放回主树"
+          },
+          "wtBase": {
+            "type": "string",
+            "description": "worktree 的基点提交，收口三方合并的 base；升级前建的 worktree 没有，收口时只拷回声明范围内、别的 task 没写过的文件，其余另存、task 判阻塞"
+          },
+          "wtCreatedAt": {
+            "type": "string",
+            "description": "建这个 worktree 的时间；之后别的 task 收口写过的文件算「和谁撞的」"
+          }
+        }
+      }
+    },
+    "finally": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "running",
+            "passed",
+            "blocked",
+            "technical_failed",
+            "skipped",
+            "waiting"
+          ]
+        },
+        "round": {
+          "type": "integer"
+        },
+        "startedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "endedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "maxFixes": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "最多起几个修复任务；续跑后写入，缺省用 config.finallyMaxRounds"
+        },
+        "guidance": {
+          "type": "array",
+          "description": "作用于之后所有修复任务",
+          "items": {
+            "$ref": "#/definitions/guidance"
+          }
+        },
+        "extensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/extension"
+          }
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "running",
+        "passed",
+        "blocked",
+        "technical_failed",
+        "waiting"
+      ]
+    },
+    "finishedAt": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "batches": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "no",
+          "ids",
+          "at"
+        ],
+        "properties": {
+          "no": {
+            "type": "integer"
+          },
+          "ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "handoffs": {
+      "type": "object",
+      "description": "按节点及 handoff.scope 保存的人工交接记录",
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "key",
+          "task",
+          "phase",
+          "step",
+          "source",
+          "since",
+          "preFile",
+          "reportPath"
+        ],
+        "properties": {
+          "scope": { "enum": ["run", "task", "visit"] },
+          "round": { "type": "integer", "minimum": 0 },
+          "releasedAt": {
+            "type": "string"
+          },
+          "changedFiles": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "outsideScope": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "merges": {
+      "type": "array",
+      "description": "每次收口实际写进主树的文件，用来判断撞上的是哪个 task、升级前建的 worktree 哪些文件别的 task 写过",
+      "items": {
+        "type": "object",
+        "required": [
+          "task",
+          "root",
+          "files",
+          "at"
+        ],
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "root": {
+            "type": "string"
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "at": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "inPlace": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "没有 worktree 隔离、task 只能逐个跑的原因；null 表示可以并行"
+    },
+    "artifactRoots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "tdd-slim 自己写产物的目录（绝对路径），run 开始时定下：检查文件保护要排除的目录、改动快照不算的前缀都按它算，不再现读 cospowers.config.json"
+    }
+  },
+  "definitions": {
+    "stepRecord": {
+      "type": "object",
+      "required": [
+        "step"
+      ],
+      "properties": {
+        "step": {
+          "type": "string"
+        },
+        "pass": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "expectFail": {
+          "type": "boolean"
+        },
+        "skipped": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        },
+        "reportPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "passed",
+            "failed",
+            "red",
+            "red-not-established",
+            "skipped",
+            "waiting"
+          ]
+        },
+        "at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "guidance": {
+      "type": "object",
+      "required": [
+        "at",
+        "text"
+      ],
+      "description": "用户续跑时带的原话（--note），进之后每一轮 brief 的「用户补充」",
+      "properties": {
+        "at": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "extension": {
+      "type": "object",
+      "required": [
+        "at",
+        "rounds",
+        "limit"
+      ],
+      "description": "一次续跑记录。task：从 fromRound 起再给 rounds 轮，上限变 limit；finally 的 kind=fix-rounds 同 task（task 是修复任务 id），kind=fixes 是再允许起 rounds 个修复任务，limit 是新的个数上限",
+      "properties": {
+        "at": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "fix-rounds",
+            "fixes"
+          ]
+        },
+        "task": {
+          "type": "string"
+        },
+        "fromRound": {
+          "type": "integer"
+        },
+        "fixCount": {
+          "type": "integer"
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "limit": {
+          "type": "integer"
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "via": {
+          "const": "fix"
+        }
+      }
+    },
+    "overlap": {
+      "type": "object",
+      "required": [
+        "file",
+        "with"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "with": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "建 worktree 之后拷回过这个文件的别的 task；空表示主树被直接改过"
+        },
+        "conflicts": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "description": "git merge-file 的冲突块数。换底合并轮里冲突标记留在新 worktree 交给 coder；没通过的 task 收口时有冲突就不往主树写（unmerged 为真）"
+        },
+        "unmerged": {
+          "type": "boolean"
+        },
+        "reason": {
+          "type": "string"
+        },
+        "savedAs": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "无法自动合并时本 task 版本的另存位置（tasks/<id>/merge/<文件>.<task>）；本任务删了文件时为 null"
+        },
+        "at": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

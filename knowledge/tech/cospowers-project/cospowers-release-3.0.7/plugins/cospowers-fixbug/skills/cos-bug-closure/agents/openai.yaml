@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoSpowers TD Closure"
+  short_description: "fixbug 阶段4：TD 闭环四项 + 知识归档"
+  default_prompt: "生成 TD 闭环总结并归档知识。"

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI代码安全合规与算力费用进展汇报 · 信锐 AI 效能组</title>
+<style>
+  :root{
+    --primary:#366AB5; --primary-dark:#184199; --bg:#f4f6fa;
+    --text:#1f2937; --muted:#6b7280; --ok:#15803d; --warn:#b45309; --danger:#b91c1c;
+    --card:#ffffff; --line:#e5e7eb;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;background:var(--bg);color:var(--text);line-height:1.7;font-size:15px;}
+  .wrap{max-width:960px;margin:0 auto;padding:24px 20px 60px;}
+  header{background:linear-gradient(135deg,var(--primary-dark),var(--primary));color:#fff;border-radius:12px;padding:32px 36px;margin-bottom:24px;}
+  header h1{font-size:26px;font-weight:700;}
+  header p{margin-top:8px;opacity:.85;font-size:14px;}
+  h2{font-size:20px;color:var(--primary-dark);margin:36px 0 14px;padding-left:12px;border-left:5px solid var(--primary);}
+  h3{font-size:16px;margin:18px 0 8px;}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px 24px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .kpis{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:20px;}
+  .kpi{flex:1;min-width:180px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+  .kpi .num{font-size:24px;font-weight:700;color:var(--primary-dark);}
+  .kpi .num.bad{color:var(--danger);}
+  .kpi .label{font-size:13px;color:var(--muted);margin-top:2px;}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px;}
+  th{background:var(--primary);color:#fff;padding:9px 12px;text-align:left;font-weight:600;}
+  td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:#f8fafc;}
+  .tag{display:inline-block;padding:2px 10px;border-radius:12px;font-size:12.5px;font-weight:600;margin-right:6px;white-space:nowrap;}
+  .tag.done{background:#dcfce7;color:var(--ok);}
+  .tag.stuck{background:#fee2e2;color:var(--danger);}
+  .tag.pending{background:#fef3c7;color:var(--warn);}
+  .callout{border-left:4px solid var(--primary);background:#eef3fb;border-radius:0 8px 8px 0;padding:14px 18px;margin:14px 0;}
+  .callout.risk{border-color:var(--danger);background:#fef2f2;}
+  .callout.win{border-color:var(--ok);background:#f0fdf4;}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+  @media(max-width:720px){.grid2{grid-template-columns:1fr;}}
+  ul{padding-left:22px;}
+  li{margin:5px 0;}
+  .timeline{list-style:none;padding-left:0;}
+  .timeline li{position:relative;padding:6px 0 6px 108px;border-left:2px solid var(--primary);margin-left:90px;}
+  .timeline li::before{content:"";position:absolute;left:-6px;top:14px;width:10px;height:10px;border-radius:50%;background:var(--primary);}
+  .timeline .date{position:absolute;left:-90px;top:6px;width:78px;text-align:right;font-weight:600;color:var(--primary-dark);font-size:13px;}
+  footer{margin-top:40px;color:var(--muted);font-size:12.5px;text-align:center;}
+  .concl-num{font-weight:700;color:var(--danger);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AI 代码安全合规 与 算力费用进展汇报</h1>
+  <p>汇报对象：产研体系 ｜ 出品：AI 效能组 ｜ 数据区间：2026-08-01 至 09-28 ｜ 汇报日期：2026-09-29</p>
+</header>
+
+<!-- ============ 一页结论 ============ -->
+<h2>一、一页结论</h2>
+<div class="card">
+  <div class="kpis">
+    <div class="kpi"><div class="num bad">¥6,563.81</div><div class="label">公网模型账户余额（9/28 末）</div></div>
+    <div class="kpi"><div class="num bad">¥2,476 / 天</div><div class="label">近两周工作日日均（基线的 2.24 倍）</div></div>
+    <div class="kpi"><div class="num">68 天</div><div class="label">剩余工作日（至 12/31）</div></div>
+    <div class="kpi"><div class="num">¥86,000</div><div class="label">部门剩余预算</div></div>
+  </div>
+  <div class="callout risk"><b>当前状态：费用不符合预期。</b>若维持现状，剩余预算无法支撑年底；但只要「60 人切内网模型」方案全量落地，日均可降至 ¥926 以下，年底总需求约 ¥63,000，<b>不会超支</b>。代码安全合规与降本在此汇合为同一件事。</div>
+  <h3>需产研体系对齐的三件事</h3>
+  <ul>
+    <li><b>① 切换决心：</b>60 人切内网模型需全量执行——只切一半将超支 ¥26,000。</li>
+    <li><b>② 推动集团资源：</b>56 人切 csc 内网模型的落地时间卡在集团算力，需产研体系协同向集团要确定时间表。</li>
+    <li><b>③ 管控落地：</b>安全插件逐人安装核查 + 个人账号公网调用统一纳入 new-api 审计。</li>
+  </ul>
+</div>
+
+<!-- ============ 费用现状 ============ -->
+<h2>二、AI 算力费用现状</h2>
+<div class="card">
+  <div class="kpis">
+    <div class="kpi"><div class="num">¥91,894</div><div class="label">8/1–9/28 全期总开销</div></div>
+    <div class="kpi"><div class="num">¥1,557</div><div class="label">区间日均</div></div>
+    <div class="kpi"><div class="num">¥4,251</div><div class="label">单日峰值（8/17）</div></div>
+    <div class="kpi"><div class="num">30 人</div><div class="label">已协调切换集团内部模型</div></div>
+  </div>
+  <h3>四个阶段看懂费用曲线</h3>
+  <table>
+    <tr><th>阶段</th><th>工作日日均</th><th>发生了什么</th></tr>
+    <tr><td><b>基线期</b> 8/1–8/16</td><td>¥1,103</td><td>价格未调整，费用平稳</td></tr>
+    <tr><td><b>涨价高峰</b> 8/17–8/21</td><td>¥3,076</td><td>DeepSeek 引入峰谷定价，工作时段单价上浮约 3 倍，量价双升</td></tr>
+    <tr><td><b>网关回落</b> 8/24–9/16</td><td>¥2,050–2,160</td><td>AI 算力网关上线，日均下降 33%；AI Code-Review 全产线接入使基数上移</td></tr>
+    <tr><td><b>二次回流</b> 9/17–9/24</td><td>¥2,938</td><td>集团封禁研发网访问 + 内部算力紧张，同事被迫回流公网模型，9/24 冲至月内最高 ¥3,270</td></tr>
+  </table>
+  <h3>预算缺口测算</h3>
+  <table>
+    <tr><th>情景</th><th>日均</th><th>年底总需求（68 工作日）</th><th>结果</th></tr>
+    <tr><td>维持现状</td><td>~¥2,476</td><td>~¥168,000</td><td style="color:var(--danger)"><b>严重超支</b>，余额仅够 ~1 周</td></tr>
+    <tr><td>60 人只切一半</td><td>—</td><td>—</td><td style="color:var(--danger)"><b>超支约 ¥26,000</b></td></tr>
+    <tr><td><b>60 人全量切内网</b></td><td>≤ ¥926</td><td><b>~¥63,000</b></td><td style="color:var(--ok)"><b>不超支</b>（余额 ¥86,000 可覆盖）</td></tr>
+  </table>
+  <div class="callout win"><b>已见效的两记降费组合拳：</b>① 8/24 网关接入 + 30 人切集团内部模型（峰值回落 33%）；② 9/29 起 AI Code-Review 转集团内网模型（预计再降 5%）。<b>最大的一招</b>是结合安全管控将三大产线 60 人整体迁内网（预计降 61%）。</div>
+</div>
+
+<!-- ============ 代码安全合规 ============ -->
+<h2>三、AI 代码安全合规进展</h2>
+<div class="card">
+  <h3>策略演变：从「分类管控」到「权限矩阵 + 运行时拦截」</h3>
+  <p>最初策略是代码 A/B 分级管控。执行中发现：<b>人工预分类在 AP / SW 主业务模块无法区分 A/B 类</b>，因此调整为现行「按 B 类仓权限划分人员 + 安全插件运行时按上下文实时拦截」的方案——不再依赖人工分类，拦截更可靠。</p>
+  <h3>现行落地方案（权限矩阵）</h3>
+  <table>
+    <tr><th>人员类型</th><th>可用模型</th><th>强制工具</th><th>约束</th></tr>
+    <tr><td>有 B 类仓权限</td><td>csc 本地模型</td><td>csc</td><td>后续限制 csc 仅可使用内网模型</td></tr>
+    <tr><td>无 B 类仓权限</td><td>国内公网模型</td><td>claude code</td><td>必须逐人安装安全插件，不可使用 csc</td></tr>
+  </table>
+  <p style="color:var(--muted);font-size:13.5px">插件机制：个人 PC 安装后，A 类仓可用公网模型；上下文含 B 类内容即直接拦截。</p>
+  <h3>关键时间线</h3>
+  <ul class="timeline">
+    <li><span class="date">9/08–9/14</span>项目主管例会两次宣讲 AI 代码安全与分层策略，输出分层权限管控方案</li>
+    <li><span class="date">9/14–9/16</span>与各产线架构师多轮讨论 A/B 分类可行性；AP/SW 确认无法人工预分类，转向插件运行时拦截</li>
+    <li><span class="date">9/14–9/18</span>盘点 GitLab 公共账号：旧 token 全部回收换发、加审计层、加 IP 白名单</li>
+    <li><span class="date">9/17</span>筛选出 56 人需切 csc 内网模型；集团告知 12 个部门同步 A→B 切换，算力紧张需延后支撑</li>
+    <li><span class="date">9/16–9/24</span>发现 4 名人员个人账号自费购买公网模型，全部纳入 new-api 统一审计管控</li>
+    <li><span class="date">9/21</span>赴集团面聊：集团网段带宽打满、new-api 出口延迟高，集团正投入资源处理</li>
+  </ul>
+  <h3>落地状态</h3>
+  <table>
+    <tr><th>状态</th><th>事项</th></tr>
+    <tr><td><span class="tag done">已完成</span></td><td>分层策略宣讲；GitLab 账号 token 更换 + 审计层 + IP 白名单；个人账号纳入统一审计</td></tr>
+    <tr><td><span class="tag stuck">卡住</span></td><td>56 人切 csc 内网模型（等集团算力资源，时间未定）；AP/SW 的 A/B 分类（已由插件方案替代解决）</td></tr>
+    <tr><td><span class="tag pending">未完成</span></td><td>集团侧算力与带宽问题，持续沟通评估中</td></tr>
+  </table>
+</div>
+
+<!-- ============ 障碍分析 ============ -->
+<h2>四、主要障碍：三层根因</h2>
+<div class="card">
+  <div class="grid2">
+    <div class="card" style="margin:0">
+      <h3 style="color:var(--danger)">① 集团侧（不可控 · 最大变量）</h3>
+      <ul>
+        <li>9/17 封禁办公座位研发网访问 newapi/gitlab/costrict</li>
+        <li>9/20–9/24 集团 12 部门 A→B 切换、带宽打满，内部模型变慢</li>
+        <li><b>后果：合规管控产生反效果</b>——信锐研发被挤回公网模型，形成 9 月费用最高点</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="color:var(--warn)">② 价格层（外部不可控）</h3>
+      <ul>
+        <li>8/17 DeepSeek 引入峰谷定价，工作时段单价上浮约 3 倍</li>
+        <li>网关接入后降了 33%，但基数仍是涨价前近 2 倍（日均 ~¥2,500）</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0">
+      <h3 style="color:var(--primary)">③ 业务侧（中等可控）</h3>
+      <ul>
+        <li>AI Code-Review 全产线接入，费用基数上移</li>
+        <li>个别人员用个人账号自费跑 SDK 周期任务（已纳入审计管控）</li>
+      </ul>
+    </div>
+    <div class="card" style="margin:0;border-left:4px solid var(--primary);background:#eef3fb">
+      <h3>核心判断</h3>
+      <p>当前最大瓶颈不在信锐内部，而在<b>集团算力供给</b>。信锐侧可做的是结构性阻断回流 + 落实权限矩阵；集团侧算力恢复是 56/60 人切换方案落地的前提，需产研体系层面协同推动。</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 下一步计划 ============ -->
+<h2>五、下一步计划</h2>
+<div class="card">
+  <table>
+    <tr><th>#</th><th>举措</th><th>预期效果</th><th>状态 / 时间</th></tr>
+    <tr><td>1</td><td>AI Code-Review 内部模型转集团内网模型</td><td>日均降约 5%</td><td><span class="tag done">9/29 落地</span></td></tr>
+    <tr><td>2</td><td>三大产线（交换机 / 无线 / NMC）60 名研发整体迁内网模型，结构性阻断公网回流</td><td><b>费用在当前基础下降 61%</b>，年底不超支</td><td><span class="tag pending">推进中</span>部分受集团算力制约</td></tr>
+    <tr><td>3</td><td>落实权限矩阵：按 B 类仓权限划分人员，明确模型与强制工具</td><td>B 类内容不再触达公网模型</td><td><span class="tag done">方案已定</span> <span class="tag pending">执行中</span></td></tr>
+    <tr><td>4</td><td>安全插件逐人安装 + 安装率核查；csc 收紧为仅内网模型，移除信锐白名单</td><td>运行时硬拦截 B 类内容外泄</td><td><span class="tag pending">推进中</span></td></tr>
+    <tr><td>5</td><td>个人公网调用全部纳入 new-api 审计管控，杜绝私采滥用</td><td>消除不可见费用</td><td><span class="tag done">机制已建</span> <span class="tag pending">持续核查</span></td></tr>
+    <tr><td>6</td><td>与集团持续沟通算力与带宽恢复进度</td><td>解除 56 人切换卡点</td><td><span class="tag pending">需体系协同推动</span></td></tr>
+  </table>
+  <div class="callout"><b>给产研体系的一句话：</b>降费与合规当前是同一件事——把该走内网的人坚决切到内网，既堵住代码外泄通道，也把日均费用从 ¥2,476 压回 ¥926 以内。需要大家在切换执行和插件安装上给予产线级配合。</div>
+</div>
+
+<footer>信锐 AI 效能组 · 数据源：cost_2026-08-01_2026-09-28_daily.csv · 生成于 2026-09-29</footer>
+</div>
+</body>
+</html>

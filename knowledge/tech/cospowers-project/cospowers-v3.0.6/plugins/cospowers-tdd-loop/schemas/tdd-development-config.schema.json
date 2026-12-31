@@ -1,0 +1,90 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "TDD development workflow config",
+  "type": "object",
+  "required": ["protocolVersion", "levels", "maxTotalRounds", "stagnationLimit", "checkerRoots", "levelInputs"],
+  "additionalProperties": false,
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["L1", "L2"]}
+    },
+    "maxTotalRounds": {"type": "integer", "minimum": 1},
+    "stagnationLimit": {"type": "integer", "minimum": 1},
+    "checkerRoots": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "extensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "pre-L1": {"$ref": "#/$defs/extensionHooks"}, "post-L1": {"$ref": "#/$defs/extensionHooks"}, "finally-L1": {"$ref": "#/$defs/extensionHooks"},
+        "pre-L2": {"$ref": "#/$defs/extensionHooks"}, "test-L2": {"$ref": "#/$defs/extensionHooks"}, "post-L2": {"$ref": "#/$defs/extensionHooks"}, "finally-L2": {"$ref": "#/$defs/extensionHooks"}
+      }
+    },
+    "resourceLimits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxParallelTasks"],
+      "properties": {
+        "maxParallelTasks": {"type": "integer", "minimum": 1},
+        "go": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["concurrency"],
+          "properties": {
+            "concurrency": {"type": "integer", "minimum": 1},
+            "env": {
+              "type": "object",
+              "additionalProperties": {"type": "string"}
+            }
+          }
+        }
+      }
+    },
+    "levelInputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "L1": {"$ref": "#/$defs/levelInput"}, "L2": {"$ref": "#/$defs/levelInput"}
+      }
+    }
+  },
+  "$defs": {
+    "extensionHooks": {
+      "oneOf": [
+        {"type": ["string", "null"], "pattern": "^[a-z0-9][a-z0-9:-]*$"},
+        {"type": "array", "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9:-]*$"}, "uniqueItems": true, "minItems": 1}
+      ]
+    },
+    "levelInput": {
+      "type": "object",
+      "required": ["gate", "execute"],
+      "additionalProperties": false,
+      "properties": {
+        "gate": {"type": "string", "minLength": 1},
+        "execute": {
+          "type": "object",
+          "required": ["initialTaskType", "retryTaskType"],
+          "additionalProperties": false,
+          "properties": {
+            "initialTaskType": {"enum": ["coding", "testing"]},
+            "retryTaskType": {"enum": ["coding", "testing"]},
+            "framework": {"enum": ["auto", "mcp", "rf", "claw"]},
+            "testConfig": {"type": "string", "minLength": 1},
+            "noRun": {
+              "type": "boolean",
+              "description": "true 时该 Level 只写代码与测试，不编译、不运行测试；由该 Level 控制器（L1=cos-tdd-coding）消费，verifier 以声明式 pass fragment 收口。默认缺省=false。"
+            }
+          }
+        }
+      }
+    }
+  }
+}

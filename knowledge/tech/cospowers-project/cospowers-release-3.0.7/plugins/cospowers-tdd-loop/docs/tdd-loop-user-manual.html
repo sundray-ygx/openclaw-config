@@ -1,0 +1,1409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CoSpowers TDD-LOOP v3.0 执行原理、配置方法、运行流程与故障恢复使用手册">
+  <meta name="color-scheme" content="light">
+  <title>TDD-LOOP 使用手册｜CoSpowers</title>
+  <style>
+    :root {
+      --ink: #172126;
+      --muted: #5f6d70;
+      --paper: #f6f2e9;
+      --surface: #fffdf8;
+      --surface-2: #eee8dc;
+      --line: #d9d1c2;
+      --navy: #132f35;
+      --teal: #0f766e;
+      --teal-soft: #dcefeb;
+      --orange: #e36f3d;
+      --orange-soft: #fbe8de;
+      --yellow: #edbd45;
+      --red: #b43b3b;
+      --red-soft: #fae7e2;
+      --green: #2d7a4c;
+      --green-soft: #e2f1e6;
+      --blue: #34698b;
+      --blue-soft: #e1edf5;
+      --shadow: 0 18px 50px rgba(23, 33, 38, .09);
+      --radius: 20px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: Inter, "PingFang SC", "Microsoft YaHei", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 5%, rgba(227, 111, 61, .10), transparent 26rem),
+        radial-gradient(circle at 92% 22%, rgba(15, 118, 110, .09), transparent 31rem),
+        var(--paper);
+      font-family: var(--sans);
+      font-size: 16px;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; }
+    button, input { font: inherit; }
+    code, pre { font-family: var(--mono); }
+    code {
+      padding: .12rem .38rem;
+      border-radius: 6px;
+      background: #ece6db;
+      color: #1e4e55;
+      font-size: .9em;
+    }
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      left: 1rem;
+      top: -4rem;
+      padding: .65rem 1rem;
+      border-radius: 10px;
+      background: var(--navy);
+      color: white;
+      transition: top .2s ease;
+    }
+    .skip-link:focus { top: 1rem; }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      min-height: 560px;
+      padding: 84px 5vw 68px;
+      color: #f9f7f0;
+      background: var(--navy);
+      isolation: isolate;
+    }
+    .hero::before,
+    .hero::after {
+      position: absolute;
+      z-index: -1;
+      border-radius: 999px;
+      content: "";
+      filter: blur(1px);
+    }
+    .hero::before {
+      width: 570px;
+      height: 570px;
+      right: -180px;
+      top: -280px;
+      border: 105px solid rgba(237, 189, 69, .16);
+    }
+    .hero::after {
+      width: 310px;
+      height: 310px;
+      left: 48%;
+      bottom: -240px;
+      border: 70px solid rgba(70, 185, 171, .15);
+    }
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(340px, .82fr);
+      gap: clamp(32px, 7vw, 100px);
+      align-items: end;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 18px;
+      color: #9ed6cc;
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 24px;
+      height: 2px;
+      background: var(--orange);
+      content: "";
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      font-size: clamp(3.4rem, 8vw, 7rem);
+      line-height: .93;
+      letter-spacing: -.065em;
+    }
+    .hero .subtitle {
+      max-width: 720px;
+      margin: 28px 0 0;
+      color: #c9d8d7;
+      font-size: clamp(1rem, 2vw, 1.24rem);
+      line-height: 1.75;
+    }
+    .hero .subtitle strong { color: white; }
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, .16);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, .055);
+      backdrop-filter: blur(10px);
+    }
+    .hero-meta div { padding: 19px 21px; }
+    .hero-meta div:nth-child(odd) { border-right: 1px solid rgba(255,255,255,.13); }
+    .hero-meta div:nth-child(-n+2) { border-bottom: 1px solid rgba(255,255,255,.13); }
+    .hero-meta span {
+      display: block;
+      margin-bottom: 4px;
+      color: #8ab4b1;
+      font-family: var(--mono);
+      font-size: .72rem;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .hero-meta strong { font-size: .98rem; }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 255px minmax(0, 900px);
+      gap: clamp(36px, 6vw, 86px);
+      width: min(1240px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 58px 0 100px;
+    }
+    .toc {
+      position: sticky;
+      top: 24px;
+      align-self: start;
+      max-height: calc(100vh - 48px);
+      overflow: auto;
+      padding: 22px 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255, 253, 248, .78);
+      box-shadow: 0 10px 28px rgba(23, 33, 38, .04);
+      backdrop-filter: blur(12px);
+    }
+    .toc-title {
+      margin: 0 0 14px 10px;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .toc nav { display: grid; gap: 3px; }
+    .toc a {
+      padding: 7px 10px;
+      border-radius: 9px;
+      color: #5c686a;
+      text-decoration: none;
+      font-size: .88rem;
+      line-height: 1.4;
+      transition: background .15s ease, color .15s ease, transform .15s ease;
+    }
+    .toc a:hover { color: var(--teal); transform: translateX(2px); }
+    .toc a.active { color: var(--teal); background: var(--teal-soft); font-weight: 700; }
+    .toc-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .doc-action {
+      cursor: pointer;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: .78rem;
+    }
+    .doc-action:hover { border-color: var(--teal); color: var(--teal); }
+
+    main { min-width: 0; }
+    section {
+      margin-bottom: 92px;
+      scroll-margin-top: 22px;
+    }
+    .section-no {
+      display: inline-block;
+      margin-bottom: 10px;
+      color: var(--orange);
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .11em;
+    }
+    h2 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      line-height: 1.13;
+      letter-spacing: -.045em;
+    }
+    h3 {
+      margin: 34px 0 12px;
+      font-size: 1.32rem;
+      line-height: 1.35;
+      letter-spacing: -.018em;
+    }
+    h4 { margin: 0 0 7px; font-size: 1rem; }
+    p { margin: 0 0 16px; }
+    .lead {
+      max-width: 770px;
+      margin-bottom: 30px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+    .marker {
+      padding: 0 .18em;
+      background: linear-gradient(transparent 58%, rgba(237, 189, 69, .52) 58%);
+    }
+    .kicker {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin: 30px 0;
+      padding: 20px 22px;
+      border-left: 4px solid var(--orange);
+      border-radius: 0 14px 14px 0;
+      background: var(--orange-soft);
+    }
+    .kicker .symbol { font-size: 1.35rem; line-height: 1.4; }
+    .kicker p { margin: 0; }
+    .kicker strong { color: #8b3a1d; }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: 0 8px 24px rgba(23, 33, 38, .035);
+    }
+    .card .number {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      margin-bottom: 18px;
+      border-radius: 50%;
+      color: white;
+      background: var(--teal);
+      font-family: var(--mono);
+      font-size: .76rem;
+      font-weight: 800;
+    }
+    .card p { margin: 0; color: var(--muted); font-size: .94rem; }
+    .card.wide { grid-column: 1 / -1; }
+
+    .architecture {
+      position: relative;
+      margin: 32px 0;
+      padding: clamp(22px, 5vw, 40px);
+      border-radius: 26px;
+      color: white;
+      background: #17363b;
+      box-shadow: var(--shadow);
+    }
+    .arch-source,
+    .arch-controller,
+    .arch-result {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 15px 19px;
+      border-radius: 13px;
+    }
+    .arch-source { color: #d6e6e2; background: rgba(255,255,255,.08); }
+    .arch-controller {
+      margin: 14px 0;
+      color: var(--navy);
+      background: #f2c966;
+      font-weight: 800;
+    }
+    .arch-result { color: #d7ebe6; border: 1px solid rgba(111,207,190,.28); background: rgba(15,118,110,.24); }
+    .arch-arrow { padding: 4px 0; color: #7cb2aa; text-align: center; }
+    .level-rail {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .level-box {
+      min-height: 128px;
+      padding: 16px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 14px;
+      background: rgba(255,255,255,.055);
+    }
+    .level-box strong { display: block; color: #f5d37e; font-size: 1.1rem; }
+    .level-box span { display: block; margin-top: 8px; color: #bdd0ce; font-size: .78rem; line-height: 1.55; }
+    .level-box em { display: block; margin-top: 10px; color: white; font-size: .79rem; font-style: normal; }
+
+    .owner-table,
+    .decision-table {
+      width: 100%;
+      margin: 24px 0;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      font-size: .91rem;
+    }
+    .owner-table th,
+    .owner-table td,
+    .decision-table th,
+    .decision-table td {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    table tr:last-child td { border-bottom: 0; }
+    table th:last-child,
+    table td:last-child { border-right: 0; }
+    table th { color: #395054; background: var(--surface-2); font-size: .78rem; letter-spacing: .04em; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-family: var(--mono);
+      font-size: .72rem;
+      font-weight: 800;
+    }
+    .pill.green { color: var(--green); background: var(--green-soft); }
+    .pill.red { color: var(--red); background: var(--red-soft); }
+    .pill.blue { color: var(--blue); background: var(--blue-soft); }
+    .pill.orange { color: #9a4b25; background: var(--orange-soft); }
+    .pill.gray { color: #596467; background: #e9e7e0; }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin: 28px 0;
+    }
+    .flow-step {
+      position: relative;
+      min-height: 210px;
+      padding: 22px;
+      border-top: 5px solid var(--teal);
+      border-radius: 0 0 16px 16px;
+      background: var(--surface);
+      box-shadow: 0 9px 26px rgba(23, 33, 38, .055);
+    }
+    .flow-step::after {
+      position: absolute;
+      top: 42px;
+      right: -15px;
+      z-index: 2;
+      color: var(--orange);
+      content: "→";
+      font-size: 1.5rem;
+      font-weight: 800;
+    }
+    .flow-step:last-child::after { display: none; }
+    .flow-step:nth-child(2) { border-top-color: var(--orange); }
+    .flow-step:nth-child(3) { border-top-color: var(--yellow); }
+    .flow-letter {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--teal);
+      font-family: var(--mono);
+      font-size: 2.2rem;
+      font-weight: 900;
+      line-height: 1;
+    }
+    .flow-step:nth-child(2) .flow-letter { color: var(--orange); }
+    .flow-step:nth-child(3) .flow-letter { color: #a67506; }
+    .flow-step p { color: var(--muted); font-size: .9rem; }
+
+    .timeline { position: relative; margin: 30px 0 38px 12px; }
+    .timeline::before {
+      position: absolute;
+      top: 14px;
+      bottom: 15px;
+      left: 16px;
+      width: 2px;
+      background: linear-gradient(var(--orange), var(--teal));
+      content: "";
+    }
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      gap: 19px;
+      margin-bottom: 19px;
+    }
+    .timeline-dot {
+      z-index: 1;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 4px solid var(--paper);
+      border-radius: 50%;
+      color: white;
+      background: var(--teal);
+      font-family: var(--mono);
+      font-size: .66rem;
+      font-weight: 800;
+    }
+    .timeline-item:first-child .timeline-dot { background: var(--orange); }
+    .timeline-card {
+      padding: 17px 19px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface);
+    }
+    .timeline-card p { margin: 4px 0 0; color: var(--muted); font-size: .91rem; }
+
+    .code-wrap {
+      position: relative;
+      overflow: hidden;
+      margin: 18px 0 26px;
+      border: 1px solid #29464b;
+      border-radius: 16px;
+      background: #10292e;
+      box-shadow: 0 10px 26px rgba(19, 47, 53, .12);
+    }
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 9px 12px 9px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      color: #93bbb6;
+      font-family: var(--mono);
+      font-size: .72rem;
+    }
+    .copy-button {
+      cursor: pointer;
+      padding: 5px 10px;
+      border: 1px solid rgba(255,255,255,.16);
+      border-radius: 8px;
+      color: #dcebea;
+      background: rgba(255,255,255,.06);
+      font-size: .72rem;
+    }
+    .copy-button:hover { background: rgba(255,255,255,.12); }
+    pre {
+      margin: 0;
+      overflow: auto;
+      padding: 19px 20px 23px;
+      color: #dcecea;
+      font-size: .81rem;
+      line-height: 1.7;
+      tab-size: 2;
+    }
+    pre code { padding: 0; color: inherit; background: none; font-size: inherit; }
+    .token-key { color: #81d8ca; }
+    .token-str { color: #f4ce73; }
+    .token-bool { color: #ef946e; }
+    .token-comment { color: #7b9a97; }
+
+    .steps { counter-reset: manual-step; display: grid; gap: 14px; margin-top: 26px; }
+    .manual-step {
+      counter-increment: manual-step;
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 18px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      background: var(--surface);
+    }
+    .manual-step::before {
+      display: grid;
+      place-items: center;
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      color: white;
+      background: var(--navy);
+      content: counter(manual-step, decimal-leading-zero);
+      font-family: var(--mono);
+      font-size: .78rem;
+      font-weight: 800;
+    }
+    .manual-step h3 { margin: 1px 0 7px; }
+    .manual-step p:last-child { margin-bottom: 0; }
+
+    .status-map {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      align-items: stretch;
+      margin: 28px 0;
+    }
+    .status-node {
+      display: grid;
+      place-items: center;
+      min-height: 84px;
+      padding: 10px;
+      border-radius: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-family: var(--mono);
+      font-size: .74rem;
+      font-weight: 800;
+      text-align: center;
+    }
+    .status-node.primary { color: white; border-color: var(--teal); background: var(--teal); }
+    .status-node.warn { color: #864022; border-color: #efb49c; background: var(--orange-soft); }
+    .status-node.done { color: var(--green); border-color: #add1b7; background: var(--green-soft); }
+    .status-node.stop { color: var(--red); border-color: #e4b7ac; background: var(--red-soft); }
+    .status-arrow { display: none; }
+
+    .artifact-tree {
+      margin: 24px 0;
+      padding: 23px 25px;
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      color: #334a4e;
+      background: var(--surface);
+      font-family: var(--mono);
+      font-size: .81rem;
+      line-height: 1.8;
+    }
+    .artifact-tree .folder { color: var(--teal); font-weight: 800; }
+    .artifact-tree .note { color: #7a8586; font-family: var(--sans); }
+
+    .checklist {
+      display: grid;
+      gap: 10px;
+      margin: 22px 0;
+      padding: 0;
+      list-style: none;
+    }
+    .checklist li {
+      position: relative;
+      padding: 13px 15px 13px 46px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    .checklist li::before {
+      position: absolute;
+      left: 16px;
+      top: 13px;
+      color: var(--green);
+      content: "✓";
+      font-weight: 900;
+    }
+
+    details {
+      margin: 10px 0;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+    }
+    summary {
+      cursor: pointer;
+      padding: 16px 18px;
+      font-weight: 750;
+      list-style: none;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { float: right; color: var(--teal); content: "+"; font-size: 1.25rem; }
+    details[open] summary::after { content: "−"; }
+    details > div { padding: 0 18px 17px; color: var(--muted); }
+    details > div p:last-child { margin-bottom: 0; }
+
+    .footer {
+      padding: 42px 5vw 48px;
+      color: #c8d6d4;
+      background: var(--navy);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 30px;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .footer strong { color: white; }
+    .footer p { margin: 0; font-size: .86rem; }
+    .footer code { color: #a7d8d0; background: rgba(255,255,255,.08); }
+
+    @media (max-width: 980px) {
+      .hero { min-height: auto; padding-top: 66px; }
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-meta { max-width: 620px; }
+      .shell { grid-template-columns: 1fr; padding-top: 28px; }
+      .toc {
+        position: static;
+        max-height: none;
+        padding: 14px;
+      }
+      .toc nav { display: flex; overflow-x: auto; gap: 5px; padding-bottom: 2px; }
+      .toc a { flex: 0 0 auto; }
+      .toc-actions { display: none; }
+      .level-rail { grid-template-columns: repeat(2, 1fr); }
+      .status-map { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 700px) {
+      body { font-size: 15px; }
+      .hero { padding: 52px 22px 45px; }
+      h1 { font-size: clamp(3rem, 18vw, 5.2rem); }
+      .hero-meta { grid-template-columns: 1fr; }
+      .hero-meta div { border-right: 0 !important; border-bottom: 1px solid rgba(255,255,255,.13); }
+      .hero-meta div:last-child { border-bottom: 0; }
+      .shell { width: min(100% - 28px, 1240px); }
+      section { margin-bottom: 68px; }
+      .card-grid, .flow { grid-template-columns: 1fr; }
+      .card.wide { grid-column: auto; }
+      .flow-step { min-height: auto; }
+      .flow-step::after { top: auto; right: 50%; bottom: -18px; transform: rotate(90deg); }
+      .level-rail { grid-template-columns: 1fr; }
+      .arch-source, .arch-controller, .arch-result { align-items: flex-start; flex-direction: column; gap: 3px; }
+      .owner-table, .decision-table { display: block; overflow-x: auto; white-space: nowrap; }
+      .manual-step { grid-template-columns: 1fr; }
+      .status-map { grid-template-columns: 1fr 1fr; }
+      .footer-inner { flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 16mm; }
+      body { color: #111; background: white; font-size: 10.5pt; }
+      .hero { min-height: 0; padding: 20mm 12mm; color: white; print-color-adjust: exact; }
+      .hero-inner { display: block; }
+      .hero-meta { margin-top: 20px; max-width: 600px; }
+      .shell { display: block; width: 100%; padding: 14mm 0; }
+      .toc, .copy-button, .doc-action, .skip-link { display: none !important; }
+      section { margin-bottom: 18mm; break-inside: auto; }
+      .card, .flow-step, .timeline-card, .manual-step, .code-wrap, details { break-inside: avoid; box-shadow: none; }
+      details > div { display: block !important; }
+      .architecture, .code-wrap { print-color-adjust: exact; }
+      .footer { padding: 10mm; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <p class="eyebrow">CoSpowers Engineering Manual · v3.0</p>
+        <h1>Multi-Level<br>TDD LOOP</h1>
+        <p class="subtitle">
+          一套由<strong>确定性证据</strong>驱动的多层测试开发闭环。本文说明它如何从冻结任务开始，
+          依次完成 L1–L2（可选 L2 功能测试）、有界重试、受控中断与可恢复交付。
+        </p>
+      </div>
+      <div class="hero-meta" aria-label="文档信息">
+        <div><span>完整流程入口</span><strong>cos-tdd-development</strong></div>
+        <div><span>协议版本</span><strong>3.0</strong></div>
+        <div><span>适用角色</span><strong>研发 / 测试 / 项目负责人</strong></div>
+        <div><span>更新日期</span><strong>2026-08-10</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="toc" aria-label="目录">
+      <p class="toc-title">Contents</p>
+      <nav>
+        <a href="#overview">01 · 一分钟理解</a>
+        <a href="#principles">02 · 核心原则</a>
+        <a href="#execution">03 · 执行原理</a>
+        <a href="#levels">04 · 双层流程</a>
+        <a href="#verdict">05 · 裁决与状态</a>
+        <a href="#quickstart">06 · 快速上手</a>
+        <a href="#config">07 · 配置说明</a>
+        <a href="#operations">08 · 运行与恢复</a>
+        <a href="#autorun">09 · 无人值守</a>
+        <a href="#artifacts">10 · 产物与验收</a>
+        <a href="#faq">11 · 常见问题</a>
+      </nav>
+      <div class="toc-actions">
+        <button class="doc-action" type="button" data-print>打印 / PDF</button>
+        <button class="doc-action" type="button" data-expand>展开问答</button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <section id="overview">
+        <span class="section-no">01 / OVERVIEW</span>
+        <h2>一分钟理解 TDD-LOOP</h2>
+        <p class="lead">
+          TDD-LOOP 不是“让 AI 多跑几次测试”，而是把开发过程拆成四个可验证层级，并用一个状态机串起来。
+          <span class="marker">每一层只有拿到与当前源码、门禁和轮次一致的 PASS 凭证，才允许进入下一层。</span>
+        </p>
+        <p>当前插件版本为 <strong>3.3.5</strong>，工作流 JSON 协议为 <strong>3.0</strong>。插件只向用户公开 4 个 Skill，分别用于初始化、完整 TDD、代码审查和分支集成。</p>
+
+        <table class="owner-table">
+          <thead><tr><th>公共 Skill</th><th>用途</th></tr></thead>
+          <tbody>
+            <tr><td><code>cos-tdd-init</code></td><td>规划、确认并生成项目级 gate、Checker、配置和冻结任务</td></tr>
+            <tr><td><code>cos-tdd-development</code></td><td>按冻结任务执行完整 L1–L2 TDD 工作流</td></tr>
+            <tr><td><code>cos-code-review</code></td><td>编排 lint/SDL 检查与修复、全量复查和单测覆盖率报告；也是默认 Finally</td></tr>
+            <tr><td><code>cos-merge-branch</code></td><td>拉取当前分支并处理分支集成冲突</td></tr>
+          </tbody>
+        </table>
+
+        <div class="architecture" role="img" aria-label="TDD-LOOP 总体架构：外部调用方提供冻结任务，唯一控制器依次调度 L1 到 L2，最终生成结果">
+          <div class="arch-source">
+            <strong>外部调用方</strong>
+            <span>cos-tdd-init locator · 项目根 · workflowRunId · sourceIdentity</span>
+          </div>
+          <div class="arch-arrow">↓ 只传结构化 envelope 路径</div>
+          <div class="arch-controller">
+            <span>唯一完整流程控制器</span>
+            <code>cos-tdd-development</code>
+          </div>
+          <div class="level-rail">
+            <div class="level-box"><strong>L1</strong><span>单元测试驱动编码</span><em>cos-tdd-coding</em></div>
+            <div class="level-box"><strong>L2</strong><span>功能测试（组件/子系统/系统）</span><em>单层 tdd-loop</em></div>
+                      </div>
+          <div class="arch-arrow">↓ 每层必须先晋级，才能继续</div>
+          <div class="arch-result">
+            <strong>最终交付</strong>
+            <span>final-result.json + final-report.md + 可验证 PASS proof</span>
+          </div>
+        </div>
+
+        <div class="kicker">
+          <span class="symbol" aria-hidden="true">◎</span>
+          <p><strong>最重要的一句话：</strong>Agent 的“我已经修好 / 测试通过”只是说明，不是裁决。只有 <code>pev verdict</code> 根据 gate、证据片段和当前 state 返回退出码 0，才是真正的 PASS。</p>
+        </div>
+      </section>
+
+      <section id="principles">
+        <span class="section-no">02 / PRINCIPLES</span>
+        <h2>这套方案守住什么</h2>
+        <p class="lead">架构的重点不是层数，而是责任和裁决权都只有一个来源，避免嵌套循环、自然语言误判和无限修复。</p>
+
+        <div class="card-grid">
+          <article class="card">
+            <span class="number">01</span>
+            <h4>唯一完整流程入口</h4>
+            <p>用户只直接调用四个公共 Skill。完整 TDD 固定使用 <code>cos-tdd-development</code>；代码审查固定使用 <code>cos-code-review</code>，其 lint/SDL worker 与 auto-test、L1 控制器、单层 tdd-loop 和 PEV 都是内部能力。</p>
+          </article>
+          <article class="card">
+            <span class="number">02</span>
+            <h4>每个作用域只有一个 Loop Owner</h4>
+            <p>顶层管 L1–L2、轮次 hook 与回退；L1 管 task；tdd-loop 只执行当前一个 L2 round；PEV verdict 只按本轮 Evidence 裁决。</p>
+          </article>
+          <article class="card">
+            <span class="number">03</span>
+            <h4>机器证据驱动</h4>
+            <p>状态转换只读取 JSON、proof 和退出码，不解析 Markdown 报告，也不接受 agent 的自然语言自评。</p>
+          </article>
+          <article class="card">
+            <span class="number">04</span>
+            <h4>Fail-closed</h4>
+            <p>checker 缺失、超时、工具不可用、证据畸形或 identity 不一致时都会停止放行；“无法判断”永远不等于“通过”。</p>
+          </article>
+          <article class="card wide">
+            <span class="number">05</span>
+            <h4>有上限、可恢复、不偷偷跳过</h4>
+            <p>Level 轮次、全局轮次和停滞都有上限。耗尽后进入 <code>waiting_user</code>，保持原 workflowRunId；只有用户明确 resume 或 abort 才能继续或终止。</p>
+          </article>
+        </div>
+
+        <h3>职责分工</h3>
+        <table class="owner-table">
+          <thead><tr><th>组件</th><th>负责</th><th>明确不负责</th></tr></thead>
+          <tbody>
+            <tr><td><code>cos-tdd-development</code></td><td>全局 Level 顺序、扩展钩子、结果消费、恢复、中断、最终报告</td><td>不直接编码、测试、修复或宣布 PASS</td></tr>
+            <tr><td><code>level-manager</code></td><td>确定性状态、attempt/round、晋级、stale、停滞与耗尽检测</td><td>不执行任何 Level 工作，不解析自然语言</td></tr>
+            <tr><td><code>cos-tdd-coding</code></td><td>L1 controller 模式执行完整单测 TDD；capability 模式完成一次隔离式代码修复</td><td>不推进其他 Level，不在 capability 模式宣布 PASS</td></tr>
+            <tr><td><code>tdd-loop</code></td><td>一次执行一个 L2 round，按 action 的 taskType 分派 coding/testing</td><td>不跨 Level，不扫描并调用未知 Skill</td></tr>
+            <tr><td><code>execute-tdd-loop</code></td><td>校验 execute-context，并为当前 taskType 启动一个全新能力 subagent</td><td>不直接跑 checker，不调用第二个能力</td></tr>
+            <tr><td><code>auto-test</code></td><td>路由一个测试引擎，执行一次测试并保存原始证据</td><td>不分类、不修复、不重试、不生成 Dashboard、不裁决</td></tr>
+            <tr><td><code>cos-code-review</code></td><td>编排 lint/SDL 检查与修复、最终全量复查和单测覆盖率报告</td><td>不撤销 Level promotion，不把遗留问题推给下一层，不自动安装覆盖率工具</td></tr>
+            <tr><td><code>verify-tdd-loop</code></td><td>Evidence 模式下以源码只读方式运行全部 required checker 并产生 fragment</td><td>不复用 Execute 结论，不在本模式修改源码</td></tr>
+            <tr><td><code>pev verdict</code></td><td>按 gate 和结构化证据给出唯一裁决</td><td>不理解业务，不相信 agent 的口头结论</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="execution">
+        <span class="section-no">03 / EXECUTION MODEL</span>
+        <h2>执行原理：隔离执行，集中裁决</h2>
+        <p class="lead">顶层把 L2 的每轮组织为 Pre-Lx → Execute → Evidence → verdict。只有 RETRY 才执行本轮 Post-Lx；PASS 后可执行一次 Level 级 Finally-Lx。</p>
+
+        <div class="flow" aria-label="L2 的单轮执行、取证与裁决流程">
+          <article class="flow-step">
+            <span class="flow-letter">E</span>
+            <h4>Execute</h4>
+            <p>通过 execute-context 动态读取冻结 tasks、source、上一轮 fragments 和可选 analysis。dispatcher 使用全新 subagent 运行 cos-tdd-coding 或测试配置的 test-Lx skills（默认 auto-test），返回值只包含小型 receipt 和产物路径。</p>
+          </article>
+          <article class="flow-step">
+            <span class="flow-letter">V</span>
+            <h4>Evidence</h4>
+            <p>另一个源码只读 agent 重跑 checker、写入证据片段。它不继承 Execute 的上下文，也不接受其成功声明。</p>
+          </article>
+          <article class="flow-step">
+            <span class="flow-letter">0–3</span>
+            <h4>Verdict</h4>
+            <p><code>pev verdict</code> 只读当前 round 的 gate、state 和 fragments，返回 PASS、RETRY、EXHAUSTED 或 NO_VERDICT；只有 PASS 会产生 proof。</p>
+          </article>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-dot">01</span><div class="timeline-card"><strong>校验身份</strong><p>workflowRunId、runId、round、Level、source identity，以及 tasks / gate / checker identity 必须一致。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">02</span><div class="timeline-card"><strong>分离上下文</strong><p>顶层、tdd-loop、dispatcher、capability 与 Evidence agent 只通过路径化 envelope 和小型 receipt 交接，避免口头转述和上下文污染。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">03</span><div class="timeline-card"><strong>生成证据</strong><p>Evidence agent 运行当前 gate 的全部 required checker，将本轮 fragment 写入约定目录；上轮片段不得复制成本轮证据。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">04</span><div class="timeline-card"><strong>脚本裁决</strong><p><code>pev verdict</code> 用 gate 计算退出码。PASS 时生成绑定 runId、round 和 gateHash 的凭证。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">05</span><div class="timeline-card"><strong>顶层推进</strong><p>level-manager 再验证 proof、source 与 tasks/gate/checker identity；全部匹配立即记录 promotion。配置了 Finally 时，完成其自清理、自修复和复查后再进入下一 Level。</p></div></div>
+        </div>
+
+        <div class="kicker">
+          <span class="symbol" aria-hidden="true">↯</span>
+          <p><strong>双重互锁：</strong>第一道锁是 verdict 按证据判定；第二道锁是 level-manager 验证 PASS proof 与本轮身份。旧轮次、旧 gate 或旧源码的通过结果不能拿来晋级。</p>
+        </div>
+      </section>
+
+      <section id="levels">
+        <span class="section-no">04 / LEVELS</span>
+        <h2>L1–L2 各自怎么跑</h2>
+
+        <h3>L1：以冻结 task 为粒度的单测 TDD</h3>
+        <p>L1 与其他层不同：它直接消费已通过质量门禁的 <code>tasks.json</code>，在一个 L1 round 内管理按 task 拓扑执行的 RED→GREEN→REFACTOR 内层循环，收口时执行一次冻结的 L1 checker 作为聚合 gate。</p>
+
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-dot">A</span><div class="timeline-card"><strong>校验并拓扑排序</strong><p>冻结合同会校验 TASK-NNN、具体项目相对路径、唯一产物所有权、可定位设计引用、写入范围覆盖，以及依赖存在、无环、无传递冗余。依赖层之间串行，同一拓扑层的 task 由 <code>resourceLimits.maxParallelTasks</code>（默认 3）分批并行。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">B</span><div class="timeline-card"><strong>RED → GREEN → REFACTOR</strong><p>每个 task 使用全新的 Execute agent：按已有 <code>testRequirements</code> 留下可复现 RED，以 <code>acceptance</code> 和 <code>designRefs</code> 指导最小实现；声明了 <code>writeScope</code> 时，修改必须限制在其中，再重构并重跑相关单测。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">C</span><div class="timeline-card"><strong>独立 Verify</strong><p>源码只读的 Verify agent 不复用 Execute 上下文；除核对全部 outputs、changed-files 写入范围，以及 acceptance/testRequirements 的逐项覆盖外，还对 gate.required 的 checker 独立取证并生成 fragment。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">D</span><div class="timeline-card"><strong>按 task 重试</strong><p>退出码 1 时只为该 task 新开一轮。轮次上限唯一来自 L1 <code>gate.json.max_rounds</code>；耗尽立即中断整个工作流。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">E</span><div class="timeline-card"><strong>聚合 gate</strong><p>所有 task 的局部 proof 不能拼成 L1 PASS。收口时在同一个最终 source identity 上执行一次冻结的 L1 checker（<code>unit-tests.sh</code>），其 stdout（含 <code>command</code>/<code>logPath</code>）原样写成 <code>&lt;fragmentsPath&gt;/round-&lt;N&gt;/&lt;checker&gt;.json</code>；通过才合成 L1 PASS proof，失败则 RETRY，checker 不可跑则 technical_failed。</p></div></div>
+        </div>
+
+        <h3>L1–L2：插件内置示例 Checker</h3>
+        <table class="owner-table">
+          <thead><tr><th>Level</th><th>插件内置示例 checker</th><th>内部控制器</th><th>执行方式</th></tr></thead>
+          <tbody>
+            <tr><td><strong>L1</strong> · 单元</td><td><code>unit-tests-example</code></td><td><code>cos-tdd-coding</code></td><td>按 task scoped 验证后，收口执行一次冻结 checker 聚合 gate</td></tr>
+            <tr><td><strong>L2</strong> · 功能（组件/子系统/系统）</td><td><code>functional-tests-example</code></td><td><code>tdd-loop</code></td><td>每轮 Execute → Evidence → verdict</td></tr>
+                      </tbody>
+        </table>
+        <p>这些脚本只是合同示例，必须由实际项目按真实测试命令和验收标准修改或替换。<code>cos-tdd-init</code> 生成的项目级 Checker 使用用户确认的命令。</p>
+        <p>每次调用 <code>tdd-loop</code> 只能包含一个 Level。它拒绝 L1、多个 Level、未配置 Level 或缺失 Level。L2 的 action 只携带配置或 Post-Lx 决定的 <code>coding/testing</code> taskType；testing 能力名由 extensions.test-Lx 决定（空则回退 auto-test），不能通过上下文注入任意 Skill。</p>
+
+        <h3>Execute 内置能力</h3>
+        <p><code>execute-context.json</code> 的能力映射：<code>coding → cos-tdd-coding</code>，testing → test-Lx 配置的 skills（默认 auto-test）。dispatcher 必须为能力创建全新 subagent，且只读取小型结构化结果。</p>
+        <p><code>auto-test</code> 只会在 MCP/TP、Robot Framework 和 testclaw pytest 中路由一个引擎，执行一次并产生 <code>case_status.json</code> 与原始日志。它不做失败分类或差距分析，不修改代码或用例，不自动重试，也不生成 Dashboard。<code>status=completed</code> 只表示测试已完整执行，即使有失败用例也仍是有效 Execute 结果；只有测试因工具、连接、配置或环境未能完整运行时才是 <code>technical_failed</code>。</p>
+
+        <h3>Round 与 Level 扩展钩子</h3>
+        <p>每个 round 先执行一次 Pre-Lx。只有 verdict=RETRY 才执行该轮 Post-Lx；Post 用结构化结果提供可选 analysis（只做失败分析），不再选择下一轮类型——下一轮类型由 Level 的 executePolicy 推导。PASS 不执行 Post，立即把 Level 记为 passed，再按配置执行一次 Finally-Lx。L2 的 round 是 gate 单元：每个 attempt 第一轮恒为纯 testing 首测；首测红 → RETRY 后每个轮次都是 coding+testing 修复轮（round 只 +1），PASS 只来自绿 testing 步的 execute-brief；兄弟 passed Level 的 source 差异走 gate-first 惰性仲裁（先跑其冻结聚合 gate，通过保留 promotion、失败才 reset 重跑）。</p>
+        <div class="architecture" role="img" aria-label="扩展钩子执行顺序">
+          <div class="arch-source"><strong>pre-Lx</strong><span>显式配置的一个 Skill；返回不等于 PASS</span></div>
+          <div class="arch-arrow">↓</div>
+          <div class="arch-controller"><span>执行当前 Level</span><code>Lx</code></div>
+          <div class="arch-arrow">↓ 仅当 verdict=RETRY</div>
+          <div class="arch-result"><strong>post-Lx</strong><span>只做失败分析（analysis），不决定下一轮类型</span></div>
+          <div class="arch-arrow">↓ verdict=PASS 后独立执行</div>
+          <div class="arch-result"><strong>finally-Lx</strong><span>Level 已 passed；自行清理、检查、修复和复查，完成后进入下一层</span></div>
+        </div>
+        <p>Post 只做失败分析，把 analysis 写入 action 指定的 <code>analysisOutputPath</code>，不再返回或依赖 <code>nextExecute.taskType</code>（下一轮类型由该 Level 的 executePolicy 推导，不注入能力名）。<code>cos-tdd-init</code> 默认把 Finally 设为公共 Skill（选中 L2 时 finally-L1 为空，评审收口到 finally-L2） <code>cospowers-tdd-loop:cos-code-review</code>：先并行执行 lint/SDL 只读检查，再串行修复并全量复查，最多三轮，最后使用项目已有工具生成单测覆盖率报告。它可能修改源码，但不会撤销 promotion；新 <code>sourceIdentity</code> 会被记录为 identity transition，并刷新为本级的 accepted identity（兄弟 passed Level 走 gate-first 惰性仲裁，不盲目同步）。Finally 只有在 <code>outcome=completed</code> 且 <code>checksPassed=true</code> 时才完成。</p>
+      </section>
+
+      <section id="verdict">
+        <span class="section-no">05 / VERDICT &amp; STATE</span>
+        <h2>裁决、重试与停止条件</h2>
+        <p class="lead">控制器只按退出码分支。下面这张表是解释运行结果时的第一参考，不要用 agent 的文字总结替代它。</p>
+
+        <table class="decision-table">
+          <thead><tr><th>退出码</th><th>名称</th><th>含义</th><th>工作流动作</th></tr></thead>
+          <tbody>
+            <tr><td><span class="pill green">0</span></td><td><strong>PASS</strong></td><td>当前 gate 的所有规则满足，且可生成有效 proof</td><td>立即记录本层晋级；不执行 Post，配置了 Finally 时完成它再进入下一层</td></tr>
+            <tr><td><span class="pill blue">1</span></td><td><strong>RETRY</strong></td><td>有规则未满足，但当前轮次仍未达到上限</td><td>同一 attempt 进入下一功能轮；同时检查全局轮次与停滞</td></tr>
+            <tr><td><span class="pill orange">2</span></td><td><strong>EXHAUSTED</strong></td><td>达到 Level / task 最大轮次，或被收敛守卫判定无法继续</td><td>当前作用域 exhausted，工作流进入 <code>waiting_user</code></td></tr>
+            <tr><td><span class="pill red">3</span></td><td><strong>NO_VERDICT</strong></td><td>缺证据、证据畸形、gate 畸形、identity 不匹配等，无法裁决</td><td>Fail-closed，进入 <code>waiting_user</code>，禁止放行</td></tr>
+            <tr><td><span class="pill gray">10</span></td><td><strong>TECHNICAL_FAILED</strong></td><td>checker、运行时、工具或环境发生基础设施失败</td><td>工作流置为 <code>technical_failed</code>，停止后续调度</td></tr>
+          </tbody>
+        </table>
+
+        <h3>三道防无限循环保护</h3>
+        <div class="card-grid">
+          <article class="card"><span class="number">Lx</span><h4>Level / task 轮次上限</h4><p>只读取对应 <code>gate.json.max_rounds</code>，默认各层为 3。不得在其他位置偷偷重置或增加第二套上限。</p></article>
+          <article class="card"><span class="number">Σ</span><h4>最大总轮次</h4><p><code>maxTotalRounds</code> 限制整个工作流累计消费的 Level 结果轮次，防止跨层累计失控。</p></article>
+          <article class="card wide"><span class="number">≡</span><h4>停滞检测</h4><p>相同 <code>progressDigest</code> 连续出现达到 <code>stagnationLimit</code>，说明失败集合或进展没有变化，工作流会受控中断交给用户。</p></article>
+        </div>
+
+        <h3>工作流状态</h3>
+        <div class="status-map" aria-label="工作流状态流转">
+          <div class="status-node primary">running<br>执行中</div>
+          <div class="status-node warn">waiting_user<br>等待用户</div>
+          <div class="status-node stop">technical_failed<br>技术失败</div>
+          <div class="status-node done">completed<br>已完成</div>
+          <div class="status-node stop">aborted<br>已终止</div>
+        </div>
+        <p><code>completed</code> 只能由所有选中 Level 完成晋级，且已配置的 Finally 全部完成后产生。<code>waiting_user</code>、<code>technical_failed</code> 和 <code>aborted</code> 都不是成功。</p>
+      </section>
+
+      <section id="quickstart">
+        <span class="section-no">06 / QUICK START</span>
+        <h2>快速上手：从任务到执行</h2>
+
+        <div class="steps">
+          <article class="manual-step">
+            <div>
+              <h3>安装插件并新开会话</h3>
+              <p>Claude Code 将仓库根目录添加为本地 marketplace 后安装 <code>cospowers-tdd-loop@cospowers</code>。Codex 使用下面的本地 marketplace 命令；安装或更新后都要新开会话，使 Skill 元数据重新加载。</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>Codex 本地安装</span><button class="copy-button" type="button">复制</button></div>
+                <pre><code>codex plugin marketplace add /absolute/path/to/cospowers-v3.0
+codex plugin add cospowers-tdd-loop@cospowers-local</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="manual-step">
+            <div>
+              <h3>准备并冻结 tasks.json</h3>
+              <p>每个 task 至少包含 <code>id</code>、<code>objective</code>、<code>outputs</code> 和 <code>dependencies</code>，并设置 <code>immutable: true</code>。调用 <code>cos-tdd-init</code> 时必须由用户显式指定 tasks.json 路径与 <code>workflowRunId</code>；插件校验后把输入原样冻结复制到 <code>&lt;projectRoot&gt;/.cospowers/docs/6-tdd-loop/input/&lt;encoded-workflowRunId&gt;/tasks.json</code>。下面示例假定项目内存在标题为“金额计算”的 <code>docs/order-design.md</code>。</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>tasks.json</span><button class="copy-button" type="button">复制</button></div>
+                <pre><code>{
+  <span class="token-key">"protocolVersion"</span>: <span class="token-str">"3.0"</span>,
+  <span class="token-key">"immutable"</span>: <span class="token-bool">true</span>,
+  <span class="token-key">"tasks"</span>: [
+    {
+      <span class="token-key">"id"</span>: <span class="token-str">"TASK-001"</span>,
+      <span class="token-key">"objective"</span>: <span class="token-str">"实现订单金额计算"</span>,
+      <span class="token-key">"outputs"</span>: [<span class="token-str">"src/order/calculate.ts"</span>, <span class="token-str">"tests/order/calculate.test.ts"</span>],
+      <span class="token-key">"dependencies"</span>: [],
+      <span class="token-key">"acceptance"</span>: [<span class="token-str">"正常、边界与异常输入均得到约定结果"</span>],
+      <span class="token-key">"testRequirements"</span>: [<span class="token-str">"先留下失败测试，再实现至测试通过"</span>],
+      <span class="token-key">"designRefs"</span>: [<span class="token-str">"docs/order-design.md#金额计算"</span>],
+      <span class="token-key">"writeScope"</span>: [<span class="token-str">"src/order"</span>, <span class="token-str">"tests/order"</span>]
+    },
+    {
+      <span class="token-key">"id"</span>: <span class="token-str">"TASK-002"</span>,
+      <span class="token-key">"objective"</span>: <span class="token-str">"接入结算服务"</span>,
+      <span class="token-key">"outputs"</span>: [<span class="token-str">"src/checkout/service.ts"</span>],
+      <span class="token-key">"dependencies"</span>: [<span class="token-str">"TASK-001"</span>]
+    }
+  ]
+}</code></pre>
+              </div>
+              <table class="owner-table">
+                <thead><tr><th>合同项</th><th>当前实现的校验规则</th></tr></thead>
+                <tbody>
+                  <tr><td>顶层与必填字段</td><td><code>protocolVersion</code> 固定为 3.0，<code>immutable</code> 固定为 true，tasks 非空；每个任务必填 id、objective、非空 outputs 和 dependencies，id 严格匹配 <code>TASK-NNN</code>。</td></tr>
+                  <tr><td>路径与产物所有权</td><td>outputs/writeScope 必须是具体项目相对路径，不允许绝对路径、反斜杠、<code>.</code>/<code>..</code> 段、通配符或模板表达式；每个 output 精确路径只能有一个 owner，存在 writeScope 时必须覆盖全部 outputs。</td></tr>
+                  <tr><td>依赖</td><td>依赖 ID 必须存在，不能重复、自依赖、成环，也不能同时保留可由另一直接依赖传递得到的冗余依赖。</td></tr>
+                  <tr><td>可选约束</td><td>acceptance、testRequirements、writeScope 可省略；一旦提供就必须是非空、无重复字符串数组。designRefs 允许省略或显式为空数组 <code>[]</code>（request-driven 任务固定为 <code>[]</code>），提供非空项时同样必须是无重复字符串。designRefs 接受项目相对的 <code>.md</code>、<code>.yaml</code> 或 <code>.yml</code> 文件路径，可带非空 fragment；初始化只检查目标是存在且非空的普通文件，不读取或校验文档内容。</td></tr>
+                </tbody>
+              </table>
+              <p>plan 会把任务源文件内容纳入 <code>planDigest</code>；apply 会再次确认文件仍存在、内容未变并重新校验。运行期 action 还会绑定全局 <code>tasksDigest</code> 和当前 <code>taskDigest</code>，因此旧任务或被替换的任务定义不能复用。</p>
+            </div>
+          </article>
+
+          <article class="manual-step">
+            <div>
+              <h3>先规划，再确认初始化</h3>
+              <p>使用 <code>cos-tdd-init</code> 执行两阶段初始化：<code>plan</code> 只读检测 Level、Checker 命令、tasks 路径和已有输出。首次执行默认只跑单元测试（L1），并询问是否需要功能测试（L2，覆盖组件/子系统/系统测试）；选中 L2 后 <code>test-L2</code>（测试执行）必填（auto-test 或自定义），<code>pre-L2</code>/<code>post-L2</code> 可选（询问但可留空，留空则运行时跳过），多个 skill 用逗号分隔；不要自行调研候选 skill。需要 L2 时确认是否与 L1 同跑：完整 TDD 流程配置 levels=["L1","L2"]；仅功能测试（要求源码已实现、跳过单元 TDD）配置 levels=["L2"]。再次执行直接复用本地 config 与 <code>.cospowers/rules/6-tdd-loop/</code>，不再询问。你明确确认同一份 <code>planDigest</code> 后，Skill 才能 <code>apply</code>。L1 固定本地 coding；L2 可派发 testing，执行 skill 由 extensions.test-L2 决定，framework/testConfig 仅在 test-L2=auto-test 且给出 framework 时生成。init 预检覆盖本地 Checker 可用性与权限，不创建测试任务、不运行用例、不拉取仓库。</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>初始化请求模板</span><button class="copy-button" type="button">复制</button></div>
+                <pre><code>请使用 cospowers-tdd-loop:cos-tdd-init 初始化当前项目。
+
+默认只跑单元测试（L1）。是否需要功能测试（L2，覆盖组件/子系统/系统测试）？
+如果不需要：只保留 L1。
+如果需要：请配置 L2 的 test-L2（测试执行，必填：auto-test 或自定义 skill）；pre-L2（环境部署）、post-L2（失败分析）可选，可留空（运行时跳过）。多个 skill 用逗号分隔。默认同时跑 L1+L2；若源码已实现、只想功能验证，请改为只跑 L2。
+
+tasks: /绝对路径/tasks.json
+
+请先展示 plan 的全部 confirmations 和 planDigest；
+未经我明确确认不要 apply，也不要执行测试、构建、部署或远程操作。</code></pre>
+              </div>
+            </div>
+          </article>
+
+          <article class="manual-step">
+            <div>
+              <h3>运行一次静态预检</h3>
+              <p>初始化成功后运行 doctor。它只接受 <code>init-result.json</code> 登记的 canonical config、冻结 tasks 和 testConfig，检查双端插件清单、项目权限、任务拓扑、gate/Checker、shell 语法和测试配置，但不会执行 Checker。只有退出码 0 且 JSON 中 <code>ok=true</code> 才可开始工作流。</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>项目预检</span><button class="copy-button" type="button">复制</button></div>
+                <pre><code>node &lt;plugin-root&gt;/scripts/doctor.js --project /absolute/path/to/project</code></pre>
+              </div>
+              <p>初始化不会扫描项目猜测 tasks.json。未显式指定路径，或字段、路径、设计引用、产物所有权、写入范围、依赖拓扑任一合同校验失败时，plan 直接停止且不会生成新的初始化产物。</p>
+            </div>
+          </article>
+
+          <article class="manual-step">
+            <div>
+              <h3>准备三项稳定标识</h3>
+              <p><code>projectRoot</code> 指向被开发项目；<code>workflowRunId</code> 在一次工作流及其 resume 期间保持不变；<code>sourceIdentity</code> 必须能反映当前源码快照，不能只写分支名。</p>
+            </div>
+          </article>
+
+          <article class="manual-step">
+            <div>
+              <h3>调用唯一完整流程入口</h3>
+              <p>在支持该插件的 Agent 会话中明确要求加载 <code>cospowers-tdd-loop:cos-tdd-development</code>。推荐直接使用下面的请求模板。</p>
+              <div class="code-wrap">
+                <div class="code-head"><span>调用请求模板</span><button class="copy-button" type="button">复制</button></div>
+                <pre><code>请使用 cospowers-tdd-loop:cos-tdd-development 执行 TDD 开发流程。
+
+projectRoot: /绝对路径/项目目录
+workflowRunId: order-feature-20260808-01
+sourceIdentity: sha256:&lt;当前源码快照摘要&gt;
+
+严格按配置选择 Level；只消费 JSON、proof 和退出码。
+发生 waiting_user 时停止并返回 interruption 摘要，不要跳过失败层。</code></pre>
+              </div>
+              <p>入口只从 <code>&lt;projectRoot&gt;/.cospowers/docs/6-tdd-loop/output/&lt;encoded-workflowRunId&gt;/init-result.json</code> 读取 <code>config</code>、冻结 <code>tasks</code> 和 <code>testConfig</code> locator；不接受插件默认配置或调用方替代路径。</p>
+            </div>
+          </article>
+
+          <article class="manual-step">
+            <div>
+              <h3>根据最终状态验收</h3>
+              <p>以 <code>final-result.json.status</code> 为准。只有 <code>completed</code>、每个选中 Level 都包含有效 promotion / proof，且已配置的 Finally 都有完成 receipt，才算完整结束。</p>
+            </div>
+          </article>
+        </div>
+
+        <h3>执行前检查清单</h3>
+        <ul class="checklist">
+          <li><code>.cospowers/docs/6-tdd-loop/input/&lt;encoded-workflowRunId&gt;/tasks.json</code> 已由 cos-tdd-init 冻结，并通过字段、路径、设计引用、产物所有权、写入范围和无冗余依赖拓扑校验。</li>
+          <li>每个选中 Level 都配置了 gate，且 required checker 可按既有规则解析。</li>
+          <li>项目自定义资产使用绝对路径，避免运行时 cwd 不同导致找错文件。</li>
+          <li>sourceIdentity 能覆盖本次真实源码内容，workflowRunId 唯一且稳定。</li>
+          <li>required checker 均通过 doctor；选中 L2 且使用 MCP 时，TP Token 已配置。</li>
+          <li>若涉及远程、部署或生产动作，调用方已单独取得明确授权。</li>
+        </ul>
+      </section>
+
+      <section id="config">
+        <span class="section-no">07 / CONFIGURATION</span>
+        <h2>配置说明</h2>
+        <p class="lead">真实工作流配置由 <code>cos-tdd-init</code> 写入 <code>&lt;projectRoot&gt;/.cospowers/tdd-loop-config.json</code>，并由 <code>&lt;projectRoot&gt;/.cospowers/docs/6-tdd-loop/output/&lt;encoded-workflowRunId&gt;/init-result.json</code> 登记。插件内 <code>config/tdd-development.json</code> 只用于契约测试和模板参考，不能作为工作流输入。所有 Level、扩展和输入都必须显式声明，运行时不会扫描项目猜测。</p>
+
+        <div class="code-wrap">
+          <div class="code-head"><span>项目级 tdd-loop-config.json · 完整结构示例</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>{
+  <span class="token-key">"protocolVersion"</span>: <span class="token-str">"3.0"</span>,
+  <span class="token-key">"levels"</span>: [<span class="token-str">"L1"</span>, <span class="token-str">"L2"</span>],
+  <span class="token-key">"maxTotalRounds"</span>: 6,
+  <span class="token-key">"stagnationLimit"</span>: 2,
+  <span class="token-key">"checkerRoots"</span>: [<span class="token-str">".cospowers/rules/6-tdd-loop/checkers"</span>],
+  <span class="token-key">"extensions"</span>: {
+    <span class="token-key">"pre-L1"</span>: <span class="token-bool">null</span>,
+    <span class="token-key">"post-L1"</span>: <span class="token-bool">null</span>,
+    <span class="token-key">"finally-L1"</span>: <span class="token-bool">null</span>,
+    <span class="token-key">"pre-L2"</span>: <span class="token-bool">null</span>,
+    <span class="token-key">"test-L2"</span>: <span class="token-str">"cospowers-tdd-loop:auto-test"</span>,
+    <span class="token-key">"post-L2"</span>: <span class="token-bool">null</span>,
+    <span class="token-key">"finally-L2"</span>: <span class="token-str">"cospowers-tdd-loop:cos-code-review"</span>,
+  },
+  <span class="token-key">"levelInputs"</span>: {
+    <span class="token-key">"L1"</span>: {
+      <span class="token-key">"gate"</span>: <span class="token-str">".cospowers/rules/6-tdd-loop/gates/L1/gate.json"</span>,
+      <span class="token-key">"execute"</span>: { <span class="token-key">"initialTaskType"</span>: <span class="token-str">"coding"</span>, <span class="token-key">"retryTaskType"</span>: <span class="token-str">"coding"</span> }
+    },
+    <span class="token-key">"L2"</span>: {
+      <span class="token-key">"gate"</span>: <span class="token-str">".cospowers/rules/6-tdd-loop/gates/L2/gate.json"</span>,
+      <span class="token-key">"execute"</span>: { <span class="token-key">"initialTaskType"</span>: <span class="token-str">"testing"</span>, <span class="token-key">"retryTaskType"</span>: <span class="token-str">"coding"</span> }
+    }
+  }
+}</code></pre>
+        </div>
+
+        <table class="owner-table">
+          <thead><tr><th>字段</th><th>作用</th><th>规则 / 建议</th></tr></thead>
+          <tbody>
+            <tr><td><code>protocolVersion</code></td><td>配置协议版本</td><td>当前固定为 <code>3.0</code></td></tr>
+            <tr><td><code>levels</code></td><td>选择运行的 Level</td><td>非空、不可重复；只允许 L1–L2；按固定顺序执行</td></tr>
+            <tr><td><code>maxTotalRounds</code></td><td>全局最大结果轮次</td><td>正整数；它不替代单层 gate 的轮次上限</td></tr>
+            <tr><td><code>stagnationLimit</code></td><td>相同进展摘要允许连续出现的上限</td><td>正整数；默认 2</td></tr>
+            <tr><td><code>extensions</code></td><td>绑定 pre/test/post/finally 扩展 Skill</td><td>Pre 每轮运行；Post 仅 RETRY；Finally 仅 PASS 后一次；每个 hook 可配置单个 Skill 或多个 Skill（数组，按声明顺序串行、共享同一份输入）；默认 Finally 为可修复源码并报告覆盖率的 cos-code-review</td></tr>
+            <tr><td><code>levelInputs</code></td><td>给每层绑定 gate 与 Execute 策略</td><td>必须提供 gate、initialTaskType 和 retryTaskType；L1 固定本地 coding，L2 testing 的执行 skill 由 extensions.test-L2 决定（未配置回退 auto-test），framework/testConfig 为可选</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Gate：每层通过条件的唯一事实源</h3>
+        <div class="code-wrap">
+          <div class="code-head"><span>gate.json</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>{
+  <span class="token-key">"required"</span>: [<span class="token-str">"functional-tests-example"</span>],
+  <span class="token-key">"max_rounds"</span>: 3
+}</code></pre>
+        </div>
+        <p><code>required</code> 必须非空；缺少任一 required checker 的有效 fragment 就不能通过。checker 继续按既有 verifier/checklist/rubric 规则加载，其资产摘要与 gate 一起绑定到本次执行 identity。<code>max_rounds</code> 是该层功能轮次上限的唯一来源。</p>
+
+        <h3>扩展 Skill 的边界</h3>
+        <ul class="checklist">
+          <li>只加载配置里写明的 Skill 名称，不搜索、不猜测、不批量调用。</li>
+          <li>每个钩子一次只运行一个 Skill；异常处理由扩展 Skill 自身负责。</li>
+          <li>Pre/Post 返回成功不代表 Level PASS；Finally 进入时 Level 已经 PASS。</li>
+          <li>Finally 必须按 actionId 幂等，自行解决其引入的问题，并用结构化 receipt 记录 source identity 转换。</li>
+          <li>Level LOOP 恢复从 stale Level 的 round 1 开始；Finally 恢复保留 passed 与 promotion，继续同一 action。</li>
+        </ul>
+      </section>
+
+      <section id="operations">
+        <span class="section-no">08 / OPERATIONS</span>
+        <h2>运行监控、中断与恢复</h2>
+
+        <h3>如何判断当前卡在哪里</h3>
+        <p>优先看运行目录中的 <code>state.json</code>，再根据 <code>status</code> 和 <code>interruption</code> 定位。不要先读 Markdown 报告猜状态。</p>
+        <table class="decision-table">
+          <thead><tr><th>现象</th><th>重点字段</th><th>处理方式</th></tr></thead>
+          <tbody>
+            <tr><td>仍在正常执行</td><td><code>status=running</code>、<code>currentLevel</code></td><td>等待 controller 返回下一 action</td></tr>
+            <tr><td>达到轮次上限</td><td><code>reason=exhausted</code>、<code>trigger</code></td><td>人工分析失败项并修改源码 / gate 输入后显式 resume</td></tr>
+            <tr><td>重复无进展</td><td><code>reason=stalled</code></td><td>确认根因或调整实现策略；不要只原样重跑</td></tr>
+            <tr><td>证据不可裁</td><td><code>reason=no_verdict</code></td><td>检查 fragment、checker、路径、JSON 结构和摘要一致性</td></tr>
+            <tr><td>工具或环境错误</td><td><code>status=technical_failed</code></td><td>修复 Node / shell / checker / 权限等环境后 resume</td></tr>
+          </tbody>
+        </table>
+
+        <h3>恢复流程</h3>
+        <div class="timeline">
+          <div class="timeline-item"><span class="timeline-dot">1</span><div class="timeline-card"><strong>用户明确要求 resume</strong><p>工作流不会自行从 <code>waiting_user</code> 恢复；必须确认问题已处理并明确继续。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">2</span><div class="timeline-card"><strong>重新计算身份与环境证明</strong><p>重验 source、tasks、gate 及 required checker 资产，并提供 <code>{"ok": true, "digest": "..."}</code> 的 environment proof。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">3</span><div class="timeline-card"><strong>Level LOOP 中断：从最早 stale 层开始</strong><p>保持原 workflowRunId；被恢复范围创建新的 attempt 和 runId，round 从 1 开始，但历史 attempt 不删除。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">4</span><div class="timeline-card"><strong>Finally 中断：从同一 action 续跑</strong><p>保留已通过 Level 的 passed、promotion、attempt 和 round，使用相同 actionId 续跑幂等 Finally；不重跑 Level，也不把 Finally 的问题交给下一层。</p></div></div>
+          <div class="timeline-item"><span class="timeline-dot">5</span><div class="timeline-card"><strong>下游凭证重新取得</strong><p>Level LOOP 恢复时，源码或配置变更导致旧 promotion 与新 identity 不一致时，相关层必须重新验证，不能沿用旧 proof。</p></div></div>
+        </div>
+
+        <div class="code-wrap">
+          <div class="code-head"><span>恢复请求模板</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>请恢复 TDD 工作流：
+workflowRunId: order-feature-20260808-01
+state: /项目/.cospowers/docs/6-tdd-loop/output/&lt;encoded-workflowRunId&gt;/state.json
+currentSourceIdentity: sha256:&lt;修复后的源码摘要&gt;
+environmentProof: /项目/.cospowers/docs/6-tdd-loop/output/&lt;encoded-workflowRunId&gt;/environment-proof.json
+
+请先执行失效计算。Level LOOP 中断时从最早 stale Level 创建新 attempt；
+若 interruption.phase=finally，则保留已有 promotion 并使用相同 actionId 续跑 Finally。
+保留历史记录，不得重置原 workflowRunId、跳过 gate 或放宽判据。</code></pre>
+        </div>
+
+        <h3>明确终止</h3>
+        <p>用户决定不再继续时，应明确要求 abort。状态会变为 <code>aborted</code>，不会被伪装成 <code>completed</code>；已经 completed 的工作流不能再 abort。</p>
+      </section>
+
+      <section id="autorun">
+        <span class="section-no">09 / AUTORUN</span>
+        <h2>无人值守：autorun 如何代理用户决策</h2>
+        <p class="lead">
+          <code>.cospowers/stage-config.json</code> 的 <code>autorun=true</code> 让 <code>cos-tdd-init</code> 与 <code>cos-tdd-development</code> 在无人值守下跑完。
+          <span class="marker">原本要问用户的每个点都改由脚本输出决定；拿不到唯一答案就返回 <code>blocked</code>，不猜、不选。</span>
+          交互模式（字段缺失或 <code>false</code>）行为与之前完全一致。
+        </p>
+
+        <h3>运行模式从哪里来</h3>
+        <p>两个 Skill 加载时都执行插件根 <code>scripts/read-autorun-override.mjs</code>（与 <code>level_manager.js</code> 同目录，只此一份），脚本读项目根下的 <code>.cospowers/stage-config.json</code>，输出 <code>&lt;RUN_MODE&gt;interactive&lt;/RUN_MODE&gt;</code> 或 <code>&lt;RUN_MODE&gt;autorun&lt;/RUN_MODE&gt;</code>（后者附带 <code>&lt;OVERRIDE&gt;</code> 规则区），每个分支都带 <code>&lt;RUN_MODE_ROOT&gt;</code>（realpath）供 Skill 与项目根比对。注入结果已存在时 Skill 不重跑；宿主没有注出结果时才按 SKILL 写死的插件根路径显式跑一次，找不到文件或仍拿不到合法输出就 <code>blocked</code>，不默认 interactive。</p>
+        <table class="decision-table">
+          <thead><tr><th>stage-config.json</th><th>运行模式</th><th>处理</th></tr></thead>
+          <tbody>
+            <tr><td>文件不存在、无 <code>autorun</code> 字段、<code>autorun=false</code></td><td><code>interactive</code></td><td>照常询问 run id、Level、apply 确认</td></tr>
+            <tr><td><code>autorun=true</code></td><td><code>autorun</code></td><td>按下表代理规则解析，不向用户提问</td></tr>
+            <tr><td>非法 JSON、根不是对象、<code>autorun</code> 不是布尔值</td><td>—</td><td>Skill 返回 <code>blocked</code>（autorun 配置阻塞）</td></tr>
+            <tr><td><code>&lt;RUN_MODE_ROOT&gt;</code> 与项目根不一致</td><td>—</td><td><code>blocked</code>（<code>run-mode-root-mismatch</code>）</td></tr>
+          </tbody>
+        </table>
+
+        <h3>run 绑定的代理规则：显式 &gt; 在途 &gt; 最新上游 &gt; blocked</h3>
+        <p>autorun 下缺 <code>workflowRunId</code> / <code>upstreamTasks</code> 时，由只读脚本 <code>scripts/resolve_workflow_run.js</code> 从磁盘确定性解析。<code>cos-tdd-init</code> 用 <code>--intent new</code>，<code>cos-tdd-development</code> 用 <code>--intent resume-or-new</code>；解析出的 (projectRoot, runId, upstreamTasks) 一次解析、固定传递，init 收到后只验证不重选。“对应”一律按绑定键（receipt 的 <code>tasksSource</code> realpath 或冻结 tasks 的 digest），不按目录名。</p>
+        <table class="decision-table">
+          <thead><tr><th>优先级</th><th>条件</th><th>结果（<code>reason</code> / <code>blocked.code</code>）</th></tr></thead>
+          <tbody>
+            <tr><td>1 显式输入</td><td>调用方已给 runId / tasks（必须成对）</td><td>只验证，不被扫描结果替换；只给其一且与 resolver 结果不一致 → <code>explicit-run-mismatch</code></td></tr>
+            <tr><td>2 在途运行（仅 <code>resume-or-new</code>）</td><td><code>output/*/state.json</code> 顶层 <code>status=running</code> 恰好一个，且绑定键与最新有效上游一致</td><td><code>bound-inflight</code>；上游已归档 → <code>bound-inflight-no-upstream</code></td></tr>
+            <tr><td></td><td>在途一个但与最新上游不一致 / 在途多于一个</td><td><code>inflight-upstream-mismatch</code> / <code>ambiguous-inflight</code>（需用户 abort 旧 run 或显式指定）</td></tr>
+            <tr><td>3 最新上游</td><td><code>docs/5-task-decompose/output/&lt;runId&gt;/tasks.json</code> 中通过 <code>validate_tasks</code> 的候选，按 mtime 降序、平局按 runId codepoint 降序</td><td>未初始化 → <code>upstream-latest</code>（runId 取该 decompose runId）；已按绑定键初始化 → <code>upstream-latest-initialized</code>（复用该 receipt 的 runId）</td></tr>
+            <tr><td>4 blocked</td><td>零候选 / 比可用候选更新的候选损坏 / 同名目录但绑定键不符 / 路径绑定命中但上游内容已变 / 命中的 run 已是终态 / 一份上游初始化过两次 / 配置损坏 / 调用方只给 runId 或 tasks 之一且与解析结果不符</td><td><code>no-upstream-tasks</code> / <code>newer-candidate-corrupt</code> / <code>receipt-binding-mismatch</code> / <code>receipt-upstream-drift</code> / <code>bound-run-terminal</code> / <code>ambiguous-initialized</code> / <code>config-corrupt</code> / <code>explicit-run-mismatch</code></td></tr>
+          </tbody>
+        </table>
+        <p>终态（<code>waiting_user</code> / <code>technical_failed</code> / <code>aborted</code> / <code>completed</code>）不参与自动选择；上游内容变化但绑定仍成立时 resolver 记 warning <code>upstream-content-drift</code>；<code>sourceIdentity</code> 缺失时用 <code>skills/cos-code-review/scripts/source_identity.js &lt;root&gt;</code> 的输出，与 state 不一致时由 <code>initState</code> 拒绝，不为此开新 run。平局排序在两位补零命名（<code>-01</code>…<code>-99</code>）下等于数值序，<code>NN ≥ 100</code> 时不再等价。</p>
+
+        <h3>Level：新项目只到 L1</h3>
+        <p>Level 来源固定为 显式 <code>--levels</code> / <code>--*-Lx</code> &gt; 继承有效的 <code>.cospowers/tdd-loop-config.json</code>（含其 L2 配置，不加覆盖参数）&gt; 协议缺省 <code>L1</code>。autorun 不为新项目发明 L2 技能名、框架或凭据：需要 L2 的项目先交互式 init 一次，之后 autorun 继承。既有配置损坏（非法 JSON、<code>levels</code> 非法）时 <code>blocked</code>，不丢弃自定义重建。</p>
+
+        <h3>确认留痕与复用不留痕</h3>
+        <ul class="checklist">
+          <li>真正 apply 时 receipt（<code>init-result.json</code>）写 <code>confirmation: { by: "autorun", at, source, reason, levelsFrom }</code>：<code>source</code> 是本次冻结的上游 tasks realpath，<code>reason</code> 是 resolver 的 reason，<code>levelsFrom</code> 是 <code>explicit</code> / <code>inherited</code> / <code>default</code>。交互式 apply 写 <code>{ by: "user", at }</code>。<code>confirmation</code> 不进入 <code>planDigest</code>。</li>
+          <li>apply 命令在 <code>--confirm &lt;planDigest&gt;</code> 之外追加 <code>--confirmed-by autorun --autorun-source &lt;tasks&gt; --levels-from &lt;来源&gt; --resolve-reason &lt;reason&gt;</code>；<code>plan</code> 不接受这四个参数。</li>
+          <li>固定 runId 已有合法 receipt 且无显式变更时只跑 doctor，不调 apply：原 receipt 的字节、mtime 与 <code>confirmation</code> 不变。receipt 存在但不合法 → <code>blocked</code>（<code>invalid-receipt</code>），不覆盖。</li>
+          <li>交付语必须写明本次是「新 apply（confirmation.by=autorun）」还是「autorun 复用既有 receipt，未产生新的 apply 确认」。</li>
+        </ul>
+
+        <h3>autorun 不授权什么</h3>
+        <p>autorun 只代理用户交互：不替代宿主权限，不放松 doctor / validate_tasks / level_manager 的质量门，不授权 <code>--force</code>（不丢弃用户自定义配置），不授权自动 resume / abort，不允许绕过 <code>waiting_user</code>、<code>technical_failed</code>、<code>stop</code>。遇到这些状态保留现场、返回状态与恢复条件，等用户明确指令；第 08 节的恢复流程在 autorun 下不变。</p>
+      </section>
+
+      <section id="artifacts">
+        <span class="section-no">10 / ARTIFACTS</span>
+        <h2>产物在哪里，怎样验收</h2>
+        <p class="lead">运行产物统一写入被开发项目，不写回插件目录。默认根目录如下：</p>
+
+        <div class="artifact-tree" aria-label="运行产物目录结构">
+          <span class="folder">&lt;projectRoot&gt;/.cospowers/docs/6-tdd-loop/input/&lt;encoded-workflowRunId&gt;/</span><br>
+          └── tasks.json <span class="note"># 本运行冻结的任务副本（每次 init 独立，不互相覆盖）</span><br>
+          <span class="folder">&lt;projectRoot&gt;/.cospowers/docs/6-tdd-loop/output/&lt;encoded-workflowRunId&gt;/</span><br>
+          ├── init-result.json <span class="note"># 本运行 init locator（登记 config + 本运行 tasks），与 input/&lt;encoded-workflowRunId&gt;/ 一一对应</span><br>
+          ├── state.json <span class="note"># 全局状态与中断信息</span><br>
+          ├── environment-proof.json <span class="note"># resume 唯一接受的环境证明路径</span><br>
+          ├── L1/attempt-&lt;n&gt;/round-&lt;n&gt;/ <span class="note"># run-level action 及其 task、回归、证据与 proof</span><br>
+          ├── L2/attempt-&lt;n&gt;/round-&lt;n&gt;/ <span class="note"># Manager 持久化的 action envelope、context、证据与 result；路径不可替换</span><br>
+          ├── L1/L2/attempt-&lt;n&gt;/round-&lt;n&gt;/code-review-work/ <span class="note"># Finally 恢复所需的临时中间文件，完成后清理</span><br>
+          ├── &lt;projectRoot&gt;/.cospowers/docs/6-tdd-loop/output/code-review/report.md <span class="note"># 所有 Level 覆盖写的用户代码审查报告</span><br>
+          ├── &lt;projectRoot&gt;/.cospowers/docs/6-tdd-loop/output/code-review/coverage.md <span class="note"># 所有 Level 覆盖写的用户覆盖率报告</span><br>
+          ├── final-result.json <span class="note"># 从 state 投影的机器结果</span><br>
+          └── final-report.md <span class="note"># 面向人的简明说明</span>
+        </div>
+
+        <h3>完成验收的五个条件</h3>
+        <ul class="checklist">
+          <li><code>final-result.json.status</code> 必须是 <code>completed</code>。</li>
+          <li>所有选中 Level 都是 passed，并有与该层裁决时 source identity 一致的 promotion。</li>
+          <li>每个 promotion 的 proof 与对应 runId、round、gateHash 匹配。</li>
+          <li>已配置的 Finally 均为 <code>completed</code> 且 <code>checksPassed=true</code>；其 source 变化在 <code>identityTransitions</code> 中可追溯，各层 <code>acceptedSourceIdentity</code> 与最终 source 对齐。</li>
+          <li>L1 除 task 局部结果外，还必须有一次冻结 checker 聚合 gate 的 fragment（stdout 含 command/logPath）与合成的 L1 proof。</li>
+        </ul>
+
+        <h3>本地契约验证（维护者）</h3>
+        <p>修改插件配置、脚本或契约后，可以在插件目录执行以下本地验证；它不会触发远程构建、部署或生产测试。</p>
+        <div class="code-wrap">
+          <div class="code-head"><span>本地验证</span><button class="copy-button" type="button">复制</button></div>
+          <pre><code>cd plugins/cospowers-tdd-loop
+npm test
+npm run validate</code></pre>
+        </div>
+      </section>
+
+      <section id="faq">
+        <span class="section-no">11 / FAQ</span>
+        <h2>常见问题</h2>
+
+        <details>
+          <summary>可以直接调用公共列表之外的 Skill 吗？</summary>
+          <div><p>不应这样做。auto-test、四个 lint/SDL worker、cos-tdd-coding 和 tdd-loop 等都是内部入口，只接收上层编排器生成的上下文。用户应从四个公共 Skill 中选择入口，否则可能绕过隔离、顺序、失效计算和中断控制。</p></div>
+        </details>
+        <details>
+          <summary>只想跑 L2 功能测试，可以吗？</summary>
+          <div><p>可以。仅功能测试时把配置的 <code>levels</code> 设为 <code>["L2"]</code>（基线源码须已实现，跳过单元 TDD），并确保 L2 gate 及 required checker 可用；完整 TDD 流程用 <code>["L1", "L2"]</code>。未选 Level 会记为 skipped。运行中不能改变 Level 集合；需要变更时使用新的 workflowRunId。</p></div>
+        </details>
+        <details>
+          <summary>为什么 Verify 要使用独立且源码只读的 agent？</summary>
+          <div><p>为了避免执行者用自己的上下文解释成功，也避免验证时顺手修改代码掩盖问题。Verify 只负责重新运行 checker 和生成证据，裁决仍由脚本完成。</p></div>
+        </details>
+        <details>
+          <summary>为什么 tasks.json 看起来合法却仍被拒绝？</summary>
+          <div><p>当前校验不只检查 JSON 形状和依赖无环。请继续检查 id 是否严格为 TASK-NNN、路径是否具体且相对项目、output 是否被多个任务重复拥有、writeScope 是否覆盖 outputs、designRefs 的文件和标题是否存在，以及 dependencies 是否包含自依赖、未知项或传递冗余。可运行 <code>node &lt;plugin-root&gt;/scripts/validate_tasks.js &lt;tasks.json&gt; &lt;projectRoot&gt;</code> 查看结构化错误。</p></div>
+        </details>
+        <details>
+          <summary>auto-test 遇到失败用例会自动分析、修复或重跑吗？</summary>
+          <div><p>不会。<code>auto-test</code> 只选择一个测试引擎并执行一次，然后保存完整结果和原始证据。失败分析可由 RETRY 后配置的 Post-Lx 生成，修改代码由后续 coding round 的 <code>cos-tdd-coding</code> 完成，重试只能由外层 Level 状态机发起。</p></div>
+        </details>
+        <details>
+          <summary>默认 cos-code-review 会修改源码吗？</summary>
+          <div><p>可能会。默认只扫描当前工作区修改的源码、测试和相关配置；用户明确要求时才全仓扫描。它把最终结果覆盖写到 <code>.cospowers/docs/6-tdd-loop/output/code-review/report.md</code> 和 <code>coverage.md</code>，中间 JSON 成功后会清理。若源码改变，Finally receipt 必须返回新的 sourceIdentity，Manager 会记录 identity transition。工具不可用时不会自行安装依赖。</p></div>
+        </details>
+        <details>
+          <summary>扩展 Skill 成功了，为什么 Level 还可能失败？</summary>
+          <div><p>Pre/Post 是轮次前后的辅助动作，其成功不构成 PASS；Level 是否通过仍完全取决于 gate、fragment 和 verdict。Finally 则在 Level 已经 PASS 后执行，它不撤销 promotion，但在自身检查、清理和复查完成前会阻止下一层。</p></div>
+        </details>
+        <details>
+          <summary>为什么 NO_VERDICT 不能当作“暂时通过”？</summary>
+          <div><p>NO_VERDICT 表示缺证据或证据不可信。若在无法判断时放行，就会把工具故障和证据缺失误判为成功，这正是 fail-closed 要消除的 false green。</p></div>
+        </details>
+        <details>
+          <summary>修改代码后，之前通过的 Level 为什么会变 stale？</summary>
+          <div><p>PASS proof 绑定了当时的 run、round、gate 和 source identity。代码变化后，旧 proof 不能证明新源码仍然满足门禁，因此需要从最早受影响层重新验证。</p></div>
+        </details>
+        <details>
+          <summary>达到最大轮次后能否手动把 round 清零继续？</summary>
+          <div><p>不能。正确做法是让工作流进入 <code>waiting_user</code>，处理根因后显式 resume。resume 会保留 workflowRunId 与历史 attempt，为受影响作用域创建新 attempt，并从 round 1 重新计数。</p></div>
+        </details>
+        <details>
+          <summary>最终以 final-report.md 还是 final-result.json 为准？</summary>
+          <div><p>以 <code>final-result.json</code> 为准。Markdown 只用于解释机器结果，不能反向推进状态或改变裁决。</p></div>
+        </details>
+
+        <div class="kicker">
+          <span class="symbol" aria-hidden="true">✓</span>
+          <p><strong>团队共识建议：</strong>讨论一次 TDD-LOOP 运行时，固定按“当前 Level → run/round → source identity → verdict 退出码 → interruption/promotion”五项汇报，可以显著减少把“已执行”误解为“已通过”。</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <p><strong>TDD-LOOP 使用手册</strong><br>基于 cospowers-tdd-loop v3.3.5 当前实现整理（协议 3.0）</p>
+      <p>唯一完整流程入口：<code>cospowers-tdd-loop:cos-tdd-development</code><br>原则：Evidence over assertion · Fail closed · Recover explicitly</p>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const links = [...document.querySelectorAll('.toc nav a')];
+      const sections = links
+        .map((link) => document.querySelector(link.getAttribute('href')))
+        .filter(Boolean);
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (!visible) return;
+          links.forEach((link) => {
+            const active = link.getAttribute('href') === `#${visible.target.id}`;
+            link.classList.toggle('active', active);
+            if (active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }, { rootMargin: '-15% 0px -68% 0px', threshold: [0, .1, .5] });
+        sections.forEach((section) => observer.observe(section));
+      }
+
+      document.querySelectorAll('.copy-button').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const code = button.closest('.code-wrap')?.querySelector('code')?.innerText || '';
+          try {
+            await navigator.clipboard.writeText(code);
+            const previous = button.textContent;
+            button.textContent = '已复制';
+            window.setTimeout(() => { button.textContent = previous; }, 1400);
+          } catch (_) {
+            button.textContent = '请手动复制';
+          }
+        });
+      });
+
+      document.querySelector('[data-print]')?.addEventListener('click', () => window.print());
+      document.querySelector('[data-expand]')?.addEventListener('click', (event) => {
+        const details = [...document.querySelectorAll('details')];
+        const shouldOpen = details.some((item) => !item.open);
+        details.forEach((item) => { item.open = shouldOpen; });
+        event.currentTarget.textContent = shouldOpen ? '收起问答' : '展开问答';
+      });
+    })();
+  </script>
+</body>
+</html>

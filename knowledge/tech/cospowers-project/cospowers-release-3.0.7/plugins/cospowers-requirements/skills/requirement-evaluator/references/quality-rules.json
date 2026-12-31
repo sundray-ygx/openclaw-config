@@ -1,0 +1,73 @@
+{
+  "version": "3.0",
+  "source": "CoSpowers TR1 evaluator quality rules; v2.0 checklist coverage with truthful external-evidence handling",
+  "rules": [
+    {"id":"REQ-AI-01","dimension":"structure","severity":"Error","check":"包含高密度摘要、基本信息、详细用户需求、客户验证、质量需求、非功能需求、XAAS、附录和自检清单。"},
+    {"id":"REQ-AI-02","dimension":"structure","severity":"Error","check":"每个价值根特性包含用户场景、设计策略、主场景 Playbook、详细需求规格、技术需求评审结论。"},
+    {"id":"REQ-AI-03","dimension":"structure","severity":"Error","check":"至少存在一个结构完整的价值根特性。"},
+    {"id":"REQ-AI-04","dimension":"structure","severity":"Error","check":"特性需求规格包含至少一个产品主特性、产品特性清单和关键遗留问题。"},
+    {"id":"REQ-AI-05","dimension":"structure","severity":"Error","check":"非功能章节包含产品规格和性能、可靠性、易用性、合规性、开放性、兼容性、可交付性、可维护性。"},
+
+    {"id":"REQ-AI-06","dimension":"requirements","severity":"Error","check":"产品特性清单每行包含主特性、子特性、价值构建策略、L0/L1/L2/L3/放弃不做优先级和版本里程碑。"},
+    {"id":"REQ-AI-07","dimension":"requirements","severity":"Error","check":"Playbook 和使用场景采用用户视角，不以内系统实现视角描述。"},
+    {"id":"REQ-AI-08","dimension":"requirements","severity":"Error","check":"价值构建策略与特性定位匹配。"},
+    {"id":"REQ-AI-09","dimension":"requirements","severity":"Warning","check":"每条用户痛点都有客户访谈、NPS、一线反馈或其他明确来源。"},
+
+    {"id":"REQ-AI-10","dimension":"strategy","severity":"Warning","check":"设计目标应尽量量化；数字没有原始材料或 confirmed RQ/SD 依据时不得虚构，也不得以需求语义 [待确认] 留在最终 TR1，必须形成 finding，由主流程补充依据或确认目标。"},
+    {"id":"REQ-AI-11","dimension":"strategy","severity":"Warning","check":"设计策略是可判断是否满足的明确原则。"},
+    {"id":"REQ-AI-12","dimension":"strategy","severity":"Warning","check":"主场景 Playbook 包含客户现状、解决方案和 FAB 核心卖点。"},
+
+    {"id":"REQ-AI-13","dimension":"dfx","severity":"Error","check":"性能参数有来源明确的量化指标并标记基线满足状态。"},
+    {"id":"REQ-AI-14","dimension":"dfx","severity":"Error","check":"可靠性 L0 底线完成检视，不满足项有 Story 跟踪。"},
+    {"id":"REQ-AI-15","dimension":"dfx","severity":"Critical","check":"合规性完成道德或舆论风险、重大合规风险、强制性资质和 UI 规范四类适用性检视；不涉及时记录依据，不得空白或伪造结论。"},
+    {"id":"REQ-AI-16","dimension":"dfx","severity":"Warning","check":"DFX 覆盖性能、可靠性、易用性、合规性、开放性、兼容性、可交付性和可维护性。"},
+
+    {"id":"REQ-AI-17","dimension":"ai-native","severity":"Warning","check":"明确本次范围和排除项。"},
+    {"id":"REQ-AI-18","dimension":"ai-native","severity":"Warning","check":"同一业务概念全文只使用一个标准术语。"},
+    {"id":"REQ-AI-19","dimension":"ai-native","severity":"Warning","check":"文档自检清单有结果，不可裁剪项未被裁剪。"},
+
+    {"id":"REQ-AI-20","dimension":"handoff","severity":"Error","check":"最终 TR1 不含 TODO、TBD、待补充、[用户待补充]、需求语义 [待确认] 或模板占位符；源自 confirmed Brief §5 且标记为 [待确认：尚未提供] 或 [待确认：尚未开展] 的外部过程证据除外。"},
+    {"id":"REQ-AI-21","dimension":"handoff","severity":"Warning","check":"技术评审或预研结论按真实状态记录为已提供、[待确认：尚未提供]、[待确认：尚未开展]或不适用：原因；不得伪造结论。"},
+    {"id":"REQ-AI-22","dimension":"handoff","severity":"Warning","check":"每个产品特性能追溯到痛点、价值规划、历史问题或用户决策。"},
+
+    {"id":"REQ-AI-23","dimension":"quality-standard","severity":"Warning","check":"客户验证状态与 confirmed Brief §5 一致；已完成时记录可查证结果，未提供时标记 [待确认：尚未提供]，未开展时标记 [待确认：尚未开展]，且禁止伪造。"},
+    {"id":"REQ-AI-24","dimension":"quality-standard","severity":"Warning","check":"跨部门协作已记录共识状态，或给出不涉及的裁剪原因。"},
+    {"id":"REQ-AI-25","dimension":"quality-standard","severity":"Critical","check":"P0/P1 历史问题检视已穷尽授权来源并记录检索范围和真实结果；未发现时明确记录检索结论，发现时逐项记录来源、影响及纳入、排除或延期处置。未检索、未处置、空白或虚构均不通过。"},
+    {"id":"REQ-AI-26","dimension":"quality-standard","severity":"Critical","check":"DFX 基线每个固定维度均已完成治理：适用项形成 confirmed DFX RQ，不适用项具有用户确认的原因；TR1 完整落实适用项的目标、指标、验收和 Story 跟踪。未确认、未落地或空白均不通过。"},
+    {"id":"REQ-AI-27","dimension":"quality-standard","severity":"Warning","check":"场景分析包含原始诉求、现状旅程、痛点、未来旅程和场景描述。"},
+    {"id":"REQ-AI-28","dimension":"quality-standard","severity":"Warning","check":"海外需求完成基线自检，或明确不涉及及原因。"},
+    {"id":"REQ-AI-29","dimension":"quality-standard","severity":"Critical","check":"QS-007 的道德或舆论风险、重大合规风险、强制性资质和 UI 规范四类合规项均逐项记录通过、不通过或不适用及依据，并与正文一致。未检视、无依据、空白或虚构均不通过。"},
+    {"id":"REQ-AI-30","dimension":"quality-standard","severity":"Warning","check":"XAAS 产品包含客户成功基线；非 XAAS 明确裁剪原因。"},
+
+    {"id":"REQ-AI-31","dimension":"ai-native","severity":"Warning","check":"价值规划和设计策略与明确的产品战略方向一致。"},
+    {"id":"REQ-AI-32","dimension":"ai-native","severity":"Warning","check":"L0/L1/L2/L3/放弃不做的优先级有分类依据。"},
+    {"id":"REQ-AI-33","dimension":"ai-native","severity":"Warning","check":"竞品对比有证据，差异化结论清晰；无资料时明确不涉及。"},
+    {"id":"REQ-AI-34","dimension":"ai-native","severity":"Warning","check":"关键遗留问题真实披露版本取舍、缺陷和规避方式。"}
+  ],
+  "redlines": [
+    {"id":"R1","check":"缺少价值根特性或根特性核心结构大面积缺失。"},
+    {"id":"R2","check":"合规性检视超过 50% 空白。"},
+    {"id":"R3","check":"存在占位符、TODO、TBD、待补充、[用户待补充] 或需求语义 [待确认]。只有同时满足以下条件才豁免：内容属于客户验证、协作共识、技术评审或预研、法务或质量证明等外部过程证据，落点与 confirmed Brief §5 对应，且状态严格为 [待确认：尚未提供] 或 [待确认：尚未开展]。功能、范围、规则、异常、验收、DFX 目标或适用性、参考采纳、优先级等需求语义不得因写入 §5 或套用该标签而豁免。"},
+    {"id":"R4","check":"质量治理未闭合：QS-003 未穷尽授权来源完成 P0/P1 检视或发现项未处置；QS-004 任一 DFX 固定维度未确认适用性或适用项未落实；QS-007 任一合规类别未检视或无依据；或上述结果存在伪造。QS-001 及其他外部过程证据如实记录为尚未提供或尚未开展不触发，伪造外部证据触发。"}
+  ],
+  "weights": {
+    "structure": 0.20,
+    "dfx": 0.20,
+    "quality-standard": 0.20,
+    "requirements": 0.15,
+    "strategy": 0.10,
+    "handoff": 0.10,
+    "ai-native": 0.05
+  },
+  "deductions": {
+    "Critical": 40,
+    "Error": 20,
+    "Warning": 8
+  },
+  "pass": {
+    "minimumScore": 80,
+    "allowCritical": false,
+    "allowError": false,
+    "allowRedline": false
+  }
+}

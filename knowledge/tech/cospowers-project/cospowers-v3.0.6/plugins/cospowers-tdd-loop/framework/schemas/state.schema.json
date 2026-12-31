@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PEV state.json", "type": "object",
+  "required": ["protocolVersion","stage","runId","status","currentPhase",
+               "round","max_rounds","replan_count","max_replans"],
+  "properties": {
+    "protocolVersion": {"const": "3.0"},
+    "stage": {"type": "string"},
+    "feature": {"type": "string"},
+    "runId": {"type": "string"},
+    "status": {"enum": ["running","waiting-user","completed","technical-failed"]},
+    "currentPhase": {"enum": ["plan","execute","verify"]},
+    "round": {"type": "integer", "minimum": 0},
+    "max_rounds": {"type": "integer", "minimum": 1},
+    "replan_count": {"type": "integer", "minimum": 0},
+    "max_replans": {"type": "integer", "minimum": 0},
+    "attempts": {"type": "object"},
+    "inputBaseline": {"type": "object"},
+    "incidents": {"type": "array"}
+  }
+}

@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cospec 规划工作流 - 完整指南</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f7fa;
+        }
+
+        .container {
+            display: flex;
+            max-width: 1800px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        /* 侧边导航 */
+        .sidebar {
+            width: 280px;
+            background: #2c3e50;
+            color: white;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .sidebar h1 {
+            font-size: 18px;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid #34495e;
+            margin-bottom: 20px;
+        }
+
+        .nav-item {
+            padding: 12px 20px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background: #34495e;
+        }
+
+        .nav-item.active {
+            background: #34495e;
+            border-left-color: #3498db;
+        }
+
+        .nav-item .number {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #3498db;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 10px;
+            font-size: 12px;
+        }
+
+        /* 主内容区 */
+        .main {
+            flex: 1;
+            margin-left: 280px;
+            padding: 40px;
+        }
+
+        .section {
+            background: white;
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+        }
+
+        .section h2 {
+            color: #2c3e50;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #3498db;
+        }
+
+        .section h3 {
+            color: #34495e;
+            margin: 25px 0 15px;
+        }
+
+        .section h4 {
+            color: #7f8c8d;
+            margin: 20px 0 10px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+        }
+
+        .section ul, .section ol {
+            margin-left: 25px;
+            margin-bottom: 15px;
+        }
+
+        .section li {
+            margin-bottom: 8px;
+        }
+
+        /* 表格样式 */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+
+        th, td {
+            border: 1px solid #e1e8ed;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* 代码块 */
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 6px;
+            overflow-x: auto;
+            margin: 15px 0;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        code {
+            font-family: "SFMono-Regular", Consolas, monospace;
+        }
+
+        /* 提示框 */
+        .tip {
+            background: #d1ecf1;
+            border-left: 4px solid #17a2b8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .warning {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .danger {
+            background: #f8d7da;
+            border-left: 4px solid #dc3545;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .success {
+            background: #d4edda;
+            border-left: 4px solid #28a745;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 4px 4px 0;
+        }
+
+        /* 流程图容器 */
+        .flow-diagram {
+            background: #f8f9fa;
+            border: 1px solid #e1e8ed;
+            border-radius: 8px;
+            padding: 25px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        .flow-step {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 6px;
+            margin: 5px;
+            font-size: 14px;
+            min-width: 120px;
+            text-align: center;
+        }
+
+        .flow-arrow {
+            display: inline-block;
+            color: #7f8c8d;
+            font-size: 20px;
+            padding: 0 10px;
+        }
+
+        .flow-yes {
+            background: #28a745;
+        }
+
+        .flow-no {
+            background: #dc3545;
+        }
+
+        .flow-stage {
+            background: #6f42c1;
+        }
+
+        /* 折叠面板 */
+        .collapse-header {
+            background: #f8f9fa;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 6px;
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #e1e8ed;
+        }
+
+        .collapse-header:hover {
+            background: #e9ecef;
+        }
+
+        .collapse-header::after {
+            content: "▼";
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .collapse-header.collapsed::after {
+            transform: rotate(-90deg);
+        }
+
+        .collapse-content {
+            padding: 0 15px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .collapse-content.open {
+            max-height: 5000px;
+            padding: 15px;
+        }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-right: 8px;
+            font-weight: 500;
+        }
+
+        .tag-must {
+            background: #dc3545;
+            color: white;
+        }
+
+        .tag-recommend {
+            background: #28a745;
+            color: white;
+        }
+
+        .tag-optional {
+            background: #6c757d;
+            color: white;
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            height: 8px;
+            background: #e9ecef;
+            border-radius: 4px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #3498db, #2ecc71);
+            border-radius: 4px;
+        }
+
+        /* 返回顶部 */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #3498db;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-3px);
+        }
+
+        /* 目录树 */
+        .tree {
+            font-family: monospace;
+            font-size: 13px;
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+
+        /* 勾选框列表 */
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        /* 响应式 */
+        @media (max-width: 1200px) {
+            .sidebar {
+                width: 240px;
+            }
+            .main {
+                margin-left: 240px;
+                padding: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+            .main {
+                margin-left: 0;
+                padding: 15px;
+            }
+            .section {
+                padding: 20px;
+            }
+            table {
+                font-size: 12px;
+            }
+            th, td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 侧边导航 -->
+        <nav class="sidebar">
+            <h1>📋 cospec 规划工作流</h1>
+            <div class="nav-item active" data-section="section1">
+                <span class="number">1</span> 概述
+            </div>
+            <div class="nav-item" data-section="section2">
+                <span class="number">2</span> TR1 用户需求说明书
+            </div>
+            <div class="nav-item" data-section="section3">
+                <span class="number">3</span> TR2 四级需求拆解
+            </div>
+            <div class="nav-item" data-section="section4">
+                <span class="number">4</span> 用户旅程设计
+            </div>
+            <div class="nav-item" data-section="section5">
+                <span class="number">5</span> IPD 同步
+            </div>
+            <div class="nav-item" data-section="section6">
+                <span class="number">6</span> 新手快速上手指南
+            </div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main class="main">
+            <!-- Section 1: 概述 -->
+            <section id="section1" class="section">
+                <h2>1. cospec 规划工作流 - 概述</h2>
+
+                <h3>🎯 背景与定位</h3>
+                <p><strong>cospec</strong> 是一个 <strong>AI Native 产品规划工作流插件</strong>，专为 Claude Code、OpenAI Codex、Cursor 等 AI 编码助手设计。</p>
+
+                <div class="success">
+                    <strong>解决的核心痛点：</strong>
+                    <ul style="margin-top: 10px;">
+                        <li><strong>文档定位混淆</strong>：一份大而全的 PRD 既要给人评审又要给 AI 编码 → 双文档分离解决</li>
+                        <li><strong>追溯链路断裂</strong>：需求变更后无法追溯完整链路 → 稳定 ID 体系解决</li>
+                        <li><strong>粒度控制失效</strong>：EPIC 写成 Story，Story 写成技术任务 → 四级拆解机制解决</li>
+                    </ul>
+                </div>
+
+                <h3>📌 适用场景</h3>
+                <div class="flow-diagram">
+                    <div class="flow-step flow-stage">大需求规格评审</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">跨模块/跨部门/跨产品线</div>
+                    <br><br>
+                    <div class="flow-step flow-stage">小需求快速迭代</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">单点功能/局部优化</div>
+                    <br><br>
+                    <div class="flow-step flow-stage">用户旅程设计</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">输入理解→方案共创→旅程共创→输出</div>
+                    <br><br>
+                    <div class="flow-step flow-stage">四级需求拆解</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">EPIC→Feature→Story→Tech</div>
+                    <br><br>
+                    <div class="flow-step flow-stage">DFX 质量承接</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">可靠性/可维护性/开放性/安全性</div>
+                    <br><br>
+                    <div class="flow-step flow-stage">IPD 系统同步</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step">规划产物一键同步到 IPD</div>
+                </div>
+
+                <h3>🔑 核心设计思想</h3>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    1. 双文档分离原则
+                </div>
+                <div class="collapse-content open">
+                    <div class="flow-diagram">
+                        <div style="text-align: center; margin-bottom: 20px;">
+                            <div class="flow-step" style="background: #6f42c1;">原始输入材料</div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-step">双重裁剪 + 萃取</div>
+                            <br><br>
+                            <div style="display: flex; justify-content: center; gap: 50px;">
+                                <div style="text-align: center;">
+                                    <div class="flow-step flow-yes">评审版（人看）</div>
+                                    <ul style="text-align: left; margin-top: 15px; font-size: 13px;">
+                                        <li>✅ 结论导向</li>
+                                        <li>✅ 为什么做</li>
+                                        <li>✅ 价值是什么</li>
+                                        <li>✅ 风险是否可控</li>
+                                    </ul>
+                                </div>
+                                <div style="text-align: center;">
+                                    <div class="flow-step" style="background: #17a2b8;">AI 上下文版（机器看）</div>
+                                    <ul style="text-align: left; margin-top: 15px; font-size: 13px;">
+                                        <li>✅ 结构化 ID 体系</li>
+                                        <li>✅ 来源证据链</li>
+                                        <li>✅ 业务规则(BR) + 验收标准(AC)</li>
+                                        <li>✅ 异常场景(ERR) + 待确认(OPEN)</li>
+                                        <li>✅ 对象/接口(OBJ/INT)</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    2. 全链路稳定追溯 ID
+                </div>
+                <div class="collapse-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID 前缀</th>
+                                <th>含义</th>
+                                <th>承载层级</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>VAL-*</td><td>价值点</td><td>TR1 AI 上下文 → EPIC</td></tr>
+                            <tr><td>REQ-*</td><td>需求目标</td><td>TR1 AI 上下文 → EPIC</td></tr>
+                            <tr><td>EPIC-*</td><td>高层特性</td><td>TR2 → EPIC</td></tr>
+                            <tr><td>FEAT-*</td><td>功能边界</td><td>TR2 → Feature</td></tr>
+                            <tr><td>ST-*</td><td>用户故事</td><td>TR2 → Story</td></tr>
+                            <tr><td>BR-*</td><td>业务规则</td><td>全层级</td></tr>
+                            <tr><td>AC-*</td><td>验收条件</td><td>全层级</td></tr>
+                            <tr><td>ERR-*</td><td>异常场景</td><td>Story / Tech</td></tr>
+                            <tr><td>OBJ-*</td><td>数据对象</td><td>TR1 AI 上下文 → Tech</td></tr>
+                            <tr><td>INT-*</td><td>接口定义</td><td>TR1 AI 上下文 → Tech</td></tr>
+                            <tr><td>NFR-*</td><td>非功能约束</td><td>全层级</td></tr>
+                            <tr><td>OPEN-*</td><td>待确认事项</td><td>全层级</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    3. 四级需求拆解模型
+                </div>
+                <div class="collapse-content">
+                    <div class="flow-diagram" style="text-align: center;">
+                        <div class="flow-step" style="background: #6f42c1; width: 200px;">
+                            EPIC<br><small>承接 DCP2-1 / 聚焦业务价值</small>
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div class="flow-step" style="background: #3498db; width: 220px;">
+                            Feature<br><small>定义功能边界 / Playbook 场景</small>
+                        </div>
+                        <div class="flow-arrow">↓</div>
+                        <div style="display: flex; justify-content: center; gap: 20px;">
+                            <div class="flow-step flow-yes" style="width: 200px;">
+                                Story<br><small>用户视角需求 / A/C 验收</small>
+                            </div>
+                            <div class="flow-step" style="background: #17a2b8; width: 200px;">
+                                Tech<br><small>技术方案 / 接口/数据/部署</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>层级</th>
+                                <th>一句话定义</th>
+                                <th>不应包含</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>EPIC</strong></td>
+                                <td>这个大方向满足了客户什么价值？</td>
+                                <td>具体功能点、技术方案、单个用户故事</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Feature</strong></td>
+                                <td>这个功能模块解决什么场景问题？边界在哪里？</td>
+                                <td>单一场景操作、技术实现细节</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Story</strong></td>
+                                <td>作为什么角色，我要做什么，以便达成什么目标？</td>
+                                <td>纯技术任务、代码实现描述</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Tech</strong></td>
+                                <td>研发需要做什么技术工作来支撑这个需求？</td>
+                                <td>业务逻辑描述、用户操作流程</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <h3>📦 插件目录结构</h3>
+                <div class="tree">
+cospec/
+├── skills/                          # 7 个核心 Skill
+│   ├── tr1-requirements-spec/       # TR1 用户需求说明书
+│   ├── tr2-epic-creator/            # EPIC 创建器
+│   ├── tr2-feature-creator/         # Feature 创建器
+│   ├── tr2-story-creator/           # Story 创建器
+│   ├── tr2-tech-creator/            # Tech 创建器
+│   ├── user-journey-design/         # 用户旅程设计
+│   ├── sync-to-ipd/                 # 同步到 IPD
+│   └── writing-skills/              # Skill 编写指南
+├── templates/                       # 输出模板
+├── rules/                           # DFX 自检文档
+├── scripts/                         # 执行脚本
+└── README.md
+                </div>
+            </section>
+
+            <!-- Section 2: TR1 用户需求说明书 -->
+            <section id="section2" class="section">
+                <h2>2. TR1 用户需求说明书 - 工作流</h2>
+
+                <h3>🎯 TR1 阶段定位</h3>
+                <p><strong>TR1 = 用户需求定义阶段</strong>，将 DCP2-1 立项材料、客户诉求、Demo/原型、竞品分析、共创验证、用户旅程和技术评估结论，转换成结构化的用户需求材料。</p>
+
+                <div class="danger">
+                    <strong>核心原则：先裁剪，再确认，最后输出</strong>
+                </div>
+
+                <h3>🚦 前置条件：双重裁剪</h3>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    第一重：按任务目的裁剪
+                </div>
+                <div class="collapse-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>本次任务目的</th>
+                                <th>优先抽取内容</th>
+                                <th>不应默认生成</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>TR1 评审版</strong></td>
+                                <td>结论、价值判断、方案说明、Demo 证明点、风险可控性</td>
+                                <td>完整 AI 上下文、EPIC/Feature/Story 细节、编码任务</td>
+                            </tr>
+                            <tr>
+                                <td><strong>TR1 AI 上下文版</strong></td>
+                                <td>来源 ID、规则、边界、异常、对象、接口、测试、OPEN-*</td>
+                                <td>面向人工评审的长篇叙事</td>
+                            </tr>
+                            <tr>
+                                <td><strong>大需求双文档</strong></td>
+                                <td>评审版 + AI 上下文版</td>
+                                <td>未被本次范围覆盖的其他场景</td>
+                            </tr>
+                            <tr>
+                                <td><strong>小需求评审版</strong></td>
+                                <td>单点背景、痛点、原始诉求、功能需求、验收、影响范围、依赖风险</td>
+                                <td>战略承接、完整竞品、完整 Playbook、完整 AI 上下文</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    第二重：按需求范围裁剪
+                </div>
+                <div class="collapse-content">
+                    <ul>
+                        <li><strong>版本全量</strong>：整个版本的所有场景、所有功能、所有客户诉求</li>
+                        <li><strong>单个场景</strong>：只覆盖某个具体业务场景</li>
+                        <li><strong>单个客户诉求</strong>：只处理某个特定客户提出的特定需求</li>
+                        <li><strong>单个功能点</strong>：只细化某个具体功能</li>
+                        <li><strong>单条 Playbook</strong>：只完善某个场景的 Playbook 验证流程</li>
+                        <li><strong>指定 Feature/Story</strong>：只针对某个已有的 Feature 或 Story 深化</li>
+                    </ul>
+                </div>
+
+                <h3>🚧 阻塞式材料确认</h3>
+
+                <div class="warning">
+                    <strong>有输入物 ≠ 已确认。生成 TR1 正文前，必须先完成材料检查，并等待用户明确回复。</strong>
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>材料类别</th>
+                            <th>检查内容</th>
+                            <th>状态（需用户确认）</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>DCP2-1</td>
+                            <td>战略目标、主打价值、客群、大方向</td>
+                            <td>已提供 / 部分提供 / 未提供 / 用户选择不提交</td>
+                        </tr>
+                        <tr>
+                            <td>竞品分析</td>
+                            <td>竞品能力、差距、替代方案、竞争策略</td>
+                            <td>已提供 / 部分提供 / 未提供 / 用户选择不提交</td>
+                        </tr>
+                        <tr>
+                            <td>过往产品差距和好口碑</td>
+                            <td>历史短板、客户认可点、不能破坏的体验</td>
+                            <td>已提供 / 部分提供 / 未提供 / 用户选择不提交</td>
+                        </tr>
+                        <tr>
+                            <td>共创与验证内容</td>
+                            <td>Demo 初稿、客户拜访、共创结论、技术讨论</td>
+                            <td>已提供 / 部分提供 / 未提供 / 用户选择不提交</td>
+                        </tr>
+                        <tr>
+                            <td>用户旅程与技术验证</td>
+                            <td>用户旅程设计、流程、技术验证结果</td>
+                            <td>已提供 / 部分提供 / 未提供 / 用户选择不提交</td>
+                        </tr>
+                        <tr>
+                            <td>客户本次输入</td>
+                            <td>本次客户原始诉求、反馈、约束和新增要求</td>
+                            <td>已提供 / 部分提供 / 未提供 / 用户选择不提交</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>⚖️ 大需求 vs 小需求判断</h3>
+
+                <div class="flow-diagram">
+                    <div style="display: flex; justify-content: space-around;">
+                        <div style="text-align: center;">
+                            <h4 style="color: #dc3545; margin-bottom: 15px;">大需求</h4>
+                            <ul style="text-align: left;">
+                                <li>✅ 跨模块、跨部门、跨产品线</li>
+                                <li>✅ 承接版本战略、关键价值点</li>
+                                <li>✅ 多个关键场景、完整端到端</li>
+                                <li>✅ 关键技术风险、跨团队依赖</li>
+                                <li>✅ 默认需要独立 AI 上下文版</li>
+                            </ul>
+                        </div>
+                        <div style="text-align: center;">
+                            <h4 style="color: #28a745; margin-bottom: 15px;">小需求</h4>
+                            <ul style="text-align: left;">
+                                <li>✅ 单模块、单页面、局部优化</li>
+                                <li>✅ 明确的客户小诉求、bug fix</li>
+                                <li>✅ 单一场景，可通过 Demo 直接说明</li>
+                                <li>✅ 依赖少、风险可控</li>
+                                <li>✅ 默认不需要 AI 上下文版</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>📤 输出规范</h3>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    大需求输出（双文档）
+                </div>
+                <div class="collapse-content">
+                    <div class="tree">
+{版本或项目名}_大需求用户需求规格说明书_评审版.md
+{版本或项目名}_大需求用户需求规格说明书_AI上下文版.md
+                    </div>
+
+                    <div style="display: flex; gap: 30px; margin-top: 20px;">
+                        <div style="flex: 1;">
+                            <h4 style="color: #28a745;">评审版（给人看）</h4>
+                            <ul>
+                                <li>这个版本为什么做</li>
+                                <li>做什么（需求范围和边界）</li>
+                                <li>价值是什么</li>
+                                <li>Demo 证明了什么</li>
+                                <li>方案如何验证</li>
+                                <li>风险是否可控</li>
+                            </ul>
+                        </div>
+                        <div style="flex: 1;">
+                            <h4 style="color: #17a2b8;">AI 上下文版（给机器看）</h4>
+                            <ul>
+                                <li>稳定 ID 体系</li>
+                                <li>VAL/REQ/EPIC/FEAT/ST</li>
+                                <li>BR/AC/ERR/PERM</li>
+                                <li>OBJ/INT/NFR/DEMO/OPEN</li>
+                                <li>完整追溯链路</li>
+                                <li>结构化上下文</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    小需求输出（单文档）
+                </div>
+                <div class="collapse-content">
+                    <div class="tree">
+{需求名称}_小需求用户需求说明_评审版.md
+                    </div>
+                    <ul style="margin-top: 15px;">
+                        <li>背景及目标</li>
+                        <li>客户主要痛点</li>
+                        <li>客户原始诉求</li>
+                        <li>关键功能需求</li>
+                        <li>验收标准</li>
+                        <li>影响范围</li>
+                        <li>依赖与风险</li>
+                    </ul>
+                </div>
+
+                <h3>⚠️ 缺失与 OPEN 规则</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>情况</th>
+                            <th>处理方式</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>普通内容缺失（截图路径、负责人、发布日期）</td>
+                            <td>写「待补充」</td>
+                        </tr>
+                        <tr>
+                            <td>Demo 状态</td>
+                            <td>需要但未提供 → 待补充；不需要 → 写「不适用」并说明替代验证方式</td>
+                        </tr>
+                        <tr>
+                            <td>关键不确定项（影响范围、方案选择、技术风险、评审决策）</td>
+                            <td>进入 OPEN-*，不得写成已确认事实</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="tip">
+                    <strong>OPEN-* 规范：</strong>每个 OPEN 项必须包含影响范围、风险程度、需要谁确认、建议确认时间
+                </div>
+            </section>
+
+            <!-- Section 3: TR2 四级需求拆解 -->
+            <section id="section3" class="section">
+                <h2>3. TR2 四级需求拆解 - 工作流</h2>
+
+                <h3>🎯 TR2 阶段定位</h3>
+                <p><strong>TR2 = 系统需求拆解阶段</strong>，承接 TR1 的用户需求，按照四级结构，将业务价值逐层拆解为可验收、可实现、可追溯的需求单元。</p>
+
+                <div class="success">
+                    <strong>核心原则：每层只做该层的事，不越界，不遗漏</strong>
+                </div>
+
+                <div class="flow-diagram" style="text-align: center;">
+                    <div class="flow-step" style="background: #6f42c1;">EPIC<br><small>聚焦业务价值</small></div>
+                    <div class="flow-arrow">↓</div>
+                    <div class="flow-step" style="background: #3498db;">Feature<br><small>定义功能边界</small></div>
+                    <div class="flow-arrow">↓</div>
+                    <div style="display: flex; justify-content: center; gap: 30px;">
+                        <div>
+                            <div class="flow-step flow-yes">Story<br><small>用户视角需求</small></div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-step" style="background: #20c997; font-size: 12px;">SubStory</div>
+                        </div>
+                        <div>
+                            <div class="flow-step" style="background: #17a2b8;">Tech<br><small>技术实现方案</small></div>
+                            <div class="flow-arrow">↓</div>
+                            <div class="flow-step" style="background: #20c997; font-size: 12px;">SubTech</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- EPIC -->
+                <h3>🟢 第一层：EPIC 创建器</h3>
+
+                <div class="tip">
+                    <strong>EPIC 回答：这个大方向满足了客户什么价值？</strong><br>
+                    EPIC 是需求层级中的最高层，承接 DCP2-1 关键价值点，不写过细技术实现。
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>输入来源</th>
+                            <th>输出文档</th>
+                            <th>必须包含的章节</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TR1 AI 上下文版 (VAL/REQ/EPIC)<br>DCP2-1 材料</td>
+                            <td><code>EPIC-{name}/EPIC-{name}.md</code></td>
+                            <td>
+                                1. 关键价值点（保留来源 ID）<br>
+                                2. 价值实现程度（可衡量）<br>
+                                3. 价值分类<br>
+                                4. TR1 结论（功能规划/创新点/Playbook/风险）<br>
+                                5. 责任人 + 辅助材料
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Feature -->
+                <h3>🟡 第二层：Feature 创建器</h3>
+
+                <div class="tip">
+                    <strong>Feature 回答：这个功能模块解决什么场景问题？边界在哪里？</strong><br>
+                    Feature 承接 EPIC 价值点，是连接业务价值与研发实现的关键层级。
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>输入来源</th>
+                            <th>输出文档</th>
+                            <th>必须包含的章节</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TR1 AI 上下文版 (FEAT/BR/AC/DEMO/NFR)<br>父 EPIC 文档</td>
+                            <td><code>EPIC-{name}/Feature-{name}/Feature-{name}.md</code></td>
+                            <td>
+                                1. 关联关键价值点（保留父级追溯）<br>
+                                2. 特性需求分类<br>
+                                3. 功能级 Playbook（1-3 个可验证场景）<br>
+                                4. 关键交互说明<br>
+                                5. 特性验收条件（功能 + 非功能）<br>
+                                6. DFX 约束（只写特有，通用只引用）<br>
+                                7. 责任人
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Story -->
+                <h3>🔵 第三层：Story 创建器</h3>
+
+                <div class="tip">
+                    <strong>Story 回答：作为什么角色，我要做什么，以便达成什么目标？</strong><br>
+                    Story 必须从用户视角编写，不要写成纯技术任务。
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>输入来源</th>
+                            <th>输出文档</th>
+                            <th>必须包含的章节</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TR1 AI 上下文版 (ST/FEAT/BR/AC/ERR/PERM)<br>父 Feature 文档</td>
+                            <td><code>EPIC-{name}/Feature-{name}/Story-{name}.md</code></td>
+                            <td>
+                                1. 用户需求描述（客户/痛点/方案）<br>
+                                2. 交互稿地址<br>
+                                3. 开发关注补充说明<br>
+                                4. 测试关注补充说明<br>
+                                5. A/C 验收条件（功能 + 非功能，Given/When/Then）<br>
+                                6. 依赖与风险<br>
+                                7. 其他补充说明
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Tech -->
+                <h3>🟣 第四层：Tech 创建器</h3>
+
+                <div class="tip">
+                    <strong>Tech 回答：研发需要做什么技术工作来支撑这个需求？</strong><br>
+                    Tech 重点说明支撑用户需求所需的技术实现、验收标准、依赖风险和实施方案。
+                </div>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>输入来源</th>
+                            <th>输出文档</th>
+                            <th>必须包含的章节</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>TR1 AI 上下文版 (OBJ/INT/NFR/RISK/OPEN)<br>父 Feature / Story 文档</td>
+                            <td><code>EPIC-{name}/Feature-{name}/Tech-{name}.md</code></td>
+                            <td>
+                                1. 技术故事（目标/范围/边界/涉及模块）<br>
+                                2. A/C 验收条件（功能 + 非功能）<br>
+                                3. 依赖与风险（内部依赖/外部协作/技术风险/缓解措施）<br>
+                                4. 技术思路（架构/模块/数据/接口/部署/回滚）<br>
+                                5. 估算人天（0.5 天为增量）
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>📐 粒度判断总表</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>判断维度</th>
+                            <th>EPIC</th>
+                            <th>Feature</th>
+                            <th>Story</th>
+                            <th>Tech</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>典型粒度</strong></td>
+                            <td>跨多个 Sprint</td>
+                            <td>1-3 个 Sprint</td>
+                            <td>1 个 Sprint 内，1-3 人天</td>
+                            <td>1 个 Sprint 内，0.5 天起</td>
+                        </tr>
+                        <tr>
+                            <td><strong>输出受众</strong></td>
+                            <td>管理层/业务方</td>
+                            <td>产品/研发负责人</td>
+                            <td>开发工程师/测试</td>
+                            <td>开发/架构/运维</td>
+                        </tr>
+                        <tr>
+                            <td><strong>DFX 承载</strong></td>
+                            <td>不承载</td>
+                            <td>只承载 Feature 特有</td>
+                            <td>只承载 Story 特有</td>
+                            <td>转成技术约束/测试点/质量门禁</td>
+                        </tr>
+                        <tr>
+                            <td><strong>验收关注</strong></td>
+                            <td>价值是否达成</td>
+                            <td>边界是否正确</td>
+                            <td>用户操作是否顺畅</td>
+                            <td>技术方案是否可行</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 4: 用户旅程设计 -->
+            <section id="section4" class="section">
+                <h2>4. 用户旅程设计 - 工作流</h2>
+
+                <h3>🎯 用户旅程设计定位</h3>
+                <p>把已通过评审、决定要做的用户需求，细化为可用于需求文档、方案设计、UI 生成、代码生成、测试设计和用户需求评审的用户旅程设计产物。</p>
+
+                <div class="danger">
+                    <strong>强制规范：必须保持状态机工作</strong>
+                </div>
+
+                <div class="flow-diagram" style="text-align: center;">
+                    <div style="display: flex; justify-content: center; align-items: center; gap: 20px;">
+                        <div>
+                            <div class="flow-step" style="background: #e74c3c;">Step 0<br>输入理解确认</div>
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">用户确认后才能下一步</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div>
+                            <div class="flow-step" style="background: #f39c12;">Step 1<br>方案设计共创</div>
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">用户确认方案后才能下一步</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div>
+                            <div class="flow-step" style="background: #27ae60;">Step 2<br>未来旅程共创</div>
+                            <div style="margin-top: 5px; font-size: 12px; color: #666;">用户确认旅程后才能下一步</div>
+                        </div>
+                        <div class="flow-arrow">→</div>
+                        <div>
+                            <div class="flow-step" style="background: #3498db;">Step 3<br>最终文档生成</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="warning">
+                    <strong>如果用户要求「直接生成完整文档」</strong>，只能生成「未经确认草稿」，并在开头明确标注。
+                </div>
+
+                <h3>🔄 四阶段详细工作流</h3>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    Stage 0: 输入理解确认
+                </div>
+                <div class="collapse-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>模块</th>
+                                <th>需要说明的内容</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>目标客户理解</td>
+                                <td>客户类型、关键角色、组织环境、使用场景</td>
+                            </tr>
+                            <tr>
+                                <td>场景理解</td>
+                                <td>业务场景、触发条件、客户要完成的任务</td>
+                            </tr>
+                            <tr>
+                                <td>客户痛点理解</td>
+                                <td>客户当前遇到的具体问题，不是抽象描述</td>
+                            </tr>
+                            <tr>
+                                <td>现状旅程断点</td>
+                                <td>当前流程中断点发生在哪一步，造成什么影响</td>
+                            </tr>
+                            <tr>
+                                <td>竞品能力与优劣势</td>
+                                <td>已知竞品分别做了什么，各自优势和劣势</td>
+                            </tr>
+                            <tr>
+                                <td>老客户升级影响初判</td>
+                                <td>是否涉及存量版本、配置继承、兼容、灰度或回滚</td>
+                            </tr>
+                            <tr>
+                                <td>预期目标理解</td>
+                                <td>客户价值、体验、效率、业务结果、竞争目标</td>
+                            </tr>
+                            <tr>
+                                <td>待验证假设</td>
+                                <td>输入中没有证据但可能影响方案的假设</td>
+                            </tr>
+                            <tr>
+                                <td>关键不确定点</td>
+                                <td>会影响后续方案选型的问题</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="success">
+                        <strong>收尾确认：</strong>请确认上述输入理解是否准确；如有偏差，请直接修正。确认后，我再进入方案设计共创。
+                    </div>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    Stage 1: 方案设计共创
+                </div>
+                <div class="collapse-content">
+                    <p><strong>输出 2-4 个方案候选，每个方案必须包含：</strong></p>
+                    <ol>
+                        <li>方案名称</li>
+                        <li>核心设计思路</li>
+                        <li>满足的客户痛点（对应 Step 0 已确认的痛点）</li>
+                        <li>关键能力或机制</li>
+                        <li>对现状旅程的改变</li>
+                        <li><strong>老客户升级影响 7 维度完整评估</strong></li>
+                        <li><strong>逐竞品优劣势对比（不能只写「相比竞品有差异」）</strong></li>
+                        <li>主要风险和约束</li>
+                        <li>推荐适用条件</li>
+                    </ol>
+
+                    <div class="tip">
+                        <strong>老客户升级影响必须单独评估 7 个维度：</strong>兼容性、升级路径、配置继承、默认策略变化、业务中断、灰度与回滚、客户沟通
+                    </div>
+
+                    <div class="success">
+                        <strong>收尾确认：</strong>请确认选择哪个方案作为后续未来旅程设计基础；也可以指定「采用方案 A 的主流程 + 方案 B 的某个机制」，或由产品经理自行给出新的方案。
+                    </div>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    Stage 2: 未来旅程共创
+                </div>
+                <div class="collapse-content">
+                    <p><strong>必须输出 5 部分内容：</strong></p>
+
+                    <h4>1. 旅程边界</h4>
+                    <p>目标客户/角色、使用场景、起点、终点、成功标准、<strong>不覆盖范围</strong></p>
+
+                    <h4>2. 未来旅程主流程（按步骤表格）</h4>
+                    <p>阶段 → 用户目标 → 用户操作 → 系统响应 → 关键反馈 → 决策点 → 数据/状态变化</p>
+
+                    <h4>3. 分支流程（表格）</h4>
+                    <p>分支场景 → 触发条件 → 适用角色 → 用户操作 → 系统处理 → 结束状态</p>
+
+                    <h4>4. 异常流程（表格）</h4>
+                    <p>异常场景 → 识别方式 → 系统反馈 → 用户可采取动作 → 兜底方案 → 是否阻断主流程</p>
+
+                    <h4>5. 体验与实现提醒</h4>
+                    <ul>
+                        <li>哪些环节需要降低用户判断成本</li>
+                        <li>哪些环节需要明确解释系统判断依据</li>
+                        <li>哪些环节需要保留人工确认</li>
+                        <li>哪些数据需要沉淀</li>
+                        <li>哪些环节会影响老客户升级、兼容、灰度或回滚</li>
+                    </ul>
+
+                    <div class="success">
+                        <strong>收尾确认：</strong>请确认该未来旅程是否符合目标客户的真实工作方式；如需调整，请指出要修改的部分。确认后，我再生成最终用户旅程设计文档。
+                    </div>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    Stage 3: 最终文档生成
+                </div>
+                <div class="collapse-content">
+                    <p><strong>最终文档必须包含 4 个一级模块：</strong></p>
+
+                    <div class="tree">
+1. 需求背景
+   ├── 目标客户与场景
+   ├── 客户痛点与现状旅程断点
+   ├── 预期目标
+   └── 待验证假设
+
+2. 方案设计
+   ├── 已确认方案（8 个字段完整）
+   ├── 方案选型说明
+   └── 待验证假设
+
+3. 未来旅程
+   ├── 旅程边界
+   ├── 主流程
+   ├── 分支流程
+   ├── 异常流程
+   ├── 体验与实现提醒
+   └── 待验证假设
+
+4. 目标达成情况分析
+   └── 对照 Step 0 预期目标，说明达成方式和验证方法
+
+版本记录 + 确认记录
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section 5: IPD 同步 -->
+            <section id="section5" class="section">
+                <h2>5. IPD 同步 - 工作流</h2>
+
+                <h3>🎯 IPD 同步定位</h3>
+                <p>Preview 后安全同步，永不自动写入，永不创建项目容器，永不删除 Issue。</p>
+
+                <div class="danger">
+                    <strong>硬门禁（不可违反）</strong>
+                    <ol style="margin-top: 10px;">
+                        <li>只支持完整产物集（TR1 + TR2 各层级）</li>
+                        <li>只通过 Provider 执行，不直接调用任何 IPD API</li>
+                        <li>凭证只通过 Provider 读取，永远不请求、不打印、不持久化</li>
+                        <li>永不创建 IPD 产品/项目/版本/交付物</li>
+                        <li>永不删除 IPD Issue</li>
+                        <li>Discovery / Preview 阶段永不写入</li>
+                        <li>必须用户字面回复「确认执行」才 Apply</li>
+                        <li>只 Apply 已确认的 planHash</li>
+                        <li>失败后永不自动重试</li>
+                    </ol>
+                </div>
+
+                <h3>🔄 9 阶段完整工作流</h3>
+
+                <div class="flow-diagram" style="text-align: center; font-size: 13px;">
+                    <div class="flow-step" style="background: #6f42c1;">1. 发现产物集</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #8e44ad;">2. 生成本地状态</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #e74c3c;">3. 处理 Legacy 文档</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #f39c12;">4. 解析 IPD 目标</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #e67e22;">5. 选择 TR1 目标</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #27ae60;">6. 生成 Preview</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #1abc9c;">7. 显示 Preview 结果</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #3498db;">8. 处理冲突</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #2c3e50;">9. 用户确认 + Apply</div>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    阶段 1-3: 产物准备
+                </div>
+                <div class="collapse-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>阶段</th>
+                                <th>做什么</th>
+                                <th>关键规则</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>1. 发现产物集</strong></td>
+                                <td>自动搜索 product-planning/ 目录，识别完整的 TR1 + TR2 产物集</td>
+                                <td>只有一个完整集时自动选择，否则让用户选</td>
+                            </tr>
+                            <tr>
+                                <td><strong>2. 生成本地状态</strong></td>
+                                <td>在 .ipd-sync/ 目录下生成 manifest.json 和 index.json</td>
+                                <td>任何本地冲突都立即停止并报错</td>
+                            </tr>
+                            <tr>
+                                <td><strong>3. 处理 Legacy 文档</strong></td>
+                                <td>处理旧格式文档（如 03-TR1-xxx.md），没有稳定 ID 的需要明确迁移或绑定决策</td>
+                                <td>永远不要只从文件名匹配 ID；永远不要从跨 Feature 的 Tech 文档推断单个父级</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <div class="warning">
+                        <strong>index.json 是黄金：</strong>这是本地 artifact 与 IPD Issue 之间的稳定绑定记录，必须提交到 Git。丢失后全部要重新绑定。
+                    </div>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    阶段 4-7: 目标解析与 Preview
+                </div>
+                <div class="collapse-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>阶段</th>
+                                <th>做什么</th>
+                                <th>关键规则</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>4. 解析 IPD 目标</strong></td>
+                                <td>通过 Provider 查询并让用户选择：产品 → 项目 → 版本 → 团队</td>
+                                <td>所有目标都是已存在的，永不创建</td>
+                            </tr>
+                            <tr>
+                                <td><strong>5. 选择 TR1 目标</strong></td>
+                                <td>选择 TR1 评审文档上传到哪个交付物；TR1 AI 上下文文档作为附件上传到哪个 Root Epic</td>
+                                <td>如果没有合适交付物，两份 TR1 都作为 Root Epic 附件</td>
+                            </tr>
+                            <tr>
+                                <td><strong>6. 生成 Preview</strong></td>
+                                <td>执行 Provider 在 Preview 模式下，生成预览和 planHash</td>
+                                <td>Preview 阶段只读不写</td>
+                            </tr>
+                            <tr>
+                                <td><strong>7. 显示 Preview 结果</strong></td>
+                                <td>向用户显示：目标名称、统计汇总（Create/Update/Upload/Unchanged/Conflict）、TR1 目标位置、planHash</td>
+                                <td>必须明确声明：不会删除 Issue，不会创建项目容器，不会修改状态、负责人、优先级</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="collapse-header" onclick="toggleCollapse(this)">
+                    阶段 8-9: 冲突处理与执行
+                </div>
+                <div class="collapse-content">
+                    <h4>8. 处理冲突</h4>
+                    <p>以下情况视为阻塞级冲突：同名但没有 index 绑定、缺失或重复 ID、无效 indexed issue、类型不匹配、父级不匹配、无效 TR1 目标</p>
+
+                    <p><strong>只提供三种解决方案：</strong></p>
+                    <ol>
+                        <li><strong>绑定</strong>：让用户选择一个已存在的 IPD Issue ID，在本地 index 中进行绑定</li>
+                        <li><strong>修正</strong>：让用户修正本地的 artifact ID、类型、名称或父级</li>
+                        <li><strong>取消</strong></li>
+                    </ol>
+
+                    <h4>9. 用户确认与 Apply</h4>
+
+                    <div class="danger">
+                        <strong>精确地向用户提问：</strong><br>
+                        以上预览将创建 {create} 条、更新 {update} 条、上传 {upload} 份 TR1 文档。请回复「确认执行」或「取消」。
+                    </div>
+
+                    <div class="warning">
+                        <strong>只有「确认执行」这四个字才算数。</strong>任何「继续吧」「没问题」「做吧」都不算。
+                    </div>
+
+                    <p>Apply 执行顺序：EPIC → Feature → Story → Tech → TR1 评审 → TR1 AI 上下文</p>
+
+                    <p><strong>失败后处理规则：</strong>立即停止，保留已完成检查点，报告剩余操作，绝不静默重试。</p>
+                </div>
+
+                <h3>⚠️ 常见合理化辩解回应表</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>用户合理化辩解</th>
+                            <th>必须给出的回应</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>「用户已经说要同步了」</td>
+                            <td>那授权的是准备工作，不是最终写入 IPD。必须看 Preview 并回复「确认执行」。</td>
+                        </tr>
+                        <tr>
+                            <td>「只有一个同名的 Issue 了，直接匹配吧」</td>
+                            <td>同名不等于稳定身份。必须显式绑定。直接匹配可能覆盖错误的 Issue。</td>
+                        </tr>
+                        <tr>
+                            <td>「没有匹配的交付物，创建一个吧」</td>
+                            <td>创建不在范围内。请将 TR1 文档作为 Root Epic 的附件上传。</td>
+                        </tr>
+                        <tr>
+                            <td>「网络失败了，重试一下应该没问题」</td>
+                            <td>写入可能已经在远程成功了。请停止，重新生成 Preview，检查状态后再决定。</td>
+                        </tr>
+                        <tr>
+                            <td>「之前已经确认过了，直接执行吧」</td>
+                            <td>只执行精确确认的那个 planHash。如果任何东西变了，planHash 就变了，必须重新确认。</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Section 6: 新手快速上手指南 -->
+            <section id="section6" class="section">
+                <h2>6. 新手快速上手指南</h2>
+
+                <h3>🚀 从零开始的完整操作流程</h3>
+
+                <div class="flow-diagram" style="text-align: center;">
+                    <div class="flow-step" style="background: #6f42c1;">第 1 步<br>准备输入材料</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #8e44ad;">第 2 步<br>判断大/小需求</div>
+                    <div class="flow-arrow">→</div>
+                    <div class="flow-step" style="background: #e74c3c;">第 3 步<br>选择起点</div>
+                    <br><br>
+                    <div style="display: flex; justify-content: center; gap: 50px;">
+                        <div style="text-align: center;">
+                            <div class="flow-step" style="background: #f39c12;">路径 A<br>用户旅程设计</div>
+                            <div style="font-size: 12px; margin-top: 10px;">
+                                Step 0 → Step 1 → Step 2 → Step 3
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="flow-step" style="background: #27ae60;">路径 B<br>直接 TR1</div>
+                            <div style="font-size: 12px; margin-top: 10px;">
+                                检查 → 裁剪 → 确认 → 输出
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="flow-step" style="background: #3498db;">路径 C<br>TR2 拆解</div>
+                            <div style="font-size: 12px; margin-top: 10px;">
+                                EPIC → Feature → Story → Tech
+                            </div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div class="flow-step" style="background: #2c3e50;">路径 D<br>IPD 同步</div>
+                            <div style="font-size: 12px; margin-top: 10px;">
+                                发现 → 目标 → Preview → 确认 → Apply
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3>🚩 常见坑 & 避坑指南</h3>
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>坑</th>
+                            <th>表现</th>
+                            <th>避坑方法</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>跳过确认直接生成</td>
+                            <td>文档和真实需求偏差大，评审时大量返工</td>
+                            <td>严格遵守状态机，每步必须确认</td>
+                        </tr>
+                        <tr>
+                            <td>把待确认写成事实</td>
+                            <td>方案基于错误假设，后期推翻重来</td>
+                            <td>所有没有明确依据的内容必须标注「待验证假设」或进入 OPEN-*</td>
+                        </tr>
+                        <tr>
+                            <td>Story 写成技术任务</td>
+                            <td>开发不知道客户要什么，只知道要改代码</td>
+                            <td>Story 必须从用户视角：作为...我要...以便...</td>
+                        </tr>
+                        <tr>
+                            <td>Tech 写得太粗</td>
+                            <td>开发拿到 Tech 还是不知道怎么实现</td>
+                            <td>Tech 必须包含架构、模块、数据、接口、部署、回滚</td>
+                        </tr>
+                        <tr>
+                            <td>DFX 全复制粘贴</td>
+                            <td>每个文档都有一大段相同的 DFX 基线，没人看</td>
+                            <td>通用 DFX 只引用自检文档，不要复制；只写本层级特有的 DFX 约束</td>
+                        </tr>
+                        <tr>
+                            <td>ID 不稳定</td>
+                            <td>版本迭代后 ID 变了，找不到之前的追溯关系</td>
+                            <td>artifact_id 一旦生成就不要改，和文件名无关</td>
+                        </tr>
+                        <tr>
+                            <td>index.json 没提交 Git</td>
+                            <td>下次同步全部要重新绑定，可能重复创建 Issue</td>
+                            <td>index.json 必须提交到 Git，这是稳定追溯的核心</td>
+                        </tr>
+                        <tr>
+                            <td>Preview 后没确认就执行</td>
+                            <td>同步了不该同步的东西，污染了 IPD 数据</td>
+                            <td>必须字面上回复「确认执行」，其他任何说法都不算</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>✅ 各阶段完成自检清单</h3>
+
+                <div class="checklist-item">
+                    <input type="checkbox"> 用户旅程 Step 0 输入理解已被用户确认
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> 用户旅程 Step 1 方案选型已被用户确认
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> 用户旅程 Step 2 未来旅程已被用户确认
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> 最终文档包含需求背景、方案设计、未来旅程、目标达成分析
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> TR1 执行前检查已完成
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> TR1 双重裁剪已完成
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> 6 类输入材料已确认，用户已回复「继续」
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> EPIC 直接映射到 DCP2-1 关键价值点，保留了来源 ID
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> Feature 继承了父 EPIC 的价值点和范围，保留了 FEAT/BR/AC 来源 ID
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> Story 从用户视角编写，不是纯技术任务，A/C 使用 Given/When/Then
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> Tech 技术思路包含架构/模块/数据/接口/部署/回滚，足够指导开发
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> 关键不确定项都进入了 OPEN-*，没有写成已确认事实
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> 普通缺失都写了「待补充」，可选字段不涉及都写了「无」或「不涉及」
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> DFX 只补充了各层级特有的约束，通用都只引用没有复制
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> IPD 同步只处理了同时包含 TR1 和 TR2 各层级的完整产物集
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> IPD Preview 已向用户显示了统计、目标位置和 planHash
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> IPD Apply 只在用户字面上回复「确认执行」后才执行
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox"> index.json 已提交到 Git
+                </div>
+
+                <h3>🎯 最佳实践总结</h3>
+
+                <div class="success">
+                    <ol>
+                        <li><strong>宁愿多确认一步，也不要返工一整天</strong> — 状态机设计就是为了在早期发现偏差</li>
+                        <li><strong>不确定的就标出来，不要假装知道</strong> — OPEN-* 和「待补充」是你的朋友，不是你的弱点</li>
+                        <li><strong>每层只做该层的事</strong> — EPIC 讲价值，Feature 讲边界，Story 讲用户，Tech 讲技术，不要越界</li>
+                        <li><strong>ID 是稳定的，文件名不是</strong> — 不要从文件名推断 ID，artifact_id 才是真相</li>
+                        <li><strong>通用 DFX 只引用，不复制</strong> — 没人会看 10 份一模一样的 DFX 基线，只写特有的</li>
+                        <li><strong>Preview 是免费的，Apply 是昂贵的</strong> — 多看一眼预览，少踩一万个坑</li>
+                        <li><strong>index.json 是黄金</strong> — 丢了它，你和 IPD 之间就失去了所有记忆，必须重来</li>
+                    </ol>
+                </div>
+
+                <h3>📚 进阶学习路径</h3>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 100%;"></div>
+                </div>
+                <p><strong>第 1 - 3 天：基础概念</strong> → 阅读概述，理解双文档分离、稳定 ID 体系、四级拆解模型</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 75%;"></div>
+                </div>
+                <p><strong>第 4 - 7 天：核心流程</strong> → 练习用户旅程设计四阶段状态机、TR1 双重裁剪、EPIC/Feature 粒度判断</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 50%;"></div>
+                </div>
+                <p><strong>第 2 周：质量控制</strong> → 熟悉各层级的完成检查清单、理解 DFX 的正确承载方式、理解 OPEN-* 的使用场景</p>
+
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: 25%;"></div>
+                </div>
+                <p><strong>第 3 周：集成</strong> → 熟悉 IPD 同步流程、理解 index.json 的作用、理解 Preview 和 Apply 的分离</p>
+
+                <div style="text-align: center; margin-top: 40px; padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 8px;">
+                    <h3>🎉 恭喜！你已经掌握了 cospec 规划工作流的全部核心内容</h3>
+                    <p style="margin-top: 15px;">开始你的第一个需求规划吧！遇到问题随时回来查阅。</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- 返回顶部按钮 -->
+    <div class="back-to-top" onclick="scrollToTop()">↑</div>
+
+    <script>
+        // 导航切换
+        document.querySelectorAll('.nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+                this.classList.add('active');
+
+                const sectionId = this.getAttribute('data-section');
+                document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // 折叠面板
+        function toggleCollapse(header) {
+            header.classList.toggle('collapsed');
+            const content = header.nextElementSibling;
+            content.classList.toggle('open');
+        }
+
+        // 返回顶部
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 滚动时高亮当前导航
+        window.addEventListener('scroll', function() {
+            const sections = document.querySelectorAll('.section');
+            const navItems = document.querySelectorAll('.nav-item');
+
+            let currentSection = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= sectionTop - 200) {
+                    currentSection = section.getAttribute('id');
+                }
+            });
+
+            navItems.forEach(item => {
+                item.classList.remove('active');
+                if (item.getAttribute('data-section') === currentSection) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+            

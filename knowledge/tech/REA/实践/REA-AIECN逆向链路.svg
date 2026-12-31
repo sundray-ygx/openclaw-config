@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="782" viewBox="50 30 680 782" font-family="Helvetica,Arial,sans-serif">
+<marker id="arrow-000000" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#000000"/></marker>
+<path d="M230 122 L230 170" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="240" y="140" font-size="11" fill="#333">指标</text>
+<path d="M230 232 L230 280" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="240" y="250" font-size="11" fill="#333">特征</text>
+<path d="M230 342 L230 390" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="240" y="360" font-size="11" fill="#333">模型</text>
+<path d="M230 452 L230 500" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="240" y="470" font-size="11" fill="#333">推理结果</text>
+<path d="M230 562 L230 610" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="240" y="580" font-size="11" fill="#333">动作</text>
+<path d="M230 672 L230 720" fill="none" stroke="#000000" stroke-width="2" marker-end="url(#arrow-000000)"/>
+<text x="240" y="690" font-size="11" fill="#333">表项</text>
+<path d="M380 421 L470 421.5" fill="none" stroke="#000000" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#arrow-000000)"/>
+<text x="435" y="415.25" font-size="11" fill="#333">复刻</text>
+<rect x="80" y="60" width="300" height="62" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+<text x="230" y="89" font-size="13" fill="#000" text-anchor="middle">下配置</text>
+<text x="230" y="105" font-size="13" fill="#000" text-anchor="middle">CE6865E 策略 · 门限</text>
+<rect x="80" y="170" width="300" height="62" rx="10" fill="#dae8fc" stroke="#6c8ebf" stroke-width="2"/>
+<text x="230" y="199" font-size="13" fill="#000" text-anchor="middle">采集链路指标</text>
+<text x="230" y="215" font-size="13" fill="#000" text-anchor="middle">队列 · 时延 · ECN 标记</text>
+<rect x="80" y="280" width="300" height="62" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+<text x="230" y="317" font-size="13" fill="#000" text-anchor="middle">AI ECN 算法</text>
+<rect x="80" y="390" width="300" height="62" rx="10" fill="#d5e8d4" stroke="#82b366" stroke-width="2"/>
+<text x="230" y="419" font-size="13" fill="#000" text-anchor="middle">预加载模型推理</text>
+<text x="230" y="435" font-size="13" fill="#000" text-anchor="middle">结构与门限已解析</text>
+<rect x="80" y="500" width="300" height="62" rx="10" fill="#fff2cc" stroke="#d6b656" stroke-width="2"/>
+<text x="230" y="537" font-size="13" fill="#000" text-anchor="middle">生成决策</text>
+<rect x="80" y="610" width="300" height="62" rx="10" fill="#ffe6cc" stroke="#d79b00" stroke-width="2"/>
+<text x="230" y="647" font-size="13" fill="#000" text-anchor="middle">下发 AIECN 报文</text>
+<rect x="80" y="720" width="300" height="62" rx="10" fill="#f8cecc" stroke="#b85450" stroke-width="2"/>
+<text x="230" y="757" font-size="13" fill="#000" text-anchor="middle">转发面写入 WRED 表</text>
+<rect x="470" y="300" width="230" height="150" rx="10" fill="#e1d5e7" stroke="#9673a6" stroke-width="2"/>
+<text x="585" y="365" font-size="13" fill="#000" text-anchor="middle">RS6800 Demo</text>
+<text x="585" y="381" font-size="13" fill="#000" text-anchor="middle">按此链路端到端复刻</text>
+<text x="585" y="397" font-size="13" fill="#000" text-anchor="middle">对照静态阈值验证效果</text>
+</svg>

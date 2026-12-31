@@ -1,0 +1,6 @@
+interface:
+  display_name: "Cospec: Report Issue"
+  short_description: "通过内置浏览器提交 Cospec Bug 或改进建议"
+  default_prompt: "Use $report-cospec-issue to draft and submit a Cospec bug report or improvement suggestion through the in-app browser."
+policy:
+  allow_implicit_invocation: false

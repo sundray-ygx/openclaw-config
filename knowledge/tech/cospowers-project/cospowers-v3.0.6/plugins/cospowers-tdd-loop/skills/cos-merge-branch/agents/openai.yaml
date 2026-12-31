@@ -1,0 +1,4 @@
+interface:
+  display_name: "Merge Branch"
+  short_description: "Pull the current branch and resolve integration conflicts safely"
+  default_prompt: "Use $cos-merge-branch to pull the current branch and resolve any integration conflicts."

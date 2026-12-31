@@ -16,9 +16,9 @@
 
 | Provider | Base URL | API Key |
 |----------|----------|---------|
-| zai | `https://open.bigmodel.cn/api/coding/paas/v4` | `2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt` |
-| volcengine | `https://ark.cn-beijing.volces.com/api/v3` | `ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe` |
-| deepseek | `https://api.deepseek.com` | `sk_REDACTED` |
+| zai | `https://open.bigmodel.cn/api/coding/paas/v4` | `REDACTED-KEY` |
+| volcengine | `https://ark.cn-beijing.volces.com/api/v3` | `<VOLCENGINE_API_KEY-见.env>` |
+| deepseek | `https://api.deepseek.com` | `REDACTED-KEY` |
 
 ### 1.2 计费优先级原则
 
@@ -156,7 +156,7 @@
       "zai": {
         "baseUrl": "https://open.bigmodel.cn/api/coding/paas/v4",
         "api": "openai-completions",
-        "apiKey": "2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt",
+        "apiKey": "REDACTED-KEY",
         "models": [
           {"id":"glm-5.1","name":"GLM-5.1","reasoning":true,"input":["text"],"contextWindow":202800,"maxTokens":131100},
           {"id":"glm-5","name":"GLM-5","reasoning":true,"input":["text"],"contextWindow":202800,"maxTokens":131100},
@@ -174,7 +174,7 @@
       "volcengine": {
         "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
         "api": "openai-completions",
-        "apiKey": "ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe",
+        "apiKey": "<VOLCENGINE_API_KEY-见.env>",
         "models": [
           {"id":"doubao-seed-2-0-pro-260215","name":"Doubao Seed 2.0 Pro","reasoning":true,"input":["text","image"],"contextWindow":128000,"maxTokens":16384},
           {"id":"doubao-seed-2-0-lite-260428","name":"Doubao Seed 2.0 Lite","reasoning":true,"input":["text","image"],"contextWindow":128000,"maxTokens":16384},
@@ -191,7 +191,7 @@
       "deepseek": {
         "baseUrl": "https://api.deepseek.com",
         "api": "openai-completions",
-        "apiKey": "sk_REDACTED",
+        "apiKey": "REDACTED-KEY",
         "models": [
           {"id":"deepseek-v4-flash","name":"DeepSeek V4 Flash","reasoning":true,"input":["text"],"contextWindow":128000,"maxTokens":16384},
           {"id":"deepseek-v4-pro","name":"DeepSeek V4 Pro","reasoning":true,"input":["text"],"contextWindow":128000,"maxTokens":16384}
@@ -250,7 +250,7 @@ Hermes Agent 通过 CLI 或直接编辑 `~/.hermes/config.yaml` 配置。以下�
 ```bash
 # === 智谱 (zai) ===
 hermes config set providers.zai.base_url "https://open.bigmodel.cn/api/coding/paas/v4"
-hermes config set providers.zai.api_key "2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt"
+hermes config set providers.zai.api_key "REDACTED-KEY"
 hermes model add zai:glm-5.1
 hermes model add zai:glm-5
 hermes model add zai:glm-5-turbo
@@ -265,7 +265,7 @@ hermes model add zai:glm-4.5v
 
 # === 火山引擎 (volcengine) ===
 hermes config set providers.volcengine.base_url "https://ark.cn-beijing.volces.com/api/v3"
-hermes config set providers.volcengine.api_key "ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe"
+hermes config set providers.volcengine.api_key "<VOLCENGINE_API_KEY-见.env>"
 hermes model add volcengine:doubao-seed-2-0-pro-260215
 hermes model add volcengine:doubao-seed-2-0-lite-260428
 hermes model add volcengine:doubao-seed-2-0-mini-260428
@@ -278,7 +278,7 @@ hermes model add volcengine:glm-4-7-251222
 
 # === DeepSeek ===
 hermes config set providers.deepseek.base_url "https://api.deepseek.com"
-hermes config set providers.deepseek.api_key "sk_REDACTED"
+hermes config set providers.deepseek.api_key "REDACTED-KEY"
 hermes model add deepseek:deepseek-v4-flash
 hermes model add deepseek:deepseek-v4-pro
 
@@ -301,15 +301,15 @@ hermes fallback add deepseek:deepseek-v4-flash
 providers:
   zai:
     base_url: "https://open.bigmodel.cn/api/coding/paas/v4"
-    api_key: "2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt"
+    api_key: "REDACTED-KEY"
     api_mode: openai
   volcengine:
     base_url: "https://ark.cn-beijing.volces.com/api/v3"
-    api_key: "ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe"
+    api_key: "<VOLCENGINE_API_KEY-见.env>"
     api_mode: openai
   deepseek:
     base_url: "https://api.deepseek.com"
-    api_key: "sk_REDACTED"
+    api_key: "REDACTED-KEY"
     api_mode: openai
 
 fallback_providers:
@@ -335,17 +335,17 @@ Claude Code 支持通过环境变量或 `settings.json` 配置 OpenAI 兼容模�
 
 ```bash
 # 智谱
-export OPENAI_API_KEY="2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt"
+export OPENAI_API_KEY="REDACTED-KEY"
 export OPENAI_BASE_URL="https://open.bigmodel.cn/api/coding/paas/v4"
 # 模型: glm-5, glm-5.1, glm-5-turbo, glm-4.7-flash, glm-4.6v 等
 
 # 火山引擎（切换时修改）
-export OPENAI_API_KEY="ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe"
+export OPENAI_API_KEY="<VOLCENGINE_API_KEY-见.env>"
 export OPENAI_BASE_URL="https://ark.cn-beijing.volces.com/api/v3"
 # 模型: doubao-seed-2-0-pro-260215, doubao-seed-2-0-code-preview-260215 等
 
 # DeepSeek（切换时修改）
-export OPENAI_API_KEY="sk_REDACTED"
+export OPENAI_API_KEY="REDACTED-KEY"
 export OPENAI_BASE_URL="https://api.deepseek.com"
 # 模型: deepseek-v4-pro, deepseek-v4-flash
 ```
@@ -357,15 +357,15 @@ export OPENAI_BASE_URL="https://api.deepseek.com"
   "modelProviders": {
     "zai": {
       "baseUrl": "https://open.bigmodel.cn/api/coding/paas/v4",
-      "apiKey": "2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt"
+      "apiKey": "REDACTED-KEY"
     },
     "volcengine": {
       "baseUrl": "https://ark.cn-beijing.volces.com/api/v3",
-      "apiKey": "ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe"
+      "apiKey": "<VOLCENGINE_API_KEY-见.env>"
     },
     "deepseek": {
       "baseUrl": "https://api.deepseek.com",
-      "apiKey": "sk_REDACTED"
+      "apiKey": "REDACTED-KEY"
     }
   }
 }
@@ -383,56 +383,56 @@ export OPENAI_BASE_URL="https://api.deepseek.com"
       "provider": "openai",
       "model": "glm-5",
       "apiBase": "https://open.bigmodel.cn/api/coding/paas/v4",
-      "apiKey": "2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt"
+      "apiKey": "REDACTED-KEY"
     },
     {
       "title": "GLM-5.1 (智谱套餐)",
       "provider": "openai",
       "model": "glm-5.1",
       "apiBase": "https://open.bigmodel.cn/api/coding/paas/v4",
-      "apiKey": "2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt"
+      "apiKey": "REDACTED-KEY"
     },
     {
       "title": "GLM-4.6V 视觉 (智谱套餐)",
       "provider": "openai",
       "model": "glm-4.6v",
       "apiBase": "https://open.bigmodel.cn/api/coding/paas/v4",
-      "apiKey": "2bddea05b57e4b879d299be08f0d7f9e.jOiXmQ6w0braLKMt"
+      "apiKey": "REDACTED-KEY"
     },
     {
       "title": "Doubao Seed 2.0 Pro (火山套餐)",
       "provider": "openai",
       "model": "doubao-seed-2-0-pro-260215",
       "apiBase": "https://ark.cn-beijing.volces.com/api/v3",
-      "apiKey": "ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe"
+      "apiKey": "<VOLCENGINE_API_KEY-见.env>"
     },
     {
       "title": "Doubao Seed 2.0 Code (火山套餐)",
       "provider": "openai",
       "model": "doubao-seed-2-0-code-preview-260215",
       "apiBase": "https://ark.cn-beijing.volces.com/api/v3",
-      "apiKey": "ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe"
+      "apiKey": "<VOLCENGINE_API_KEY-见.env>"
     },
     {
       "title": "DeepSeek V4 Pro 火山套餐内",
       "provider": "openai",
       "model": "deepseek-v4-pro-260425",
       "apiBase": "https://ark.cn-beijing.volces.com/api/v3",
-      "apiKey": "ark-24e6fbcb-b4de-4790-904a-7e280cb7bb14-2cffe"
+      "apiKey": "<VOLCENGINE_API_KEY-见.env>"
     },
     {
       "title": "DeepSeek V4 Pro 独立",
       "provider": "openai",
       "model": "deepseek-v4-pro",
       "apiBase": "https://api.deepseek.com",
-      "apiKey": "sk_REDACTED"
+      "apiKey": "REDACTED-KEY"
     },
     {
       "title": "DeepSeek V4 Flash 独立",
       "provider": "openai",
       "model": "deepseek-v4-flash",
       "apiBase": "https://api.deepseek.com",
-      "apiKey": "sk_REDACTED"
+      "apiKey": "REDACTED-KEY"
     }
   ]
 }

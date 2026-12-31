@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg5" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#101A2E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1440" fill="url(#bg5)"/>
+
+  <text x="80" y="118" fill="#5B7CFA" font-size="28" letter-spacing="4">04 · 结果</text>
+  <text x="78" y="212" fill="#FFFFFF" font-size="70" font-weight="700">装完，自己体检一遍</text>
+  <text x="80" y="272" fill="#8FA6D6" font-size="30">一条命令，18 项逐条判定，最后给结论</text>
+
+  <rect x="60" y="312" width="960" height="836" rx="18" fill="#0A111D" stroke="#212D45" stroke-width="2"/>
+  <rect x="60" y="312" width="960" height="62" rx="18" fill="#141D2E"/>
+  <rect x="60" y="350" width="960" height="24" fill="#141D2E"/>
+  <circle cx="96" cy="343" r="9" fill="#3F4B63"/>
+  <circle cx="126" cy="343" r="9" fill="#3F4B63"/>
+  <circle cx="156" cy="343" r="9" fill="#3F4B63"/>
+  <text x="960" y="351" fill="#4E5E7C" font-size="22" text-anchor="end" font-family="Consolas, Menlo, monospace">status.cmd</text>
+
+  <g font-family="Consolas, Menlo, monospace" font-size="24">
+    <text x="100" y="440" fill="#6F86B3">PS&gt; status.cmd</text>
+
+    <text x="100" y="540" fill="#8FA6D6"><tspan>corporate NIC</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">10.10.20.8   ifIndex 12</tspan></text>
+    <text x="100" y="592" fill="#8FA6D6"><tspan>uplink</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">192.0.2.60   &#8594; 192.0.2.1</tspan></text>
+    <text x="100" y="644" fill="#8FA6D6"><tspan>wifi auto-connect</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">enabled (corp-wifi) 12 min ago</tspan></text>
+    <text x="100" y="696" fill="#8FA6D6"><tspan>metric</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">10 / Disabled</tspan></text>
+    <text x="100" y="748" fill="#8FA6D6"><tspan>default isolate</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">no default route on corporate</tspan></text>
+    <text x="100" y="800" fill="#8FA6D6"><tspan>corporate routes</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">11 / 11 via 10.10.20.1</tspan></text>
+    <text x="100" y="852" fill="#8FA6D6"><tspan>network guard</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">heartbeat 0 min ago</tspan></text>
+    <text x="100" y="904" fill="#8FA6D6"><tspan>session guard</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">heartbeat 1 min ago</tspan></text>
+    <text x="100" y="956" fill="#8FA6D6"><tspan>input session</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">10.10.20.8 &#8594; 10.10.20.3:15101</tspan></text>
+    <text x="100" y="1008" fill="#8FA6D6"><tspan>peer reachable</tspan><tspan x="352" fill="#22C55E">OK</tspan><tspan x="448" fill="#CFDCF5">10.10.20.3:15101 tcp open</tspan></text>
+
+    <text x="100" y="1092" fill="#22C55E" font-weight="700" font-size="30">verdict: OK   (broken 0, warn 0)</text>
+  </g>
+
+  <rect x="60" y="1190" width="960" height="150" rx="18" fill="#10201A" stroke="#1F4A38" stroke-width="2"/>
+  <text x="100" y="1250" fill="#9BE7C0" font-size="30" font-weight="700">最能说明问题的一句</text>
+  <text x="100" y="1302" fill="#B7D9C9" font-size="27">装完之后守护每分钟都在跑，但日志一行都没新增</text>
+
+  <text x="80" y="1400" fill="#4A5C7E" font-size="26">没有变化就什么都不写 —— 这才是幂等该有的样子。IP 均为示例</text>
+</svg>

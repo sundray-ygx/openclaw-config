@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "partitions": [
+    {
+      "id": "rules-requirements",
+      "ruleIds": [
+        "REQ-01", "REQ-02", "REQ-03", "REQ-04", "REQ-05", "REQ-06", "REQ-07", "REQ-15", "REQ-20", "REQ-22", "REQ-23", "REQ-24", "REQ-25", "REQ-27", "REQ-28", "REQ-29", "REQ-33", "REQ-38",
+        "AIN-01", "AIN-02", "AIN-05", "AIN-12", "AIN-14",
+        "FN-01"
+      ]
+    },
+    {
+      "id": "rules-dfx",
+      "ruleIds": [
+        "REQ-08", "REQ-09", "REQ-10", "REQ-11", "REQ-12", "REQ-13", "REQ-14", "REQ-16", "REQ-17", "REQ-18", "REQ-21", "REQ-26", "REQ-30", "REQ-31", "REQ-34", "REQ-35", "REQ-37",
+        "AIN-03", "AIN-07", "AIN-13",
+        "FN-03", "FN-04",
+        "REQ-36", "SUP-06"
+      ]
+    },
+    {
+      "id": "rules-platform-ui",
+      "ruleIds": [
+        "REQ-19", "REQ-32",
+        "AIN-04", "AIN-06", "AIN-08", "AIN-09", "AIN-10", "AIN-11", "AIN-15", "AIN-16",
+        "FN-02",
+        "IA-01", "IA-02", "IA-03", "IA-04", "IA-05",
+        "SUP-01", "SUP-02", "SUP-03", "SUP-04", "SUP-05", "SUP-07", "SUP-08", "SUP-09"
+      ]
+    }
+  ]
+}

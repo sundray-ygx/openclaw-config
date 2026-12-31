@@ -1,0 +1,145 @@
+{
+  "name": "cospowers-v3",
+  "owner": {
+    "name": "costrict"
+  },
+  "metadata": {
+    "description": "Cospowers v3 的 PEV AI-Native 研发流程插件集合。"
+  },
+  "plugins": [
+    {
+      "name": "cospowers-master",
+      "description": "CoSpowers 3.0 master pipeline for serial stage orchestration via sub-agents",
+      "version": "3.2.12",
+      "source": "./plugins/cospowers-master",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-decompose",
+      "description": "将冻结 Design 拆解为 implementation-plan.md、task-graph.md 与 immutable tasks.json。",
+      "version": "3.0.7",
+      "source": "./plugins/cospowers-decompose",
+      "author": {
+        "name": "costrict"
+      }
+    },
+    {
+      "name": "cospowers-tdd-loop",
+      "description": "tdd loop SOP",
+      "version": "3.3.11",
+      "author": {
+        "name": "CoSpowers Team"
+      },
+      "source": "./plugins/cospowers-tdd-loop"
+    },
+    {
+      "name": "cospowers-tdd-slim",
+      "description": "轻量编码执行：按 tasks.json 分批起 coder 子代理，项目自配 step 检查，失败进下一轮",
+      "version": "0.4.1",
+      "source": "./plugins/cospowers-tdd-slim",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-draft-solution",
+      "description": "CoSpowers 0-stage solution draft workflow from user-provided requirements, with confirmed solution brief and optional downstream references",
+      "version": "3.0.6",
+      "source": "./plugins/cospowers-draft-solution",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-system-requirements",
+      "description": "CoSpowers TR2 workflow with run-scoped context, isolated parallel Writers, candidate integration, and complete checklist evaluation",
+      "version": "3.2.18",
+      "source": "./plugins/cospowers-system-requirements",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-overall-design",
+      "description": "CoSpowers 3.0 TRD, overall architecture, OpenAPI, design quality, and Route C finishing workflow",
+      "version": "3.0.9",
+      "source": "./plugins/cospowers-overall-design",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-module-design",
+      "description": "CoSpowers 3.0 module option and design workflow from TR3 and OpenAPI, with database/FMEA, cross-design quality, and direct downstream routing",
+      "version": "3.0.12",
+      "source": "./plugins/cospowers-module-design",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-feature-design",
+      "description": "CoSpowers 3.0 single-entry feature-design workflow merging overall and module design: one feature, one design doc set with scheme confirmation, OpenAPI, FMEA, and checklist-driven PEV quality gates",
+      "version": "3.2.4",
+      "source": "./plugins/cospowers-feature-design",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-micro-design",
+      "description": "CoSpowers 3.0 micro-design workflow for small single-module changes with one interactive main flow, self-minted MD anchors, quality-gated PEV, and a published design handoff",
+      "version": "3.0.7",
+      "source": "./plugins/cospowers-micro-design",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-qianliu-ipd",
+      "description": "千流 IPD 工作项与交付物管理（内置 cosworkflow MCP）：查询 Epic/Feature/Story/Tech/Task 清单与详情，创建子任务、推进状态、改派负责人、上传/下载交付物与附件、按需求 ID 下载正文 Markdown",
+      "version": "3.0.8",
+      "source": "./plugins/cospowers-qianliu-ipd",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "superuedc",
+      "description": "前端工作流插件，支持需求评审、设计、编码、联调、测试和完成门禁。",
+      "version": "3.0.2",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://git.sangfor.com/uedc/architecture/superuedc.git",
+        "path": "plugins/superuedc"
+      },
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cosknow",
+      "description": "AI 驱动的代码仓知识库管理（内置 kb-* 技能）：项目预分析与初始化、知识文档生成与增量更新、质量评估与修复、云端发布与拉取、统一知识查询与图谱问答",
+      "version": "2.6.9",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://git-common-shenma.sangfor.com.cn/costrict-plugin-marketplace/CosKnow.git",
+        "path": "cosknow-plugin"
+      },
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    },
+    {
+      "name": "cospowers-fixbug",
+      "description": "TD 排障（fixbug）SOP：TD/缺陷证据驱动根因分析，修复前强制调查，四阶段闭环（fixbug-triage/fixbug-investigate/fixbug-fix/fixbug-closure）",
+      "version": "1.0.2",
+      "source": "./plugins/cospowers-fixbug",
+      "author": {
+        "name": "CoSpowers Team"
+      }
+    }
+  ]
+}

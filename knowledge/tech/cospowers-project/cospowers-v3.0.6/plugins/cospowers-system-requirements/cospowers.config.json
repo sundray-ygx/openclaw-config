@@ -1,0 +1,22 @@
+{
+  "_version": "3.2.17",
+  "skillSupplements": {},
+  "rules": {
+    "authoring": "skills/cos-system-requirement/references/authoring-rules.md",
+    "contextContract": "skills/cos-system-requirement/references/context-contract.md",
+    "discoveryProtocol": "skills/cos-system-requirement/references/discovery-protocol.md",
+    "executeProtocol": "skills/cos-system-requirement/references/execute-protocol.md",
+    "verifyProtocol": "skills/cos-system-requirement/references/verify-protocol.md"
+  },
+  "templates": {
+    "system-requirement": ".cospowers/templates/2-system-requirements/system-requirement-template.md"
+  },
+  "evaluators": {
+    "sysreq": "cospowers-system-requirements:system-requirement-evaluator"
+  },
+  "review": {
+    "mechanicalChecks": ".cospowers/rules/2-system-requirements/mechanical-checks.md",
+    "qualityRules": ".cospowers/rules/2-system-requirements/quality-rules.json",
+    "partitions": ".cospowers/rules/2-system-requirements/review-partitions.json"
+  }
+}

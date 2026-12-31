@@ -1,0 +1,16 @@
+{
+  "coder": { "kind": "agent", "prompt": "agents/coder.md", "roles": ["lazy", "tests"] },
+  "before": [
+    { "id": "author-tests", "kind": "agent", "prompt": "agents/coder.md", "role": "tests", "scope": "testPaths" },
+    { "id": "unit-tests", "kind": "command", "run": "steps/unit-tests.js", "expect": "fail" }
+  ],
+  "after": [
+    { "id": "verify-scope", "kind": "command", "run": "steps/verify-scope.js" },
+    { "id": "unit-tests", "kind": "command", "run": "steps/unit-tests.js", "timeout": 600 }
+  ],
+  "finally": [],
+  "maxRounds": 3,
+  "finallyMaxRounds": 2,
+  "maxParallel": 3,
+  "selfCheckLimit": 2
+}

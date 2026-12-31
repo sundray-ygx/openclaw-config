@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>会话列表 - CC Remote</title>
+    <link rel="icon" href="data:image/svg+xml,<svg viewBox='0 0 24 24' fill='none' stroke='%23f59e0b' stroke-width='2' xmlns='http://www.w3.org/2000/svg'><path d='M4 17l6-5-6-5'/><path d='M12 19h8'/></svg>">
+
+    <style>
+        /* ======================
+           移动端会话列表页面
+           复用 mobile.html 的设计风格
+           ===================== */
+
+        :root {
+            /* 终端主题色 - 与 mobile.html 保持一致 */
+            --terminal-bg: #000000;
+            --terminal-fg: #e2e8f0;
+            --header-bg: #1a1a2e;
+            --border-color: #2d2d44;
+            --button-bg: #2d2d44;
+            --button-active: #3d3d54;
+
+            /* 状态色 */
+            --status-idle: #4ade80;
+            --status-active: #facc15;
+            --status-error: #f87171;
+
+            /* 字体大小 */
+            --font-size-base: 14px;
+        }
+
+        @media (min-width: 600px) {
+            :root {
+                --font-size-base: 15px;
+            }
+        }
+
+        /* Reset & Base */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: var(--font-size-base);
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--terminal-bg);
+            color: var(--terminal-fg);
+            line-height: 1.5;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* =====================
+           页面头部
+           ===================== */
+
+        .page-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--header-bg);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .page-header h1 {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--terminal-fg);
+        }
+
+        .refresh-btn {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 8px 12px;
+            background: var(--button-bg);
+            border: none;
+            border-radius: 6px;
+            color: var(--terminal-fg);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .refresh-btn:active {
+            background: var(--button-active);
+        }
+
+        .refresh-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .refresh-btn.loading {
+            opacity: 0.7;
+        }
+
+        /* =====================
+           会话列表容器
+           ===================== */
+
+        .session-list {
+            padding: 8px;
+        }
+
+        /* =====================
+           会话卡片
+           ===================== */
+
+        .session-card {
+            display: block;
+            background: var(--header-bg);
+            border-radius: 8px;
+            padding: 12px 14px;
+            margin-bottom: 8px;
+            border-left: 3px solid transparent;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .session-card:last-child {
+            margin-bottom: 0;
+        }
+
+        .session-card:active {
+            background: var(--button-active);
+        }
+
+        .session-card.active {
+            border-left-color: var(--status-active);
+        }
+
+        .session-card.idle {
+            border-left-color: var(--status-idle);
+        }
+
+        /* 新完成状态样式 - 绿色渐变背景 + 脉冲动画 */
+        .session-card.newly-completed {
+            background: linear-gradient(90deg, rgba(34, 197, 94, 0.2) 0%, rgba(34, 197, 94, 0.05) 50%, transparent 100%);
+            border-left-width: 4px;
+            animation: newly-completed-pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes newly-completed-pulse {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4);
+            }
+            50% {
+                box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.2);
+            }
+        }
+
+        /* 卡片头部 */
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 6px;
+        }
+
+        /* 状态点 */
+        .status-dot {
+            flex-shrink: 0;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--status-idle);
+        }
+
+        .status-dot.active {
+            background: var(--status-active);
+        }
+
+        .status-dot.newly-completed {
+            animation: dot-pulse-success 1.5s ease-in-out infinite;
+        }
+
+        @keyframes dot-pulse-success {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.4);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 0 8px 2px rgba(74, 222, 128, 0.3);
+            }
+        }
+
+        /* 会话名称 */
+        .session-name {
+            flex: 1;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        /* 卡片元信息 */
+        .card-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .session-path {
+            flex: 1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .session-time {
+            flex-shrink: 0;
+            color: #475569;
+        }
+
+        /* =====================
+           空状态
+           ===================== */
+
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-state .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .empty-state .title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .empty-state .hint {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* =====================
+           错误状态
+           ===================== */
+
+        .error-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .error-state .icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            color: var(--status-error);
+        }
+
+        .error-state .title {
+            font-size: 16px;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: var(--status-error);
+        }
+
+        .error-state .hint {
+            font-size: 13px;
+            color: #64748b;
+            margin-bottom: 16px;
+        }
+
+        .retry-btn {
+            padding: 10px 20px;
+            background: var(--button-bg);
+            border: none;
+            border-radius: 6px;
+            color: var(--terminal-fg);
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .retry-btn:active {
+            background: var(--button-active);
+        }
+
+        /* =====================
+           加载状态
+           ===================== */
+
+        .loading-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+        }
+
+        .loading-spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid var(--border-color);
+            border-top-color: var(--terminal-fg);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            margin-top: 12px;
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        /* =====================
+           移动端兼容性
+           ===================== */
+
+        /* 防止双击缩放 */
+        document.addEventListener('dblclick', (e) => {
+            e.preventDefault();
+        }, { passive: false });
+
+        /* 防止 pinch 缩放 */
+        document.addEventListener('touchstart', (e) => {
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }, { passive: false });
+
+        /* 安全区域适配（iPhone X 等刘海屏） */
+        @supports (padding-bottom: env(safe-area-inset-bottom)) {
+            .session-list {
+                padding-bottom: calc(8px + env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 页面头部 -->
+    <header class="page-header">
+        <h1>会话列表</h1>
+        <button class="refresh-btn" id="refreshBtn">
+            <span>刷新</span>
+        </button>
+    </header>
+
+    <!-- 会话列表 -->
+    <main class="session-list" id="sessionList">
+        <!-- 加载状态默认显示 -->
+        <div class="loading-state">
+            <div class="loading-spinner"></div>
+            <p class="loading-text">加载中...</p>
+        </div>
+    </main>
+
+    <script>
+        /* ======================
+           移动端会话列表 - JavaScript 逻辑
+           ===================== */
+
+        // 全局变量
+        let sessions = [];
+        let isLoading = false;
+
+        // =====================
+        // 工具函数
+        // =====================
+
+        function escapeHtml(text) {
+            if (!text) return '';
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function formatTime(isoString) {
+            if (!isoString) return '-';
+            try {
+                const date = new Date(isoString);
+                const now = new Date();
+                const diff = now - date;
+
+                // 1小时内
+                if (diff < 3600000) {
+                    const minutes = Math.floor(diff / 60000);
+                    return minutes <= 1 ? '刚刚' : `${minutes}分钟前`;
+                }
+                // 今天
+                if (date.toDateString() === now.toDateString()) {
+                    return date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                }
+                // 昨天
+                const yesterday = new Date(now);
+                yesterday.setDate(yesterday.getDate() - 1);
+                if (date.toDateString() === yesterday.toDateString()) {
+                    return '昨天 ' + date.toLocaleTimeString('zh-CN', { hour: '2-digit', minute: '2-digit' });
+                }
+                // 其他
+                return date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' });
+            } catch {
+                return '-';
+            }
+        }
+
+        // =====================
+        // 新完成状态管理
+        // =====================
+
+        function getNewlyCompletedSessions() {
+            try {
+                return new Set(JSON.parse(localStorage.getItem('newlyCompletedSessions') || '[]'));
+            } catch {
+                return new Set();
+            }
+        }
+
+        // =====================
+        // API 调用
+        // =====================
+
+        async function fetchSessions() {
+            const response = await fetch('/api/sessions');
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+            const data = await response.json();
+            return data.sessions || [];
+        }
+
+        // =====================
+        // 渲染函数
+        // =====================
+
+        function renderLoading() {
+            const container = document.getElementById('sessionList');
+            container.innerHTML = `
+                <div class="loading-state">
+                    <div class="loading-spinner"></div>
+                    <p class="loading-text">加载中...</p>
+                </div>
+            `;
+        }
+
+        function renderEmpty() {
+            const container = document.getElementById('sessionList');
+            container.innerHTML = `
+                <div class="empty-state">
+                    <div class="icon">📋</div>
+                    <p class="title">暂无会话</p>
+                    <p class="hint">请在 PC 端创建会话后刷新</p>
+                </div>
+            `;
+        }
+
+        function renderError(error) {
+            const container = document.getElementById('sessionList');
+            container.innerHTML = `
+                <div class="error-state">
+                    <div class="icon">⚠️</div>
+                    <p class="title">加载失败</p>
+                    <p class="hint">${escapeHtml(error.message || '网络错误')}</p>
+                    <button class="retry-btn" onclick="loadSessions()">重试</button>
+                </div>
+            `;
+        }
+
+        function renderSessions(sessions) {
+            const container = document.getElementById('sessionList');
+            const newlyCompleted = getNewlyCompletedSessions();
+
+            if (sessions.length === 0) {
+                renderEmpty();
+                return;
+            }
+
+            container.innerHTML = sessions.map(session => {
+                const isNewlyCompleted = newlyCompleted.has(session.id);
+                const statusClass = session.status === 'active' ? 'active' : 'idle';
+                const newCompletedClass = isNewlyCompleted ? 'newly-completed' : '';
+                const displayName = session.name || `会话 ${session.id.slice(0, 8)}`;
+
+                return `
+                    <div class="session-card ${statusClass} ${newCompletedClass}"
+                         data-session-id="${session.id}">
+                        <div class="card-header">
+                            <span class="status-dot ${statusClass} ${newCompletedClass}"></span>
+                            <span class="session-name">${escapeHtml(displayName)}</span>
+                        </div>
+                        <div class="card-meta">
+                            <span class="session-path">${escapeHtml(session.projectPath || '-')}</span>
+                            <span class="session-time">${formatTime(session.createdAt)}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // =====================
+        // 事件处理
+        // =====================
+
+        function setupSessionClick() {
+            const container = document.getElementById('sessionList');
+            container.addEventListener('click', (e) => {
+                const card = e.target.closest('.session-card');
+                if (card) {
+                    const sessionId = card.dataset.sessionId;
+                    if (sessionId) {
+                        window.location.href = `/mobile.html?sessionId=${encodeURIComponent(sessionId)}`;
+                    }
+                }
+            });
+        }
+
+        function setupRefreshButton() {
+            const btn = document.getElementById('refreshBtn');
+            btn.addEventListener('click', async () => {
+                if (isLoading) return;
+
+                btn.classList.add('loading');
+                btn.disabled = true;
+                btn.querySelector('span').textContent = '加载中...';
+
+                await loadSessions();
+
+                btn.classList.remove('loading');
+                btn.disabled = false;
+                btn.querySelector('span').textContent = '刷新';
+            });
+        }
+
+        // =====================
+        // 主加载函数
+        // =====================
+
+        async function loadSessions() {
+            if (isLoading) return;
+            isLoading = true;
+
+            try {
+                sessions = await fetchSessions();
+                renderSessions(sessions);
+            } catch (error) {
+                console.error('[loadSessions] Error:', error);
+                renderError(error);
+            } finally {
+                isLoading = false;
+            }
+        }
+
+        // =====================
+        // 页面初始化
+        // =====================
+
+        async function init() {
+            setupSessionClick();
+            setupRefreshButton();
+            await loadSessions();
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>

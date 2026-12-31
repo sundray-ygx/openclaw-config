@@ -1,0 +1,72 @@
+{
+  "_version": "1.0.0",
+  "description": "bug-investigate 根因分析评审红线与严重度规则。供 bug-investigate-evaluator 判定使用。",
+  "evidenceAnchors": ["[LOG]", "[CODE]", "[DUMP]", "[REPRO]", "[IMG]"],
+  "confidenceCeilings": {
+    "direct-evidence": 100,
+    "code-static-analysis": 60,
+    "pattern-recognition-only": 30,
+    "unverified": null
+  },
+  "redLines": [
+    {
+      "id": "R1",
+      "name": "无证据根因",
+      "definition": "存在未被任何证据锚点支撑的根因结论",
+      "severity": "critical"
+    },
+    {
+      "id": "R2",
+      "name": "根因链非法合并",
+      "definition": "证据来源不同的多条根因链被合并为一条表述",
+      "severity": "critical"
+    },
+    {
+      "id": "R3",
+      "name": "故障分类与现象矛盾",
+      "definition": "故障分类缺乏已观察现象支撑（无 dump 归 Crash、无性能数据归 Performance）",
+      "severity": "critical"
+    },
+    {
+      "id": "R4",
+      "name": "Crash 无崩溃实证",
+      "definition": "Crash 类型仅凭代码侧推断下结论，未取得崩溃实证",
+      "severity": "critical"
+    },
+    {
+      "id": "R5",
+      "name": "置信度超档位",
+      "definition": "置信度超过其证据档位允许的上限（代码静态分析 >60%、模式识别 >30%）",
+      "severity": "error"
+    },
+    {
+      "id": "R6",
+      "name": "伪精确置信度",
+      "definition": "未验证项标注了百分比，或使用了无实测支撑的精确数字",
+      "severity": "error"
+    },
+    {
+      "id": "R7",
+      "name": "反对证据为空却高置信度",
+      "definition": "假设的反对证据栏为空但置信度 ≥ 50%",
+      "severity": "error"
+    },
+    {
+      "id": "R8",
+      "name": "根因仅到表象",
+      "definition": "根因描述只说明\"出了什么错\"，未说明\"为什么会出错\"",
+      "severity": "error"
+    },
+    {
+      "id": "R9",
+      "name": "How 维度靠推断",
+      "definition": "5W1H 的 How 维度靠\"可能/大概\"推断填充，无复现路径",
+      "severity": "error"
+    }
+  ],
+  "verdict": {
+    "pass": "无 critical、无 error",
+    "fail": "存在任一 critical 或 error",
+    "blocked": "输入/规则/路径不可达"
+  }
+}

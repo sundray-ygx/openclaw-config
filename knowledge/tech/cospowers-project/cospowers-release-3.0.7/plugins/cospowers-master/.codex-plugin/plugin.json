@@ -1,0 +1,31 @@
+{
+  "name": "cospowers-master",
+  "version": "3.2.12",
+  "hooks": "./hooks/codex-hooks.json",
+  "description": "CoSpowers 3.0 master pipeline for serial stage orchestration via sub-agents.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "pipeline",
+    "orchestration",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Master",
+    "shortDescription": "Orchestrate the complete CoSpowers development pipeline",
+    "longDescription": "Run the CoSpowers 3.0 product and engineering stages in order, coordinate stage skills, and keep workflow handoffs consistent.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Run the CoSpowers development pipeline for this project.",
+      "Help me determine and execute the next CoSpowers stage."
+    ]
+  }
+}

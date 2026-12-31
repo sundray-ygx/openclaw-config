@@ -1,0 +1,24 @@
+{
+  "_version": "3.0.12",
+  "skillSupplements": {},
+  "templates": {
+    "module-design": ".cospowers/templates/4-module-design/module-design-template.md"
+  },
+  "rules": {
+    "authoring": ".cospowers/rules/4-module-design/authoring-rules.md",
+    "sourceGovernance": ".cospowers/rules/4-module-design/source-and-design-governance.md",
+    "design-review": ".cospowers/rules/4-module-design/rules/design-review",
+    "dfx": ".cospowers/rules/4-module-design/rules/dfx",
+    "business": ".cospowers/rules/4-module-design/rules/business"
+  },
+  "evaluators": {
+    "module-design": "cospowers-module-design:module-design-evaluator",
+    "cross-design": "cospowers-module-design:cross-design-evaluator"
+  },
+  "workflow": {
+    "driveMode": "decompose"
+  },
+  "integrations": {
+    "workflowMcp": "cosworkflow"
+  }
+}

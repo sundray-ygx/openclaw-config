@@ -1,0 +1,111 @@
+{
+  "version": 1,
+
+  "kit": {
+    "taskPrefix": "NetSwitch",
+    "legacyTasks": [
+      "NetGuard-RouteGuard",
+      "NetGuard-MWBGuard",
+      "\\NetWatchdog\\WiFiAutoConnect",
+      "\\auto_set_network",
+      "\\SC_sys_start"
+    ],
+    "logMaxBytes": 1048576,
+    "logDir": "logs",
+    "stateDir": "state"
+  },
+
+  "peers": [
+    {
+      "name": "被控 PC",
+      "address": "192.168.168.3",
+      "port": 15101,
+      "note": "与主控 PC 同一有线网段（192.168.168.0/24）。不安装本工具，status 只做 TCP 连通检查。"
+    }
+  ],
+
+  "machines": {
+    "THINKBOOK": {
+      "displayName": "主控 PC（ThinkBook / THINKBOOK）",
+      "role": "master",
+
+      "uplink": {
+        "description": "上网出口：无线 Wi-Fi（802.1X，SSID sxf）",
+        "match": {
+          "mediaType": "802\\.11",
+          "interfaceDescription": "Wi-Fi|Wireless"
+        },
+        "usability": {
+          "needAddress": true,
+          "needDefaultRoute": true,
+          "excludeIpPrefixes": ["169.254."]
+        },
+        "reconnect": {
+          "enabled": true,
+          "ssid": "sxf",
+          "cooldownMinutes": 2,
+          "enableIfDisabled": true
+        }
+      },
+
+      "corporate": {
+        "description": "内网出口：USB 转百兆有线网卡（ASIX AX88772C）",
+        "match": {
+          "interfaceDescription": "ASIX|AX88772|AX88179"
+        },
+        "addressPrefix": "192.168.168.",
+        "gateway": "192.168.168.1",
+        "interfaceMetric": 10,
+        "forbidDefaultRoute": true,
+        "takeover": {
+          "enabled": true,
+          "graceMinutes": 3
+        },
+        "routes": [
+          "10.65.0.0/16",
+          "10.72.0.0/16",
+          "10.74.0.0/16",
+          "10.94.0.0/16",
+          "10.95.0.0/16",
+          "10.156.0.0/16",
+          "10.159.0.0/16",
+          "10.220.0.0/16",
+          "192.168.0.0/16",
+          "192.169.0.0/16",
+          "200.200.0.0/16"
+        ]
+      },
+
+      "inputSharing": {
+        "tool": "MouseWithoutBorders",
+        "peerAddress": "192.168.168.3",
+        "port": 15101,
+        "service": "MouseWithoutBordersSvc",
+        "process": "MouseWithoutBorders",
+        "exePath": "C:\\Program Files (x86)\\Microsoft Garage\\Mouse without Borders\\MouseWithoutBorders.exe",
+        "watchService": true,
+        "serviceCooldownMinutes": 10,
+        "watchProcess": true,
+        "restartDeadSession": true,
+        "processCooldownMinutes": 15
+      },
+
+      "powerHardening": {
+        "enabled": true,
+        "disableUsbSelectiveSuspendOnAc": true,
+        "disableStandbyOnAc": true,
+        "usbNoPowerOff": [
+          "USB\\VID_05E3&PID_0610\\5&9738381&0&2",
+          "USB\\ROOT_HUB30\\4&2a3e0dbf&0&0",
+          "USB\\ROOT_HUB30\\4&3911041&0&0"
+        ],
+        "serviceRecovery": {
+          "service": "MouseWithoutBordersSvc",
+          "start": "auto",
+          "resetSeconds": 86400,
+          "actions": "restart/5000/restart/10000/restart/30000"
+        }
+      }
+    }
+  }
+}

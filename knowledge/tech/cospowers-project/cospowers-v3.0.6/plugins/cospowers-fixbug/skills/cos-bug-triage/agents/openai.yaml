@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoSpowers TD Triage"
+  short_description: "fixbug 阶段1：获取 TD/问题、5W1H 预填、知识 Hub 预检索"
+  default_prompt: "拉取 TD 并预检知识库。"

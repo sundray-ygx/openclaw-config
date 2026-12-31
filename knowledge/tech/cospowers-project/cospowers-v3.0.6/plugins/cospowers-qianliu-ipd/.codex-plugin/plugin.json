@@ -1,0 +1,30 @@
+{
+  "name": "cospowers-qianliu-ipd",
+  "version": "3.0.7",
+  "description": "IPD work-item and deliverable management via built-in cosworkflow MCP for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "mcp",
+    "ipd",
+    "qianliu",
+    "requirements"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Qianliu IPD",
+    "shortDescription": "Query, create sub-tasks, transition and deliver IPD work items (Epic/Feature/Story/Tech/Task)",
+    "longDescription": "List and inspect IPD work items (Epic/Feature/Story/Tech/Task) by type, status, or project scope; batch-create sub-tasks, advance item states, reassign task owners, and upload or download deliverables and attachments, and download a work item's body as Markdown. Powered by the built-in cosworkflow MCP server; authentication is handled by cosworkflow itself (reads csc login state), no credentials to configure.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "查一下 IPD 需求 892558 的详情",
+      "查一下项目 100672 的 Feature 列表"
+    ]
+  }
+}

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cos Tdd Coding"
+  short_description: "Help with Cos Tdd Coding tasks"
+policy:
+  allow_implicit_invocation: false

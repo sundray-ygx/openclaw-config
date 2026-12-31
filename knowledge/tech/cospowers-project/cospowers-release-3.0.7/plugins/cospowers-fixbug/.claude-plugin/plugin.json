@@ -1,0 +1,17 @@
+{
+  "name": "cospowers-fixbug",
+  "description": "TD 排障（fixbug）SOP：TD/缺陷证据驱动根因分析，修复前强制调查，四阶段闭环。验证按改动类型自动降级（本地不可验证时跳过命令型验证），无需配置。",
+  "version": "1.0.2",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "td",
+    "bug",
+    "troubleshooting",
+    "root-cause",
+    "sop",
+    "pev"
+  ]
+}

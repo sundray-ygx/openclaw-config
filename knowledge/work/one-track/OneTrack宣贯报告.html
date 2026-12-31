@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OneTrack 宣贯报告</title>
+<style>
+  :root { --primary:#1E4D8C; --primary-dark:#12365F; --red:#C0392B; --bg:#F5F7FA; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:#2C3E50; line-height:1.75; }
+  .page { max-width:960px; margin:0 auto; background:#fff; box-shadow:0 0 20px rgba(0,0,0,.08); }
+  header { background:linear-gradient(135deg,var(--primary-dark),var(--primary)); color:#fff; padding:40px 48px 32px; }
+  header h1 { margin:0 0 8px; font-size:28px; letter-spacing:1px; }
+  header .sub { font-size:14px; opacity:.85; }
+  main { padding:32px 48px 56px; }
+  h2 { color:var(--primary); border-left:5px solid var(--primary); padding-left:12px; font-size:21px; margin-top:44px; }
+  h3 { color:var(--primary-dark); font-size:17px; margin-top:28px; }
+  table { border-collapse:collapse; width:100%; margin:14px 0; font-size:14px; }
+  th { background:var(--primary); color:#fff; padding:9px 12px; text-align:left; }
+  td { border:1px solid #D5DCE4; padding:8px 12px; vertical-align:top; }
+  tr:nth-child(even) td { background:#F4F7FB; }
+  blockquote { border-left:4px solid var(--red); background:#FDF3F2; margin:14px 0; padding:12px 18px; color:var(--red); font-weight:bold; }
+  blockquote p { margin:4px 0; }
+  li { margin:4px 0; }
+  hr { border:none; border-top:1px solid #E2E8F0; margin:32px 0; }
+  footer { background:#EDF1F6; text-align:center; font-size:12px; color:#8A97A6; padding:16px; }
+  strong { color:#1A3C61; }
+  @media print { body{background:#fff} .page{box-shadow:none} }
+</style>
+</head>
+<body>
+<div class="page">
+<header>
+  <h1>OneTrack 宣贯报告</h1>
+  <div class="sub">统一主干 · 一个产品 · 一份代码 ｜ 综合管理部 ｜ 依据《OneTrack 管理办法 V1.7》</div>
+</header>
+<main>
+<h1>OneTrack 宣贯报告：统一主干 · 一个产品 · 一份代码</h1>
+<blockquote>
+<p><strong>发文单位</strong>：综合管理部 ｜ <strong>版本</strong>：V1.0 ｜ <strong>日期</strong>：2026-10-15
+<strong>依据</strong>：《OneTrack 管理办法 V1.7》（集团）
+<strong>要求</strong>：各产线基于本报告第四章要求，提交本产线 OneTrack 目标与阶段性里程碑，综管部据此跟进闭环。</p>
+</blockquote>
+<hr />
+<h2>一、认识 OneTrack：是什么，为什么</h2>
+<h3>1.1 一句话定义</h3>
+<p><strong>所有产品形态和版本发布都基于同一条开发主干（主干之上拉分支发布，发版稳定后合回主干），客户/场景差异用架构分层和配置开关解决，而不是另起一条分支各改各的。</strong></p>
+<p>集团标准的表述是：<strong>"一个产品只有一个主干"</strong>——包含定制、信创、中英文、资质、送检、涉密等所有产品形态；所有版本的发布都基于这条主干拉取分支，且发版稳定后必须合入这条主干。</p>
+<h3>1.2 类比理解</h3>
+<ul>
+<li><strong>传统多分支模式</strong> = 同一款产品同时修 5 条岔路，每条路都自己铺一遍砖。改一个 bug 要在 5 条路上各改一次、各测一次。</li>
+<li><strong>OneTrack 模式</strong> = 只修一条主路，到路口用"开关"决定哪段放行、哪段不开。改一次，全局生效。</li>
+</ul>
+<h3>1.3 为什么集团要推 OneTrack：它解决什么问题</h3>
+<p>随着业务发展，产品出现了大量定制和分支版本，直接导致四大痛点：</p>
+<table>
+<thead>
+<tr>
+<th>痛点</th>
+<th>具体表现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>重复劳动爆炸</strong></td>
+<td>同一个 bug 要在多个分支上分别改、分别测，合入开发+测试成本成倍放大</td>
+</tr>
+<tr>
+<td><strong>定制成本失控</strong></td>
+<td>定制开发、运维、技术支持各分支都要投入专人</td>
+</tr>
+<tr>
+<td><strong>响应时效变慢</strong></td>
+<td>海外、信创等特性发布被分支节奏拖慢，甚至要晚半年</td>
+</tr>
+<tr>
+<td><strong>资源被摊薄</strong></td>
+<td>研发主力维护 N 个旧版本，做新特性的精力被吃掉</td>
+</tr>
+</tbody>
+</table>
+<p>自研发敏捷变革以来，多个产线已落地 OneTrack 方案，大部分产线版本发布已统一到一条主线。<strong>发布管理办法，就是为了巩固变革成果，把"已落地的守住、未落地的追上来"。</strong></p>
+<h3>1.4 集团内部最佳实践成效（真实数据）</h3>
+<table>
+<thead>
+<tr>
+<th>产线</th>
+<th>做法</th>
+<th>成效</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>AD</strong></td>
+<td>分支收编 + 多包合一</td>
+<td>重复开发工作量占比 <strong>29% → 11%</strong>；定制投入 <strong>5 人 → 1 人</strong>；定制版本 <strong>29 个 → 15 个</strong></td>
+</tr>
+<tr>
+<td><strong>EDR</strong></td>
+<td>中英文一体化收编</td>
+<td>530 英文版追赶中文版 → 630 同步出包 → 730 一套代码 → 830 撤销独立海外合入团队，海外特性时效与中文版拉齐</td>
+</tr>
+<tr>
+<td><strong>HCI 680</strong></td>
+<td>ARM/C86/X86 融合架构</td>
+<td>统一部署、弹性扩容、同步升级演进，OS 差异屏蔽层屏蔽异构硬件差异</td>
+</tr>
+</tbody>
+</table>
+<p>OneTrack 表面是分支管理，<strong>本质是研发协同模式的升级：从"各管各的版本"变成"一个产品、一份代码、按需开关"。</strong></p>
+<hr />
+<h2>二、集团管理规范解读（红线必读）</h2>
+<h3>2.1 OneTrack 标准</h3>
+<blockquote>
+<p>一个产品只有一个主干。包含定制、信创、中英文、资质、送检、涉密等所有产品形态。所有版本的发布都基于这个主干拉取分支，且发版稳定后合入这条主干。</p>
+</blockquote>
+<h3>2.2 五条管理要求</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>要求</th>
+<th>产线动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>一</td>
+<td><strong>未落地 OneTrack 的产线</strong></td>
+<td>制定落地计划；项目主管提交<strong>分支收编策略 + 合并计划</strong>，报项目管理部备案；<strong>部门年度 OKR 纳入 OneTrack 目标</strong></td>
+</tr>
+<tr>
+<td>二</td>
+<td><strong>已落地的产线</strong></td>
+<td>①制定分支管理策略 ②输出分支管理路线图</td>
+</tr>
+<tr>
+<td>三</td>
+<td><strong>分支可视化管理</strong></td>
+<td>明确主干发布分支、临时发布分支，由平台统一管理（平台功能规划中）</td>
+</tr>
+<tr>
+<td>四</td>
+<td><strong>决策通道</strong></td>
+<td>①无主干合并计划 → 研发主管上 RC 会议说明原因 ②确需拉新主干 → 提交项目管理部审批备案（必要性、单主干困难、新主干回归时间节点）③项目管理部按 OneTrack 成熟度评级，<strong>触犯红线的业务线敏捷成熟度不能评 L3</strong> ④决策不一致 → 上升到体系主管层面</td>
+</tr>
+<tr>
+<td>五</td>
+<td><strong>持续运营</strong></td>
+<td>定制人力成本、需求吞吐率、测试成本、业务价值（交付时效、支持人力）持续运营</td>
+</tr>
+</tbody>
+</table>
+<h3>2.3 两条红线（触犯即影响成熟度评级）</h3>
+<blockquote>
+<p>🔴 <strong>红线一：未经决策，私自发布非主干分支。</strong></p>
+<p>🔴 <strong>红线二：临时分支超过一个季度未合入主干。</strong></p>
+</blockquote>
+<p><strong>任何产线、任何理由，触线前必须走第 2.2 条第四款的审批通道。</strong></p>
+<hr />
+<h2>三、落地路径：分支收编七步法</h2>
+<p>集团最佳实践总结了七步法。<strong>未落地产线按此路径制定计划；已落地产线对照自查短板。</strong></p>
+<h3>第一步：梳理分支现状</h3>
+<p>盘点产品线所有分支：不同产品形态的分支（如信创、负载、安全网关等）、内核版本、基线版本、升级路径、硬件支持、代码仓库。
+<em>示例：AD 产线对信创/负载/安全网关/AD 四类分支做了全量盘点。分支可视化正在规划为平台功能，产线后续只需少量配置。</em></p>
+<h3>第二步：分析业务痛点，定收编优先级</h3>
+<p>从四个维度算账：①多分支合入开发+测试成本 ②定制开发/运维/技术支持成本 ③护网补丁开发测试工作量 ④海外、信创特性推出时效性影响。
+<em>示例：EDR 海外发版曾要晚半年，还需专门的海外版本合入团队——这就是最该优先收编的痛点。</em></p>
+<h3>第三步：制定收编计划与发布节奏</h3>
+<p>制定分阶段合一目标（收编哪些分支、带来什么业务价值），与 BG 对齐、向 RC 对齐。
+<em>示例：EDR 中英文合一节奏——530 追赶 → 630 同步出包 → 730 一体化框架一套代码 → 830 撤海外专项团队，紧而有序。AD 路线：二合一 → 新特性版本开发 → 三合一 → 多包合一。</em></p>
+<h3>第四步：制定合一技术方案（在总体设计中落地）</h3>
+<table>
+<thead>
+<tr>
+<th>差异类型</th>
+<th>技术方案</th>
+<th>集团案例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>不同 CPU 架构（ARM/X86）/OS（麒麟）</td>
+<td>OS 差异屏蔽层，业务 API 层统一适配</td>
+<td>HCI680 ARM/C86/X86 融合架构</td>
+</tr>
+<tr>
+<td>不同 Linux 内核</td>
+<td>编译选项控制打包，内核差异当普通硬件导入流程处理</td>
+<td>AD 负载/信创二合一（4.9.x 原生 vs 4.19.x 麒麟）</td>
+</tr>
+<tr>
+<td>不同语言（国际化）</td>
+<td>资源文本 JSON 化（lang 目录 + .en_us/.zh_ch 后缀）+ 标识符分流逻辑</td>
+<td>EDR 中英文一体化</td>
+</tr>
+<tr>
+<td>升级连续性</td>
+<td>原地热升级（IO 悬停 3-5 秒）+ 滚动热升级（热迁移后原地升级）</td>
+<td>HCI680</td>
+</tr>
+<tr>
+<td>涉密/国密</td>
+<td>硬件特征（加密卡）识别 + 开机脚本动态自适应</td>
+<td>AD 负载/国密二合一</td>
+</tr>
+<tr>
+<td>多包合一</td>
+<td>编译参数（OS 类型 + 产品类型）控制单分支出多形态包；进一步用加密卡动态调整，8 包收为 2 包</td>
+<td>AD 7.0.25 → 7.0.26</td>
+</tr>
+</tbody>
+</table>
+<h3>第五步：制定开发过程规范</h3>
+<ul>
+<li><strong>分支管理策略</strong>：每个分支是独立迭代版本（需求-设计-编码-测试-发布闭环），在规定时间全部合回主线发布。</li>
+<li><strong>分支管理路线图</strong>：以需求拉分支，基于最新版本拉分支，上线合并前先合主线最新代码减少冲突；<strong>已发布版本的网上问题修复，先在最新版本修复，再合入旧版本或出 KB/SP 包——主线代码一定是最新的。</strong></li>
+<li><strong>仓库管理规范</strong>：明确看护主干的 owner、架构师作为特性 owner；版本号命名规范、分支命名规范，通过版本管理工具从源头控制。</li>
+</ul>
+<h3>第六步：质量保证措施</h3>
+<ol>
+<li><strong>多产品形态系统测试复用</strong>：大部分用例可复用，形态强相关用例打标记按需执行；能力中心 + EE 公共资源池快速部署多形态环境。</li>
+<li><strong>多产品形态自动化复用</strong>：Eolinker / 奇林平台建设，构建时按标记选择性执行。</li>
+<li><strong>分级流水线</strong>：每形态一条流水线或同流水线多形态任务，结合 EE 分支健康度看板展示。</li>
+</ol>
+<h3>第七步：持续运营</h3>
+<p>四个运营指标长期跟踪：<strong>定制人力成本、需求吞吐率、测试成本、业务价值</strong>（海外交付时效、技术支持人力成本）。收编不是一次性项目，运营数据是证明价值的依据。</p>
+<h3>收编完成后的主干看护</h3>
+<ul>
+<li>通过 EE 平台统一管理可视分支状态，识别被破坏风险（分支可视化平台功能规划中，产线只需少量配置）。</li>
+<li><strong>质量版本与价值版本发布策略</strong>：用质量更好的版本做母盘发货（主线版本 + 补丁合集替代 R 版母盘）；定期巡检、告警接入云端；通过 cop 补丁平台主动推送最新合集补丁。</li>
+</ul>
+<hr />
+<h2>四、产线行动计划要求（本次宣贯的核心交付物）</h2>
+<h3>4.1 各产线必须提交的材料</h3>
+<table>
+<thead>
+<tr>
+<th>产线状态</th>
+<th>必交材料</th>
+<th>报备去向</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>未落地 OneTrack</strong></td>
+<td>①分支现状盘点 ②痛点分析与收编优先级 ③分支收编策略 ④合并计划（含阶段里程碑）⑤部门年度 OKR 已纳入 OneTrack 目标</td>
+<td>项目管理部备案</td>
+</tr>
+<tr>
+<td><strong>已落地 OneTrack</strong></td>
+<td>①分支管理策略 ②分支管理路线图 ③主干看护机制说明</td>
+<td>项目管理部备案</td>
+</tr>
+</tbody>
+</table>
+<h3>4.2 里程碑设置的通用节奏（参考七步法）</h3>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>里程碑</th>
+<th>建议周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>分支现状盘点完成，痛点分析+收编优先级确定</td>
+<td>1 个月内</td>
+</tr>
+<tr>
+<td>M2</td>
+<td>收编策略与合并计划通过评审，报项目管理部备案</td>
+<td>M1 后 2 周内</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>第一批分支收编完成（首个"合一"里程碑，如二合一/中英文同步出包）</td>
+<td>按产线计划</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>全部分支收编至单一主干，开发过程规范发布</td>
+<td>按产线计划</td>
+</tr>
+<tr>
+<td>M5</td>
+<td>持续运营机制建立，四项运营指标开始按月出数</td>
+<td>M4 后 1 个月内</td>
+</tr>
+</tbody>
+</table>
+<h3>4.3 目标与里程碑填报模板（各产线填写）</h3>
+<p><strong>【产线 OneTrack 目标申报表】</strong></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>产线名称</td>
+<td>（填写）</td>
+</tr>
+<tr>
+<td>当前状态</td>
+<td>□ 未落地 □ 部分落地 □ 已落地</td>
+</tr>
+<tr>
+<td>OneTrack 目标（一句话）</td>
+<td>例：2027 Q2 前，将 X / 信创 / 海外三线收编至单一主干，重复开发工作量占比降至 15% 以下</td>
+</tr>
+<tr>
+<td>痛点 TOP3</td>
+<td>例：①多分支重复合入 ②海外特性晚半年 ③定制 5 人专职</td>
+</tr>
+<tr>
+<td>项目主管</td>
+<td>（填写）</td>
+</tr>
+<tr>
+<td>报备日期</td>
+<td>（填写）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>【产线阶段里程碑计划表】</strong></p>
+<table>
+<thead>
+<tr>
+<th>里程碑</th>
+<th>内容描述</th>
+<th>完成时间</th>
+<th>收编分支/产品形态</th>
+<th>预期业务价值</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>M1</td>
+<td>例：完成信创/负载/安全网关 4 类分支全量盘点</td>
+<td>2026-11-30</td>
+<td>—</td>
+<td>摸清家底</td>
+<td>待启动</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>例：AD 式二合一，负载+信创单分支出双包</td>
+<td>2027-03-31</td>
+<td>负载、信创</td>
+<td>合入工作量 -40%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>M4</td>
+<td>例：全形态合一，涉密/中英文经编译参数+加密卡自适应</td>
+<td>2027-06-30</td>
+<td>全部</td>
+<td>定制人力 5→1</td>
+<td>—</td>
+</tr>
+</tbody>
+</table>
+<p><em>（表格行数按产线实际需要增减；已落地产线 M1-M2 标记"已完成"并直接填分支管理策略/路线图要点。）</em></p>
+<h3>4.4 示例：按模板填写的参考样例（以 AD 产线为原型）</h3>
+<p><strong>目标</strong>：一个代码分支生成全部产品形态的包，定制版本数量减半、定制专职人力降到 1 人以内。
+<strong>里程碑</strong>：
+- M1：盘点负载/信创/国密/安全网关分支与内核基线 → 完成时间 T
+- M3：负载+信创二合一（编译选项控制 4.9.x/4.19.x 双内核出包）→ T+2 季度
+- M4：国密合入（加密卡硬件识别 + 开机脚本自适应），负载/国密合成单包 → T+3 季度
+- M5：多包合一收尾，4 形态 8 包收敛为非信创/信创 2 包 → T+4 季度；运营指标月度出数
+<strong>成效参考</strong>：重复开发 29%→11%，定制 5 人→1 人，定制版本 29→15。</p>
+<h3>4.5 综管部跟进闭环机制</h3>
+<ol>
+<li><strong>报备节点</strong>：各产线于收文后 <strong>2 周内</strong>提交 4.3 模板至项目管理部备案，同步综管部。</li>
+<li><strong>里程碑检查</strong>：综管部按各产线里程碑节点逐项核验，未达节点的要求说明原因并更新计划。</li>
+<li><strong>红线巡检</strong>：综管部联合项目管理部对分支状态进行巡检，触犯两条红线（私自发布非主干分支 / 临时分支超一季度未合主干）的产线，按管理办法第四款处理——敏捷成熟度评级不得评 L3。</li>
+<li><strong>例外审批</strong>：确需拉新主干的，提前走项目管理部审批（必要性 / 单主干困难 / 回归时间节点三要素缺一不可），未获批准私自发布的按红线处理。</li>
+<li><strong>季度复盘</strong>：综管部汇总各产线运营指标（定制人力、吞吐率、测试成本、业务价值），季度输出 OneTrack 成熟度报告。</li>
+</ol>
+<hr />
+<h2>五、总结</h2>
+<table>
+<thead>
+<tr>
+<th>一件事</th>
+<th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准是</td>
+<td>一个产品只有一个主干</td>
+</tr>
+<tr>
+<td>落地路径是</td>
+<td>分支收编七步法</td>
+</tr>
+<tr>
+<td>底线是</td>
+<td>不私自发非主干分支、临时分支不过季</td>
+</tr>
+<tr>
+<td>产线要做的是</td>
+<td>2 周内提交目标 + 里程碑，接受综管部闭环跟进</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>OneTrack 表面是分支管理，本质是研发协同模式的升级。收编的每一批分支，都是在把重复浪费的资源还给新特性开发。</strong></p>
+</blockquote>
+</main>
+<footer>综合管理部 · OneTrack 专项跟进 ｜ 2026-10-15</footer>
+</div>
+</body>
+</html>

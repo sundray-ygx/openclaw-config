@@ -1,0 +1,11 @@
+phase: execute
+entrySkill: execute-tdd-loop
+lifecycle: long-running
+exploration: directional
+checkpoint: true
+loadContextFrom: task-envelope
+dynamicContextKey: executeContext
+allowedCapabilities: [cos-tdd-coding] # testing 能力由 context.skills（test-Lx 配置）动态决定，不在此枚举
+spawnCapabilityAgent: true
+capabilityReturnMode: path-receipt
+atomicResult: true

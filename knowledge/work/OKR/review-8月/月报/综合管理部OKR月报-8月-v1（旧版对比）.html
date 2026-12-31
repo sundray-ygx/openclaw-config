@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合管理部OKR月报 - 2026年8月</title>
+<style>
+  :root {
+    --primary: #366AB5;
+    --primary-dark: #184199;
+    --bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --text-secondary: #5a6a85;
+    --border: #e1e8f0;
+    --green: #10b981;
+    --yellow: #f59e0b;
+    --red: #ef4444;
+    --green-bg: #ecfdf5;
+    --yellow-bg: #fffbeb;
+    --red-bg: #fef2f2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Microsoft YaHei", "微软雅黑", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--card-bg);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    padding: 40px;
+  }
+  h1 {
+    color: var(--primary-dark);
+    font-size: 28px;
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 12px;
+    margin-bottom: 24px;
+  }
+  h2 {
+    color: var(--primary-dark);
+    font-size: 22px;
+    margin-top: 36px;
+    margin-bottom: 16px;
+    padding-left: 12px;
+    border-left: 4px solid var(--primary);
+  }
+  h3 {
+    color: var(--primary);
+    font-size: 18px;
+    margin-top: 24px;
+    margin-bottom: 12px;
+  }
+  h4 {
+    color: var(--text);
+    font-size: 16px;
+    margin-top: 16px;
+    margin-bottom: 8px;
+  }
+  p { margin-bottom: 12px; }
+  blockquote {
+    background: #f0f4ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    color: var(--text-secondary);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+  }
+  th {
+    background: var(--primary);
+    color: white;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:nth-child(even) { background: #f9fbfd; }
+  tr:hover { background: #f0f4ff; }
+  hr {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 24px 0;
+  }
+  ul, ol { margin: 8px 0 12px 24px; }
+  li { margin-bottom: 4px; }
+  strong { color: var(--primary-dark); }
+  .footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+  }
+  @media (max-width: 768px) {
+    .container { padding: 20px; }
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+    table { font-size: 12px; }
+    th, td { padding: 6px 8px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>综合管理部OKR月报（2026年8月）</h1>
+<p><strong>文档版本：</strong> v1.0
+<strong>报告月份：</strong> 2026年8月
+<strong>报告日期：</strong> 2026-08-25
+<strong>对应OKR版本：</strong> v9.0
+<strong>整体评分：</strong> 🟡 需要关注</p>
+<blockquote>
+<p>整体节奏符合预期，但无线测试硬件提效专项整体滞后（🔴高风险），AP产线tdd-loop关键skill缺失仍待突破，需重点关注。</p>
+</blockquote>
+<hr />
+<h2>一、本月总览</h2>
+<h3>1.1 O级进展红绿灯</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">O</th>
+<th>目标</th>
+<th style="text-align: center;">权重</th>
+<th style="text-align: center;">进展评分</th>
+<th>一句话状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;"><strong>O1</strong></td>
+<td>AI-Native组织能力（杨三角闭环）</td>
+<td style="text-align: center;">30%</td>
+<td style="text-align: center;">🟡 需要关注</td>
+<td>基建跑通+全景图即将输出，AP编译skill仍是卡点</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>O2</strong></td>
+<td>数据驱动质量运营体系</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">🟢 正常推进</td>
+<td>兜底/共性运营机制启动，工具化建设推进中</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>O3</strong></td>
+<td>IPD流程+项目管理赋能+QCC</td>
+<td style="text-align: center;">30%</td>
+<td style="text-align: center;">🟡 需要关注</td>
+<td>IPD全产线上线进行中，硬件专项启动拆解</td>
+</tr>
+<tr>
+<td style="text-align: center;"><strong>O4</strong></td>
+<td>DFX质量防护+AI测试+质量卡点</td>
+<td style="text-align: center;">20%</td>
+<td style="text-align: center;">🔴 存在风险</td>
+<td>交换机自动化进展快，无线硬件提效整体滞后</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>🟢 正常推进 / 🟡 需要关注 / 🔴 存在风险</p>
+</blockquote>
+<h3>1.2 本月3个核心成果亮点</h3>
+<ol>
+<li><strong>IPD系统全产线即将上线</strong> — 所属O3/KR1；关键数据：所有产线项目纳入系统管理，流程审计与交付物验证同步在系统内落地</li>
+<li><strong>交换机全量自动化66%（6687/10000条）</strong> — 所属O4/KR2；关键数据：第一阶段进度超前，9/30目标可达，新硬件测试人力成本将优化至15人天</li>
+<li><strong>NMC无损版本AI自动化600+用例，累计发现TD 54个</strong> — 所属O4/KR2；关键数据：自动化发现缺陷能力初显，9月目标1000+用例、TD占比20%</li>
+</ol>
+<h3>1.3 本月3个重大风险/需决策事项</h3>
+<ol>
+<li><strong>无线测试硬件提效专项整体滞后</strong> — 所属O4/KR2；影响程度：🔴高；POC标准50%（预计8-24完成）、WTP迁移80%（优先级降低）、AI自愈10%（预估8月底）、环境打通无进度，各节点均超计划节点；建议措施：借助AI快速补齐有线/服务接口迁移，统一排期；需决策：是否追加资源投入攻坚</li>
+<li><strong>AP产线tdd-loop关键skill缺失</strong> — 所属O1/KR2；影响程度：🔴高；编译/联调skill是AP产线全流程AI Coding的关键阻塞，8月攻坚中；建议措施：集中资源打透关键阻塞，打通后效果快速释放；需决策：是否协调SW产线资源支援AP</li>
+<li><strong>客户场景库闭环进度滞后</strong> — 所属O4/KR1；影响程度：🟡中；故障库50%（评审延期至8-25）、场景迁移20%（已固化5个），9/30 AI联动节点承压；建议措施：跟进评审与迁移计划，必要时调整AI联动排期</li>
+</ol>
+<h3>1.4 工作模式升级：以IPD流程为主线的多维度协同推进</h3>
+<p>本月明确综管部工作模式升级：<strong>以IPD流程为主线，串联AI-Native、项目管理、测试中心、质量运营四个维度的组织能力建设</strong>。各维度围绕IPD主线各阶段节点，梳理TOPN关键事项（含现状、差距分析、核心障碍、下一步举措、期望达到效果），以周报形式同步各产线（产线主管、规划人员、架构师、项目主管、测试经理），实现从"各领域各干各的"到"围绕主线协同推进"的转变。</p>
+<hr />
+<h2>二、各O进展详情</h2>
+<h3>O1：AI-Native组织能力（杨三角闭环）— 责任人：孙若淮</h3>
+<p><strong>O级综述：</strong> 8月处于基建优先向体系化评估过渡阶段，Cospowers SW+NMC试点跑通，6维成熟度4条产线初评完成，全景图8月底输出，月度激励正式启动。</p>
+<p><strong>月度评分：</strong> 🟡 需要关注</p>
+<h4>KR1：6维成熟度评估与赋能体系（权重40%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟢 正常推进</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 4条产线初评完成：✅ 已完成<br>• AI-Native全景图输出（8月底）：🔄 进行中，预计按期输出</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>各产线当前成熟度：前端L2、SW L2→L3、NMC L2、AP L2；布道师4人到位，周例会已启动；6维×L1-L4评估模型建成</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>各产线进度差异大（SW领先，IPSIP/AM刚起步），后进产线提升路径待明确</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>输出各产线改进路线图；启动布道师专项培训（9-10月）</td>
+</tr>
+</tbody>
+</table>
+<h4>KR2：AI工程化底座建设（权重35%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟡 需要关注</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 知识库评测体系建立：✅ 8月完成<br>• CI/CD蓝图发布：🔄 8月底发布<br>• 度量指标体系设计：🔄 8月底完成</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>Cospowers：SW全流程跑通（HCI版本）、NMC干线跑通（设计持平/后端编码缩50%/js/php缩67%）、AP搭建中；知识库：AP准确率100%、token降33%，但安装率仅17%；CI/CD：SW产线基本完成</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>AP编译/联调skill缺失阻塞tdd-loop全流程贯通；各产线进度差异大，后进产线基建薄弱</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>Cospowers试点产线输出量化提效数据；CI/CD标准化落地（9月中）；HCI版本基线采集与瓶颈分析</td>
+</tr>
+</tbody>
+</table>
+<h4>KR3：变革运营与激励文化（权重25%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟡 需要关注</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 月度激励正式启动运行：✅ 8月启动<br>• 产线看板上线：🔄 8月上线进行中</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>AI Native周会常态化运行；产线主管月度对齐会启动；激励方案设计完成，8月起月度激励落地</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>H1已暴露激励闭环缺失，9月首月评选落地是关键；文化氛围效果难量化</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>确保首月（8月）月度激励评选按时完成并公示；Q3季度激励首次评选准备</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>O2：质量运营体系 — 责任人：李进</h3>
+<p><strong>O级综述：</strong> 8月运营机制全面启动，兜底问题邮件常态化、共性问题主动修复发起、工具化建设并行推进，整体节奏符合预期。</p>
+<p><strong>月度评分：</strong> 🟢 正常推进</p>
+<h4>KR1：兜底/共性/大客户问题运营（权重35%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟢 正常推进</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 兜底问题每周运营邮件常态化：✅ 8月起运行<br>• TS框flash共性问题主动修复发起：✅ 8月发起，进度约40%<br>• 共性问题双周运营邮件启动：✅ 8月启动</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>兜底问题：每周运营邮件（含风险、天数、进展、下一步）；Flash主动修复：检测exe工具开发完成，支持一键检测；经验总结：识别5项核心障碍并提炼可复用解法</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>大客户运营范围大，筛选标准与优先级需9月与产品线主管对齐确认；多部门联动协调成本高</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>Flash高风险项目障碍梳理与攻坚；NAC-6300H主动修复发起；大客户运营范围确认（GKA+LKA）</td>
+</tr>
+</tbody>
+</table>
+<h4>KR2：质量运营会议+改进闭环（权重35%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟢 正常推进</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 月度质量运营会议：✅ 已常态化运行<br>• NMC巡检工具开发完成：🔄 8月完成进行中<br>• 无线信息收集工具功能增强：🔄 进行中</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>NMC TOPN问题范围已对齐（聚焦整网业务中断+认证问题）；各产品线改进举措台账已建立；AP场景化交付能力已输出并同步技服；超融合错配漏配置问题根因定位（渠道文档传递链路卡点）；NMC平台作为统一排障运维中心方向明确，收拢AP/交换机分散排障入口</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>部分产线举措跟进不及时，闭环率数据需持续跟踪完善；多个工具并行，资源分散可能影响节奏；NMC统一排障入口收拢需各产线配合，推动难度较大</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>NMC信息收集工具开发完成；NMC融合包交付技服；工具整合统一入口上线（9月底），推进NMC平台作为统一排障运维中心落地</td>
+</tr>
+</tbody>
+</table>
+<h4>KR3：外部感知+举措效果跟踪（权重30%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟡 需要关注</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 网上问题自动收集工具上线（8月底）：🔄 开发中，预计按期上线<br>• 外部质量感知调研方案设计：🟡 酝酿中</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>工单自动收集工具：从ICARE系统自动获取数据+自动分类根因；调研方向：回访系统嵌入调研+一线技服定期沟通机制</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>工单数据质量和分类准确性需持续优化；外部感知调研10月上线压力大，9月需完成方案设计与评审</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>工单月度分析常态化；调研问题设计完成（9月中）；调研方案与技服评审对齐（9月底）</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>O3：IPD流程+项目管理赋能+QCC — 责任人：严国贤</h3>
+<p><strong>O级综述：</strong> 8月IPD系统全产线上线攻坚期，P1铁三角机制运行待验收，硬件开发周期专项启动拆解，整体处于大动作落地阶段。</p>
+<p><strong>月度评分：</strong> 🟡 需要关注</p>
+<h4>KR1：IPD流程与线上审计（权重30%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟡 需要关注</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 全产线IPD系统全量上线：🔄 8月进行中（本周完成所有产线项目上系统）<br>• 流程审计在IPD系统内落地：🔄 进行中<br>• 硬件：IPD硬件流程节点拆解与工作量基线：⏳ 8月启动</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>所有产线项目纳入IPD系统管理；系统强制节点审批+关键人加签；流程差距适配与优化持续跟进；硬件专项启动环节梳理（IPD流程已梳理100%）</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>全产线集中上线，适配问题可能集中爆发；硬件专项跨部门协同（硬件/测试/供应链）复杂度高</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>首份全产线流程执行率数据输出；关键节点交付物验证标准发布；硬件关键路径识别+并行机会挖掘</td>
+</tr>
+</tbody>
+</table>
+<h4>KR2：项目管理赋能体系落地（权重35%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟢 正常推进</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• P0协同机制：✅ 已完成（7月）<br>• P1铁三角周协同启动：🔄 进行中，8月底验收<br>• TL阶段识别（8月底）：⏳ 待启动<br>• 灯塔项目双周健康度评估：🔄 持续跟进</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>P0：各产线角色自检完成，改进举措跟进中；P1：铁三角职责确认+周协同运行，待8月底运行报告验收；灯塔项目：3-5个，双周评估持续运行</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>P2-P5集中启动可能导致各产线消化吸收不足，避免形式化；部分产线铁三角运作可能走过场</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>P2授权四步法培训（9月上）；P2 GRAI复盘培训（9月）；TL个人成长计划输出（9月底）</td>
+</tr>
+</tbody>
+</table>
+<h4>KR3：QCC持续改进（权重35%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟡 需要关注</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• 各产线QCC活动持续跟进：🔄 持续跟进中<br>• 硬件：硬件周期提效课题立项：⏳ 8月立项</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>各产线QCC课题运营现状持续跟进；硬件周期提效：环节梳理100%完成，障碍点识别50%（8/30节点临近）；年底现网问题动态清零纳入QCC聚焦方向（以今年问题为边界）</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>各产线QCC课题缺乏系统目标，不够聚焦；8/30硬件障碍点识别节点临近，进度50%有压力</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>各产线QCC活动持续聚焦开发周期提效与现网问题修复；硬件课题根因分析+改进举措设计完成</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>O4：DFX质量防护+AI测试+质量卡点 — 责任人：张鹏</h3>
+<p><strong>O级综述：</strong> 交换机与NMC自动化进展顺利，但无线测试硬件提效专项整体严重滞后，为当前最高风险项，需重点攻坚。</p>
+<p><strong>月度评分：</strong> 🔴 存在风险</p>
+<h4>KR1：DFX全链路质量防护（权重40%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟡 需要关注</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• NMC DFX方案设计：✅ 100%完成（7月）<br>• WTP AI场景编排版本（原8/7，延至8.26）：🟡 80%，延期中<br>• 客户场景库故障库（原7/31）：🟡 50%，评审延期至8-25<br>• 场景案例迁移（原8/20）：🟡 20%，剩余8-31完成</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>NMC DFX：自动化插件50+，自动化推进中；WTP：场景控制版本已发布（效果跟踪中），AI场景编排80%（8.26出测试报告并发布）；客户场景库：20+场景编排，已固化5个场景迁移</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>WTP AI场景编排版本延期影响后续多设备联动（8/28）节点；客户场景库闭环进度滞后，9/30 AI联动节点承压</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>NMC DFX用例全量自动化+有效Bug≥50（9/30）；场景库与WTP AI联动落地（9/30）；实验室中台迭代发布（9/11）</td>
+</tr>
+</tbody>
+</table>
+<h4>KR2：AI驱动全产线测试体系（权重40%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🔴 存在风险</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• NMC无损版本自动化规模化：🟢 60%（600+用例，TD 54个），正常推进<br>• 交换机全量自动化第一阶段：🟢 66%（6687/10000条），正常推进<br>• 无线硬件提效专项：🔴 整体滞后，各节点均超期<br>• 自动化稳定性≥90%（8/31）：⚪ 依赖前置任务</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>NMC：600+自动化用例，累计发现TD 54个；交换机：6687条（目标9/30达10000条）；无线：POC 50%（预计8-24完成）、WTP迁移80%（优先级降低）、AI自愈10%（预估8月底）、环境打通无进度</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>无线测试硬件提效专项整体滞后（🔴重点攻坚）；工具链调用封装阻塞NMC自动化规模化；WTP各节点延期连锁反应</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>NMC无损版本1000+案例+TD占比20%（9/30）；交换机第一阶段10000条达标（9/30）；无线硬件提效专项攻坚</td>
+</tr>
+</tbody>
+</table>
+<h4>KR3：质量卡点规范（权重20%）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>评分</strong></td>
+<td>🟢 正常推进</td>
+</tr>
+<tr>
+<td><strong>本月里程碑完成情况</strong></td>
+<td>• AI测试全流程质量卡点规则（8/31）：🟢 70%，NMC初步建成，正常推进</td>
+</tr>
+<tr>
+<td><strong>关键进展数据</strong></td>
+<td>NMC测试完成初步节点建设；质量卡点规则覆盖AI应用场景下测试全流程</td>
+</tr>
+<tr>
+<td><strong>风险与障碍</strong></td>
+<td>多产线推广需适配各产线特点；需进一步优化规则细节</td>
+</tr>
+<tr>
+<td><strong>下月重点</strong></td>
+<td>质量卡点规则试运行优化；逐步向其他产线推广</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>三、跨域协同事项</h2>
+<h3>3.1 需其他组支持事项</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th>事项</th>
+<th>提出方</th>
+<th>需支持方</th>
+<th>期望完成时间</th>
+<th style="text-align: center;">状态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>AI测试质量卡点规范建设、测试人员AI能力赋能</td>
+<td>O4 张鹏</td>
+<td>O1 孙若淮</td>
+<td>2026-09-30</td>
+<td style="text-align: center;">进行中</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>DFX测试支撑质量闭环、客户问题场景库与兜底/共性问题联动</td>
+<td>O2 李进</td>
+<td>O4 张鹏</td>
+<td>持续</td>
+<td style="text-align: center;">进行中</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>巡检工具+信息收集工具开发，基于集团acheck整合统一入口</td>
+<td>O2 李进</td>
+<td>O1 孙若淮</td>
+<td>2026-09-30</td>
+<td style="text-align: center;">进行中</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>IPD流程AI化、项目管理AI工具赋能、AI门禁嵌入IPD关键环节</td>
+<td>O3 严国贤</td>
+<td>O1 孙若淮</td>
+<td>Q4</td>
+<td style="text-align: center;">待启动</td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td>硬件测试环节AI提效、DFX测试与硬件周期优化联动</td>
+<td>O3 严国贤</td>
+<td>O4 张鹏</td>
+<td>2026-11-30</td>
+<td style="text-align: center;">待启动</td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td>兜底/大客户问题项目跟踪、改进举措与QCC课题联动</td>
+<td>O2 李进</td>
+<td>O3 严国贤</td>
+<td>持续</td>
+<td style="text-align: center;">进行中</td>
+</tr>
+</tbody>
+</table>
+<h3>3.2 待Boss决策事项</h3>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">序号</th>
+<th>事项</th>
+<th>影响范围</th>
+<th>建议方案</th>
+<th>期望决策时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">1</td>
+<td>标杆项目激励方案落地</td>
+<td>O1全局</td>
+<td>每月/每季度评选优秀项目组（AI应用/项目管理标杆），给予2000~5000元项目奖，全院公示绩效导向</td>
+<td>2026-09-10</td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td>开发测试比目标设定</td>
+<td>O4全局</td>
+<td>设定合理开发测试比目标（建议1:3），跟踪自动化案例bug发现比例，反推测试精准度</td>
+<td>2026-09-10</td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td>年底现网问题动态清零目标</td>
+<td>O3/KR3</td>
+<td>以今年以来问题为边界，通过QCC活动聚焦现网问题修复，年底前消化到不增长</td>
+<td>2026-09-10</td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td>CI/CD平台复用集团资源</td>
+<td>O1/O3</td>
+<td>直接复用集团现有CI/CD能力，不再自建，AI门禁嵌入IPD关键环节</td>
+<td>已确认</td>
+</tr>
+</tbody>
+</table>
+<h3>3.3 综管部主线工作机制（IPD流程为主线）</h3>
+<blockquote>
+<p>8月明确综管部工作模式升级：以IPD流程为主线，串联AI-Native、项目管理、测试中心、质量运营四个维度的组织能力建设。</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主线定位</strong></td>
+<td>以IPD流程各阶段（概念→计划→开发→验证→发布）为主轴，各维度工作围绕主线节点展开</td>
+</tr>
+<tr>
+<td><strong>覆盖维度</strong></td>
+<td>AI-Native / 质量运营 / 项目管理 / 测试中心</td>
+</tr>
+<tr>
+<td><strong>事项颗粒度</strong></td>
+<td>每个维度围绕IPD各阶段节点，梳理TOPN关键事项（现状/差距/障碍/下一步/期望效果）</td>
+</tr>
+<tr>
+<td><strong>输出节奏</strong></td>
+<td>每周输出《综合管理部周报》</td>
+</tr>
+<tr>
+<td><strong>同步范围</strong></td>
+<td>各产线主管、规划人员、架构师、项目主管、测试经理</td>
+</tr>
+<tr>
+<td><strong>预期效果</strong></td>
+<td>从"各领域各干各的"转向"围绕主线协同推进"，组织能力建设真正落地到项目和产线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>本月启动动作：</strong>
+- 明确工作机制与输出形式
+- 周报模板设计与试运行（9月第一周启动）</p>
+<hr />
+<h2>四、下月（9月）关键里程碑预览</h2>
+<table>
+<thead>
+<tr>
+<th style="text-align: center;">O</th>
+<th style="text-align: center;">KR</th>
+<th>里程碑</th>
+<th style="text-align: center;">计划完成时间</th>
+<th style="text-align: center;">责任人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">O1</td>
+<td style="text-align: center;">KR1</td>
+<td>各产线改进路线图细化输出 + 布道师专项培训</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">孙若淮</td>
+</tr>
+<tr>
+<td style="text-align: center;">O1</td>
+<td style="text-align: center;">KR2</td>
+<td>Cospowers试点产线提效数据验证 + CICD完成率70% + 知识库安装率达标</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">孙若淮</td>
+</tr>
+<tr>
+<td style="text-align: center;">O1</td>
+<td style="text-align: center;">KR3</td>
+<td>Q3季度激励首次评选准备</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">孙若淮</td>
+</tr>
+<tr>
+<td style="text-align: center;">O2</td>
+<td style="text-align: center;">KR1</td>
+<td>大客户运营范围确认（GKA+LKA）+ NAC-6300H主动修复发起</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">李进</td>
+</tr>
+<tr>
+<td style="text-align: center;">O2</td>
+<td style="text-align: center;">KR2</td>
+<td>工具整合统一入口上线 + NMC信息收集工具完成</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">李进</td>
+</tr>
+<tr>
+<td style="text-align: center;">O2</td>
+<td style="text-align: center;">KR3</td>
+<td>工单月度分析常态化 + 调研方案设计与技服评审</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">李进</td>
+</tr>
+<tr>
+<td style="text-align: center;">O3</td>
+<td style="text-align: center;">KR1</td>
+<td>首份全产线流程执行率数据输出 + 新硬件效能瓶颈障碍点识别</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">严国贤</td>
+</tr>
+<tr>
+<td style="text-align: center;">O3</td>
+<td style="text-align: center;">KR2</td>
+<td>P2授权+GRAI复盘培训完成 + TL个人成长计划输出</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">严国贤</td>
+</tr>
+<tr>
+<td style="text-align: center;">O3</td>
+<td style="text-align: center;">KR3</td>
+<td>硬件课题根因分析+改进举措设计完成</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">严国贤</td>
+</tr>
+<tr>
+<td style="text-align: center;">O4</td>
+<td style="text-align: center;">KR1</td>
+<td>NMC DFX用例全量自动化+有效Bug≥50 + 场景库与WTP AI联动落地</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">张鹏</td>
+</tr>
+<tr>
+<td style="text-align: center;">O4</td>
+<td style="text-align: center;">KR2</td>
+<td>NMC无损版本1000+案例+TD占比20% + 交换机第一阶段10000条达标</td>
+<td style="text-align: center;">9月底</td>
+<td style="text-align: center;">张鹏</td>
+</tr>
+<tr>
+<td style="text-align: center;">O4</td>
+<td style="text-align: center;">KR3</td>
+<td>质量卡点规则试运行优化</td>
+<td style="text-align: center;">持续</td>
+<td style="text-align: center;">张鹏</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>五、0821会议纪要补充事项</h2>
+<blockquote>
+<p>以下为0821 OKR刷新沟通会议的关键待办与注意事项，纳入本月报跟踪落实：</p>
+</blockquote>
+<h3>5.1 IPD流程建设</h3>
+<ul>
+<li>所有项目必须上IPD系统并严格执行门禁，做到"走好"而非"走过"——已在O3-KR1推进，8月全产线上线</li>
+<li>硬件开发周期缩短作为专项推进，从流程视角挖掘并行环节或引入外部资源——已纳入O3双轨制（KR1流程+KR3课题）</li>
+<li><strong>综管部以IPD流程为主线的多维度协同推进</strong>——串联AI-Native/质量运营/项目管理/测试中心四个维度，围绕主线各节点梳理TOPN事项，以周报形式同步各产线（详见3.3节）</li>
+</ul>
+<h3>5.2 角色认知与权责利</h3>
+<ul>
+<li>每个事项必须有唯一责任人，明确协调权限和考核权利，实现权责利统一——已在梳理各团队关键事项角色分工</li>
+<li>建议小范围实战演练提升协同能力，避免单纯理论培训——纳入P2赋能计划优化方向</li>
+</ul>
+<h3>5.3 质量运营与现网问题</h3>
+<ul>
+<li>建立兜底机制与共性问题主动修复——已在O2-KR1落地运行</li>
+<li><strong>NMC平台作为数通产线统一排障运维中心</strong>——收拢分散在AP、交换机等设备后台的排障入口，后续必须在NMC平台完成统一运维排障（纳入O2-KR2工具化建设方向）</li>
+<li>年底前现网存量问题动态清零（以今年问题为边界）——纳入O3-KR3 QCC持续改进聚焦方向，<strong>待Boss确认后推进</strong></li>
+<li>扩展大客户问题监控范围——9月确认运营范围</li>
+</ul>
+<h3>5.4 测试中心</h3>
+<ul>
+<li>聚焦客户主线场景，提升测试人员客户业务理解（参与交付、技术支持）——纳入O4-KR2方向优化</li>
+<li>设定开发测试比目标（建议1:3），跟踪自动化案例bug发现比例——<strong>待Boss确认后推进</strong></li>
+</ul>
+<h3>5.5 AI赋能与CI/CD</h3>
+<ul>
+<li>8月底输出各产线AI成熟度差距全景图——O1-KR1 8月底里程碑</li>
+<li>复用集团CI/CD平台，不再自建——已确认，AI Hub与集团平台能力不重复建设</li>
+<li>AI门禁嵌入IPD关键环节——纳入O1×O3跨域协同</li>
+</ul>
+<h3>5.6 激励与文化</h3>
+<ul>
+<li>标杆项目短平快激励（2000~5000元项目奖+全院公示）——<strong>待Boss确认后推进</strong></li>
+<li>倡导"追求结果"而非"防御甩锅"的文化——纳入O1-KR3文化营造方向</li>
+</ul>
+<hr />
+<p><em>文档版本：v1.0</em>
+<em>编制时间：2026年8月25日</em>
+<em>数据来源：okr-v9.0-0821.md + 各领域TOP事项计划v2.1/v1.3 + okr刷新沟通会议纪要0821.md</em></p>
+</div>
+</body>
+</html>

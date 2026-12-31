@@ -1,0 +1,5 @@
+interface:
+  display_name: "Tdd Loop"
+  short_description: "Help with Tdd Loop tasks and workflows"
+policy:
+  allow_implicit_invocation: false

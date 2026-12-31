@@ -1,0 +1,36 @@
+{
+  "id": "96948c77-ac3c-49fb-b0ec-78a3d956c45a",
+  "title": "查看当前工作任务",
+  "model": "doubao-seed-2-0-pro-260215",
+  "message_count": 4,
+  "tool_call_count": 1,
+  "input_tokens": 7568,
+  "output_tokens": 85,
+  "started_at": 1788504983.174191,
+  "last_activity_at": 1788504983.5165915,
+  "profile": "default",
+  "source": "cli",
+  "message_count_actual": 4,
+  "messages_preview": [
+    {
+      "role": "user",
+      "content_preview": "[Current task]\n查看当前的工作任务",
+      "timestamp": 1788504983.3649797
+    },
+    {
+      "role": "assistant",
+      "content_preview": "",
+      "timestamp": 1788504990.7265134
+    },
+    {
+      "role": "tool",
+      "content_preview": "{\"todos\": [], \"revision\": 0, \"summary\": {\"total\": 0, \"pending\": 0, \"in_progress\": 0, \"completed\": 0, \"cancelled\": 0}}",
+      "timestamp": 1788504990.8196728
+    },
+    {
+      "role": "assistant",
+      "content_preview": "当前没有进行中的工作任务。需要我帮你创建或规划什么任务吗？",
+      "timestamp": 1788504993.3507812
+    }
+  ]
+}

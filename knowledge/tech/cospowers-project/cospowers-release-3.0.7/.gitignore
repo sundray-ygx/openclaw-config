@@ -1,0 +1,73 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+/docs/evidence/
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+.claude
+.codex
+.costrict
+.cospowers
+/CLAUDE.md
+
+# local design extraction and validation scratch
+/.planning/
+/.tmp-docx-media/
+/benchmark-results/
+/重构顶层文件/
+/cospowers-architecture-spec.html
+/cospowers-design-principles-rfc.html
+/cospowers-design-principles-rfc.md
+/cospowers-v3-promotion.md
+/cospowers-v3-promotion.html
+__pycache__/
+*.pyc
+
+# 本地文档默认不入库；仅保留 README、阶段流程标准、Decompose 开发计划与发版公告模板
+/docs/
+!/docs/
+/docs/*
+!/docs/README.md
+!/docs/standards/
+!/docs/release/
+!/docs/release/*
+!/docs/decompose/
+/docs/decompose/*
+!/docs/decompose/dev/
+/docs/decompose/dev/*
+!/docs/decompose/dev/e2e-seam-explore-finalization-2026-08-13.md
+!/docs/decompose/dev/decompose-execute-evaluate-repair-optimization-development-plan-2026-08-28.md
+
+/.cosknow/*

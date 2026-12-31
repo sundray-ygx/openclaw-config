@@ -1,0 +1,5 @@
+interface:
+  display_name: "Cos TDD Slim"
+  short_description: "Run tasks through a minimal coder + pluggable steps loop"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,33 @@
+{
+  "name": "cosknow",
+  "version": "2.5.3",
+  "description": "AI-driven knowledge base management — pre-analyze and initialize project knowledge repos, update and evaluate docs, publish/pull to the cloud, and query via unified search and knowledge graphs.",
+  "author": {
+    "name": "CosKnow"
+  },
+  "keywords": [
+    "knowledge-base",
+    "documentation",
+    "code-analysis",
+    "rag",
+    "graphify"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CosKnow",
+    "shortDescription": "Init, update, publish, and query project knowledge bases",
+    "longDescription": "Manage an AI-driven knowledge base for any codebase: pre-analyze the project, generate and incrementally update knowledge docs, evaluate and repair quality, publish to and pull from a cloud workspace, and answer questions through unified multi-source search backed by knowledge graphs.",
+    "developerName": "CosKnow",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Initialize a knowledge base for this repository.",
+      "Search the project knowledge base for how authentication is implemented.",
+      "Update the knowledge base after recent code changes.",
+      "Publish the knowledge base to the cloud workspace."
+    ]
+  }
+}

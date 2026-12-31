@@ -1,0 +1,15 @@
+{
+  "name": "cospowers-system-requirements",
+  "description": "CoSpowers system-requirements workflow with run-scoped context, isolated parallel Writers, candidate integration, and complete checklist evaluation",
+  "version": "3.2.17",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "requirements",
+    "system-requirements",
+    "tr2",
+    "workflow"
+  ]
+}

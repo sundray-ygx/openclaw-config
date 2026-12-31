@@ -1,0 +1,5 @@
+interface:
+  display_name: "SDL 安全检查"
+  short_description: "默认扫描修改代码，也支持全仓 SDL 安全检查"
+policy:
+  allow_implicit_invocation: false

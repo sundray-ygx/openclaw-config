@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>业务线OKR全局审视与年底冲刺策略 · 2026Q4</title>
+<style>
+:root{
+  --ink:#1a2233; --ink2:#4a5568; --paper:#f7f4ee; --card:#fffdf8;
+  --green:#1a7f4f; --green-bg:#e6f4ec; --yellow:#b07d10; --yellow-bg:#fdf3dd;
+  --red:#b42318; --red-bg:#fde8e5; --gray:#8a94a6; --gray-bg:#eef0f3;
+  --blue:#1e5fa8; --accent:#0f4c81;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.7;font-size:15px}
+.layout{display:flex;max-width:1280px;margin:0 auto;gap:28px;padding:32px 24px}
+nav{width:230px;flex-shrink:0;position:sticky;top:32px;align-self:flex-start;background:var(--card);border:1px solid #e5e0d5;border-radius:10px;padding:18px 16px}
+nav h3{font-size:12px;color:var(--gray);letter-spacing:2px;margin-bottom:12px}
+nav a{display:block;color:var(--ink2);text-decoration:none;font-size:13.5px;padding:5px 8px;border-radius:6px;margin-bottom:2px}
+nav a:hover{background:#efe9dd;color:var(--accent)}
+nav a.lvl2{padding-left:20px;font-size:12.5px}
+main{flex:1;min-width:0}
+header.hero{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:34px 38px;margin-bottom:26px}
+.hero h1{font-size:26px;letter-spacing:1px;margin-bottom:10px}
+.hero .sub{color:var(--ink2);font-size:13.5px}
+.hero .meta{margin-top:14px;font-size:12.5px;color:var(--gray)}
+section.card{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:30px 36px;margin-bottom:26px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:18px;letter-spacing:.5px}
+h3{font-size:15.5px;margin:20px 0 10px;color:var(--accent)}
+p{margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:12px 0}
+th{background:#efe9dd;color:var(--ink);text-align:left;padding:8px 10px;border:1px solid #e0dacb;font-weight:600;white-space:nowrap}
+td{padding:8px 10px;border:1px solid #e8e2d4;vertical-align:top}
+tr:nth-child(even) td{background:#fbf8f1}
+.tag{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.t-green{background:var(--green-bg);color:var(--green)}
+.t-yellow{background:var(--yellow-bg);color:var(--yellow)}
+.t-red{background:var(--red-bg);color:var(--red)}
+.t-gray{background:var(--gray-bg);color:var(--gray)}
+.t-blue{background:#e3edf8;color:var(--blue)}
+.callout{border-radius:8px;padding:14px 18px;margin:14px 0;font-size:13.5px}
+.callout.warn{background:var(--yellow-bg);border-left:4px solid var(--yellow)}
+.callout.danger{background:var(--red-bg);border-left:4px solid var(--red)}
+.callout.info{background:#e3edf8;border-left:4px solid var(--blue)}
+.callout b{font-weight:700}
+.legend{font-size:12.5px;color:var(--ink2);margin-bottom:14px}
+.legend .tag{margin-right:4px}
+.score-strip{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.score-card{flex:1;min-width:150px;background:#fbf8f1;border:1px solid #e8e2d4;border-radius:10px;padding:14px 16px;text-align:center}
+.score-card .line{font-size:13px;font-weight:700;margin-bottom:4px}
+.score-card .note{font-size:11.5px;color:var(--ink2)}
+.big{font-size:20px}
+ol.tight,ul.tight{padding-left:22px}
+ol.tight li,ul.tight li{margin-bottom:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:900px){.layout{flex-direction:column}nav{position:static;width:auto}.grid2{grid-template-columns:1fr}}
+footer{color:var(--gray);font-size:12px;text-align:center;padding:10px 0 30px}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<h3>目 录</h3>
+<a href="#s1">① 全局红绿灯总表</a>
+<a href="#s2">② 跨线共性问题</a>
+<a href="#s3">③ 冲刺策略</a>
+<a class="lvl2" href="#s3a">A 立即干预</a>
+<a class="lvl2" href="#s3b">B 正式调基</a>
+<a class="lvl2" href="#s3c">C 关键节点盯守</a>
+<a class="lvl2" href="#s3d">D 管理机制补课</a>
+<a href="#s4">④ 口径与证据说明</a>
+</nav>
+<main>
+
+<header class="hero">
+<h1>📨 业务线 OKR 全局审视与年底冲刺策略</h1>
+<div class="sub">以结果为导向 · H2 OKR 为唯一基准 · 9/10月月报为进展证据</div>
+<div class="meta">审视时点：2026-11-05 ｜ 覆盖：IPSIP / NMC / 交换机 / 会议主机 / 无线 / 硬件研发部 / 综合管理部（7线）｜ 依据：《OKR全局审视与年底冲刺策略-会议纪要》</div>
+</header>
+
+<section class="card" id="s1">
+<h2>① 全局红绿灯总表</h2>
+<div class="legend">
+<span class="tag t-green">✅ 已达成/超额</span>
+<span class="tag t-green">🟢 正常推进</span>
+<span class="tag t-yellow">🟡 有风险</span>
+<span class="tag t-red">🔴 严重滞后</span>
+<span class="tag t-gray">⚪ 月报无证据</span>
+</div>
+
+<div class="score-strip">
+<div class="score-card"><div class="line t-green big">综管部 🟢</div><div class="note">整体最好，质量运营超基准</div></div>
+<div class="score-card"><div class="line t-green big">NMC 🟢</div><div class="note">集群/无损提前，局部🟡</div></div>
+<div class="score-card"><div class="line t-yellow big">交换机 🟡</div><div class="note">质量实，业绩支撑零对账</div></div>
+<div class="score-card"><div class="line t-yellow big">硬件研发部 🟡</div><div class="note">2在轨/3偏航，降本改道</div></div>
+<div class="score-card"><div class="line t-yellow big">无线 🟡</div><div class="note">AI最快，洞察维度缺口大</div></div>
+<div class="score-card"><div class="line t-red big">IPSIP 🔴</div><div class="note">3降级+2延期，偏差最大</div></div>
+<div class="score-card"><div class="line t-red big">会议主机 🔴</div><div class="note">证据链最弱，覆盖≈38%</div></div>
+</div>
+
+<table>
+<tr><th style="width:9%">业务线</th><th style="width:8%">总体</th><th style="width:38%">亮点</th><th style="width:45%">主要差距 / 风险</th></tr>
+<tr><td><b>综合管理部</b></td><td><span class="tag t-green">🟢</span></td>
+<td>质量运营超基准（大客户2→10家、兜底闭环87%）；NMC自动化1073用例100%（目标50%）、TD占比34.44%（目标20%）；双奖激励兑现，补上H1激励缺失</td>
+<td>成熟度三周无升档、改进路线图滞后1-2个月；端到端提效度量报告未出（H1遗留，看板23指标仅对接10个）；客户场景库24/40+；<b>月报KR权重与v9.0基准漂移</b></td></tr>
+<tr><td><b>NMC</b></td><td><span class="tag t-green">🟢</span></td>
+<td>集群1.0发布转运营（46客户反馈44认可）；控制器无损10-23预发布提前达成；制造业Beta 4家（目标3）超额；AI提效90%远超目标；专利6/10按节奏</td>
+<td>易用性3大场景仅1类进Q4开发（范围收窄2/3）；LDAP认证从9/22滑至11/22；排障效率-30%/-50%无实测数据；网安融合标杆0/2落地；4家Beta均未实际交付；1:2后备有缺口</td></tr>
+<tr><td><b>交换机</b></td><td><span class="tag t-yellow">🟡</span></td>
+<td>标准化交付超额（问题6.3→2个/月，降约70% vs 目标-20%）；排障Agent发布技服并接入已知问题库；AI-Native亮点多（命令行提效2/3、MLAG 540案例）</td>
+<td><b>业绩支撑O3（4.1亿）月报零对账</b>，10.20主打方案节点已过无交付证据；SONiC兜底商用方案10.30达标节点零记录；组织建设3KR零对账；质量+SONiC人力超50%，12C重启P1挤占资源</td></tr>
+<tr><td><b>硬件研发部</b></td><td><span class="tag t-yellow">🟡</span></td>
+<td>供应工具与机制双突破（AI原理图审查3周上线、PCN预警落地）；WiFi8全行业AP立项转落地、400G智算已立项；国产化框降本达标（10/12评审通过）</td>
+<td><b>智恒星降本20%方案推倒重来</b>转WiFi8 1分8，市场端不看好，11/15立项评审是生死节点；WIFI7 AP降本无空间；批次事故定义未签字（年底零事故无尺子）；12C/光模块根因未闭环</td></tr>
+<tr><td><b>无线</b></td><td><span class="tag t-yellow">🟡</span></td>
+<td>O3 AI-Native进展最快（知识库100%准确率、代码审查CI全覆盖、DFS提效50%+）；深信服融合aTrust beta按计划</td>
+<td><b>制造业战略洞察为最大缺口</b>（决策门/报告/客户验证均未启动）；O3-KR4新产品导入自认无法达成；高密-30%度量口径"待定"无法评价；O2质量四KR、O4组织均为跟踪盲区；RoF2.0两度顺延</td></tr>
+<tr><td><b>IPSIP</b></td><td><span class="tag t-red">🔴</span></td>
+<td>校招培养基本达成（3人全部转正）；SNMP做包自助工具已出</td>
+<td><b>3项主动战略降级</b>（AIoT标杆推迟2027、稳定性专项组取消、客户走访暂停）+<b>2项被动延期</b>（AI自动化率60%硬缺口、对接工具v1.0未达成）；订单同比-2.75%，长线KR全部让路；M1标杆案例达成概率低</td></tr>
+<tr><td><b>会议主机</b></td><td><span class="tag t-red">🔴</span></td>
+<td>投屏器兜底方案3.8.1；客群PMF验证（183客户/20有需求，71%）</td>
+<td><b>月报证据覆盖率仅≈38%</b>，业务经营3项KR（商机3000W/区域落地/5家渠道）全链路空白；投屏启动10s vs 友商2-3s；SI-WM20-AV认证堵死腾讯系入口；AI录制+纪要因人力不足搁置；组织建设自评20%（四维最低）</td></tr>
+</table>
+</section>
+
+<section class="card" id="s2">
+<h2>② 跨线共性问题（比单线偏差更值得关注）</h2>
+<ol class="tight">
+<li><b>度量悬空是最大通病。</b>无线高密-30%口径待定、硬件周期基线/批次事故定义/供应阈值未定、NMC排障效率无实测、会议主机AI度量全面缺失、IPSIP自动化率无基线——多条线的KR「目标写了，尺子没有」，年底将无法客观评分。</li>
+<li><b>"主动降级"与"被动延期"混在"推进中"里。</b>IPSIP最典型（9月刷新降级3项，月报仍写"推进中"，10月才首次出现"已延期"标记）。月报表述系统性淡化状态。</li>
+<li><b>月报对账覆盖不全。</b>交换机业绩支撑/组织建设整维度零对账、无线O2/O4盲区、会议主机月报实为技术研讨纪要——月度例会尚未成为全部线的OKR检视载体。</li>
+<li><b>长线KR为经营压力让路。</b>IPSIP（订单-2.75%）、交换机（人力超50%投质量+SONiC）均出现贴近签单的KR保优先级、AI/长线KR让路的模式，需确认是"主动取舍"还是"被动滑落"。</li>
+<li><b>跨产线/跨部门依赖成延期主因。</b>NMC远程抓包（AP/SW无人力）、无线新产品导入（待5937）、硬件WiFi7 AP（电子料行情）——超出单线可控，需上升体系层面协调。</li>
+</ol>
+<div class="callout danger"><b>会议纪要对应项提醒：</b>纪要要求「对差距较大的业务线及时提醒并推动快速完善」「剩余两个月聚焦短期投入能产生效果的关键环节」。按本轮审视，<b>IPSIP 与会议主机为差距最大两线</b>，交换机的业绩支撑对账空白属"提醒后可快速补齐"型，建议优先安排。</div>
+</section>
+
+<section class="card" id="s3">
+<h2>③ 年底冲刺策略（12月底可收口视角）</h2>
+
+<h3 id="s3a">A 类 · 立即干预（资源再平衡，12月有产出）</h3>
+<table>
+<tr><th style="width:5%">#</th><th style="width:30%">事项</th><th style="width:10%">业务线</th><th>建议动作</th></tr>
+<tr><td>1</td><td>业绩支撑O3 + SONiC兜底方案对账空白</td><td>交换机</td><td>月度例会强制补O3对账；追问兜底商用方案10.30节点真实状态；确认制造业主打方案交付物</td></tr>
+<tr><td>2</td><td>O3自动化率60%硬缺口；无专项组的"故障率降20%"</td><td>IPSIP</td><td>11月布道师策略重构须输出可收敛的年底承诺值；O2-KR1正式调基或撤目标，避免悬空指标</td></tr>
+<tr><td>3</td><td>高密-30%口径未拍定；O2/O4跟踪盲区</td><td>无线</td><td>立即拍定可量化指标，否则年底该KR无法评价；O2四KR+O4做一次专项盘点</td></tr>
+<tr><td>4</td><td>三项口径定死（批次事故定义/供应阈值/周期基线）</td><td>硬件研发部</td><td>已列入11月第一周纠偏，督办至签字</td></tr>
+<tr><td>5</td><td>月报权重与v9.0基准漂移</td><td>综合管理部</td><td>11月对齐回基准或正式变更记录，否则年底加权评分失真</td></tr>
+</table>
+
+<h3 id="s3b">B 类 · 正式调基（避免年终"名义不达"）</h3>
+<ul class="tight">
+<li><b>无线：</b>O3-KR4新产品导入（自认无法达成）、制造业战略洞察（建议降级为"中场版报告"）</li>
+<li><b>IPSIP：</b>O1-KR2 AIoT标杆（已推迟2027）、M1标杆案例、O4-KR1客户走访（已暂停，补正式记录）</li>
+<li><b>会议主机：</b>AI会议录制+纪要KR3（人力不足事实搁置）——正式降级或补人，避免挂空目标</li>
+</ul>
+
+<h3 id="s3c">C 类 · 盯死关键节点（11-12月生死线）</h3>
+<table>
+<tr><th style="width:12%">日期</th><th style="width:56%">事项</th><th style="width:14%">业务线</th><th style="width:18%">性质</th></tr>
+<tr><td><b>11-06</b></td><td>SW-Chassis 3.8.3 兜底补丁发布（12C重启P1，博通MSI中断丢失）</td><td>交换机</td><td><span class="tag t-red">P1攻关</span></td></tr>
+<tr><td><b>11-07</b></td><td>TS79-LC-24T18X 首版样机补齐（本月唯一逾期）</td><td>硬件研发部</td><td><span class="tag t-yellow">硬卡点</span></td></tr>
+<tr><td><b>11-15</b></td><td>智恒星 WiFi8 1分8 立项评审（须拿到市场结论）</td><td>硬件研发部</td><td><span class="tag t-red">生死节点</span></td></tr>
+<tr><td><b>11-15</b></td><td>发布项自动化达 80%（当前62%）</td><td>NMC</td><td><span class="tag t-yellow">冲刺</span></td></tr>
+<tr><td><b>11-22</b></td><td>LDAP 认证问题收口（已滑期2个月）</td><td>NMC</td><td><span class="tag t-yellow">延期收口</span></td></tr>
+<tr><td><b>11-30</b></td><td>根因闭环硬考核（12C重启、RS6800光模块给结论）</td><td>硬件研发部</td><td><span class="tag t-yellow">考核</span></td></tr>
+<tr><td><b>12-30</b></td><td>SONiC P0 清零（自评"风险大"）→ 迭代0 Beta</td><td>交换机</td><td><span class="tag t-red">高风险</span></td></tr>
+<tr><td><b>12-31</b></td><td>O2质量量化指标验证（缺陷流出率/自愈成功率/定位周期）</td><td>无线</td><td><span class="tag t-yellow">验证</span></td></tr>
+</table>
+
+<h3 id="s3d">D 类 · 管理机制补课（Q4复盘前落实）</h3>
+<ol class="tight">
+<li>月度例会强制对账全部O/KR，禁止整维度沉默（交换机O3/O5为反例）。</li>
+<li>KR必须带度量基线立项；"口径待定"的KR不得进入年底评分（或按DNF单列）。</li>
+<li>月报状态表述标准化：✅/🟢/🟡/🔴 + 主动降级/被动延期双归因。</li>
+<li>跨产线依赖项上升体系例会跟踪（NMC抓包、无线5937、电子料行情）。</li>
+</ol>
+<div class="callout info"><b>与看板建设的衔接：</b>会议纪要待办#1提出「基于度量数据建设看板、与产线对齐」。本轮发现的"度量悬空"清单（无线口径、硬件基线、NMC实测、会议主机AI度量）可直接作为看板第一批对齐字段。</div>
+</section>
+
+<section class="card" id="s4">
+<h2>④ 口径与证据说明</h2>
+<ul class="tight">
+<li>全部结论均标注月报证据来源；⚪ 项为月报无证据（含真实空白与月报未覆盖两种可能），分线报告中已区分。</li>
+<li>会议主机、交换机业绩支撑等低覆盖率本身即审视发现，不代表该线必然未执行——需按建议补数据后定级。</li>
+<li>H1→H2口径演进（如NMC"降30%"→"100%解决"、无线O1-KR2换口径、IPSIP 9月中段刷新降级）已在分线报告单列；<b>完成度计算一律以H2口径为准</b>。</li>
+<li>分线明细：见同目录 <code>分线差异分析/</code> 下7份报告；原始材料文本化产物见 <code>中间产物/</code>。</li>
+</ul>
+</section>
+
+<footer>业务线OKR全局审视 · 2026Q4 · 生成于 2026-11-05</footer>
+</main>
+</div>
+</body>
+</html>

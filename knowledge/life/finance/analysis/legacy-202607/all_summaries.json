@@ -1,0 +1,307 @@
+{
+  "yearly": {
+    "2024": {
+      "count": 1,
+      "total_income": 54559.56,
+      "total_expense": 15431.74,
+      "total_profit": 39127.82,
+      "avg_income": 54559.56,
+      "avg_expense": 15431.74,
+      "avg_profit": 39127.82,
+      "savings_rate": 71.71579096312361,
+      "expense_income_ratio": 28.284209036876394,
+      "expense_volatility": 0,
+      "expense_categories": {
+        "日常开支": 8208.0,
+        "购物": 4654.0,
+        "餐饮": 1159.0,
+        "人情礼节": 868.0,
+        "交通": 543.0
+      },
+      "income_categories": {
+        "工资": 50000.0,
+        "福利": 4366.0,
+        "其他": 600.0
+      },
+      "monthly_essential": 9910.0,
+      "passive_income_monthly": 0.0,
+      "passive_income_ratio": 0.0,
+      "financial_freedom": 0.0,
+      "emergency_fund_months": 3.948316851664985
+    },
+    "2025": {
+      "count": 12,
+      "total_income": 641973.71,
+      "total_expense": 309623.05000000005,
+      "total_profit": 332350.66000000003,
+      "avg_income": 53497.809166666666,
+      "avg_expense": 25801.920833333337,
+      "avg_profit": 27695.888333333336,
+      "savings_rate": 51.77013557143953,
+      "expense_income_ratio": 48.22986442856049,
+      "expense_volatility": 71.59996232874278,
+      "expense_categories": {
+        "购物": 83216.0,
+        "日常开支": 138866.0,
+        "人情礼节": 14458.0,
+        "交通": 16615.0,
+        "健康": 9656.0,
+        "餐饮": 8128.0,
+        "教育": 273.0,
+        "科技": 768.0,
+        "旅行": 3051.0,
+        "娱乐": 258.0
+      },
+      "income_categories": {
+        "工资": 455000.0,
+        "奖金": 44000.0,
+        "福利": 55430.0,
+        "其他": 30035.0,
+        "投资": 48657.0
+      },
+      "monthly_essential": 14438.75,
+      "passive_income_monthly": 4054.75,
+      "passive_income_ratio": 7.57928233540903,
+      "financial_freedom": 15.71491528166265,
+      "emergency_fund_months": 23.017966236689468
+    },
+    "2026": {
+      "count": 6,
+      "total_income": 429475.73,
+      "total_expense": 157274.29,
+      "total_profit": 272201.44,
+      "avg_income": 71579.28833333333,
+      "avg_expense": 26212.381666666668,
+      "avg_profit": 45366.90666666667,
+      "savings_rate": 63.37993534582269,
+      "expense_income_ratio": 36.62006465417732,
+      "expense_volatility": 16.255622906504673,
+      "expense_categories": {
+        "日常开支": 95000.0,
+        "购物": 29716.0,
+        "交通": 7353.0,
+        "人情礼节": 26185.0,
+        "健康": 2072.0,
+        "餐饮": 2460.0,
+        "科技": 985.0,
+        "旅行": 221.0,
+        "娱乐": 268.0
+      },
+      "income_categories": {
+        "工资": 232100.0,
+        "房租": 31779.679999999997,
+        "福利": 20454.0,
+        "其他": 2392.5899999999997,
+        "奖金": 110000.0,
+        "公积金": 22575.15,
+        "投资": 183.14
+      },
+      "monthly_essential": 17814.166666666668,
+      "passive_income_monthly": 5327.136666666666,
+      "passive_income_ratio": 7.44228783312156,
+      "financial_freedom": 20.322978409249217,
+      "emergency_fund_months": 15.280054638162511
+    }
+  },
+  "quarterly": {
+    "2025Q1": {
+      "count": 3,
+      "total_income": 198217.63,
+      "total_expense": 58557.38,
+      "total_profit": 139660.25,
+      "avg_income": 66072.54333333333,
+      "avg_expense": 19519.126666666667,
+      "avg_profit": 46553.416666666664,
+      "savings_rate": 70.45803645215615,
+      "expense_income_ratio": 29.541963547843853,
+      "expense_volatility": 18.877462930849276,
+      "expense_categories": {
+        "购物": 19646.0,
+        "日常开支": 24090.0,
+        "人情礼节": 7711.0,
+        "交通": 3202.0,
+        "健康": 60.0,
+        "餐饮": 3140.0,
+        "教育": 172.0,
+        "科技": 99.0
+      },
+      "income_categories": {
+        "工资": 131000.0,
+        "奖金": 44000.0,
+        "福利": 19732.0,
+        "其他": 2337.0,
+        "投资": 657.0
+      },
+      "monthly_essential": 10164.0,
+      "passive_income_monthly": 219.0,
+      "passive_income_ratio": 0.3314538671459244,
+      "financial_freedom": 1.1219764272240322,
+      "emergency_fund_months": 13.740677882723338
+    },
+    "2025Q2": {
+      "count": 3,
+      "total_income": 146792.81,
+      "total_expense": 59619.53,
+      "total_profit": 87173.28,
+      "avg_income": 48930.93666666667,
+      "avg_expense": 19873.176666666666,
+      "avg_profit": 29057.76,
+      "savings_rate": 59.38525190709273,
+      "expense_income_ratio": 40.61474809290728,
+      "expense_volatility": 19.3953269137866,
+      "expense_categories": {
+        "购物": 20642.0,
+        "日常开支": 23768.0,
+        "交通": 3150.0,
+        "旅行": 882.0,
+        "餐饮": 896.0,
+        "健康": 5132.0,
+        "人情礼节": 1870.0,
+        "科技": 550.0,
+        "娱乐": 258.0
+      },
+      "income_categories": {
+        "工资": 113000.0,
+        "福利": 13098.0,
+        "其他": 21149.0
+      },
+      "monthly_essential": 10982.0,
+      "passive_income_monthly": 0.0,
+      "passive_income_ratio": 0.0,
+      "financial_freedom": 0.0,
+      "emergency_fund_months": 7.937832817337461
+    },
+    "2025Q3": {
+      "count": 3,
+      "total_income": 125015.45000000001,
+      "total_expense": 66184.43,
+      "total_profit": 58831.020000000004,
+      "avg_income": 41671.81666666667,
+      "avg_expense": 22061.476666666666,
+      "avg_profit": 19610.34,
+      "savings_rate": 47.05899950766085,
+      "expense_income_ratio": 52.94100049233914,
+      "expense_volatility": 25.70857124538264,
+      "expense_categories": {
+        "日常开支": 25290.0,
+        "购物": 24791.0,
+        "交通": 5969.0,
+        "健康": 1824.0,
+        "餐饮": 2869.0,
+        "人情礼节": 2547.0,
+        "旅行": 2169.0
+      },
+      "income_categories": {
+        "工资": 108000.0,
+        "福利": 13746.0,
+        "其他": 2842.0
+      },
+      "monthly_essential": 11984.0,
+      "passive_income_monthly": 0.0,
+      "passive_income_ratio": 0.0,
+      "financial_freedom": 0.0,
+      "emergency_fund_months": 4.909130507343124
+    },
+    "2025Q4": {
+      "count": 3,
+      "total_income": 171947.82,
+      "total_expense": 125261.71,
+      "total_profit": 46686.11,
+      "avg_income": 57315.94,
+      "avg_expense": 41753.903333333335,
+      "avg_profit": 15562.036666666667,
+      "savings_rate": 27.15132416334211,
+      "expense_income_ratio": 72.84867583665789,
+      "expense_volatility": 86.4154829979083,
+      "expense_categories": {
+        "日常开支": 65718.0,
+        "购物": 18137.0,
+        "交通": 4294.0,
+        "健康": 2640.0,
+        "人情礼节": 2330.0,
+        "餐饮": 1223.0,
+        "科技": 119.0,
+        "教育": 101.0
+      },
+      "income_categories": {
+        "工资": 103000.0,
+        "福利": 8854.0,
+        "其他": 3707.0,
+        "投资": 48000.0
+      },
+      "monthly_essential": 24625.0,
+      "passive_income_monthly": 16000.0,
+      "passive_income_ratio": 27.91544551131849,
+      "financial_freedom": 38.31977066255921,
+      "emergency_fund_months": 1.8958826395939086
+    },
+    "2026Q1": {
+      "count": 3,
+      "total_income": 281609.87,
+      "total_expense": 83996.19,
+      "total_profit": 197613.68,
+      "avg_income": 93869.95666666667,
+      "avg_expense": 27998.73,
+      "avg_profit": 65871.22666666667,
+      "savings_rate": 70.17285296143918,
+      "expense_income_ratio": 29.82714703856083,
+      "expense_volatility": 20.82688391581954,
+      "expense_categories": {
+        "日常开支": 48000.0,
+        "购物": 12241.0,
+        "交通": 2924.0,
+        "人情礼节": 25485.0,
+        "健康": 1527.0,
+        "餐饮": 640.0,
+        "科技": 296.0
+      },
+      "income_categories": {
+        "工资": 122200.0,
+        "房租": 17574.0,
+        "福利": 20454.0,
+        "其他": 1308.53,
+        "奖金": 110000.0
+      },
+      "monthly_essential": 17697.0,
+      "passive_income_monthly": 5858.0,
+      "passive_income_ratio": 6.240548316008952,
+      "financial_freedom": 20.92237755069605,
+      "emergency_fund_months": 11.166507317624456
+    },
+    "2026Q2": {
+      "count": 3,
+      "total_income": 147865.86,
+      "total_expense": 73278.1,
+      "total_profit": 74587.76000000001,
+      "avg_income": 49288.619999999995,
+      "avg_expense": 24426.033333333336,
+      "avg_profit": 24862.58666666667,
+      "savings_rate": 50.44285408410028,
+      "expense_income_ratio": 49.55714591589973,
+      "expense_volatility": 5.512851445724151,
+      "expense_categories": {
+        "日常开支": 47000.0,
+        "购物": 17475.0,
+        "交通": 4429.0,
+        "餐饮": 1820.0,
+        "健康": 545.0,
+        "科技": 689.0,
+        "人情礼节": 700.0,
+        "旅行": 221.0,
+        "娱乐": 268.0
+      },
+      "income_categories": {
+        "工资": 109900.0,
+        "公积金": 22575.15,
+        "房租": 14205.68,
+        "其他": 1084.06,
+        "投资": 183.14
+      },
+      "monthly_essential": 17931.333333333332,
+      "passive_income_monthly": 4796.2733333333335,
+      "passive_income_ratio": 9.730995376485147,
+      "financial_freedom": 19.635907590398766,
+      "emergency_fund_months": 4.159632672788788
+    }
+  }
+}

@@ -1,0 +1,2197 @@
+Message-ID: <1217994378.1669.1795490352425.JavaMail.confluence3@ubuntu>
+Subject: Exported From Confluence
+MIME-Version: 1.0
+Content-Type: multipart/related; 
+	boundary="----=_Part_1668_966920379.1795490352422"
+
+------=_Part_1668_966920379.1795490352422
+Content-Type: text/html; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+Content-Location: file:///C:/exported.html
+
+<html xmlns:o=3D'urn:schemas-microsoft-com:office:office'
+      xmlns:w=3D'urn:schemas-microsoft-com:office:word'
+      xmlns:v=3D'urn:schemas-microsoft-com:vml'
+      xmlns=3D'urn:w3-org-ns:HTML'>
+<head>
+    <meta http-equiv=3D"Content-Type" content=3D"text/html; charset=3Dutf-8=
+">
+    <title>=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=A5-=
+20061116=E5=91=A8</title>
+    <!--[if gte mso 9]>
+    <xml>
+        <o:OfficeDocumentSettings>
+            <o:TargetScreenSize>1024x640</o:TargetScreenSize>
+            <o:PixelsPerInch>72</o:PixelsPerInch>
+            <o:AllowPNG/>
+        </o:OfficeDocumentSettings>
+        <w:WordDocument>
+            <w:View>Print</w:View>
+            <w:Zoom>90</w:Zoom>
+            <w:DoNotOptimizeForBrowser/>
+        </w:WordDocument>
+    </xml>
+    <![endif]-->
+    <style>
+                <!--
+        @page Section1 {
+            size: 8.5in 11.0in;
+            margin: 1.0in;
+            mso-header-margin: .5in;
+            mso-footer-margin: .5in;
+            mso-paper-source: 0;
+        }
+
+        table {
+            border: solid 1px;
+            border-collapse: collapse;
+        }
+
+        table td, table th {
+            border: solid 1px;
+            padding: 5px;
+        }
+
+        td {
+            page-break-inside: avoid;
+        }
+
+        tr {
+            page-break-after: avoid;
+        }
+
+        div.Section1 {
+            page: Section1;
+        }
+
+        /* Confluence print stylesheet. Common to all themes for print medi=
+a */
+/* Full of !important until we improve batching for print CSS */
+
+@media print {
+    #main {
+        padding-bottom: 1em !important; /* The default padding of 6em is to=
+o much for printouts */
+    }
+
+    body {
+        font-family: Arial, Helvetica, FreeSans, sans-serif;
+        font-size: 10pt;
+        line-height: 1.2;
+    }
+
+    body, #full-height-container, #main, #page, #content, .has-personal-sid=
+ebar #content {
+        background: #fff !important;
+        color: #000 !important;
+        border: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        min-height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+    }
+
+    a, a:link, a:visited, a:focus, a:hover, a:active {
+        color: #000;
+    }
+
+    #content h1,
+    #content h2,
+    #content h3,
+    #content h4,
+    #content h5,
+    #content h6 {
+        font-family: Arial, Helvetica, FreeSans, sans-serif;
+        page-break-after: avoid;
+    }
+
+    pre {
+        font-family: Monaco, "Courier New", monospace;
+    }
+
+    #header,
+    .aui-header-inner,
+    #navigation,
+    #sidebar,
+    .sidebar,
+    #personal-info-sidebar,
+    .ia-fixed-sidebar,
+    .page-actions,
+    .navmenu,
+    .ajs-menu-bar,
+    .noprint,
+    .inline-control-link,
+    .inline-control-link a,
+    a.show-labels-editor,
+    .global-comment-actions,
+    .comment-actions,
+    .quick-comment-container,
+    #addcomment {
+        display: none !important;
+    }
+
+    /* CONF-28544 cannot print multiple pages in IE */
+    #splitter-content {
+        position: relative !important;
+    }
+
+    .comment .date::before {
+        content: none !important; /* remove middot for print view */
+    }
+
+    h1.pagetitle img {
+        height: auto;
+        width: auto;
+    }
+
+    .print-only {
+        display: block;
+    }
+
+    #footer {
+        position: relative !important; /* CONF-17506 Place the footer at en=
+d of the content */
+        margin: 0;
+        padding: 0;
+        background: none;
+        clear: both;
+    }
+
+    #poweredby {
+        border-top: none;
+        background: none;
+    }
+
+    #poweredby li.print-only {
+        display: list-item;
+        font-style: italic;
+    }
+
+    #poweredby li.noprint {
+        display: none;
+    }
+
+    /* no width controls in print */
+    .wiki-content .table-wrap,
+    .wiki-content p,
+    .panel .codeContent,
+    .panel .codeContent pre,
+    .image-wrap {
+        overflow: visible !important;
+    }
+
+    /* TODO - should this work? */
+    #children-section,
+    #comments-section .comment,
+    #comments-section .comment .comment-body,
+    #comments-section .comment .comment-content,
+    #comments-section .comment p {
+        page-break-inside: avoid;
+    }
+
+    #page-children a {
+        text-decoration: none;
+    }
+
+    /**
+     hide twixies
+
+     the specificity here is a hack because print styles
+     are getting loaded before the base styles. */
+    #comments-section.pageSection .section-header,
+    #comments-section.pageSection .section-title,
+    #children-section.pageSection .section-header,
+    #children-section.pageSection .section-title,
+    .children-show-hide {
+        padding-left: 0;
+        margin-left: 0;
+    }
+
+    .children-show-hide.icon {
+        display: none;
+    }
+
+    /* personal sidebar */
+    .has-personal-sidebar #content {
+        margin-right: 0px;
+    }
+
+    .has-personal-sidebar #content .pageSection {
+        margin-right: 0px;
+    }
+
+    .no-print, .no-print * {
+        display: none !important;
+    }
+}
+-->
+    </style>
+</head>
+<body>
+    <h1>=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=A5-200=
+61116=E5=91=A8</h1>
+    <div class=3D"Section1">
+        <p><style type=3D"text/css">/*<![CDATA[*/
+div.rbtoc1795490352341 {padding: 0px;}
+div.rbtoc1795490352341 ul {list-style: disc;margin-left: 0px;}
+div.rbtoc1795490352341 li {margin-left: 0px;padding-left: 0px;}
+
+/*]]>*/</style></p>
+<div class=3D"toc-macro rbtoc1795490352341">=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=
+=E6=8A=A5-20061116=E5=91=A8-1=E3=80=81=E6=B5=81=E7=A8=8B=E9=98=B6=E6=AE=B5=
+=E5=AE=A1=E8=AE=A1">1=E3=80=81=E6=B5=81=E7=A8=8B=E9=98=B6=E6=AE=B5=E5=AE=A1=
+=E8=AE=A1</a></li>=20
+<li><a href=3D"#id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=
+=E6=8A=A5-20061116=E5=91=A8-2=E3=80=81IPD=E9=A1=B9=E7=9B=AE=E6=B5=81=E7=A8=
+=8B=E5=BB=BA=E8=AE=BE=E6=94=B9=E8=BF=9B">2=E3=80=81IPD=E9=A1=B9=E7=9B=AE=E6=
+=B5=81=E7=A8=8B=E5=BB=BA=E8=AE=BE=E6=94=B9=E8=BF=9B</a>=20
+<ul class=3D"toc-indentation">=20
+<li><a href=3D"#id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=
+=E6=8A=A5-20061116=E5=91=A8-=E2=91=A0AINative=E5=85=B3=E9=94=AE=E4=BA=8B=E9=
+=A1=B9=E8=BF=9B=E5=B1=95=E5=8F=8A=E8=AE=A1=E5=88=92">=E2=91=A0 AI Native=E5=
+=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=E5=B1=95=E5=8F=8A=E8=AE=A1=E5=88=
+=92</a></li>=20
+<li><a href=3D"#id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=
+=E6=8A=A5-20061116=E5=91=A8-=E2=91=A1=E8=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=
+=E7=9B=B8=E5=85=B3=E5=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=E8=A1=8C=E5=
+=8F=8A=E4=B8=8B=E5=91=A8=E8=AE=A1=E5=88=92">=E2=91=A1 =E8=B4=A8=E9=87=8F=E8=
+=BF=90=E8=90=A5=E7=9B=B8=E5=85=B3=E5=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=
+=9B=E8=A1=8C=E5=8F=8A=E4=B8=8B=E5=91=A8=E8=AE=A1=E5=88=92</a></li>=20
+<li><a href=3D"#id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=
+=E6=8A=A5-20061116=E5=91=A8-=E2=91=A2=E6=B5=8B=E8=AF=95=E6=95=88=E8=83=BD=
+=E6=8F=90=E5=8D=87=E7=9B=B8=E5=85=B3=E5=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=
+=BF=9B=E8=A1=8C=E5=8F=8A=E4=B8=8B=E5=91=A8=E8=AE=A1=E5=88=92">=E2=91=A2 =E6=
+=B5=8B=E8=AF=95=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=87=E7=9B=B8=E5=85=B3=E5=85=
+=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=E8=A1=8C=E5=8F=8A=E4=B8=8B=E5=91=A8=
+=E8=AE=A1=E5=88=92</a></li>=20
+</ul> </li>=20
+<li><a href=3D"#id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=
+=E6=8A=A5-20061116=E5=91=A8-4=E3=80=81=E9=A1=B9=E7=9B=AE=E7=BA=A2=E9=BB=91=
+=E4=BA=8B=E4=BB=B6">4=E3=80=81=E9=A1=B9=E7=9B=AE=E7=BA=A2=E9=BB=91=E4=BA=8B=
+=E4=BB=B6</a></li>=20
+</ul>=20
+</div>
+<p></p>
+<h3 id=3D"id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=
+=A5-20061116=E5=91=A8-1=E3=80=81=E6=B5=81=E7=A8=8B=E9=98=B6=E6=AE=B5=E5=AE=
+=A1=E8=AE=A1">1=E3=80=81=E6=B5=81=E7=A8=8B=E9=98=B6=E6=AE=B5=E5=AE=A1=E8=AE=
+=A1</h3>
+<div class=3D"table-wrap">
+<table class=3D"wrapped fixed-table confluenceTable">
+<colgroup>
+<col style=3D"width: 201.0px;">=20
+<col style=3D"width: 302.0px;">=20
+<col style=3D"width: 562.0px;">
+<col style=3D"width: 664.0px;">=20
+</colgroup>
+<tbody>
+<tr>
+<th class=3D"confluenceTh">=E9=A1=B9=E7=9B=AE</th>
+<th class=3D"confluenceTh">=E5=BD=93=E5=89=8D=E9=98=B6=E6=AE=B5</th>
+<th colspan=3D"1" class=3D"confluenceTh">=E7=94=B5=E5=AD=90=E6=B5=81</th>
+<th class=3D"confluenceTh">=E6=B5=81=E7=A8=8B=E8=BF=9B=E5=BA=A6</th>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd"><span style=3D"color: rgb(0,0,0);"=
+><a rel=3D"nofollow"><span style=3D"color: rgb(0,0,0);">=E6=99=BA=E7=AE=97=
+=E4=BA=A4=E6=8D=A2=E6=9C=BA=E9=A1=B9=E7=9B=AE</span></a></span></td>
+<td colspan=3D"1" class=3D"confluenceTd">=E7=AB=8B=E9=A1=B9=E9=98=B6=E6=AE=
+=B5</td>
+<td colspan=3D"1" class=3D"confluenceTd"><a href=3D"https://ipd.atrust.sang=
+for.com/ipd/project/103277/overview?version=3D14658&amp;stage=3D16752" clas=
+s=3D"external-link" rel=3D"nofollow">https://ipd.atrust.sangfor.com/ipd/pro=
+ject/103277/overview?version=3D14658&amp;stage=3D16752</a></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<div class=3D"content-wrapper">
+<p><br></p>
+</div><span class=3D"confluence-embedded-file-wrapper confluence-embedded-m=
+anual-size"><img class=3D"confluence-embedded-image" height=3D"104" src=3D"=
+25caf84f9ca0351e1ff5499f62378543" data-image-src=3D"/download/attachments/5=
+0487541/image2026-11-23_17-33-16.png?version=3D1&amp;modificationDate=3D179=
+5425408000&amp;api=3Dv2" data-unresolved-comment-count=3D"0" data-linked-re=
+source-id=3D"50489439" data-linked-resource-version=3D"1" data-linked-resou=
+rce-type=3D"attachment" data-linked-resource-default-alias=3D"image2026-11-=
+23_17-33-16.png" data-base-url=3D"http://docs.sundray.work" data-linked-res=
+ource-content-type=3D"image/png" data-linked-resource-container-id=3D"50487=
+541" data-linked-resource-container-version=3D"31" width=3D"468"></span></t=
+d>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">=E4=B8=89=E6=A7=BD=E6=A1=86=E5=8F=
+=91=E5=B8=83=E5=AE=A1=E8=AE=A1</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E5=8F=91=E5=B8=83=E5=90=8E=E8=B4=
+=A8=E9=87=8F=E8=BF=90=E8=90=A5</td>
+<td colspan=3D"1" class=3D"confluenceTd"><a href=3D"/pages/viewpage.action?=
+pageId=3D48823178">=E6=A1=86TS79-MU-M3-E=E4=B8=BB=E6=8E=A7=E5=8D=A1=E9=A1=
+=B9=E7=9B=AE_=E5=8F=91=E5=B8=83=E6=B5=81=E7=A8=8B=E6=A3=80=E8=A7=86=E8=A1=
+=A8</a></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><a href=3D"/pages/viewpage.acti=
+on?pageId=3D50468899">=E5=9B=BD=E4=BA=A7=E5=8C=96=E4=B8=89=E6=A7=BD=E6=A1=
+=86=E4=B8=BB=E6=8E=A7-Beta=E8=BF=90=E8=90=A5=E5=91=A8=E6=8A=A5-1019-1024=E5=
+=91=A8</a></p><p>=E5=9B=BD=E4=BA=A7=E5=8C=96=E4=B8=89=E6=A7=BD=E6=A1=86=E4=
+=B8=BB=E6=8E=A7=E7=89=88=E6=9C=AC=E5=BD=93=E5=89=8DBeta=E6=B5=8B=E8=AF=95=
+=E9=98=B6=E6=AE=B5=EF=BC=8C=E5=B7=B2=E7=BB=8F=E5=AE=8C=E6=88=90=E4=B8=80=E4=
+=B8=AA=E5=AE=A2=E6=88=B7=E7=9A=84=E4=BA=A4=E4=BB=98=E4=BD=BF=E7=94=A8=EF=BC=
+=881019=EF=BC=9A=E5=AE=9E=E6=96=BD=E5=AE=8C=EF=BC=8C=E5=9C=A8=E9=AA=8C=E6=
+=94=B6=EF=BC=89=EF=BC=8C=E8=BF=91=E6=9C=9F=EF=BC=8811=E6=9C=88=EF=BC=89=E8=
+=BF=98=E6=9C=89=E4=B8=A4=E4=B8=AA=E5=AE=A2=E6=88=B7=E9=9C=80=E8=A6=81=E4=BA=
+=A4=E4=BB=98=E4=B8=8A=E6=9E=B6=E3=80=82</p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">=E6=99=BA=E6=81=92=E6=98=9F</td>
+<td colspan=3D"1" class=3D"confluenceTd"><span>=E5=B9=BF=E6=B3=9B=E9=94=80=
+=E5=94=AE=E8=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=E9=98=B6=E6=AE=B5</span></td>
+<td colspan=3D"1" class=3D"confluenceTd"><a href=3D"https://ipd.atrust.sang=
+for.com/ipd/project/103245/overview?version=3D14429&amp;stage=3D16392" clas=
+s=3D"external-link" rel=3D"nofollow">https://ipd.atrust.sangfor.com/ipd/pro=
+ject/103245/overview?version=3D14429&amp;stage=3D16392</a></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><a href=3D"/pages/viewpage.acti=
+on?pageId=3D50485014">=E6=99=BA=E6=81=92=E6=98=9F=E9=A2=84=E5=8F=91=E5=B8=
+=83=E8=B4=A8=E9=87=8F=E5=92=8C=E4=BB=B7=E5=80=BC=E8=BF=90=E8=90=A5=E5=91=A8=
+=E6=8A=A5-1116=E5=91=A8</a> =E7=89=88=E6=9C=AC=E4=BB=B7=E5=80=BC=E8=BF=90=
+=E8=90=A5=E6=AF=94=E8=BE=83=E6=B5=81=E7=95=85</p><p>=E6=99=BA=E6=81=92=E6=
+=98=9F=E5=B7=B2=E8=BF=9B=E5=85=A5<strong style=3D"letter-spacing: 0.0px;">=
+=E6=89=B9=E9=87=8F=E4=BA=A4=E4=BB=98=E6=9C=9F</strong><span style=3D"letter=
+-spacing: 0.0px;">=EF=BC=9ABeta =E5=80=9F=E6=B5=8B=E4=B8=8E=E4=BA=A4=E4=BB=
+=98=E5=B9=B6=E8=A1=8C=EF=BC=8C=E4=BA=A4=E4=BB=98=E5=AE=A2=E6=88=B7 11 =E5=
+=AE=B6=E4=B8=AD&nbsp;</span><strong style=3D"letter-spacing: 0.0px;">8 =E5=
+=AE=B6=E5=B7=B2=E5=8D=87=E7=BA=A7</strong><span style=3D"letter-spacing: 0.=
+0px;">=EF=BC=88=E6=96=B0=E7=96=86 10-18=E3=80=81=E9=92=A6=E5=B7=9E 10-19=E3=
+=80=81=E9=BC=8E=E5=A3=B0=E4=B8=8E=E7=99=BE=E7=90=AA=E8=BE=BE 1026 =E5=91=A8=
+=E3=80=81=E6=B4=B2=E6=98=8E 1105=E3=80=81=E7=BB=BF=E7=94=B0=E4=B8=8E=E9=93=
+=B6=E8=BD=AE 1113=E3=80=81=E4=B8=89=E8=8F=B1 1116=EF=BC=89=E3=80=81</span><=
+strong style=3D"letter-spacing: 0.0px;">Beta =E5=AE=A2=E6=88=B7 5 =E5=AE=B6=
+=E5=B7=B2=E5=8D=87=E7=BA=A7</strong><span style=3D"letter-spacing: 0.0px;">=
+=EF=BC=88=E9=BE=99=E8=B0=8A=E3=80=81=E6=A0=AA=E6=B4=B2=E3=80=81=E5=8D=97=E5=
+=AE=81=E5=9B=9B=E9=99=A2=E3=80=81=E6=B1=9F=E8=8B=8F=E8=8B=8F=E9=93=9D=E3=80=
+=81=E4=B8=AD=E7=BB=9C=E7=94=B5=E5=AD=90=EF=BC=89=EF=BC=8C</span><strong sty=
+le=3D"letter-spacing: 0.0px;">=E5=90=88=E8=AE=A1 13 =E5=AE=B6=E5=9C=A8=E7=
+=94=A8=E6=9C=80=E6=96=B0=E6=AD=A3=E5=BC=8F=E5=8C=85</strong><span style=3D"=
+letter-spacing: 0.0px;">=E3=80=82</span></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">=E9=9B=86=E7=BE=A4-=E6=8E=A7=E5=88=
+=B6=E5=99=A8=E6=97=A0=E6=8D=9F</td>
+<td colspan=3D"1" class=3D"confluenceTd">=E9=A2=84=E5=8F=91=E5=B8=83=E6=B5=
+=81=E7=A8=8B=E5=AE=8C=E6=88=90=E8=BF=9B=E5=85=A5=E8=BF=90=E8=90=A5=E9=98=B6=
+=E6=AE=B5</td>
+<td colspan=3D"1" class=3D"confluenceTd"><a href=3D"https://ipd.atrust.sang=
+for.com/ipd/project/103266/overview?version=3D14565&amp;stage=3D16619" clas=
+s=3D"external-link" rel=3D"nofollow">https://ipd.atrust.sangfor.com/ipd/pro=
+ject/103266/overview?version=3D14565&amp;stage=3D16619</a></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><a href=3D"/pages/viewpage.acti=
+on?pageId=3D50488707">=E5=88=86=E6=94=AF=E6=97=A0=E6=8D=9F=E5=8A=A0=E9=9B=
+=86=E7=BE=A4=E9=A2=84=E5=8F=91=E5=B8=83=E8=BF=90=E8=90=A5(1116=E5=91=A8)</a=
+>=EF=BC=8C=E7=89=88=E6=9C=ACbeta=E9=AA=8C=E8=AF=81=E5=AD=98=E5=9C=A8=E8=BE=
+=83=E5=A4=A7=E5=AE=A2=E6=88=B7=E4=BE=A7=E8=90=BD=E5=9C=B0=E9=9A=9C=E7=A2=8D=
+</p><p><span style=3D"color: rgb(0,0,0);"><a href=3D"/pages/viewpage.action=
+?pageId=3D50488707"><span style=3D"color: rgb(0,0,0);">=E5=BD=93=E5=89=8D=
+=E8=BF=995=E4=B8=AAbeta=E5=AE=A2=E6=88=B7=E9=83=BD=E6=9C=89=E5=88=86=E6=94=
+=AF=E6=97=A0=E6=8D=9F=E5=8A=A0=E9=9B=86=E7=BE=A4=E7=9A=84=E9=9C=80=E6=B1=82=
+=EF=BC=8C=E4=BD=86=E6=98=AF=E5=AE=A2=E6=88=B7=E9=83=BD=E6=98=AF=E5=88=B6=E9=
+=80=A0=E4=B8=9A=E5=A4=9A=E5=88=86=E6=94=AF=E7=8E=AF=E5=A2=83=EF=BC=8C=E5=BD=
+=93=E5=89=8D=E6=8E=A7=E5=88=B6=E5=99=A8=E5=8D=87=E7=BA=A7=E6=98=AF=E8=A6=81=
+=E6=96=AD=E7=BD=91=E7=9A=84=EF=BC=8C=E9=83=BD=E9=9C=80=E8=A6=81=E5=8D=8F=E8=
+=B0=83=E5=8D=87=E7=BA=A7=E7=AA=97=E5=8F=A3=E6=89=8D=E8=83=BD=E5=8D=87=E7=BA=
+=A7=EF=BC=8CQ4=E6=AF=94=E8=BE=83=E9=9A=BE=E4=BB=A5=E5=8D=8F=E8=B0=83=E7=AA=
+=97=E5=8F=A3=EF=BC=8C=E9=A2=84=E8=AE=A12027Q1=E5=8F=AF=E4=BB=A5=E5=8D=87=E7=
+=BA=A7=E3=80=82</span></a></span></p><p><br></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">=E6=97=A0=E7=BA=BF=E4=BD=93=E9=AA=
+=8C=E6=94=B9=E8=BF=9B</td>
+<td colspan=3D"1" class=3D"confluenceTd"><span style=3D"color: rgb(99,101,1=
+10);">TR6=E7=89=88=E6=9C=AC=E9=A2=84=E5=8F=91=E5=B8=83</span></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><a href=3D"https://ipd.atrust.s=
+angfor.com/ipd/project/103242/overview?version=3D14415&amp;stage=3D16357" c=
+lass=3D"external-link" rel=3D"nofollow">https://ipd.atrust.sangfor.com/ipd/=
+project/103242/overview?version=3D14415&amp;stage=3D16357</a></p><p><a href=
+=3D"https://itsm.atrust.sangfor.com/#/ticket/detail?id=3D204858" class=3D"e=
+xternal-link" rel=3D"nofollow">https://itsm.atrust.sangfor.com/#/ticket/det=
+ail?id=3D204858</a></p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>=E6=B5=81=E7=A8=8B=E8=AF=84=E5=
+=AE=A1=E5=BB=B6=E6=9C=9F</p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd">AI Native=E5=9B=AD=E5=8C=BA=E7=BD=
+=91=E7=BB=9C</td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>=E8=AE=A1=E5=88=92=E9=98=B6=E6=
+=AE=B5</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><a href=3D"https://ipd.atrust.sang=
+for.com/ipd/project/103185/overview?version=3D14114&amp;stage=3D15815" clas=
+s=3D"external-link" rel=3D"nofollow">https://ipd.atrust.sangfor.com/ipd/pro=
+ject/103185/overview?version=3D14114&amp;stage=3D15815</a></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<div class=3D"content-wrapper">
+<p><span class=3D"confluence-embedded-file-wrapper confluence-embedded-manu=
+al-size"><img class=3D"confluence-embedded-image" height=3D"80" src=3D"f62c=
+d02d33d7f057cbd6e894d18c590d" data-image-src=3D"/download/attachments/50487=
+541/image2026-11-23_17-38-56.png?version=3D1&amp;modificationDate=3D1795425=
+748000&amp;api=3Dv2" data-unresolved-comment-count=3D"0" data-linked-resour=
+ce-id=3D"50489443" data-linked-resource-version=3D"1" data-linked-resource-=
+type=3D"attachment" data-linked-resource-default-alias=3D"image2026-11-23_1=
+7-38-56.png" data-base-url=3D"http://docs.sundray.work" data-linked-resourc=
+e-content-type=3D"image/png" data-linked-resource-container-id=3D"50487541"=
+ data-linked-resource-container-version=3D"31" width=3D"468"></span></p>
+</div></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id=3D"id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=
+=A5-20061116=E5=91=A8-2=E3=80=81IPD=E9=A1=B9=E7=9B=AE=E6=B5=81=E7=A8=8B=E5=
+=BB=BA=E8=AE=BE=E6=94=B9=E8=BF=9B">2=E3=80=81IPD=E9=A1=B9=E7=9B=AE=E6=B5=81=
+=E7=A8=8B=E5=BB=BA=E8=AE=BE=E6=94=B9=E8=BF=9B</h3>
+<div class=3D"table-wrap">
+<table class=3D"wrapped fixed-table confluenceTable">
+<colgroup>
+<col style=3D"width: 200.0px;">
+<col style=3D"width: 460.0px;">
+<col style=3D"width: 545.0px;">
+<col style=3D"width: 522.0px;">
+</colgroup>
+<tbody>
+<tr>
+<th class=3D"confluenceTh">IPD=E6=B5=81=E7=A8=8B=E6=95=B4=E4=BD=93=E5=BB=BA=
+=E8=AE=BE=E8=BF=9B=E5=B1=95=E5=8F=8A=E7=AD=96=E7=95=A5</th>
+<th class=3D"confluenceTh">=E4=B8=8A=E5=91=A8=E8=AE=A1=E5=88=92</th>
+<th colspan=3D"1" class=3D"confluenceTh">=E5=91=A8=E8=AE=A1=E5=88=92=E5=AE=
+=8C=E6=88=90=E6=83=85=E5=86=B5=E5=A4=8D=E7=9B=98</th>
+<th class=3D"confluenceTh">=E6=9C=AC=E5=91=A8=E8=AE=A1=E5=88=92</th>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><p>1=E3=80=81=E6=89=80=E6=9C=89=E9=A1=B9=E7=9B=
+=AE=E9=83=BD=E5=AE=8C=E6=88=90IPD=E5=B9=B3=E5=8F=B0=E5=BD=95=E5=85=A5=EF=BC=
+=8C=E5=B9=B6=E9=80=9A=E8=BF=87IPD=E5=B9=B3=E5=8F=B0=E8=BF=9B=E8=A1=8C=E6=B5=
+=81=E7=A8=8B=E7=AE=A1=E7=90=86</p><p>2=E3=80=81=E6=A0=B9=E6=8D=AE=E9=A1=B9=
+=E7=9B=AE=E6=89=80=E5=A4=84=E6=B5=81=E7=A8=8B=E9=98=B6=E6=AE=B5=EF=BC=8C=E4=
+=B8=8D=E6=96=AD=E6=A2=B3=E7=90=86=E5=AE=8C=E5=96=84=E4=B8=8D=E5=90=8C=E9=98=
+=B6=E6=AE=B5=E6=B5=81=E7=A8=8B=E8=BF=90=E8=BD=AC=E6=96=B9=E5=BC=8F=E3=80=81=
+=E6=A0=87=E5=87=86=E8=BE=93=E5=85=A5=E8=BE=93=E5=87=BA=E8=A6=81=E6=B1=82</p=
+></td>
+<td class=3D"confluenceTd"><p>1=E3=80=81=E6=8C=81=E7=BB=AD=E5=AE=8C=E6=88=
+=90IPD=E6=B5=81=E7=A8=8B=E5=AE=A1=E8=AE=A1=E5=8F=8A=E9=97=AE=E9=A2=98=E6=B4=
+=9E=E5=AF=9F</p><p>2=E3=80=81=E7=9C=8B=E6=9D=BF=E6=95=B0=E6=8D=AE=E8=B7=9F=
+=E8=B8=AA=E5=8F=8A=E6=80=BB=E4=BD=93=E7=9C=8B=E6=9D=BF=E8=A7=84=E5=88=92=E4=
+=B8=8E=E6=95=B0=E6=8D=AE=E8=B4=A8=E9=87=8F=E8=B7=9F=E8=B8=AA</p><p>3=E3=80=
+=81=E6=8E=A8=E5=8A=A8=E9=9C=80=E6=B1=82=E9=98=B6=E6=AE=B5=E6=9C=80=E4=BD=B3=
+=E5=AE=9E=E8=B7=B5=E4=BA=A7=E5=87=BA</p><p>4=E3=80=81=E6=8C=81=E7=BB=AD=E8=
+=B7=9F=E8=B8=AA=E7=A1=AC=E4=BB=B6PCN=E6=B5=81=E7=A8=8B=E4=B8=8A=E7=B3=BB=E7=
+=BB=9F=E8=BF=9B=E5=B1=95=EF=BC=8C=E6=9C=AC=E5=91=A8=E5=AE=8C=E6=88=90=E4=B8=
+=8A=E7=B3=BB=E7=BB=9F</p><p>5=E3=80=81IPD=E6=B5=81=E7=A8=8B=E8=BF=90=E8=90=
+=A5=E5=A4=8D=E7=9B=98</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1=E3=80=81<a href=3D"http://doc=
+s.sundray.work/pages/viewpage.action?pageId=3D48809937" rel=3D"nofollow">IP=
+D=E6=B5=81=E7=A8=8B=E9=97=AE=E9=A2=98=E8=AE=B0=E5=BD=95</a></p><p>2=E3=80=
+=81=E6=B5=8B=E8=AF=95TP=E6=A1=88=E4=BE=8B=E6=95=B0=E9=87=8F=E5=8F=8A=E8=87=
+=AA=E5=8A=A8=E5=8C=96=E6=95=B0=E6=8D=AE=E7=BB=9F=E8=AE=A1=E9=9C=80=E8=A6=81=
+=E6=A0=87=E5=87=86=E5=8C=96=EF=BC=8C=E5=BD=93=E5=89=8D=E7=94=B1=E4=BA=8ETP=
+=E5=8E=9F=E5=A7=8B=E6=95=B0=E6=8D=AE=E4=B8=8D=E6=A0=87=E5=87=86=EF=BC=8C=E5=
+=AF=BC=E8=87=B4=E6=95=B0=E6=8D=AE=E4=B8=8D=E5=87=86=E7=A1=AE</p><p>3=E3=80=
+=81<a href=3D"http://docs.sundray.work/pages/viewpage.action?pageId=3D50475=
+908" rel=3D"nofollow">IPD=E6=B5=81=E7=A8=8B=E4=BF=A1=E9=94=90=E6=9C=80=E4=
+=BD=B3=E5=AE=9E=E8=B7=B5=E8=BF=90=E8=90=A5</a></p><p>4=E3=80=81PCN=E6=B5=81=
+=E7=A8=8B=E5=A4=84=E4=BA=8E=E6=94=B6=E5=B0=BE=E9=98=B6=E6=AE=B5=EF=BC=8C=E6=
+=9C=AA=E5=AE=8C=E6=88=90=E5=A4=96=E9=83=A8=E8=AF=84=E5=AE=A1</p><p>5=E3=80=
+=81=E5=AE=8C=E6=88=90IPD=E6=B5=81=E7=A8=8B=E5=BD=93=E5=89=8D=E6=83=85=E5=86=
+=B5=E5=A4=8D=E7=9B=98<a href=3D"/pages/viewpage.action?pageId=3D50489407">I=
+PD=E6=B5=81=E7=A8=8B=E8=90=BD=E5=9C=B0=E5=A4=8D=E7=9B=98-11=E6=9C=88</a></p=
+></td>
+<td class=3D"confluenceTd"><p>1=E3=80=81=E6=8C=81=E7=BB=AD=E5=AE=8C=E5=96=
+=84IPD=E6=B5=81=E7=A8=8B=E8=B7=9F=E8=B8=AA=E5=AE=A1=E8=AE=A1</p><p>2=E3=80=
+=81=E6=B5=8B=E8=AF=95TP=E6=95=B0=E6=8D=AE=E6=A0=87=E5=87=86=E5=8C=96=E6=B2=
+=BB=E7=90=86=EF=BC=8C=E4=BB=A5=E4=BE=BF=E6=95=B0=E6=8D=AE=E7=BB=9F=E8=AE=A1=
+=E5=87=86=E7=A1=AE</p><p>3=E3=80=81=E5=A4=A7=E5=AE=A2=E6=88=B7=E5=AE=9A=E5=
+=88=B6=E9=A1=B9=E7=9B=AE IPD =E6=B5=81=E7=A8=8B=E6=A2=B3=E7=90=86=E8=B7=9F=
+=E8=B8=AA</p><p>4=E3=80=81OneTrack=E8=90=BD=E5=9C=B0=E8=B7=9F=E8=B8=AA=E6=
+=A2=B3=E7=90=86</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><span style=3D"font-size: 16.0px;font-weight: bold;letter-spacing: 0.0px=
+;">3=E3=80=81=E9=A1=B9=E7=9B=AE=E8=B5=8B=E8=83=BD=E6=94=B9=E8=BF=9B=E6=8F=
+=90=E5=8D=87</span></p>
+<h4 id=3D"id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=
+=A5-20061116=E5=91=A8-=E2=91=A0AINative=E5=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=
+=E8=BF=9B=E5=B1=95=E5=8F=8A=E8=AE=A1=E5=88=92">=E2=91=A0 AI Native=E5=85=B3=
+=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=E5=B1=95=E5=8F=8A=E8=AE=A1=E5=88=92</h=
+4>
+<div class=3D"table-wrap">
+<table class=3D"wrapped fixed-table confluenceTable">
+<colgroup>
+<col style=3D"width: 100.0px;">=20
+<col style=3D"width: 242.0px;">=20
+<col style=3D"width: 403.0px;">=20
+<col style=3D"width: 335.0px;">
+<col style=3D"width: 310.0px;">
+<col style=3D"width: 352.0px;">=20
+</colgroup>
+<tbody>
+<tr>
+<th rowspan=3D"2" class=3D"confluenceTh">=E4=BA=8B=E9=A1=B9</th>
+<th rowspan=3D"2" class=3D"confluenceTh">=E5=85=B7=E4=BD=93=E5=86=85=E5=AE=
+=B9</th>
+<th rowspan=3D"2" class=3D"confluenceTh">=E5=BD=93=E5=89=8D=E6=95=B4=E4=BD=
+=93=E8=BF=9B=E5=B1=95</th>
+<th style=3D"text-align: center;" colspan=3D"2" class=3D"confluenceTh"><spa=
+n>=E8=AE=A1=E5=88=92=E5=AE=8C=E6=88=90=E6=9B=B4=E6=96=B0</span></th>
+<th rowspan=3D"2" class=3D"confluenceTh"><span>=E6=9C=AC=E5=91=A8=E8=AE=A1=
+=E5=88=92</span></th>
+</tr>
+<tr>
+<th class=3D"confluenceTh">=E4=B8=8A=E5=91=A8=E8=AE=A1=E5=88=92</th>
+<th colspan=3D"1" class=3D"confluenceTh"><span>=E8=AE=A1=E5=88=92=E5=AE=8C=
+=E6=88=90=E6=83=85=E5=86=B5=E5=A4=8D=E7=9B=98</span></th>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><strong>AI-Native=E6=88=90=E7=86=9F=E5=BA=A6=E8=
+=AF=84=E4=BC=B0=E4=B8=8E=E8=B5=8B=E8=83=BD</strong></td>
+<td class=3D"confluenceTd">
+<ol>
+<li><strong>AI-Native=E6=88=90=E7=86=9F=E5=BA=A6=E8=AF=84=E5=AE=A1</strong>=
+<br>=E5=AF=B9=E5=90=84=E4=BA=A7=E7=BA=BF=E8=BF=9B=E8=A1=8CAI-Native=E6=88=
+=90=E7=86=9F=E5=BA=A6=E8=AF=84=E4=BC=B0=EF=BC=8C=E7=BB=93=E5=90=88=E5=90=84=
+=E4=BA=A7=E7=BA=BF OKR =E8=BE=93=E5=87=BA=E5=90=84=E4=BA=A7=E7=BA=BF=E6=94=
+=B9=E8=BF=9B=E8=B7=AF=E7=BA=BF=E5=9B=BE=EF=BC=8C=E8=BF=9B=E8=A1=8C=E8=B5=8B=
+=E8=83=BD=E4=B8=8E=E5=85=B1=E5=BB=BA<strong><br></strong></li>
+<li><strong><span>AI=E4=BB=A3=E7=A0=81=E5=AE=89=E5=85=A8=E5=90=88=E8=A7=84<=
+/span></strong><br>=E5=9C=A8=E4=B8=8D=E9=98=BB=E6=96=AD AI-Native =E7=A0=94=
+=E5=8F=91=E6=95=88=E7=8E=87=E6=8F=90=E5=8D=87=E7=9A=84=E5=89=8D=E6=8F=90=E4=
+=B8=8B=EF=BC=8C=E5=BB=BA=E7=AB=8B"=E8=BA=AB=E4=BB=BD=E5=8F=AF=E4=BF=A1=E3=
+=80=81=E8=AE=BF=E9=97=AE=E5=8F=AF=E6=8E=A7=E3=80=81=E6=95=B0=E6=8D=AE=E5=8F=
+=AF=E9=98=B2=E6=B3=84=E6=BC=8F=E3=80=81=E4=BB=A3=E7=A0=81=E5=8F=AF=E6=A3=80=
+=E6=B5=8B=E3=80=81=E8=B4=A3=E4=BB=BB=E5=8F=AF=E8=BF=BD=E6=BA=AF"=E7=9A=84=
+=E5=AE=89=E5=85=A8=E4=BD=93=E7=B3=BB</li>
+</ol><p><br></p></td>
+<td class=3D"confluenceTd">
+<div class=3D"content-wrapper">
+<ol>
+<li><p><strong>AI-Native=E6=88=90=E7=86=9F=E5=BA=A6=E8=AF=84=E5=AE=A1</stro=
+ng><br>=E4=BA=A4=E6=8D=A2=E6=9C=BA=E4=BA=A7=E5=93=81=E7=BA=BF=EF=BC=8CAI-Na=
+tive=E8=A6=86=E7=9B=96=E5=BA=A6=E5=92=8CAI=E5=B7=A5=E7=A8=8B=E5=8C=96=E5=BB=
+=BA=E8=AE=BE=E8=BE=BE=E5=88=B0 <span class=3D"status-macro aui-lozenge aui-=
+lozenge-success">L3</span>=EF=BC=8C=E5=85=B6=E5=AE=83=E6=8C=87=E6=A0=87=E8=
+=BE=BE=E5=88=B0 <span class=3D"status-macro aui-lozenge aui-lozenge-moved">=
+L2</span></p><p>NMC=E7=BD=91=E7=BB=9C=E7=AE=A1=E7=90=86=E5=B9=B3=E5=8F=B0=
+=EF=BC=8C=E6=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=BF=EF=BC=8C=E6=89=80=E6=
+=9C=89=E6=8C=87=E6=A0=87=E8=BE=BE=E5=88=B0 <span class=3D"status-macro aui-=
+lozenge aui-lozenge-moved">L2</span></p></li>
+<li><strong style=3D"letter-spacing: 0.0px;">AI=E4=BB=A3=E7=A0=81=E5=AE=89=
+=E5=85=A8=E5=90=88=E8=A7=84</strong>
+<ul class=3D"inline-task-list" data-inline-tasks-content-id=3D"50487541">
+<li class=3D"checked" data-inline-task-id=3D"241">=E5=8E=9F=E5=88=99=E4=B8=
+=8A=E4=B8=8D=E5=85=81=E8=AE=B8=E4=BD=BF=E7=94=A8=E6=B5=B7=E5=A4=96=E6=A8=A1=
+=E5=9E=8B</li>
+<li class=3D"checked" data-inline-task-id=3D"242">A=E7=B1=BB=E4=BB=A3=E7=A0=
+=81=E4=BB=93=E5=85=81=E8=AE=B8=E4=BD=BF=E7=94=A8=E5=9B=BD=E5=86=85=E5=85=AC=
+=E7=BD=91=E6=A8=A1=E5=9E=8B</li>
+<li class=3D"checked" data-inline-task-id=3D"243">B=E7=B1=BB=E4=BB=A3=E7=A0=
+=81=E4=BB=93=E5=8F=AA=E5=85=81=E8=AE=B8=E4=BD=BF=E7=94=A8=E9=9B=86=E5=9B=A2=
+=E5=86=85=E6=A8=A1=E5=9E=8B</li>
+<li class=3D"checked" data-inline-task-id=3D"244">AI=E6=95=88=E8=83=BD=E7=
+=BB=84=E7=BB=9F=E4=B8=80=E7=AE=A1=E6=8E=A7=E5=92=8C=E5=AE=A1=E8=AE=A1=E4=BB=
+=BB=E4=BD=95AI=E6=A8=A1=E5=9E=8B</li>
+<li class=3D"checked" data-inline-task-id=3D"245">=E5=85=AC=E5=85=B1=E8=B4=
+=A6=E5=8F=B7=E6=9D=83=E9=99=90=E6=94=B6=E7=BC=A9=E5=92=8C=E5=AE=A1=E8=AE=A1=
+</li>
+</ul></li>
+</ol>
+</div></td>
+<td class=3D"confluenceTd">
+<ol>
+<li><strong><strong>AI-Native=E6=88=90=E7=86=9F=E5=BA=A6</strong><br></stro=
+ng>
+<ol>
+<li>=E5=AE=8C=E6=88=90 AI-Native =E5=90=88=E8=A7=84=E4=B8=8E=E6=88=90=E6=9C=
+=AC=E6=B2=BB=E7=90=86=E5=AE=A3=E8=AE=B2=E4=B8=8E=E8=B5=8B=E8=83=BD=E8=AF=BE=
+=E7=A8=8B</li>
+<li>=E5=AE=8C=E6=88=90 AI-Native =E6=95=88=E8=83=BD=E4=B8=8E=E8=B4=A8=E9=87=
+=8F=E6=8E=A7=E5=88=B6=E8=83=BD=E5=8A=9B=E5=A4=8D=E7=9B=98=E4=B8=8E=E8=AF=84=
+=E5=AE=A1</li>
+</ol></li>
+<li><strong>AI=E4=BB=A3=E7=A0=81=E5=AE=89=E5=85=A8=E5=90=88=E8=A7=84</stron=
+g>
+<ol>
+<li>=E4=B8=8E NMC =E4=BA=A7=E7=BA=BF=E5=81=9A=E5=86=85=E9=83=A8=E5=AE=A3=E8=
+=AE=B2=EF=BC=8C=E5=B0=86=E7=A0=94=E5=8F=91=E4=BA=BA=E5=91=98=E8=BF=81=E7=A7=
+=BB=E5=88=B0=E5=86=85=E7=BD=91=E6=A8=A1=E5=9E=8B=EF=BC=8C=E7=89=B9=E6=AE=8A=
+=E9=A1=B9=E7=9B=AE=E9=80=9A=E8=BF=87=E6=8F=90=E4=BE=9B=E7=99=BD=E5=90=8D=E5=
+=8D=95=E6=9D=A5=E7=94=B3=E8=AF=B7=E4=BE=8B=E5=A4=96</li>
+<li>=E6=8C=81=E7=BB=AD=E8=A7=82=E5=AF=9F=E9=9B=86=E5=9B=A2=E5=86=85=E7=BD=
+=91=E7=AE=97=E5=8A=9B=E5=8E=8B=E5=8A=9B=EF=BC=8C=E5=B9=B6=E8=BF=9B=E8=A1=8C=
+=E8=B0=83=E6=8E=A7</li>
+</ol></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong><strong>AI-Native=E6=88=90=E7=86=9F=E5=BA=A6</strong></strong>
+<ol>
+<li>=E8=BE=93=E5=87=BA AI-Native =E5=90=88=E8=A7=84=E4=B8=8E=E6=88=90=E6=9C=
+=AC=E6=B2=BB=E7=90=86=E6=96=87=E6=A1=A3=EF=BC=8C=E5=B9=B6=E5=8F=97=E9=82=80=
+=E5=9C=A8 AP =E6=8A=80=E6=9C=AF=E5=88=86=E4=BA=AB=E4=BC=9A=E4=B8=8A=E5=88=
+=86=E4=BA=AB=E3=80=8ACoding Agent=E4=BD=BF=E7=94=A8=E8=A7=84=E8=8C=83=E3=80=
+=81=E5=90=88=E8=A7=84=E9=A3=8E=E9=99=A9=E3=80=81=E6=88=90=E6=9C=AC=E6=8E=A7=
+=E5=88=B6=E5=8F=8A=E6=9C=80=E4=BD=B3=E5=AE=9E=E8=B7=B5=E3=80=8B=EF=BC=8C=E8=
+=A7=A3=E7=AD=94 AP =E5=9C=A8=E4=BD=BF=E7=94=A8 AI =E4=B8=8A=E7=9A=84=E7=96=
+=91=E9=97=AE=EF=BC=8C=E9=80=9A=E8=BF=87=E6=A1=88=E4=BE=8B=E8=AE=B2=E8=A7=A3=
+=E6=80=8E=E4=B9=88=E9=AB=98=E6=95=88=E5=9C=B0=E4=BD=BF=E7=94=A8 AI</li>
+<li>AI-Native =E6=95=88=E8=83=BD=E4=B8=8E=E8=B4=A8=E9=87=8F=E6=8E=A7=E5=88=
+=B6=E8=83=BD=E5=8A=9B=E5=A4=8D=E7=9B=98=E4=B8=AD=EF=BC=8CNMC=E4=B8=BB=E8=A6=
+=81=E9=9A=9C=E7=A2=8D=E5=9C=A8=E5=BC=80=E5=8F=91=E8=87=AA=E6=B5=8B=E6=89=A7=
+=E8=A1=8C=E8=BF=98=E6=98=AF=E6=89=8B=E5=B7=A5=EF=BC=8CTDD=E8=BF=98=E6=9C=AA=
+=E9=80=82=E9=85=8D=E8=87=AA=E5=8A=A8=E5=8C=96=E5=B9=B3=E5=8F=B0=EF=BC=8C=E8=
+=AE=BE=E5=A4=87=E8=B5=84=E6=BA=90=E4=B8=8D=E5=A4=9F=E4=B8=94=E5=AD=98=E5=9C=
+=A8 WTP =E8=BF=87=E6=B8=A1=E6=9C=9F=E9=80=82=E9=85=8D</li>
+</ol></li>
+<li><strong>AI=E4=BB=A3=E7=A0=81=E5=AE=89=E5=85=A8=E5=90=88=E8=A7=84</stron=
+g>
+<ol>
+<li>=E5=BD=93=E5=89=8D=E6=97=A0=E7=BA=BF=E4=B8=8E=E4=BA=A4=E6=8D=A2=E6=9C=
+=BA=E7=A0=94=E5=8F=91=E4=BA=BA=E5=91=98=E5=B7=B2=E5=88=87=E6=8D=A2=E5=88=B0=
+=E5=86=85=E7=BD=91=E6=A8=A1=E5=9E=8B=EF=BC=8C=E6=B2=A1=E6=9C=89=E5=87=BA=E7=
+=8E=B0=E5=BB=B6=E6=97=B6=E5=8D=A1=E6=85=A2=E7=8E=B0=E8=B1=A1</li>
+<li>=E5=B7=B2=E9=80=9A=E8=BF=87 NMC AI=E5=B8=83=E9=81=93=E5=B8=88=E5=9C=A8=
+=E4=BA=A7=E7=BA=BF=E5=86=85=E9=83=A8=E5=AE=A3=E8=AE=B2=EF=BC=8C=E9=A2=84=E8=
+=AE=A1=E4=B8=8B=E5=91=A8=E5=B0=86<span>=E7=A0=94=E5=8F=91=E4=BA=BA=E5=91=98=
+=E8=BF=81=E7=A7=BB=E5=88=B0=E5=86=85=E7=BD=91=E6=A8=A1=E5=9E=8B</span></li>
+<li>=E9=80=9A=E8=BF=87=E9=9B=86=E5=9B=A2AI=E6=95=88=E8=83=BD=E9=83=A8=E5=8F=
+=91=E6=96=87=EF=BC=8C=E7=94=B1=E4=BA=8E=E5=AE=89=E5=85=A8=E5=90=88=E8=A7=84=
+=EF=BC=8C=E7=A6=81=E6=AD=A2=E5=BC=80=E6=BA=90=E3=80=81=E9=97=AD=E6=BA=90=E7=
+=9A=84=E7=AC=AC=E4=B8=89=E6=96=B9Coding Agent=E4=BD=BF=E7=94=A8=EF=BC=8C=E7=
+=BB=9F=E4=B8=80=E4=BD=BF=E7=94=A8=E9=9B=86=E5=9B=A2=E6=8F=90=E4=BE=9B=E7=9A=
+=84Coding Agent=EF=BC=8C=E5=B7=B2=E9=80=9A=E7=9F=A5=E5=88=B0=E5=90=84=E4=B8=
+=AA=E4=BA=A7=E7=BA=BF=E5=B9=B6=E8=90=BD=E5=9C=B0</li>
+</ol></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><span><strong><strong>AI-Native=E6=88=90=E7=86=9F=E5=BA=A6</strong></st=
+rong><br class=3D"_mce_tagged_br"></span>
+<ol>
+<li>=E6=A0=B9=E6=8D=AE AP =E5=88=86=E4=BA=AB=E4=BC=9A=E7=9A=84=E6=95=88=E6=
+=9E=9C=E5=8F=8D=E9=A6=88=EF=BC=8C=E4=B8=8E SW=E3=80=81NMC=E7=9A=84AI=E5=B8=
+=83=E9=81=93=E5=B8=88=E8=AE=A8=E8=AE=BA=E9=9C=80=E8=A6=81=E7=BB=84=E7=BB=87=
+=E5=86=85=E9=83=A8=E5=88=86=E4=BA=AB</li>
+<li>=E5=85=B3=E6=B3=A8 NMC =E5=9C=A8=E8=AE=BE=E5=A4=87=E8=B5=84=E6=BA=90=E4=
+=B8=8D=E8=B6=B3=E7=9A=84=E8=BF=9B=E5=B1=95</li>
+</ol></li>
+<li><strong>AI=E4=BB=A3=E7=A0=81=E5=AE=89=E5=85=A8=E5=90=88=E8=A7=84</stron=
+g>
+<ol>
+<li>=E5=AE=8C=E6=88=90 NMC =E7=A0=94=E5=8F=91=E4=BA=BA=E5=91=98=E8=BF=81=E7=
+=A7=BB=E5=88=B0=E5=86=85=E7=BD=91=E6=A8=A1=E5=9E=8B=E4=BA=8B=E9=A1=B9</li>
+<li>=E6=8C=81=E7=BB=AD=E8=A7=82=E5=AF=9F=E9=9B=86=E5=9B=A2=E5=86=85=E7=BD=
+=91=E7=AE=97=E5=8A=9B=E5=8E=8B=E5=8A=9B=EF=BC=8C=E5=B9=B6=E8=BF=9B=E8=A1=8C=
+=E8=B0=83=E6=8E=A7</li>
+</ol></li>
+</ol></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd"><strong><strong>=E5=BB=BA=E8=AE=BE=
+AI=E5=B7=A5=E7=A8=8B=E5=8C=96=E5=BA=95=E5=BA=A7</strong><br></strong></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong>CI/CD =E5=8D=83=E6=B5=81=E5=B9=B3=E5=8F=B0=E4=BF=A1=E9=94=90=E4=
+=BA=A7=E7=BA=BF=E5=BB=BA=E8=AE=BE</strong><br>=E5=9C=A8=E4=BC=A0=E7=BB=9F=
+=E6=B5=81=E6=B0=B4=E7=BA=BF=E6=A0=B8=E5=BF=83=E8=8A=82=E7=82=B9=E4=B8=8A AI=
+ =E4=BB=8B=E5=85=A5=EF=BC=8C=E8=B4=A8=E9=87=8F=E4=BF=9D=E9=9A=9C=E4=BB=8E=
+=E3=80=8C=E4=BA=8B=E5=90=8E=E6=8A=8A=E5=85=B3=E3=80=8D=E5=89=8D=E7=A7=BB=E5=
+=88=B0=E3=80=8C=E8=BF=87=E7=A8=8B=E5=85=B1=E7=94=9F=E3=80=8D<strong><br></s=
+trong></li>
+<li><strong>cospowers=E5=B7=A5=E4=BD=9C=E6=B5=81=E9=A1=B9=E7=9B=AE=E8=90=BD=
+=E5=9C=B0=E8=B7=9F=E8=BF=9B</strong><br>=E5=BC=80=E5=8F=91=E6=B5=8B=E8=AF=
+=95=E5=85=A8=E6=B5=81=E7=A8=8B=E5=B5=8C=E5=85=A5AI-Native=E5=B7=A5=E4=BD=9C=
+=E6=B5=81=EF=BC=8C=E5=B9=B6=E5=9C=A8=E6=A0=B8=E5=BF=83=E8=8A=82=E7=82=B9=E4=
+=B8=8A=E6=8F=90=E6=95=88=EF=BC=8C=E5=8F=AF=E6=BA=AF=E6=BA=90=EF=BC=8C=E5=8F=
+=AF=E5=BA=A6=E9=87=8F=EF=BC=8C=E5=8F=AF=E6=8C=81=E7=BB=AD=EF=BC=8C=E5=8F=AF=
+=E8=81=9A=E5=90=88<strong style=3D"letter-spacing: 0.0px;"><br></strong></l=
+i>
+<li><strong>UI Demo =E5=B9=B3=E5=8F=B0=E5=BB=BA=E8=AE=BE</strong><br>=E5=8D=
+=8F=E5=8A=A9UED=E5=90=8C=E4=BA=8B=E5=AE=8C=E6=88=90 UI Demo =E5=B9=B3=E5=8F=
+=B0=E8=90=BD=E5=9C=B0=EF=BC=8C=E5=9C=A8=E5=AE=89=E5=85=A8=E5=90=88=E8=A7=84=
+=E5=9C=B0=E5=89=8D=E6=8F=90=E4=B8=8B=EF=BC=8C=E4=BF=9D=E9=9A=9C=E5=B9=B3=E5=
+=8F=B0=E5=8A=9F=E8=83=BD=E6=AD=A3=E5=B8=B8=E4=BD=BF=E7=94=A8<strong><br></s=
+trong></li>
+<li><span><strong>AI=E5=BA=A6=E9=87=8F=E6=8C=87=E6=A0=87=E4=BD=93=E7=B3=BB=
+=E8=AE=BE=E8=AE=A1</strong><br></span><span><span><span>=E5=9C=A8=E9=9B=86=
+=E5=9B=A2 AI-Native =E5=BA=A6=E9=87=8F=E5=B9=B3=E5=8F=B0=E7=9A=84=E5=9F=BA=
+=E7=A1=80=E4=B8=8A=EF=BC=8C=E9=92=88=E5=AF=B9=E5=90=84=E4=BA=A7=E7=BA=BF=E7=
+=89=B9=E6=80=A7=EF=BC=8C=E8=BE=93=E5=87=BA AI-Native =E5=9C=A8=E9=A1=B9=E7=
+=9B=AE=E4=B8=AD=E7=9A=84=E5=BA=A6=E9=87=8F=E6=95=B0=E6=8D=AE=EF=BC=8C=E9=A9=
+=B1=E5=8A=A8=E5=92=8C=E6=94=B9=E5=96=84=E9=A1=B9=E7=9B=AE=EF=BC=8C=E5=AE=9E=
+=E7=8E=B0=E6=8F=90=E6=95=88</span><br></span></span></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong>CI/CD =E5=8D=83=E6=B5=81=E5=B9=B3=E5=8F=B0=E4=BF=A1=E9=94=90=E4=
+=BA=A7=E7=BA=BF=E5=BB=BA=E8=AE=BE</strong>
+<ul class=3D"inline-task-list" data-inline-tasks-content-id=3D"50487541">
+<li class=3D"checked" data-inline-task-id=3D"256">AI =E7=89=88 CI/CD =E6=84=
+=BF=E6=99=AF=E4=B8=8E=E8=93=9D=E5=9B=BE=E5=B7=B2=E8=BE=93=E5=87=BA=EF=BC=8C=
+=E5=90=84=E4=BA=A7=E7=BA=BF=E8=BE=93=E5=87=BACI/CD=E9=80=82=E9=85=8D=E8=AE=
+=A1=E5=88=92=E5=92=8C=E6=94=B9=E9=80=A0=E5=91=A8=E6=9C=9F=EF=BC=8C=E5=8D=8F=
+=E5=8A=A9=E5=85=B1=E5=BB=BA</li>
+<li class=3D"checked" data-inline-task-id=3D"257">=E4=B8=8E=E5=BD=93=E5=89=
+=8D=E9=9B=86=E5=9B=A2 SDL =E5=AE=89=E5=85=A8=E9=83=A8=E9=97=A8=E6=B2=9F=E9=
+=80=9A=E5=AF=B9=E9=BD=90=EF=BC=8C=E5=BE=97=E5=88=B0=E6=95=B4=E4=B8=AA SDL =
+=E5=AE=89=E5=85=A8=E6=89=AB=E6=8F=8F=E6=9E=B6=E6=9E=84=E4=B8=8E=E5=85=A8=E6=
+=99=AF=E5=9B=BE=EF=BC=8C=E5=BD=93=E5=89=8D=E6=AD=A3=E5=9C=A8=E5=AD=B5=E5=8C=
+=96v3.0=E7=89=88=E6=9C=AC=EF=BC=8C=E4=B8=8B=E4=B8=80=E6=AD=A5=E9=9B=86=E6=
+=88=90=E5=88=B0=E5=90=84=E4=B8=AA=E4=BA=A7=E7=BA=BF</li>
+</ul></li>
+<li><p><strong>cospowers=E5=B7=A5=E4=BD=9C=E6=B5=81=E9=A1=B9=E7=9B=AE=E8=90=
+=BD=E5=9C=B0=E8=B7=9F=E8=BF=9B</strong></p>
+<ul class=3D"inline-task-list" data-inline-tasks-content-id=3D"50487541">
+<li class=3D"checked" data-inline-task-id=3D"259"><p>=E5=8F=82=E4=B8=8E cos=
+powers3.0 =E5=86=85=E9=83=A8=E8=AF=95=E7=82=B9=EF=BC=8C=E7=86=9F=E6=82=89=
+=E6=8E=8C=E6=8F=A1=E6=B5=81=E7=A8=8B=E4=B8=8E=E5=8E=9F=E7=90=86=EF=BC=8C=E5=
+=B9=B6=E5=88=86=E6=9E=90=E5=90=84=E4=BA=A7=E7=BA=BF=E9=A1=B9=E7=9B=AE=E5=9C=
+=A8=E7=8E=B0=E6=9C=89=E7=9A=84=E5=9F=BA=E7=A1=80=E4=B8=8A=E9=9B=86=E6=88=90=
+=E6=88=90=E6=9C=AC</p></li>
+<li class=3D"checked" data-inline-task-id=3D"260"><p>=E6=8E=A8=E8=BF=9B=E5=
+=90=84=E4=BA=A7=E7=BA=BF=E5=9C=A8 cospowers =E4=B8=8E IPD =E6=B5=81=E7=A8=
+=8B=E5=8D=8F=E5=90=8C=E5=B7=A5=E4=BD=9C</p></li>
+<li class=3D"checked" data-inline-task-id=3D"261"><p>=E5=90=84=E4=BA=A7=E5=
+=93=81=E7=BA=BF=E5=88=86=E5=88=AB=E5=9C=A8=E5=90=84=E9=A1=B9=E7=9B=AE=E6=B5=
+=81=E7=A8=8B=E4=B8=AD=E5=B5=8C=E5=85=A5 cospowers =E5=B7=A5=E4=BD=9C=E6=B5=
+=81=EF=BC=8C=E6=B5=81=E7=A8=8B=E4=B8=8A=E5=B7=B2=E6=89=93=E9=80=9A=E4=B8=94=
+=E6=AD=A3=E5=B8=B8=E8=BF=90=E8=BD=AC</p></li>
+</ul></li>
+<li><strong>UI Demo =E5=B9=B3=E5=8F=B0=E5=BB=BA=E8=AE=BE</strong>
+<ul class=3D"inline-task-list" data-inline-tasks-content-id=3D"50487541">
+<li class=3D"checked" data-inline-task-id=3D"262"><p>UED =E7=BB=99=E5=90=84=
+=E4=BA=A7=E7=BA=BF=E4=B8=BB=E7=AE=A1=E5=92=8C=E8=A7=84=E5=88=92=E8=BF=9B=E8=
+=A1=8C=E4=B8=80=E6=AC=A1=E5=86=85=E9=83=A8 UI Demo =E5=B9=B3=E5=8F=B0=E9=A1=
+=B9=E7=9B=AE=E6=BC=94=E7=A4=BA=EF=BC=8C=E4=BC=9A=E5=90=8E=E5=8F=8D=E9=A6=88=
+=E5=A6=82=E4=B8=8B</p>
+<ul class=3D"inline-task-list" data-inline-tasks-content-id=3D"50487541">
+<li class=3D"checked" data-inline-task-id=3D"263"><p>demo=E5=B9=B3=E5=8F=B0=
+=E4=BB=A3=E7=A0=81=E6=9D=83=E9=99=90=E9=9C=80=E8=A6=81=E5=8F=97=E9=99=90=EF=
+=BC=8C=E9=9D=9E=E7=A0=94=E5=8F=91=E4=BA=BA=E5=91=98=E7=9C=8B=E4=B8=8D=E5=88=
+=B0=E4=BB=A3=E7=A0=81=EF=BC=8C=E4=B8=8D=E5=85=81=E8=AE=B8=E9=9D=9E=E7=A0=94=
+=E5=8F=91=E4=BA=BA=E5=91=98=E5=AF=BC=E5=87=BA=E4=BB=A3=E7=A0=81</p></li>
+<li class=3D"checked" data-inline-task-id=3D"264"><span>=E8=B5=B0 atrust =
+=E8=AE=A4=E8=AF=81</span></li>
+</ul></li>
+</ul></li>
+<li><strong>AI=E5=BA=A6=E9=87=8F=E6=8C=87=E6=A0=87=E4=BD=93=E7=B3=BB=E8=AE=
+=BE=E8=AE=A1</strong>
+<ul class=3D"inline-task-list" data-inline-tasks-content-id=3D"50487541">
+<li class=3D"checked" data-inline-task-id=3D"290"><p>=E5=AE=8C=E6=88=90 AI =
+=E4=BB=A3=E7=A0=81=E9=87=87=E7=BA=B3=E7=8E=87=E3=80=81AI TD =E4=BF=AE=E5=A4=
+=8D=E7=8E=87=E7=9A=84=E6=95=B0=E6=8D=AE=E6=B8=85=E6=B4=97</p></li>
+<li class=3D"checked" data-inline-task-id=3D"291"><p>=E5=90=84=E4=BA=A7=E7=
+=BA=BF=E5=9C=A8=E7=A0=94=E9=A1=B9=E7=9B=AE=E2=86=92 =E6=AF=8F=E4=B8=AA=E9=
+=A1=B9=E7=9B=AE=E9=98=B6=E6=AE=B5=E5=91=A8=E6=9C=9F=E2=86=92 AI =E4=BB=A3=
+=E7=A0=81=E9=87=87=E7=BA=B3=E7=8E=87 =E2=86=92 AI TD =E2=86=92 =E4=BB=A3=E7=
+=A0=81=E8=B4=A8=E9=87=8F=EF=BC=8C=E6=95=B4=E6=9D=A1=E9=93=BE=E8=B7=AF=E5=BA=
+=A6=E9=87=8F=E6=89=93=E9=80=9A=E8=BF=9B=E8=A1=8C=E4=B8=AD</p></li>
+</ul></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong><strong>AI=E5=BA=A6=E9=87=8F=E6=8C=87=E6=A0=87=E4=BD=93=E7=B3=
+=BB=E8=AE=BE=E8=AE=A1</strong></strong><br>
+<ol>
+<li>=E5=AE=8C=E6=88=90 AI-Native =E5=BA=A6=E9=87=8F=E6=95=B0=E6=8D=AE=E7=BB=
+=9F=E8=AE=A1=E4=B8=8E=E7=9C=8B=E6=9D=BF=E5=B1=95=E7=A4=BA</li>
+<li>=E5=AE=8C=E6=88=90=E4=BD=93=E7=B3=BB-=E9=A1=B9=E7=9B=AE=E5=BA=A6=E9=87=
+=8F=E7=9C=8B=E6=9D=BF=E5=B1=95=E7=A4=BA</li>
+<li>=E8=BF=9B=E4=B8=80=E6=AD=A5=E5=8A=A0=E5=BC=BA=E5=90=84=E4=BA=A7=E7=BA=
+=BF=E5=AF=B9=E9=A1=B9=E7=9B=AE=E7=9C=8B=E6=9D=BF=E7=9A=84=E9=87=8D=E8=A7=86=
+=EF=BC=8C=E9=80=9A=E8=BF=87=E6=A0=87=E5=87=86=E8=A7=84=E8=8C=83=E5=AE=9A=E4=
+=B9=89=EF=BC=8C=E5=BB=BA=E7=AB=8B=E6=A0=87=E5=87=86=E7=9A=84=E9=A1=B9=E7=9B=
+=AE=E6=B5=81=E7=A8=8B=E8=A7=84=E8=8C=83=EF=BC=8C=E5=81=9A=E4=B8=BA=E9=A1=B9=
+=E7=9B=AE=E5=BA=A6=E9=87=8F=E5=92=8C=E8=BF=9B=E5=BA=A6=E7=9A=84=E6=8C=87=E6=
+=A0=87</li>
+</ol></li>
+<li><strong>REA=E9=80=86=E5=90=91=E5=88=86=E6=9E=90</strong>
+<ol>
+<li><p>=E4=B8=8E AP =E4=BA=A7=E7=BA=BF=E4=B8=80=E8=B5=B7=E9=80=86=E5=90=91=
+=E5=88=86=E6=9E=90 Aruba=E7=AB=9E=E5=93=81=EF=BC=8C=E8=BE=93=E5=87=BA=E4=B8=
+=80=E5=88=87=E7=AB=9E=E5=93=81=E5=88=86=E6=9E=90=E6=8A=A5=E5=91=8A=E5=92=8C=
+=E4=BA=A7=E7=89=A9</p></li>
+<li>=E6=B2=89=E6=B7=80AI=E5=B7=A5=E4=BD=9C=E6=B5=81=E3=80=81=E7=8E=AF=E5=A2=
+=83=E6=90=AD=E5=BB=BA=E3=80=81=E9=80=86=E5=90=91=E8=BF=87=E7=A8=8B=E3=80=81=
+=E6=96=B9=E6=B3=95=E7=BB=8F=E9=AA=8C=E7=AD=89=E4=BA=A7=E7=89=A9=EF=BC=8C=E5=
+=B9=B6=E5=9C=A8=E5=90=84=E4=BA=A7=E7=BA=BF=E5=AE=A3=E8=AE=B2=E6=8E=A8=E5=B9=
+=BF=E4=BD=BF=E7=94=A8</li>
+</ol></li>
+<li><strong>CI/CD=E6=B5=81=E6=B0=B4=E7=BA=BF</strong>
+<ol>
+<li>=E7=BB=93=E5=90=88=E5=BD=93=E5=89=8D=E5=90=84=E4=BA=A7=E7=BA=BF=E5=B7=
+=B2=E6=9C=89=E7=9A=84CI/CD=E6=B5=81=E6=B0=B4=E7=BA=BF=EF=BC=8C=E6=95=B4=E7=
+=90=86=E8=BE=93=E5=87=BA=E6=AF=8F=E6=9D=A1=E4=BA=A7=E7=BA=BF=E7=9A=84=E6=A0=
+=87=E5=87=86=E5=8C=96=E6=B5=81=E6=B0=B4=E7=BA=BF=EF=BC=8C=E7=9B=AE=E7=9A=84=
+=E6=98=AF=E4=BB=A5=E5=90=8E=E6=AF=8F=E8=B5=B7=E6=96=B0=E9=A1=B9=E7=9B=AE=EF=
+=BC=8C=E5=90=84=E4=BA=A7=E7=BA=BF=E5=8F=AF=E5=9C=A8=E6=A0=87=E5=87=86=E5=8C=
+=96=E6=B5=81=E6=B0=B4=E7=BA=BF=E4=B8=AD=E5=A4=8D=E5=88=B6=E5=B9=B6=E7=9B=B4=
+=E6=8E=A5=E4=BD=BF=E7=94=A8</li>
+</ol></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong><strong>AI=E5=BA=A6=E9=87=8F=E6=8C=87=E6=A0=87=E4=BD=93=E7=B3=
+=BB=E8=AE=BE=E8=AE=A1</strong></strong>
+<ol>
+<li>=E6=95=B4=E4=BD=93=E8=BF=9B=E5=B1=95=EF=BC=8C=E5=BD=93=E5=89=8D=E8=BF=
+=98=E5=B7=AE=E4=BB=A3=E7=A0=81=E8=A1=8C=E8=A6=86=E7=9B=96=E7=8E=87=E5=92=8C=
+=E7=A1=85=E5=9F=BA=E5=90=AB=E9=87=8F=E6=8C=87=E6=A0=87=E6=9C=AA=E5=AE=8C=E6=
+=88=90</li>
+<li>=E7=B3=BB=E7=BB=9F=E6=80=A7=E5=88=86=E6=9E=90=E5=BD=93=E5=89=8D=E5=90=
+=84=E4=BA=A7=E7=BA=BF<span>=E5=9C=A8=E7=A0=94=E9=A1=B9=E7=9B=AE</span>=E5=
+=9C=A8 TP =E5=B9=B3=E5=8F=B0=E4=B8=8A=E7=9A=84=E4=BD=BF=E7=94=A8=E6=83=85=
+=E5=86=B5=EF=BC=8C=E5=85=B1=E5=8F=91=E7=8E=B0=E3=80=90=E7=94=A8=E4=BE=8B=E4=
+=B8=8E<span>=E9=A1=B9=E7=9B=AE</span>=E5=85=B3=E8=81=94=E9=85=8D=E7=BD=AE=
+=E5=AF=B9=E4=B8=8D=E4=B8=8A=E3=80=91=EF=BC=8C=E3=80=90=E6=B5=8B=E8=AF=95=E7=
+=94=A8=E4=BE=8B=E4=B8=8E=E6=B5=8B=E8=AF=95=E9=98=B6=E6=AE=B5=E4=B8=8D=E4=B8=
+=80=E8=87=B4=E3=80=91=EF=BC=8C=E3=80=90=E8=87=AA=E5=8A=A8=E5=8C=96=E6=B5=8B=
+=E8=AF=95=E7=94=A8=E4=BE=8B=E6=B2=A1=E6=9C=89=E5=BD=95=E5=85=A5=E3=80=91=E4=
+=B8=89=E4=B8=AA=E9=97=AE=E9=A2=98=EF=BC=8C=E5=B7=B2=E5=8F=8D=E9=A6=88=E7=BB=
+=99=E5=BC=A0=E9=B9=8F=EF=BC=8C=E4=B8=8B=E4=B8=80=E6=AD=A5=E6=8E=A8=E8=BF=9B=
+=E4=BA=A7=E7=BA=BF=E6=B5=8B=E8=AF=95=E5=8D=8F=E8=B0=83=E6=95=B4=E6=94=B9</l=
+i>
+<li>=E8=BF=9B=E4=B8=80=E6=AD=A5=E5=8A=A0=E5=BC=BA=E5=90=84=E4=BA=A7=E7=BA=
+=BF=E5=AF=B9=E9=A1=B9=E7=9B=AE=E7=9C=8B=E6=9D=BF=E7=9A=84=E9=87=8D=E8=A7=86=
+=EF=BC=8C=E9=80=9A=E8=BF=87=E6=A0=87=E5=87=86=E8=A7=84=E8=8C=83=E5=AE=9A=E4=
+=B9=89=EF=BC=8C=E5=BB=BA=E7=AB=8B=E6=A0=87=E5=87=86=E7=9A=84=E9=A1=B9=E7=9B=
+=AE=E6=B5=81=E7=A8=8B=E8=A7=84=E8=8C=83=EF=BC=8C=E5=81=9A=E4=B8=BA=E9=A1=B9=
+=E7=9B=AE=E5=BA=A6=E9=87=8F=E5=92=8C=E8=BF=9B=E5=BA=A6=E7=9A=84=E6=8C=87=E6=
+=A0=87</li>
+</ol></li>
+<li><strong>REA=E9=80=86=E5=90=91=E5=88=86=E6=9E=90</strong>
+<ol>
+<li>=E5=9C=A8 AP <span>Aruba </span>=E4=B8=8A=E5=81=9A=E9=9D=99=E6=80=81=E5=
+=88=86=E6=9E=90=EF=BC=8C=E6=BC=AB=E6=B8=B8=E3=80=81ClientMatch=EF=BC=88=E5=
+=AE=A2=E6=88=B7=E7=AB=AF=E5=8C=B9=E9=85=8D / =E5=AE=A2=E6=88=B7=E7=AB=AF=E5=
+=BC=95=E5=AF=BC=EF=BC=89=E5=92=8C AirMatch=EF=BC=88=E7=A9=BA=E5=8F=A3=E8=B5=
+=84=E6=BA=90=E7=AE=A1=E7=90=86=EF=BC=89=E6=A8=A1=E5=9D=97=EF=BC=8C=E5=B9=B6=
+=E5=88=86=E6=9E=90=E4=BA=86 wac =E6=95=B4=E4=B8=AA=E5=90=AF=E5=8A=A8=E8=BF=
+=87=E7=A8=8B=EF=BC=8C=E6=89=BE=E5=88=B0=E4=BA=86=E9=80=9A=E8=BF=87 telnet =
+=E8=BF=9B=E5=85=A5=E5=90=8E=E5=8F=B0=E7=9A=84=E5=90=8E=E9=97=A8</li>
+<li>=E4=B8=8B=E4=B8=80=E6=AD=A5=E9=9C=80=E8=A6=81 AP =E4=BA=A7=E7=BA=BF=E7=
+=BB=93=E5=90=88=E4=B8=9A=E5=8A=A1=E6=B7=B1=E5=BA=A6=E6=8A=95=E5=85=A5=EF=BC=
+=8C=E9=80=9A=E8=BF=87 AI =E5=AF=B9=E6=AF=94=E5=92=8C=E5=8A=A8=E6=80=81=E5=
+=88=86=E6=9E=90=EF=BC=8C=E4=BB=8E=E8=80=8C=E6=9C=80=E7=BB=88=E6=89=BE=E5=88=
+=B0=E6=A0=B8=E5=BF=83=E4=B8=9A=E5=8A=A1=E5=92=8C=E4=BB=B7=E5=80=BC=E7=82=B9=
+=EF=BC=8C=E5=8F=8D=E5=90=91=E8=BE=93=E5=85=A5=E5=88=B0=E4=BA=A7=E7=BA=BF=E4=
+=B8=AD</li>
+</ol></li>
+<li><strong>CI/CD=E6=B5=81=E6=B0=B4=E7=BA=BF</strong>
+<ol>
+<li>=E5=B7=B2=E4=B8=8E=E5=90=84AI=E5=B8=83=E9=81=93=E5=B8=88=E5=AF=B9=E9=BD=
+=90=E5=B9=B6=E6=94=B6=E9=9B=86=E6=89=80=E6=9C=89<span>CI/CD=E6=B5=81=E6=B0=
+=B4=E7=BA=BF=EF=BC=8C=E5=AF=B9=E6=AF=94=E5=B7=AE=E8=B7=9D</span></li>
+<li><span><span>=E4=B8=8E NMC AI =E5=B8=83=E9=81=93=E5=B8=88=E4=B8=80=E8=B5=
+=B7=E6=A2=B3=E7=90=86=E8=BE=93=E5=87=BA=E5=BC=80=E5=8F=91=E6=B5=81=E6=B0=B4=
+=E7=BA=BF=E3=80=81=E6=B5=8B=E8=AF=95=E6=B5=81=E6=B0=B4=E7=BA=BF=E6=A8=A1=E6=
+=9D=BF</span><br></span></li>
+</ol></li>
+<li><strong>AP AI =E6=B5=8B=E8=AF=95=E9=9C=80=E6=B1=82=E8=AE=A1=E5=88=92=E8=
+=AE=A8=E8=AE=BA</strong>
+<ol>
+<li>=E4=B8=8E AP =E6=B5=8B=E8=AF=95=E7=BB=8F=E7=90=86=E9=99=88=E4=BC=9F=E5=
+=BB=BA=E8=BE=93=E5=87=BA =E3=80=8A=E6=97=A0=E7=BA=BF=E8=87=AA=E5=8A=A8=E5=
+=8C=96=E6=8F=90=E5=8D=87=E6=96=B9=E6=A1=88=E3=80=8B=EF=BC=8C=E5=AF=B9=E9=BD=
+=90=E5=BD=93=E5=89=8D AI =E6=B5=8B=E8=AF=95=E7=9A=84=E7=8E=B0=E7=8A=B6=E3=
+=80=81=E9=9C=80=E6=B1=82=E4=B8=8E=E7=9B=AE=E6=A0=87</li>
+<li>=E8=AE=A1=E5=88=92=E5=9C=A8=E4=B8=8B=E5=91=A8=E6=8A=95=E5=85=A52/=E5=A4=
+=A9=E4=BA=BA=E5=8A=9B=EF=BC=8C=E8=AF=84=E4=BC=B0=E4=BA=A7=E7=BA=BF=E7=9A=84=
+=E5=9F=BA=E5=BB=BA=E8=83=BD=E5=8A=9B=E6=98=AF=E5=90=A6=E9=80=82=E5=90=88=E6=
+=89=BF=E6=8E=A5 NMC =E7=9A=84 AI =E8=87=AA=E6=84=88=E6=96=B9=E6=A1=88=EF=BC=
+=8C=E5=90=8C=E6=97=B6=E8=BE=93=E5=87=BA=E6=94=B9=E9=80=A0=E8=AE=A1=E5=88=92=
+</li>
+<li>AP =E5=9C=A8=E6=B5=8B=E8=AF=95=E6=96=B9=E9=9D=A2=E7=9A=84 AI =E8=B5=8B=
+=E8=83=BD</li>
+</ol></li>
+<li><strong>ai code review</strong>
+<ol>
+<li>=E5=A4=8D=E7=9B=98=E8=BF=91=E4=B8=A4=E6=9C=88=E7=9A=84 ai code review =
+=E6=95=88=E6=9E=9C=EF=BC=8C=E5=90=8C=E6=97=B6=E6=94=B6=E9=9B=86=E5=90=84=E4=
+=BA=A7=E7=BA=BF=E5=AF=B9=E4=BA=8E ai code reivew =E5=8F=8D=E9=A6=88=EF=BC=
+=8C=E8=BE=93=E5=87=BA=E4=BC=98=E5=8C=96=E6=96=B9=E6=A1=88=EF=BC=8C=E4=BB=8D=
+=E5=9C=A8=E5=AF=B9=E9=BD=90=E4=B8=AD</li>
+</ol></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong><strong>AI=E5=BA=A6=E9=87=8F=E6=8C=87=E6=A0=87=E4=BD=93=E7=B3=
+=BB=E8=AE=BE=E8=AE=A1</strong></strong>
+<ol>
+<li>=E5=AE=8C=E6=88=90<span>=E4=BB=A3=E7=A0=81=E8=A1=8C=E8=A6=86=E7=9B=96=
+=E7=8E=87=E5=92=8C=E7=A1=85=E5=9F=BA=E5=90=AB=E9=87=8F=E6=8C=87=E6=A0=87</s=
+pan></li>
+<li>=E8=B7=9F=E8=BF=9B=E6=B5=8B=E8=AF=95=E7=94=A8=E4=BE=8B=E5=B9=B3=E5=8F=
+=B0=E8=A7=84=E8=8C=83=E9=97=AE=E9=A2=98</li>
+<li>=E8=BF=9B=E4=B8=80=E6=AD=A5=E5=8A=A0=E5=BC=BA=E5=90=84=E4=BA=A7=E7=BA=
+=BF=E5=AF=B9=E9=A1=B9=E7=9B=AE=E7=9C=8B=E6=9D=BF=E7=9A=84=E9=87=8D=E8=A7=86=
+=EF=BC=8C=E9=80=9A=E8=BF=87=E6=A0=87=E5=87=86=E8=A7=84=E8=8C=83=E5=AE=9A=E4=
+=B9=89=EF=BC=8C=E5=BB=BA=E7=AB=8B=E6=A0=87=E5=87=86=E7=9A=84=E9=A1=B9=E7=9B=
+=AE=E6=B5=81=E7=A8=8B=E8=A7=84=E8=8C=83=EF=BC=8C=E5=81=9A=E4=B8=BA=E9=A1=B9=
+=E7=9B=AE=E5=BA=A6=E9=87=8F=E5=92=8C=E8=BF=9B=E5=BA=A6=E7=9A=84=E6=8C=87=E6=
+=A0=87</li>
+</ol></li>
+<li><strong>REA=E9=80=86=E5=90=91=E5=88=86=E6=9E=90</strong><br>
+<ol>
+<li>=E6=8F=90=E4=BE=9B REA =E5=B7=B2=E7=9F=A5=E6=89=80=E6=9C=89=E8=B5=84=E6=
+=BA=90=E5=92=8C=E4=BA=A7=E7=89=A9=EF=BC=8C=E6=8E=A8=E8=BF=9B AP =E4=BA=A7=
+=E7=BA=BF=E6=B7=B1=E5=BA=A6=E4=BB=8B=E5=85=A5 REA=E9=80=86=E5=90=91=EF=BC=
+=8C=E5=BF=AB=E9=80=9F=E5=87=BA=E7=BB=93=E6=9E=9C<strong><br></strong></li>
+</ol></li>
+<li><strong>CI/CD=E6=B5=81=E6=B0=B4=E7=BA=BF</strong><br>
+<ol>
+<li>=E4=B8=8E AP=E3=80=81SW=E3=80=81NMC AI=E5=B8=83=E9=81=93=E5=B8=88=E4=B8=
+=80=E8=B5=B7=E6=A2=B3=E7=90=86<span>=E8=BE=93=E5=87=BA=E5=BC=80=E5=8F=91=E6=
+=B5=81=E6=B0=B4=E7=BA=BF=E3=80=81=E6=B5=8B=E8=AF=95=E6=B5=81=E6=B0=B4=E7=BA=
+=BF=E6=A8=A1=E6=9D=BF=EF=BC=8C=E5=B9=B6=E5=9C=A8=E9=A1=B9=E7=9B=AE=E4=B8=AD=
+=E8=90=BD=E5=9C=B0</span></li>
+<li><span>=E4=B8=8E=E9=9B=86=E5=9B=A2=E5=AF=B9=E9=BD=90 GitLab=E5=B9=B3=E5=
+=8F=B0=E6=8F=92=E4=BB=B6=E5=8D=87=E7=BA=A7=E4=BA=8B=E9=A1=B9=EF=BC=8C=E8=A7=
+=A3=E5=86=B3 CI/CD =E6=B5=81=E6=B0=B4=E7=BA=BF=E7=BB=93=E6=9E=9C=E6=8A=A5=
+=E5=91=8A=E5=8F=8D=E5=90=91=E8=BE=93=E5=87=BA=E5=88=B0GitLab=E5=90=88=E5=B9=
+=B6=E9=A1=B5=E9=9D=A2=EF=BC=8C=E8=BE=BE=E5=88=B0=E6=B5=81=E6=B0=B4=E7=BA=BF=
+=E5=A4=B1=E8=B4=A5=E6=8B=A6=E6=88=AA=E5=90=88=E5=B9=B6=E7=9A=84=E6=95=88=E6=
+=9E=9C</span></li>
+</ol></li>
+<li><span><strong>AP <span>=E3=80=8A=E6=97=A0=E7=BA=BF=E8=87=AA=E5=8A=A8=E5=
+=8C=96=E6=8F=90=E5=8D=87=E6=96=B9=E6=A1=88=E3=80=8B</span></strong><br></sp=
+an>
+<ol>
+<li>=E8=BE=93=E5=87=BA=E8=AF=84=E4=BC=B0=E6=96=B9=E6=A1=88=E5=92=8C=E6=94=
+=B9=E9=80=A0=E5=91=A8=E6=9C=9F</li>
+<li>=E9=85=8D=E5=90=88 AP =E7=9A=84=E6=B5=8B=E8=AF=95=EF=BC=8C=E6=8A=8A=E9=
+=A1=B9=E7=9B=AE-&gt;=E8=87=AA=E5=8A=A8=E5=8C=96=E2=86=92TD=E6=B5=81=E7=A8=
+=8B=E5=92=8C=E6=95=B0=E6=8D=AE=E6=89=93=E9=80=9A</li>
+</ol></li>
+<li><strong>ai code review</strong><br>
+<ol>
+<li>=E8=BE=93=E5=87=BA =E3=80=8A=E4=BC=98=E5=8C=96=E6=96=B9=E6=A1=88=E3=80=
+=8B=E5=B9=B6=E5=AE=8C=E6=88=90=E8=AF=84=E5=AE=A1=EF=BC=8C=E8=90=BD=E5=9C=B0=
+=E5=B9=B6=E8=BF=AD=E4=BB=A3=E5=8D=87=E7=BA=A7</li>
+</ol></li>
+</ol></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd"><strong>=E5=BB=BA=E8=AE=BEAI=E6=BF=
+=80=E5=8A=B1=E6=9C=BA=E5=88=B6</strong></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><strong>AI-Native=E6=96=87=E5=
+=8C=96=E5=BB=BA=E8=AE=BE</strong></p><p>=E5=8F=82=E8=80=83=E9=9B=86=E5=9B=
+=A2 AI-Native =E5=8F=98=E9=9D=A9=E7=BB=84=E6=96=87=E5=8C=96=E5=BB=BA=E8=AE=
+=BE=EF=BC=8C=E8=BE=93=E5=87=BA=E4=BF=A1=E9=94=90 AI-Native =E6=96=87=E5=8C=
+=96=E5=BB=BA=E8=AE=BE=E6=96=B9=E6=A1=88=EF=BC=8C=E8=AE=BE=E8=AE=A1=E4=B8=AA=
+=E4=BA=BA/=E5=9B=A2=E9=98=9F=E5=A5=96=E9=A1=B9=EF=BC=8C=E7=94=B1=E5=90=84=
+=E4=BA=A7=E7=BA=BF=E4=B8=8A=E6=8A=A5=EF=BC=8C=E7=BB=BC=E7=AE=A1=E5=A4=8D=E8=
+=AF=84</p></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li>=E4=B8=8E=E9=9B=86=E5=9B=A2 AI-Native =E5=8F=98=E9=9D=A9=E7=BB=84=E6=B2=
+=9F=E9=80=9A=E5=BD=93=E5=89=8D=E7=9A=84=E6=96=87=E5=8C=96=E5=BB=BA=E8=AE=BE=
+=E6=96=B9=E6=A1=88=E4=B8=8E=E8=BF=9B=E5=B1=95</li>
+<li>=E4=B8=8E=E9=9B=86=E5=9B=A2 HR=E3=80=81IT =E9=83=A8=E8=AE=A8=E8=AE=BA=
+=E9=BB=91=E5=AE=A2=E6=9D=BEAI=E6=AF=94=E8=B5=9B=E6=96=B9=E6=A1=88=EF=BC=8C=
+=E4=B8=BE=E8=A1=8C=E6=AF=94=E8=B5=9B=E7=9A=84=E5=88=9D=E8=A1=B7=E5=92=8C=E6=
+=84=BF=E6=99=AF</li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong>AI-Native=E6=9C=80=E4=BD=B3=E5=AE=9E=E8=B7=B5=E5=A5=96=E8=AF=84=
+=E9=80=89</strong>
+<ol>
+<li>=E5=BB=B6=E6=9C=9F=EF=BC=8C=E6=9C=AC=E5=91=A8=E9=9C=80=E9=87=8D=E7=82=
+=B9=E6=8A=95=E5=85=A5=EF=BC=8C=E5=8A=A0=E5=BF=AB=E8=AF=84=E9=80=89</li>
+</ol></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong>AI-Native=E6=9C=80=E4=BD=B3=E5=AE=9E=E8=B7=B5=E5=A5=96=E8=AF=84=
+=E9=80=89</strong>
+<ol>
+<li>=E6=9C=AA=E6=9C=89=E8=BF=9B=E5=B1=95</li>
+</ol></li>
+</ol></td>
+<td colspan=3D"1" class=3D"confluenceTd">
+<ol>
+<li><strong>AI-Native=E6=9C=80=E4=BD=B3=E5=AE=9E=E8=B7=B5=E5=A5=96=E8=AF=84=
+=E9=80=89</strong>
+<ol>
+<li>=E5=BB=B6=E6=9C=9F=EF=BC=8C=E6=9C=AC=E5=91=A8=E9=9C=80=E9=87=8D=E7=82=
+=B9=E6=8A=95=E5=85=A5=EF=BC=8C=E5=8A=A0=E5=BF=AB=E8=AF=84=E9=80=89</li>
+</ol></li>
+</ol></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id=3D"id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=
+=A5-20061116=E5=91=A8-=E2=91=A1=E8=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=E7=9B=
+=B8=E5=85=B3=E5=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=E8=A1=8C=E5=8F=8A=
+=E4=B8=8B=E5=91=A8=E8=AE=A1=E5=88=92">=E2=91=A1 =E8=B4=A8=E9=87=8F=E8=BF=90=
+=E8=90=A5=E7=9B=B8=E5=85=B3=E5=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=E8=
+=A1=8C=E5=8F=8A=E4=B8=8B=E5=91=A8=E8=AE=A1=E5=88=92</h4>
+<div class=3D"table-wrap">
+<table class=3D"wrapped relative-table confluenceTable" style=3D"width: 99.=
+4545%;">
+<colgroup>
+<col style=3D"width: 7.07282%;">=20
+<col style=3D"width: 14.9399%;">=20
+<col style=3D"width: 23.6592%;">=20
+<col style=3D"width: 21.5251%;">
+<col style=3D"width: 18.1099%;">
+<col style=3D"width: 14.6982%;">=20
+</colgroup>
+<tbody>
+<tr>
+<th rowspan=3D"2" class=3D"confluenceTh">=E4=BA=8B=E9=A1=B9</th>
+<th rowspan=3D"2" class=3D"confluenceTh">=E5=85=B7=E4=BD=93=E5=86=85=E5=AE=
+=B9</th>
+<th rowspan=3D"2" class=3D"confluenceTh">=E5=BD=93=E5=89=8D=E6=95=B4=E4=BD=
+=93=E8=BF=9B=E5=B1=95</th>
+<th style=3D"text-align: center;" colspan=3D"2" class=3D"confluenceTh"><spa=
+n>=E8=AE=A1=E5=88=92=E5=AE=8C=E6=88=90=E6=9B=B4=E6=96=B0</span></th>
+<th colspan=3D"1" class=3D"confluenceTh"><br></th>
+</tr>
+<tr>
+<th class=3D"confluenceTh">=E4=B8=8A=E5=91=A8=E8=AE=A1=E5=88=92</th>
+<th colspan=3D"1" class=3D"confluenceTh"><span>=E8=AE=A1=E5=88=92=E5=AE=8C=
+=E6=88=90=E6=83=85=E5=86=B5=E5=A4=8D=E7=9B=98</span></th>
+<th colspan=3D"1" class=3D"confluenceTh"><span>=E6=9C=AC=E5=91=A8=E8=AE=A1=
+=E5=88=92</span></th>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E6=9C=88=E5=BA=A6=E8=B4=A8=E9=87=8F=E8=BF=90=E8=
+=90=A5=E4=BC=9A=E8=AE=AE</td>
+<td class=3D"confluenceTd">=E5=AF=B9=E9=BD=90=E8=B4=A8=E9=87=8F=E8=BF=90=E8=
+=90=A5=E7=9A=84=E6=80=9D=E8=B7=AF=EF=BC=8C=E5=BB=BA=E7=AB=8B=E7=AB=AF=E5=88=
+=B0=E7=AB=AF=E8=B4=A8=E9=87=8F=E9=97=AD=E7=8E=AF=E7=9A=84=E8=AE=A4=E7=9F=A5=
+=EF=BC=8C=E9=80=9A=E8=BF=87=E6=9C=88=E5=BA=A6=E8=B4=A8=E9=87=8F=E8=BF=90=E8=
+=90=A5=E5=88=B7=E6=96=B0=E5=9B=A2=E9=98=9FTOPN=E9=97=AE=E9=A2=98=E4=BB=A5=
+=E5=8F=8A=E5=A4=8D=E7=9B=98TOPN=E9=97=AE=E9=A2=98=E8=BF=9B=E5=B1=95</td>
+<td class=3D"confluenceTd">=E5=B7=B2=E7=BB=8F=E7=BB=84=E7=BB=877=E6=AC=A1=
+=E6=9C=88=E5=BA=A6=E8=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=E4=BC=9A=E8=AE=AE=EF=
+=BC=8CNMC=E4=B8=8E=E4=BA=A4=E6=8D=A2=E6=9C=BA=E4=BA=A7=E5=93=81=E7=BA=BF=E5=
+=88=B7=E6=96=B0TOPN=E9=97=AE=E9=A2=98=E4=B8=8E=E5=AF=B9=E9=BD=90=E4=B8=BE=
+=E6=8E=AA=EF=BC=8C=E6=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=BF=E8=81=9A=E7=
+=84=A6=E7=BC=A9=E7=9F=AD=E6=8E=92=E9=9A=9C=E5=91=A8=E6=9C=9F=E5=AF=B9=E9=BD=
+=90=E4=B8=BE=E6=8E=AA=E4=B8=8E=E6=95=88=E6=9E=9C=EF=BC=8C=E7=A1=AC=E4=BB=B6=
+=E7=A0=94=E5=8F=91=E9=83=A8=E7=AD=9B=E9=80=89=E5=87=BATOPN=E9=97=AE=E9=A2=
+=98=EF=BC=8CIPSIP=E4=BA=A7=E5=93=81=E5=AF=B9=E9=BD=90=E4=B8=BE=E6=8E=AA=E4=
+=B8=8E=E6=95=88=E6=9E=9C=EF=BC=8C=E4=BA=A7=E5=87=BA=E4=BC=9A=E8=AE=AE=E7=BA=
+=AA=E8=A6=81=E4=BB=A3=E5=8A=9E=E4=BA=8B=E9=A1=B9222=E4=B8=AA</td>
+<td class=3D"confluenceTd"><p>1.=E6=8F=90=E4=BE=9B=E9=87=8D=E8=A6=81=E5=AE=
+=A2=E6=88=B7=E9=97=AE=E9=A2=98=E4=B8=8E=E5=B7=A5=E5=8D=95=E6=95=B0=E6=8D=AE=
+=E7=BB=99=E5=90=84=E4=B8=AA=E4=BA=A7=E5=93=81=E7=BA=BF=EF=BC=8C=E4=BB=A5=E5=
+=8F=8A=E6=89=80=E6=9C=89=E4=BA=A7=E5=93=81=E7=BA=BF=E7=A1=AC=E4=BB=B6=E9=97=
+=AE=E9=A2=98=E5=B7=A5=E5=8D=95=E6=95=B0=E6=8D=AE=E7=BB=99=E7=A1=AC=E4=BB=B6=
+=E7=A0=94=E5=8F=91=E9=83=A8</p><p>2.=E4=BA=86=E8=A7=A3=E6=B8=85=E6=A5=9A=E6=
+=B7=B1=E4=BF=A1=E6=9C=8D=E6=A0=B9=E6=8D=AE=E6=AF=8F=E6=9C=88=E7=9A=84=E7=83=
+=AD=E7=82=B9=E4=BA=A7=E5=93=81=E9=97=AE=E9=A2=98=E4=BA=8B=E4=BB=B6=E5=81=9A=
+=E7=9A=84=E6=9C=88=E6=8A=A5=EF=BC=8C=E5=90=8E=E7=BB=AD=E5=B0=86=E4=BF=A1=E9=
+=94=90=E5=85=B8=E5=9E=8B=E9=97=AE=E9=A2=98=E6=9C=88=E6=8A=A5=E5=81=9A=E8=B5=
+=B7=E6=9D=A5</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1.<span style=3D"color: rgb(94,=
+108,132);">=E5=B7=B2=E7=BB=8F=E7=BB=994=E4=B8=AA=E4=BA=A7=E5=93=81=E7=BA=BF=
+=E6=8F=90=E4=BE=9B=E5=AF=B9=E5=BA=94=E7=9A=84=E9=87=8D=E8=A6=81=E5=AE=A2=E6=
+=88=B7=E9=97=AE=E9=A2=98=E4=B8=8E=E5=B7=A5=E5=8D=95=E6=95=B0=E6=8D=AE=EF=BC=
+=8C=E5=B9=B6=E4=B8=94=E4=B9=9F=E5=B0=86=E6=89=80=E6=9C=89=E4=BA=A7=E5=93=81=
+=E7=9A=84=E7=A1=AC=E4=BB=B6=E9=97=AE=E9=A2=98=E7=BB=99=E7=A1=AC=E4=BB=B6=E7=
+=A0=94=E5=8F=91=E9=83=A8</span></p><p><span style=3D"color: rgb(94,108,132)=
+;">2.=E6=B7=B1=E4=BF=A1=E6=9C=8D<span>=E6=AF=8F=E6=9C=88=E7=9A=84=E7=83=AD=
+=E7=82=B9=E4=BA=A7=E5=93=81=E9=97=AE=E9=A2=98=E7=9B=AE=E5=89=8D=E6=98=AF=E5=
+=A4=A7=E4=BA=91=E4=B8=93=E5=AE=B6=E9=83=A8=E5=9C=A8=E8=B4=9F=E8=B4=A3=EF=BC=
+=8C=E9=97=AE=E9=A2=98=E6=9D=A5=E6=BA=90=E4=BA=8E=E4=B8=A4=E4=B8=AA=E9=80=94=
+=E5=BE=84=EF=BC=8C=E4=B8=80=E6=98=AF=E5=8C=BA=E5=9F=9F=E4=B8=BB=E5=8A=A8=E5=
+=8F=8D=E9=A6=88=E6=88=96=E8=80=85=E6=80=BB=E9=83=A8=E6=94=B6=E9=9B=86=EF=BC=
+=9B=E5=8F=A6=E4=B8=80=E4=B8=AA=E6=98=AF=E4=BB=8E=E7=A0=94=E5=8F=91=E6=88=96=
+=E8=80=85400=E5=A4=84=E6=94=B6=E9=9B=86=EF=BC=8C=E6=88=96=E8=80=85=E4=B8=93=
+=E5=AE=B6=E8=87=AA=E8=BA=AB=E5=8F=82=E4=B8=8E=E9=A1=B9=E7=9B=AE=E4=BA=A4=E4=
+=BB=98=E6=97=B6=E6=89=80=E9=81=87=E5=88=B0=E7=9A=84=E9=97=AE=E9=A2=98=EF=BC=
+=8C=E6=88=91=E5=B7=B2=E7=BB=8F=E8=B7=9F=E4=BF=A1=E9=94=90=E4=BA=A4=E4=BB=98=
+=E5=BC=A0=E6=9C=88=E6=9E=97=E5=88=9D=E6=AD=A5=E6=B2=9F=E9=80=9A=E5=90=8E=E7=
+=BB=AD=E4=B9=9F=E6=83=B3=E5=81=9A=E4=BF=A1=E9=94=90=E5=85=B8=E5=9E=8B=E9=97=
+=AE=E9=A2=98=E6=9C=88=E6=8A=A5=EF=BC=8C=E8=AE=A9=E5=A4=A7=E5=AE=B6=E4=BA=86=
+=E8=A7=A3=E4=BA=A7=E7=A0=94=E5=B7=B2=E7=BB=8F=E8=A7=A3=E5=86=B3=E7=9A=84=E9=
+=97=AE=E9=A2=98=E5=8F=8A=E6=96=B9=E6=A1=88=EF=BC=8C=E6=9C=88=E6=8A=A5=E5=86=
+=85=E5=AE=B9=E6=9C=89=E5=BE=85=E8=BF=9B=E4=B8=80=E6=AD=A5=E6=B2=9F=E9=80=9A=
+=E6=8E=A2=E8=AE=A8</span></span></p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1.<span style=3D"color: rgb(94,=
+108,132);">=E5=AF=B9=E9=BD=9010=E6=9C=88=E4=BB=BD=E8=B4=A8=E9=87=8F=E8=BF=
+=90=E8=90=A5=E5=86=85=E5=AE=B9=EF=BC=8C=E5=B9=B6=E7=BB=84=E7=BB=8710=E6=9C=
+=88=E4=BB=BD=E8=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=E4=BC=9A=E8=AE=AE</span></=
+p></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E8=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=E6=94=B9=E8=
+=BF=9B=E4=B8=BE=E6=8E=AA=E8=B7=9F=E8=B8=AA=E9=97=AD=E7=8E=AF</td>
+<td class=3D"confluenceTd">=E8=B7=9F=E8=B8=AA=E4=BA=A7=E5=93=81=E7=BA=BF=E8=
+=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=E6=94=B9=E8=BF=9B=E4=B8=BE=E6=8E=AA=E8=BF=
+=9B=E5=BA=A6=EF=BC=8C=E6=8E=A8=E5=8A=A8=E4=B8=BE=E6=8E=AA=E8=B7=9F=E8=BF=9B=
+=E9=97=AD=E7=8E=AF</td>
+<td class=3D"confluenceTd"><p>1. NMC=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E5=
+=B7=B2=E5=AE=8C=E6=88=90=E5=BC=80=E5=8F=91=EF=BC=8C=E5=91=8A=E7=9F=A5=E6=8A=
+=80=E6=9C=8D=E6=9B=B4=E6=96=B0=E4=BD=BF=E7=94=A8=E6=9C=80=E6=96=B0=E5=B7=A1=
+=E6=A3=80=E5=B7=A5=E5=85=B7=EF=BC=8C=E5=B7=B2=E7=BB=8F=E9=80=9A=E8=BF=87=E5=
+=B7=A5=E5=85=B7=E5=8F=91=E7=8E=B09=E4=B8=AA=E9=97=AE=E9=A2=98=E5=AE=A2=E6=
+=88=B7<br>2. =E6=97=A0=E7=BA=BF=E5=9C=BA=E6=99=AF=E5=8C=96=E9=85=8D=E7=BD=
+=AE=E5=B7=B2=E7=BB=8F=E6=8E=A8=E5=B9=BF=E7=BB=99=E4=B8=80=E7=BA=BF=E6=8A=80=
+=E6=9C=8D=EF=BC=8C=E6=97=A0=E7=BA=BF=E4=BF=A1=E6=81=AF=E6=94=B6=E9=9B=86=E5=
+=B7=A5=E5=85=B7=E5=B7=B2=E5=9C=88=E5=AE=9A3=E4=B8=AA=E5=BE=85=E5=BC=80=E5=
+=8F=91=E5=8A=9F=E8=83=BD<br>3. =E6=94=B6=E9=9B=86=E4=BA=A4=E6=8D=A2=E6=9C=
+=BAAI=E6=8E=92=E9=9A=9C=E5=B7=A5=E5=85=B7=E6=8E=A8=E5=B9=BF=E7=BB=99=E6=8A=
+=80=E6=9C=8D=E4=BD=BF=E7=94=A8=E5=8D=A1=E7=82=B9=EF=BC=8C=E5=B7=A5=E5=85=B7=
+=E8=BF=AD=E4=BB=A3=E4=BC=98=E5=8C=96=E5=8F=91=E5=B8=83=E7=BB=99=E6=8A=80=E6=
+=9C=8D=E4=BD=BF=E7=94=A8</p><p>4. <span style=3D"color: rgb(94,108,132);">=
+=E6=90=AD=E5=BB=BA=E7=BB=9F=E4=B8=80=E7=AE=A1=E7=90=86=E8=AE=BF=E9=97=AE=E5=
+=85=A5=E5=8F=A3=EF=BC=8C=E5=B7=B2=E7=BB=8F=E5=B0=86=E6=97=A0=E7=BA=BF=E5=B7=
+=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E4=B8=8E=E4=BA=A4=E6=8D=A2=E6=9C=BA=E5=B7=A1=
+=E6=A3=80=E5=B7=A5=E5=85=B7=E9=9B=86=E6=88=90=E5=88=B0=E6=B7=B1=E4=BF=A1=E6=
+=9C=8D=E7=BA=AA=E5=85=83=E5=B9=B3=E5=8F=B0=EF=BC=8C</span>=E7=BA=AA=E5=85=
+=83=E5=B9=B3=E5=8F=B0=E5=85=A8=E9=87=8F=E4=B8=8E=E8=BD=BB=E9=87=8F=E7=89=88=
+=E6=9C=AC=E7=9A=84=E9=AB=98=E7=BA=A7=E5=8A=9F=E8=83=BD-=E5=9F=BA=E7=A1=80=
+=E5=B7=A5=E5=85=B7=E4=B8=AD=E5=B7=B2=E7=BB=8F=E5=8F=91=E5=B8=83=E4=BF=A1=E9=
+=94=90=E8=BF=90=E7=BB=B4=E5=B7=A5=E5=85=B7=EF=BC=8C=E7=9B=AE=E5=89=8D=E6=AD=
+=A3=E5=9C=A8=E8=B7=9F=E6=8A=80=E6=9C=8D=E8=AF=95=E8=BF=90=E8=A1=8C=E7=BA=AA=
+=E5=85=83=E5=B9=B3=E5=8F=B0=E8=BD=BB=E9=87=8F=E7=89=88=E6=9C=AC=E6=94=B6=E9=
+=9B=86=E9=97=AE=E9=A2=98=E5=8F=8D=E9=A6=88=EF=BC=8C=E5=B0=86=E4=B8=8B=E6=9D=
+=A5=E6=88=91=E4=BC=9A=E8=B7=9F=E8=BF=9B=E5=A5=BD=E9=A1=B5=E9=9D=A2=E6=95=88=
+=E6=9E=9C=E4=B8=8E=E5=B7=A1=E6=A3=80=E6=8A=A5=E5=91=8A=E5=86=85=E5=AE=B9</p=
+></td>
+<td class=3D"confluenceTd"><p>1.=E4=BC=98=E5=8C=96=E6=97=A0=E7=BA=BF=E5=B7=
+=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E4=B8=8E=E4=BA=A4=E6=8D=A2=E6=9C=BA=E5=B7=A1=
+=E6=A3=80=E5=B7=A5=E5=85=B7=E6=A0=B7=E5=BC=8F=E7=BB=9F=E4=B8=80=E9=A1=B5=E9=
+=9D=A2=E6=95=88=E6=9E=9C=E4=B8=8E=E5=B7=A1=E6=A3=80=E6=8A=A5=E5=91=8A=E5=86=
+=85=E5=AE=B9</p><p><span style=3D"letter-spacing: 0.0px;">2.=E6=8E=A8=E5=8A=
+=A8</span><span style=3D"color: rgb(94,108,132);">=E4=BA=A4=E6=8D=A2=E6=9C=
+=BA=E4=BA=A7=E5=93=81=E7=BA=BF=E7=BD=91=E9=A1=B5=E7=89=88=E7=9A=84=E6=8E=92=
+=E9=9A=9C=E5=B7=A5=E5=85=B7=E4=B8=8E</span><span style=3D"color: rgb(94,108=
+,132);">NMC=E4=BA=A7=E5=93=81=E7=BA=BF=E6=8E=92=E9=9A=9Cagent=E4=BC=98=E5=
+=8C=96</span></p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1.=E5=B7=A1=E6=A3=80=E5=B7=A5=
+=E5=85=B7=E9=A1=B5=E9=9D=A2=E6=A0=B7=E5=BC=8F=E7=BB=9F=E4=B8=80=EF=BC=8CUI&=
+nbsp;demo=E6=95=88=E6=9E=9C=E7=A1=AE=E8=AE=A4=E5=B7=B2=E7=BB=8F=E5=8F=AF=E4=
+=BB=A5=E4=BA=86=EF=BC=8C11.16=E6=9D=9C=E5=98=89=E4=BC=9F=E5=B7=B2=E7=BB=8F=
+=E5=B0=86=E5=B7=A5=E5=85=B7=E5=A4=96=E5=A3=B3=E7=9A=84UI=E5=BC=80=E5=8F=91=
+=E5=A5=BD=EF=BC=8C11.19=E7=BD=97=E5=BD=A6=E6=B7=8B=E4=BC=9A=E6=8C=89=E7=85=
+=A7UI&nbsp;demo=E6=95=88=E6=9E=9C=E5=BC=80=E5=8F=91=EF=BC=8C11.20=E5=B7=B2=
+=E7=BB=8F=E5=BC=80=E5=8F=91=E5=AE=8C<br>=E5=B7=A1=E6=A3=80=E6=8A=A5=E5=91=
+=8A=E5=86=85=E5=AE=B9=E7=BB=9F=E4=B8=80=EF=BC=8C11.18=E5=B7=B2=E7=BB=8F=E5=
+=B0=86=E5=B7=A1=E6=A3=80=E6=8A=A5=E5=91=8A=E7=BB=9F=E4=B8=80=E6=A8=A1=E7=89=
+=88=E7=A1=AE=E5=AE=9A=E4=B8=8B=E6=9D=A5=EF=BC=8C=E7=84=B6=E5=90=8E=E5=8D=8F=
+=E8=B0=83=E4=BA=A7=E5=93=81=E7=BA=BF=E6=8C=89=E7=85=A7=E7=BB=9F=E4=B8=80=E6=
+=A8=A1=E7=89=88=E5=8E=BB=E4=BF=AE=E6=94=B9=E5=B7=A1=E6=A3=80=E6=8A=A5=E5=91=
+=8A=EF=BC=8C=E9=A2=84=E8=AE=A111.27=E5=BC=80=E5=8F=91=E5=AE=8C</p><p>2.<spa=
+n style=3D"color: rgb(94,108,132);">NMC=E4=BA=A7=E5=93=81=E7=BA=BF=E6=8E=92=
+=E9=9A=9Cagent=E5=81=9A=E4=BA=86=E4=B8=80=E4=BA=9B=E4=BC=98=E5=8C=96=EF=BC=
+=9A</span></p><p>1.&nbsp;<span style=3D"letter-spacing: 0.0px;">=E6=94=AF=
+=E6=8C=81</span>=E6=8E=92=E9=9A=9C=E6=A8=A1=E5=BC=8F=E3=80=81=E9=97=AE=E7=
+=AD=94=E6=A8=A1=E5=BC=8F=E7=9B=B4=E6=8E=A5=E5=88=87=E6=8D=A2</p><p><span st=
+yle=3D"letter-spacing: 0.0px;">2.</span><span style=3D"letter-spacing: 0.0p=
+x;">=E5=A2=9E=E5=8A=A0=E4=BA=86=E6=B5=81=E7=A8=8B=E5=9B=BE=EF=BC=8C=E6=8F=
+=90=E9=97=AE&nbsp;=E6=B5=81=E7=A8=8B&nbsp;=E5=8F=AF=E4=BB=A5=E8=BE=93=E5=87=
+=BA=E6=B5=81=E7=A8=8B=E5=9B=BE</span><span style=3D"letter-spacing: 0.0px;"=
+>3.</span><span style=3D"letter-spacing: 0.0px;">=E6=95=B4=E5=90=88 CMS=E3=
+=80=8A=E6=97=A0=E7=BA=BF &amp; =E6=8E=A7=E5=88=B6=E5=99=A8 &amp; SFG =E9=97=
+=AE=E9=A2=98=E6=8E=92=E6=9F=A5=E6=8C=87=E5=AF=BC &amp; =E7=BB=8F=E5=85=B8=
+=E6=A1=88=E4=BE=8B=E3=80=8B=E7=9F=A5=E8=AF=86=E5=BA=93=EF=BC=8C</span>=E5=
+=90=88=E5=85=A5=E6=97=A0=E7=BA=BF=E9=83=A8=E9=97=A8=E7=9B=B8=E5=85=B3=E7=9F=
+=A5=E8=AF=86=EF=BC=8C=E5=90=88=E5=85=A5=E6=8E=A7=E5=88=B6=E5=99=A8=E3=80=81=
+SW=E3=80=81AP =E4=B8=9A=E5=8A=A1=E6=B5=81=E7=9F=A5=E8=AF=86=EF=BC=8C=E4=BB=
+=A5=E5=8F=8A=E5=90=88=E5=85=A5=E9=83=A8=E5=88=86=E9=85=8D=E7=BD=AE=E6=96=87=
+=E4=BB=B6=E7=9F=A5=E8=AF=86</p><p>=E4=B8=8B=E4=B8=80=E6=AD=A5=E8=AE=A1=E5=
+=88=92=EF=BC=9A</p><p>1.=E6=8C=81=E7=BB=AD=E8=A1=A5=E5=85=85=E5=89=A9=E4=BD=
+=99=E9=85=8D=E7=BD=AE=E6=96=87=E4=BB=B6=E7=9B=B8=E5=85=B3=E7=9F=A5=E8=AF=86=
+</p><p>2.=E6=97=A5=E5=BF=97=E5=88=86=E6=9E=90=E5=9B=A0=E4=B8=BA=E4=B8=8D=E8=
+=83=BD=E8=AF=BB=E6=BA=90=E7=A0=81=EF=BC=8C=E5=9C=A8=E6=95=B4=E7=90=86=E7=A6=
+=BB=E7=BA=BF=E6=96=87=E6=A1=A3=EF=BC=8C=E5=90=8E=E7=BB=AD=E9=99=86=E7=BB=AD=
+=E5=90=88=E5=85=A5</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span>1.=E4=BC=98=E5=8C=96=E6=
+=97=A0=E7=BA=BF=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E4=B8=8E=E4=BA=A4=E6=8D=
+=A2=E6=9C=BA=E5=B7=A1=E6=A3=80=E5=B7=A5=E5=85=B7=E6=A0=B7=E5=BC=8F=E5=B7=A1=
+=E6=A3=80=E6=8A=A5=E5=91=8A=E5=86=85=E5=AE=B9</span></p><p><span>2.<span>=
+=E6=8E=A8=E5=8A=A8</span><span style=3D"color: rgb(94,108,132);">=E4=BA=A4=
+=E6=8D=A2=E6=9C=BA=E4=BA=A7=E5=93=81=E7=BA=BF=E7=BD=91=E9=A1=B5=E7=89=88=E7=
+=9A=84=E6=8E=92=E9=9A=9C=E5=B7=A5=E5=85=B7=E4=B8=8E</span><span style=3D"co=
+lor: rgb(94,108,132);">NMC=E4=BA=A7=E5=93=81=E7=BA=BF=E6=8E=92=E9=9A=9Cagen=
+t=E4=BC=98=E5=8C=96</span></span></p></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E5=85=9C=E5=BA=95=E9=97=AE=E9=A2=98=E9=80=8F=E6=
+=98=8E=E5=8C=96=E8=BF=90=E8=90=A5</td>
+<td class=3D"confluenceTd">=E6=AF=8F=E5=91=A8=E5=8F=91=E9=80=81=E5=85=9C=E5=
+=BA=95=E9=97=AE=E9=A2=98=E8=BF=90=E8=90=A5=E9=82=AE=E4=BB=B6=E7=BB=99=E7=9B=
+=B8=E5=85=B3=E6=96=B9=EF=BC=8C=E5=B0=86=E9=97=AE=E9=A2=98=E5=85=B3=E9=94=AE=
+=E9=9A=9C=E7=A2=8D=E6=B1=87=E6=80=BB=E5=91=88=E7=8E=B0=E7=BB=99=E8=B4=A3=E4=
+=BB=BB=E4=B8=BB=E7=AE=A1=EF=BC=8C=E6=8E=A8=E5=8A=A8=E9=97=AE=E9=A2=98=E5=9C=
+=A8=E5=AE=A2=E6=88=B7=E7=AB=AF=E9=97=AD=E7=8E=AF</td>
+<td class=3D"confluenceTd"><p><strong style=3D"letter-spacing: 0.0px;">=E6=
+=80=BB=E8=A7=88</strong>=EF=BC=9A=E5=85=9C=E5=BA=9547=E4=B8=AA=EF=BC=8C=E5=
+=B7=B2=E9=97=AD=E7=8E=AF41=E4=B8=AA=EF=BC=88=E9=97=AD=E7=8E=AF=E7=8E=8787%=
+=EF=BC=89=EF=BC=8C=E6=9C=AA=E9=97=AD=E7=8E=AF6=E4=B8=AA=EF=BC=884=E9=AB=98=
+=E9=A3=8E=E9=99=A9=E3=80=812=E4=BD=8E=E9=A3=8E=E9=99=A9=EF=BC=89=E3=80=82=
+=E7=A0=94=E5=8F=91=E5=90=8D=E4=B8=8B5=E4=B8=AA=EF=BC=88=E9=9F=A9=E4=BA=91=
+=E9=A3=9E1=E3=80=81=E4=BB=BB=E6=B5=B7=E6=96=8C3=E3=80=81=E6=9B=B9=E5=A5=951=
+=EF=BC=89=EF=BC=8C=E6=8A=80=E6=9C=8D=E5=90=8D=E4=B8=8B1=E4=B8=AA=EF=BC=88=
+=E5=BC=A0=E8=89=BA=E5=8B=871=EF=BC=89=E3=80=82=E4=BF=9D=E9=9A=86=E6=B1=BD=
+=E8=BD=A6=E5=AE=A2=E6=88=B7=E5=85=9C=E5=BA=95=E9=87=8C=E9=9D=A2=E6=9C=895=
+=E4=B8=AA=E5=85=B3=E9=94=AE=E9=97=AE=E9=A2=98=EF=BC=8C=E5=8C=85=E6=8B=AC=E4=
+=BA=A4=E6=8D=A2=E6=9C=BA=E4=BA=A7=E5=93=81=E7=BA=BF3=E4=B8=AA=EF=BC=8C=E6=
+=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=BF2=E4=B8=AA=E3=80=82=E5=8D=8E=E5=
+=8B=A4=E5=AE=A2=E6=88=B7<span>=E5=8D=87=E7=BA=A73.16.0=E7=89=88=E6=9C=AC=E4=
+=B9=8B=E5=90=8E=E6=8A=A5=E9=9A=9C=E5=A4=9A=E4=B8=AA=E9=97=AE=E9=A2=98=EF=BC=
+=8C=E4=B9=9F=E8=A7=A6=E5=8F=91=E5=85=9C=E5=BA=95=E3=80=82</span></p></td>
+<td class=3D"confluenceTd"><p>1.=E6=8E=A8=E5=8A=A8=E5=8D=8E=E5=8B=A4=E5=8D=
+=87=E7=BA=A73.16.0=E7=89=88=E6=9C=AC=E5=90=8E=E5=8F=8D=E9=A6=88=E9=97=AE=E9=
+=A2=98=E6=8E=92=E6=9F=A5=E9=97=AD=E7=8E=AF=EF=BC=8C=E5=8D=8E=E5=8B=A4=E9=97=
+=AE=E9=A2=98=E4=B9=9F=E5=B7=B2=E7=BB=8F=E5=85=9C=E5=BA=95</p><p>2.=E6=8E=A8=
+=E5=8A=A8=E8=B1=AA=E8=BF=88=E9=9B=86=E5=9B=A2=E5=85=9C=E5=BA=95=E9=97=AE=E9=
+=A2=98=E6=8E=92=E6=9F=A5=E9=97=AD=E7=8E=AF</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1.=E5=9B=BD=E5=BA=86=E5=8D=87=
+=E7=BA=A73.16.0=E7=89=88=E6=9C=AC=E4=B9=8B=E5=90=8E=E9=81=87=E5=88=B032=E4=
+=B8=AA=E9=97=AE=E9=A2=98=EF=BC=8C=E6=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=
+=BF29=E4=B8=AA=EF=BC=8CNMC=E4=BA=A7=E5=93=81=E7=BA=BF3=E4=B8=AA=EF=BC=8C=E5=
+=B0=A4=E5=85=B6=E6=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=BF3=E4=B8=AA=E9=
+=97=AE=E9=A2=98=EF=BC=9A=E5=8D=97=E6=98=8C=E6=97=A0=E7=BA=BF=E4=BD=93=E9=AA=
+=8C=E9=97=AE=E9=A2=98=E9=9C=80=E8=A6=81=E7=BD=91=E4=BC=98=EF=BC=8C=E5=8D=8E=
+=E5=8B=A4=E5=8D=8E=E5=8D=97=E7=A0=94=E5=8F=91=E4=B8=AD=E5=BF=83-=E7=BB=88=
+=E7=AB=AF=E4=BD=93=E9=AA=8C=E4=B8=8D=E4=BD=B3=E4=BB=A5=E5=8F=8A=E5=8D=8E=E8=
+=B4=9D=EF=BC=88=E5=8D=8E=E5=8B=A4=EF=BC=89=E5=8E=82=E5=8C=BA-=E4=BA=A7=E7=
+=BA=BF=E5=81=B6=E5=8F=91=E5=87=BA=E7=8E=B0=E6=B5=8B=E8=AF=95=E8=AE=BE=E5=A4=
+=87=E6=B5=8B=E8=AF=95=E5=A4=B1=E8=B4=A5=EF=BC=8C=E5=AE=A2=E6=88=B7=E4=B8=8D=
+=E6=BB=A1=E6=84=8F</p><p>=E5=8D=8E=E5=8B=A4=E8=BD=AC=E7=A0=94=E5=8F=91=E9=
+=97=AE=E9=A2=98=E6=B1=87=E6=80=BB=EF=BC=8832 =E4=B8=AA=EF=BC=9A=E7=A0=94=E5=
+=8F=91=E5=8D=8F=E5=8A=A9=E4=B8=AD 12=E4=B8=AA=EF=BC=8C=E7=A0=94=E5=8F=91=E5=
+=B7=B2=E5=A4=84=E7=90=86 20=E4=B8=AA=EF=BC=89</p><p>=E6=97=A0=E7=BA=BF=E4=
+=BA=A7=E5=93=81=E7=BA=BF=EF=BC=8829 =E4=B8=AA=EF=BC=9A=E7=A0=94=E5=8F=91=E5=
+=8D=8F=E5=8A=A9=E4=B8=AD 12=E4=B8=AA=EF=BC=8C=E7=A0=94=E5=8F=91=E5=B7=B2=E5=
+=A4=84=E7=90=86 17=E4=B8=AA=EF=BC=89</p><p><span style=3D"letter-spacing: 0=
+.0px;">=E3=80=90=E5=BD=93=E5=89=8D=E8=BF=9B=E5=B1=95=E3=80=91</span></p>1.=
+=E7=A1=AC=E4=BB=B6=EF=BC=9A=E6=AD=A3=E5=9C=A8=E7=A0=94=E7=A9=B6 MAX34461 =
+=E5=86=85=E9=83=A8=E5=AF=84=E5=AD=98=E5=99=A8=E5=B9=B6=E5=BC=80=E5=B1=95=E5=
+=88=86=E6=9E=90=EF=BC=8C=E4=B8=8A=E6=B8=B8=E5=B7=B2=E5=90=8C=E6=AD=A5=E8=AF=
+=A5=E8=8A=AF=E7=89=87=E5=86=85=E9=83=A8=E4=BF=A1=E6=81=AF<br>2.=E8=BD=AF=E4=
+=BB=B6=EF=BC=9A=E5=80=9F=E5=8A=A9 AI =E5=88=86=E6=9E=90 SDK =E4=B8=AD=E8=8A=
+=AF=E7=89=87=E4=BE=A7=E3=80=81=E7=AB=AF=E5=8F=A3 link =E7=9B=B8=E5=85=B3=E9=
+=80=BB=E8=BE=91=EF=BC=8C=E6=9A=82=E6=9C=AA=E5=AE=9A=E4=BD=8D=E5=88=B0=E6=98=
+=8E=E6=98=BE=E5=BC=82=E5=B8=B8=E9=80=BB=E8=BE=91<br>3.=E5=A4=8D=E7=8E=B0=E9=
+=AA=8C=E8=AF=81=EF=BC=9A=E6=80=BB=E9=83=A8=E8=BD=AF=E7=A1=AC=E4=B8=A4=E5=A5=
+=97=E5=A4=8D=E7=8E=B0=E7=8E=AF=E5=A2=83=EF=BC=8C=E5=9D=87=E6=9C=AA=E8=83=BD=
+=E5=A4=8D=E7=8E=B0=E8=AF=A5=E6=95=85=E9=9A=9C<br>=E3=80=90=E4=B8=8B=E4=B8=
+=80=E6=AD=A5=E8=AE=A1=E5=88=92=E3=80=91<br>1.=E7=A1=AC=E4=BB=B6=EF=BC=9A=E9=
+=87=8D=E7=82=B9=E7=A0=94=E8=AF=BB=E4=B8=8A=E6=B8=B8=E6=8F=90=E4=BE=9B=E7=9A=
+=84 MAX34461 =E8=8A=AF=E7=89=87=E8=B5=84=E6=96=99=EF=BC=8C=E6=8C=81=E7=BB=
+=AD=E5=88=86=E6=9E=90<br>2.=E8=BD=AF=E4=BB=B6=EF=BC=9A=E7=BB=A7=E7=BB=AD=E9=
+=80=9A=E8=BF=87 AI =E6=B7=B1=E5=BA=A6=E6=8E=92=E6=9F=A5 SDK =E7=AB=AF=E5=8F=
+=A3 link =E7=9B=B8=E5=85=B3=E4=BB=A3=E7=A0=81=E9=80=BB=E8=BE=91</td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1.=E6=8E=A8=E5=8A=A8=E5=8D=8E=
+=E5=8B=A4=E5=8D=87=E7=BA=A73.16.0=E7=89=88=E6=9C=AC=E5=90=8E=E5=8F=8D=E9=A6=
+=88=E9=97=AE=E9=A2=98=E6=8E=92=E6=9F=A5=E9=97=AD=E7=8E=AF=EF=BC=8C=E5=8D=8E=
+=E5=8B=A4=E9=97=AE=E9=A2=98=E4=B9=9F=E5=B7=B2=E7=BB=8F=E5=85=9C=E5=BA=95</p=
+><p>2.=E6=8E=A8=E5=8A=A8=E8=B1=AA=E8=BF=88=E9=9B=86=E5=9B=A2=E4=B8=8E=E5=B1=
+=B1=E4=B8=9C=E8=B4=A2=E7=BB=8F=E5=A4=A7=E5=AD=A6=E5=85=9C=E5=BA=95=E9=97=AE=
+=E9=A2=98=E6=8E=92=E6=9F=A5=E9=97=AD=E7=8E=AF</p></td>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E5=85=B1=E6=80=A7=E9=97=AE=E9=A2=98=E4=B8=BB=E5=
+=8A=A8=E4=BF=AE=E5=A4=8D</td>
+<td class=3D"confluenceTd">=E6=AF=8F=E4=B8=A4=E5=91=A8=E5=8F=91=E9=80=81=E5=
+=85=B1=E6=80=A7=E9=97=AE=E9=A2=98=E8=BF=90=E8=90=A5=E9=82=AE=E4=BB=B6=E7=BB=
+=99=E7=9B=B8=E5=85=B3=E6=96=B9=EF=BC=8C=E5=B0=86=E9=97=AE=E9=A2=98=E5=85=B3=
+=E9=94=AE=E9=9A=9C=E7=A2=8D=E6=B1=87=E6=80=BB=E5=91=88=E7=8E=B0=E7=BB=99=E8=
+=B4=A3=E4=BB=BB=E4=B8=BB=E7=AE=A1=EF=BC=8C=E6=8E=A8=E5=8A=A8=E9=97=AE=E9=A2=
+=98=E5=9C=A8=E5=AD=98=E9=87=8F=E5=AE=A2=E6=88=B7=E4=B8=BB=E5=8A=A8=E4=BF=AE=
+=E5=A4=8D</td>
+<td class=3D"confluenceTd"><p><strong>=E6=80=BB=E8=A7=88</strong>=EF=BC=9A=
+=E5=85=B1=E6=80=A7=E9=97=AE=E9=A2=9818=E4=B8=AA=EF=BC=8C=E5=B7=B2=E8=A7=A6=
+=E5=8F=91=E4=BF=AE=E5=A4=8D=E5=86=B3=E7=AD=9616=E4=B8=AA=EF=BC=88=E5=86=B3=
+=E7=AD=96=E7=8E=8788.9%=EF=BC=89=EF=BC=8C=E8=A2=AB=E5=8A=A8=E4=BF=AE=E5=A4=
+=8D7=E4=B8=AA=EF=BC=88=E4=B8=8D=E7=BA=B3=E5=85=A5=E6=8E=A8=E5=8A=A8=EF=BC=
+=89=EF=BC=8C=E4=B8=BB=E5=8A=A8=E4=BF=AE=E5=A4=8D=E5=AE=8C=E7=BB=932=E4=B8=
+=AA=EF=BC=88RS6300=E3=80=81NAP-8227=EF=BC=89=EF=BC=8C=E4=BA=A7=E5=93=81=E4=
+=BE=A7=E8=A7=A3=E5=86=B31=E4=B8=AA=EF=BC=88RS5320=E5=85=89=E6=A8=A1=E5=9D=
+=97=E9=80=9F=E7=8E=87=E8=87=AA=E9=80=82=E5=BA=94=EF=BC=89=EF=BC=8C=E7=BA=B3=
+=E5=85=A5=E6=8E=A8=E5=8A=A87=E4=B8=AA=EF=BC=882=E4=B8=AA=E6=9C=AA=E6=9F=A5=
+=E6=98=8E=E6=A0=B9=E5=9B=A0=E3=80=815=E4=B8=AA=E4=B8=BB=E5=8A=A8=E4=BF=AE=
+=E5=A4=8D=EF=BC=9B=E4=B8=BB=E6=8E=A7=E6=9D=BFDHCP=E4=B8=8E=E7=BA=BF=E5=8D=
+=A1eMMC=E9=97=AE=E9=A2=98=E5=B7=B2=E5=90=88=E5=B9=B6=E4=B8=BATS=E6=A1=86fla=
+sh=E4=BC=98=E5=8C=96=EF=BC=89=E3=80=82=E7=A0=94=E5=8F=91=E5=90=8D=E4=B8=8B3=
+=E4=B8=AA=EF=BC=88=E6=9B=B9=E5=A5=951=E3=80=81=E9=9F=A9=E4=BA=91=E9=A3=9E2=
+=EF=BC=89=EF=BC=8C=E6=8A=80=E6=9C=8D=E5=90=8D=E4=B8=8B4=E4=B8=AA=EF=BC=88=
+=E5=BC=A0=E8=89=BA=E5=8B=87/=E6=9D=8E=E5=8F=A4=E5=B2=B34=EF=BC=89</p><p><st=
+rong>=E9=AB=98=E9=A3=8E=E9=99=A9=E4=B8=BB=E5=8A=A8=E4=BF=AE=E5=A4=8D3=E4=B8=
+=AA</strong>=EF=BC=9ATS=E6=A1=86flash=E4=BC=98=E5=8C=96=EF=BC=88=E5=AE=A2=
+=E6=88=B7=E6=95=B0=E4=BF=AE=E5=A4=8D=E7=8E=8712%=E3=80=81=E8=AE=BE=E5=A4=87=
+=E6=95=B0=E4=BF=AE=E5=A4=8D=E7=8E=8715%=EF=BC=8C=E9=AB=98=E9=A3=8E=E9=99=A9=
+<span>=E5=AE=A2=E6=88=B7=E6=95=B0=E4=BF=AE=E5=A4=8D=E7=8E=8762%=E3=80=81=E9=
+=AB=98=E9=A3=8E=E9=99=A9=E8=AE=BE=E5=A4=87=E6=95=B0=E4=BF=AE=E5=A4=8D=E7=8E=
+=8764%=EF=BC=8C</span>=E4=BF=AE=E5=A4=8D=E5=A4=84=E7=90=86=E5=A4=A9=E6=95=
+=B063=E5=A4=A9=EF=BC=89=E3=80=81WIFI7=E7=B3=BB=E5=88=97APflash=E9=97=AE=E9=
+=A2=98=EF=BC=88=E5=AE=A2=E6=88=B7=E6=95=B0=E4=BF=AE=E5=A4=8D=E7=8E=8726%=E3=
+=80=81=E8=AE=BE=E5=A4=87=E6=95=B0=E4=BF=AE=E5=A4=8D=E7=8E=8755%=EF=BC=8C=E4=
+=BF=AE=E5=A4=8D=E5=A4=84=E7=90=86=E5=A4=A9=E6=95=B0196=E5=A4=A9=EF=BC=89=E3=
+=80=82NAC-6300H=E7=89=A9=E7=90=86=E6=8E=A5=E5=8F=A3=E5=BC=82=E5=B8=B8=EF=BC=
+=8810.27=E5=AE=A2=E6=88=B7=E6=9C=8D=E5=8A=A1=E9=83=A8=E7=BB=99=E6=89=80=E6=
+=9C=89=E6=8A=80=E6=9C=8D=E5=8F=91=E8=B5=B7=E4=B8=BB=E5=8A=A8=E4=BF=AE=E5=A4=
+=8D=E9=82=AE=E4=BB=B6=EF=BC=8C<span style=3D"color: rgb(0,0,0);">=E4=BC=98=
+=E5=85=88=E4=BF=AE=E5=A4=8DKA=E5=AE=A2=E6=88=B7=EF=BC=8C=E5=85=B6=E6=AC=A1=
+=E4=BF=AE=E5=A4=8D=E4=B8=AD=E5=B0=8F=E5=AE=A2=E6=88=B7=EF=BC=8C</span><span=
+ style=3D"color: rgb(0,0,0);">11=E6=9C=8830=E6=97=A5=E5=89=8D=E5=B0=86=E4=
+=BC=98=E5=85=88=E7=BA=A7=E9=AB=98=E7=9A=84KA=E5=AE=A2=E6=88=B7=E5=B0=BD=E5=
+=BF=AB=E5=AE=8C=E6=88=90=E5=B7=A1=E6=A3=80=E5=92=8C=E4=BF=AE=E5=A4=8D=EF=BC=
+=8C</span><span style=3D"color: rgb(0,0,0);">=E5=88=9D=E6=AD=A5=E6=95=B0=E6=
+=8D=AE=E5=85=A8=E5=9B=BD=E9=AB=98=E4=BC=98=E5=85=88=E7=BA=A7=E5=AE=A2=E6=88=
+=B7=E6=95=B0=E5=85=B1<span>31</span><span>=E5=AE=B6=EF=BC=8C=E4=B8=AD=E5=B0=
+=8F=E5=AE=A2=E6=88=B7=E6=8C=89=E5=8A=9E=E4=BA=8B=E5=A4=84=E5=B7=A5=E4=BD=9C=
+=E5=AE=89=E6=8E=92=E6=9C=89=E5=BA=8F=E6=8E=A8=E8=BF=9B=E5=8D=B3=E5=8F=AF</s=
+pan></span>=EF=BC=89</p></td>
+<td class=3D"confluenceTd"><p><span style=3D"color: rgb(94,108,132);">1.=E6=
+=8E=A8=E8=BF=9BTS =E6=A1=86 flash =E5=85=B1=E6=80=A7=E9=97=AE=E9=A2=98=E4=
+=B8=AD=E7=9A=84=E9=AB=98=E9=A3=8E=E9=99=A9=E4=BF=AE=E5=A4=8D</span></p><p>2=
+.=E8=B7=9F=E8=BF=9BNAC-6300H=E7=89=A9=E7=90=86=E6=8E=A5=E5=8F=A3=E5=BC=82=
+=E5=B8=B8KA=E5=AE=A2=E6=88=B7=E4=B8=BB=E5=8A=A8=E4=BF=AE=E5=A4=8D=E8=BF=9B=
+=E5=B1=95</p></td>
+<td colspan=3D"1" class=3D"confluenceTd">=E6=9C=AC=E5=91=A8=E6=9C=AA=E6=8A=
+=95=E5=85=A5=E8=BF=99=E4=B8=A4=E4=B8=AA=E4=BA=8B=E9=A1=B9</td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span style=3D"color: rgb(94,10=
+8,132);">1.=E6=8E=A8=E8=BF=9BTS =E6=A1=86 flash =E5=85=B1=E6=80=A7=E9=97=AE=
+=E9=A2=98=E4=B8=AD=E7=9A=84=E9=AB=98=E9=A3=8E=E9=99=A9=E4=BF=AE=E5=A4=8D</s=
+pan></p><p>2.=E8=B7=9F=E8=BF=9BNAC-6300H=E7=89=A9=E7=90=86=E6=8E=A5=E5=8F=
+=A3=E5=BC=82=E5=B8=B8KA=E5=AE=A2=E6=88=B7=E4=B8=BB=E5=8A=A8=E4=BF=AE=E5=A4=
+=8D=E8=BF=9B=E5=B1=95</p><p><br></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd"><p>=E5=A4=A7=E5=AE=A2=E6=88=B7=E9=
+=97=AE=E9=A2=98=E8=BF=90=E8=90=A5</p></td>
+<td colspan=3D"1" class=3D"confluenceTd">=E6=AF=8F=E5=91=A8=E5=9C=A8=E5=B7=
+=A5=E5=8D=95=E7=B3=BB=E7=BB=9F=E6=A3=80=E7=B4=A2=E5=A4=A7=E5=AE=A2=E6=88=B7=
+=E6=96=B0=E5=A2=9E=E9=97=AE=E9=A2=98=E5=8F=91=E9=80=81=E9=82=AE=E4=BB=B6=E7=
+=BB=99=E7=9B=B8=E5=85=B3=E6=96=B9=EF=BC=8C=E5=8C=85=E5=90=AB=E7=A0=94=E5=8F=
+=91=E4=B8=8E=E6=8A=80=E6=9C=8D=E6=8E=92=E6=9F=A5=E7=9A=84=E6=89=80=E6=9C=89=
+=E9=97=AE=E9=A2=98=EF=BC=8C=E4=BB=8E=E5=AE=A2=E6=88=B7=E8=A7=86=E8=A7=92=E6=
+=9D=A5=E7=9C=8B=E5=8D=8F=E5=8A=A9=E4=BA=A7=E5=93=81=E7=BA=BF=E4=B8=80=E8=B5=
+=B7=E6=8E=A8=E5=8A=A8=E9=97=AE=E9=A2=98=E9=97=AD=E7=8E=AF=EF=BC=8C=E5=A6=82=
+=E6=9E=9C=E5=AD=98=E5=9C=A8=E5=AE=A2=E6=88=B7=E6=BB=A1=E6=84=8F=E5=BA=A6=E9=
+=97=AE=E9=A2=98=EF=BC=8C=E5=8F=8A=E6=97=B6=E5=90=91=E4=BA=A7=E5=93=81=E7=BA=
+=BF=E4=B8=BB=E7=AE=A1<span>=E9=A2=84=E8=AD=A6=E9=A3=8E=E9=99=A9</span></td>
+<td colspan=3D"1" class=3D"confluenceTd">=E5=BD=93=E5=89=8D=E5=A4=A7=E5=AE=
+=A2=E6=88=B7=E9=97=AE=E9=A2=98=E5=8F=AA=E8=BF=90=E8=90=A5=E6=8B=9B=E8=A1=8C=
+=E4=B8=8E=E5=8D=8E=E5=8B=A4=EF=BC=8C9=E6=9C=8828=E6=97=A5=E4=B8=8E=E4=BA=A7=
+=E5=93=81=E7=BA=BF=E4=B8=BB=E7=AE=A1=E5=AF=B9=E9=BD=90=E6=B2=9F=E9=80=9A=EF=
+=BC=8C=E5=AE=8C=E6=88=90=E5=A4=A7=E5=AE=A2=E6=88=B7=E9=97=AE=E9=A2=98=E8=BF=
+=90=E8=90=A5=E7=AD=9B=E9=80=89=E8=8C=83=E5=9B=B4=E7=A1=AE=E8=AE=A4=EF=BC=8C=
+=E6=98=8E=E7=A1=AE=E5=90=8E=E7=BB=AD=E9=9C=80=E8=BF=90=E8=90=A5=E7=9A=84=E5=
+=A4=A7=E5=AE=A2=E6=88=B7=E9=97=AE=E9=A2=98=E3=80=82=E5=A4=A7=E5=AE=A2=E6=88=
+=B7=E9=97=AE=E9=A2=98=E8=BF=90=E8=90=A5=E6=95=B0=E9=87=8F=E7=94=B1=E6=8B=9B=
+=E8=A1=8C=E4=B8=8E=E5=8D=8E=E5=8B=A42=E4=B8=AA=E5=AE=A2=E6=88=B7=E6=89=A9=
+=E5=B1=95=E5=88=B010=E4=B8=AA=EF=BC=9A<p>=E6=8B=9B=E5=95=86=E9=93=B6=E8=A1=
+=8C<br>=E5=8D=8E=E5=8B=A4=E6=8A=80=E6=9C=AF=E8=82=A1=E4=BB=BD=E6=9C=89=E9=
+=99=90=E5=85=AC=E5=8F=B8<br>=E4=B8=8A=E6=B5=B7=E4=BF=9D=E9=9A=86=E6=B1=BD=
+=E8=BD=A6=E7=A7=91=E6=8A=80=E8=82=A1=E4=BB=BD=E6=9C=89=E9=99=90=E5=85=AC=E5=
+=8F=B8<br>=E6=B2=B3=E5=8C=97=E6=99=AE=E9=98=B3=E9=92=A2=E9=93=81=E6=9C=89=
+=E9=99=90=E5=85=AC=E5=8F=B8<br>=E6=B5=99=E6=B1=9F=E5=BE=B7=E5=A1=94=E6=A3=
+=AE=E7=89=B9=E6=95=B0=E6=8D=AE=E6=8A=80=E6=9C=AF=E9=99=90=E5=85=AC=E5=8F=B8=
+<br>=E5=8C=97=E4=BA=AC=E6=B1=89=E6=9C=94=E7=A7=91=E6=8A=80=E6=9C=89=E9=99=
+=90=E5=85=AC=E5=8F=B8<br>=E5=B9=BF=E4=B8=9C=E4=BF=9D=E4=BC=A6=E7=94=B5=E5=
+=AD=90=E8=82=A1=E4=BB=BD=E6=9C=89=E9=99=90=E5=85=AC=E5=8F=B8<br>=E4=B8=8A=
+=E6=B5=B7=E4=BA=9A=E6=9C=B5=E5=95=86=E4=B8=9A=E7=AE=A1=E7=90=86=EF=BC=88=E9=
+=9B=86=E5=9B=A2=EF=BC=89=E6=9C=89=E9=99=90=E5=85=AC=E5=8F=B8<br>=E4=BA=A4=
+=E9=80=9A=E8=BF=90=E8=BE=93=E9=80=9A=E4=BF=A1=E4=BF=A1=E6=81=AF=E9=9B=86=E5=
+=9B=A2=E6=9C=89=E9=99=90=E5=85=AC=E5=8F=B8<br>=E4=B8=AD=E5=9B=BD=E5=8D=97=
+=E6=96=B9=E7=94=B5=E7=BD=91=E9=99=90=E8=B4=A3=E4=BB=BB=E5=85=AC=E5=8F=B8<br=
+>=E6=98=9F=E5=B7=B4=E5=85=8B=E4=BC=81=E4=B8=9A=E7=AE=A1=E7=90=86=EF=BC=88=
+=E4=B8=AD=E5=9B=BD=EF=BC=89=E6=9C=89=E9=99=90=E5=85=AC=E5=8F=B8</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1.=E5=A4=A7=E5=AE=A2=E6=88=B7=
+=E9=97=AE=E9=A2=98=E5=91=A8=E5=BA=A6=E8=BF=90=E8=90=A5=E8=90=BD=E5=9C=B0=E6=
+=8E=A8=E8=BF=9B</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>=E5=A4=A7=E5=AE=A2=E6=88=B7=E9=
+=97=AE=E9=A2=98=E8=BF=90=E8=90=A5=E5=91=A8=E6=8A=A520261120=EF=BC=88=E4=BB=
+=8E=E6=8B=9B=E8=A1=8C=E4=B8=8E=E5=8D=8E=E5=8B=A42=E4=B8=AA=E5=A4=A7=E5=AE=
+=A2=E6=88=B7=E6=89=A9=E5=B1=95=E5=88=B010=E4=B8=AA=EF=BC=89=E6=AF=8F=E5=91=
+=A8=E9=83=BD=E5=8F=91=E8=BF=90=E8=90=A5=E9=82=AE=E4=BB=B6=EF=BC=8C=E5=A2=9E=
+=E5=8A=A0=E5=B7=A5=E5=8D=95=E5=8D=87=E7=BA=A7=E8=87=B3=E7=A0=94=E5=8F=91=E4=
+=BD=93=E7=B3=BB=E4=B8=BB=E7=AE=A1=EF=BC=8C=E5=88=86=E4=B8=89=E4=B8=AA=E6=9D=
+=BF=E5=9D=97=EF=BC=9A</p><p>=E4=B8=80 . 10 =E4=B8=AA=E5=A4=A7=E5=AE=A2=E6=
+=88=B7=E5=BD=93=E5=89=8D=E6=9C=893=E4=B8=AA=E4=B8=A5=E9=87=8D=E9=97=AE=E9=
+=A2=98=EF=BC=9A=E6=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=BF 3=EF=BC=88=E6=
+=9C=AC=E5=91=A8=E6=97=A0=E6=96=B0=E5=A2=9E=EF=BC=8C=E9=97=AD=E7=8E=AF2=E4=
+=B8=AA=E9=97=AE=E9=A2=98=EF=BC=9A=E7=9F=B3=E5=AE=B6=E5=BA=84=E5=B9=B3=E5=AE=
+=89=E5=8C=BB=E9=99=A2=E4=B8=8E=E4=B8=8A=E6=B5=B7=E4=BF=9D=E9=9A=86=E6=B1=BD=
+=E8=BD=A6=E7=A7=91=E6=8A=80=E8=82=A1=E4=BB=BD=E6=9C=89=E9=99=90=E5=85=AC=E5=
+=8F=B8=EF=BC=89</p><p>=E4=BA=8C. 2026-11-14 ~ 2026-11-20=E8=BF=99=E5=91=A81=
+0 =E4=B8=AA=E5=AE=A2=E6=88=B7=E5=90=88=E8=AE=A1 17 =E6=9D=A1=EF=BC=8C=E4=BA=
+=A7=E5=93=81=E7=BA=BF=E4=B8=89=E7=B1=BB=E7=9A=84=E7=BA=B5=E5=90=91=E5=90=88=
+=E8=AE=A1=E4=B8=BA NMC=E4=BA=A7=E5=93=81=E7=BA=BF 5=EF=BC=88=E7=A0=94=E5=8F=
+=91=E5=A4=84=E7=90=86 0=E3=80=81=E6=8A=80=E6=9C=8D=E5=A4=84=E7=90=86 5=EF=
+=BC=89=E3=80=81=E6=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=BF 8=EF=BC=88=E7=
+=A0=94=E5=8F=91=E5=A4=84=E7=90=86 2=E3=80=81=E6=8A=80=E6=9C=8D=E5=A4=84=E7=
+=90=86 6=EF=BC=89=E3=80=81=E4=BA=A4=E6=8D=A2=E6=9C=BA=E4=BA=A7=E5=93=81=E7=
+=BA=BF 3=EF=BC=88=E7=A0=94=E5=8F=91=E5=A4=84=E7=90=86 0=E3=80=81=E6=8A=80=
+=E6=9C=8D=E5=A4=84=E7=90=86 3=EF=BC=89</p><p>=E4=B8=89. 2026-10-1 ~ 2026-11=
+-20=E4=BB=8EQ4=E5=BC=80=E5=A7=8B10 =E4=B8=AA=E5=AE=A2=E6=88=B7=E5=90=88=E8=
+=AE=A1 233 =E6=9D=A1=EF=BC=8C=E4=BA=A7=E5=93=81=E7=BA=BF=E4=B8=89=E7=B1=BB=
+=E7=9A=84=E7=BA=B5=E5=90=91=E5=90=88=E8=AE=A1=E4=B8=BA NMC=E4=BA=A7=E5=93=
+=81=E7=BA=BF 93=EF=BC=88=E7=A0=94=E5=8F=91=E5=A4=84=E7=90=86 5=E3=80=81=E6=
+=8A=80=E6=9C=8D=E5=A4=84=E7=90=86 88=EF=BC=89=E3=80=81=E6=97=A0=E7=BA=BF=E4=
+=BA=A7=E5=93=81=E7=BA=BF 110=EF=BC=88=E7=A0=94=E5=8F=91=E5=A4=84=E7=90=86 3=
+7=E3=80=81=E6=8A=80=E6=9C=8D=E5=A4=84=E7=90=86 73=EF=BC=89=E3=80=81=E4=BA=
+=A4=E6=8D=A2=E6=9C=BA=E4=BA=A7=E5=93=81=E7=BA=BF 29=EF=BC=88=E7=A0=94=E5=8F=
+=91=E5=A4=84=E7=90=86 7=E3=80=81=E6=8A=80=E6=9C=8D=E5=A4=84=E7=90=86 22=EF=
+=BC=89</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span>1.=E5=A4=A7=E5=AE=A2=E6=
+=88=B7=E9=97=AE=E9=A2=98=E5=91=A8=E5=BA=A6=E8=BF=90=E8=90=A5=E8=90=BD=E5=9C=
+=B0=E6=8E=A8=E8=BF=9B</span></p><p><span>2.=E5=8D=8E=E5=8B=A4=E9=97=AE=E9=
+=A2=98=E5=A4=8D=E7=9B=98</span></p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd"><span>=E5=A4=96=E9=83=A8=E8=B4=A8=
+=E9=87=8F=E6=84=9F=E7=9F=A5=E8=B0=83=E7=A0=94</span></td>
+<td colspan=3D"1" class=3D"confluenceTd"><span>=E9=80=9A=E8=BF=87=E5=A4=96=
+=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5=E8=B0=83=E7=A0=94=E6=94=B6=E9=
+=9B=86=E5=AE=A2=E6=88=B7=E4=BE=A7=E7=9C=9F=E5=AE=9E=E8=B4=A8=E9=87=8F=E5=8F=
+=8D=E9=A6=88=EF=BC=8C=E9=AA=8C=E8=AF=81=E8=B4=A8=E9=87=8F=E8=BF=90=E8=90=A5=
+=E6=94=B9=E8=BF=9B=E4=B8=BE=E6=8E=AA=E6=95=88=E6=9E=9C=EF=BC=8C=E4=BB=A5=E5=
+=AE=A2=E6=88=B7=E8=A7=86=E8=A7=92=E8=AF=84=E4=BC=B0=E4=BA=A7=E5=93=81=E8=B4=
+=A8=E9=87=8F</span></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1.=E4=B8=8E=E6=8A=80=E6=9C=8D=
+=E9=83=A8=E9=97=A8=E5=90=88=E4=BD=9C=EF=BC=8C=E5=9C=A8=E7=8E=B0=E6=9C=89=E5=
+=9B=9E=E8=AE=BF=E7=B3=BB=E7=BB=9F=E4=B8=AD=E5=A2=9E=E5=8A=A0=E4=BA=A7=E5=93=
+=81=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5=E8=B0=83=E7=A0=94=E9=97=AE=E9=A2=98=
+</p><p>=E7=94=B1=E4=BA=8E=E5=B7=A5=E5=8D=95=E5=9B=9E=E8=AE=BF=E8=B0=83=E7=
+=A0=94=E9=A2=98=E7=9B=AE=E5=B7=B2=E7=BB=8F=E6=9C=8910=E5=87=A0=E4=B8=AA=EF=
+=BC=8C=E4=B8=BA=E4=BA=86=E4=B8=8D=E7=BB=99=E5=AE=A2=E6=88=B7=E5=A2=9E=E5=8A=
+=A0=E8=BF=87=E5=A4=9A=E8=B4=9F=E6=8B=85=EF=BC=8C=E8=BF=99=E6=AC=A1=E5=8F=AF=
+=E4=BB=A5=E5=A2=9E=E5=8A=A0<span style=3D"color: rgb(0,0,0);">=E7=A8=B3=E5=
+=AE=9A=E6=80=A7=E4=B8=8E=E5=8A=9F=E8=83=BD=E6=84=9F=E7=9F=A5=E8=BF=99=E4=B8=
+=A4=E9=81=93=E9=A2=98=EF=BC=8C=E8=BF=98=E6=9C=89=E5=A4=A7=E5=AE=A2=E6=88=B7=
+=E9=A2=84=E8=AE=A1Q4=E5=9C=A812=E6=9C=88=E4=BC=9A=E5=9B=9E=E8=AE=BF=EF=BC=
+=8C=E9=9C=80=E8=A6=8111=E6=9C=88=E4=BB=BD=E5=AF=B9=E9=BD=90=E5=A4=A7=E5=AE=
+=A2=E6=88=B7=E8=B0=83=E7=A0=94=E9=A2=98=E7=9B=AE=E3=80=82</span>=E5=B7=A5=
+=E5=8D=95=E5=9B=9E=E8=AE=BF=E5=A2=9E=E5=8A=A0=E4=BA=A7=E5=93=81=E9=97=AE=E9=
+=A2=98=E5=B7=B2=E7=BB=8F=E5=8D=8F=E8=B0=83=E7=A0=94=E5=8F=91=E6=AD=A3=E5=9C=
+=A8=E5=BC=80=E5=8F=91=E4=B8=AD=EF=BC=8C<span style=3D"color: rgb(0,0,0);">1=
+0=E6=9C=88=E5=BA=95=E5=AE=8C=E6=88=90=E5=BC=80=E5=8F=91=EF=BC=8C11=E6=9C=88=
+3=E6=97=A5=E5=B7=B2=E7=BB=8F=E4=B8=8A=E7=BA=BF=E4=BD=BF=E7=94=A8=E4=BA=86=
+=EF=BC=8C=E5=9B=9E=E8=AE=BF=E4=B8=93=E5=91=98=E4=BC=9A=E6=8C=89=E7=85=A7=E4=
+=BA=A7=E5=93=81=E7=BA=BF=E6=98=BE=E7=A4=BA=E5=AF=B9=E5=BA=94=E9=A2=98=E7=9B=
+=AE=E5=9B=9E=E8=AE=BF=E5=AE=A2=E6=88=B7=E6=9D=A5=E6=94=B6=E9=9B=86=EF=BC=8C=
+=E6=AF=8F=E4=B8=AA=E6=9C=88=E6=88=91=E4=BC=9A=E6=B1=87=E6=80=BB=E4=BA=A7=E5=
+=93=81=E9=A2=98=E7=9B=AE=E5=9B=9E=E8=AE=BF=E7=BB=93=E6=9E=9C=E7=BB=995=E4=
+=B8=AA=E4=BA=A7=E5=93=81=E7=BA=BF</span></p><p>2.=E5=BB=BA=E7=AB=8B=E9=87=
+=8D=E7=82=B9=E4=B8=80=E7=BA=BF=E6=8A=80=E6=9C=8D=E5=AE=9A=E6=9C=9F=E6=B2=9F=
+=E9=80=9A=E6=9C=BA=E5=88=B6=EF=BC=8C=E6=89=93=E9=80=9A=E4=B8=80=E7=BA=BF=E5=
+=A4=96=E9=83=A8=E8=B4=A8=E9=87=8F=E6=84=9F=E7=9F=A5=E8=8E=B7=E5=8F=96=E6=B8=
+=A0=E9=81=93</p><p>=E8=AE=A1=E5=88=9211=E6=9C=88=E4=BB=BD=E5=BC=80=E5=A7=8B=
+<span>=E5=BB=BA=E7=AB=8B=E9=87=8D=E7=82=B9=E4=B8=80=E7=BA=BF=E6=8A=80=E6=9C=
+=8D=E5=AE=9A=E6=9C=9F=E6=B2=9F=E9=80=9A=E6=9C=BA=E5=88=B6</span></p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p class=3D"checked">1.<span style=
+=3D"letter-spacing: 0.0px;">=E4=B8=8E=E5=9B=9E=E8=AE=BF=E5=90=8C=E4=BA=8B=
+=E5=85=B1=E5=90=8C=E8=AE=BE=E8=AE=A1</span><span style=3D"color: rgb(0,0,0)=
+;">=E5=A4=A7=E5=AE=A2=E6=88=B7=E8=B0=83=E7=A0=94=E9=A2=98=E7=9B=AE</span></=
+p></td>
+<td colspan=3D"1" class=3D"confluenceTd">=E7=9B=AE=E5=89=8D=E5=B7=B2=E7=BB=
+=8F=E7=A1=AE=E5=AE=9A=E9=9C=80=E8=A6=81=E5=9B=9E=E8=AE=BF=E7=9A=84=E5=A4=A7=
+=E5=AE=A2=E6=88=B7=E6=9C=89103=E4=B8=AA=EF=BC=8829=E4=B8=AAGKA=E5=AE=A2=E6=
+=88=B7=EF=BC=8C46=E4=B8=AALKA=E5=AE=A2=E6=88=B7=E4=BB=A5=E5=8F=8A28=E4=B8=
+=AA=E6=B3=9BKA=E5=AE=A2=E6=88=B7=EF=BC=89=EF=BC=8C=E5=A4=A7=E5=AE=A2=E6=88=
+=B7=E5=9B=9E=E8=AE=BF=E6=97=B6=E5=9F=BA=E4=BA=8E=E5=AE=A2=E6=88=B7=E6=95=B4=
+=E4=BD=93=E7=BB=B4=E5=BA=A6=E6=9D=A5=E5=BC=80=E5=B1=95=E7=9A=84=EF=BC=8C=E4=
+=B8=8D=E5=8C=BA=E5=88=86=E6=98=AF=E5=93=AA=E4=B8=AA=E4=BA=A7=E5=93=81=E7=BA=
+=BF=EF=BC=8C=E4=BD=86=E9=80=9A=E8=BF=87=E8=AE=BE=E5=A4=87=E5=9E=8B=E5=8F=B7=
+=E6=98=8E=E7=BB=86=E6=98=AF=E5=8F=AF=E4=BB=A5=E7=9F=A5=E9=81=93=E4=B9=B0=E4=
+=BA=86=E5=93=AA=E4=BA=9B=E4=BA=A7=E5=93=81=E7=BA=BF=EF=BC=8C=E5=A4=A7=E5=AE=
+=A2=E6=88=B7=E5=9B=9E=E8=AE=BF=E4=BA=A7=E5=93=81=E9=A2=98=E7=9B=AE=E5=9B=9E=
+=E8=AE=BF=E5=90=8C=E4=BA=8B=E5=BB=BA=E8=AE=AE=E4=B8=8D=E8=A6=81=E5=A2=9E=E5=
+=8A=A0=E5=A4=AA=E5=A4=9A=EF=BC=8C=E8=BF=98=E5=9C=A8=E7=A1=AE=E5=AE=9A=E5=85=
+=B7=E4=BD=93=E8=B0=83=E7=A0=94=E9=A2=98=E7=9B=AE</td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span>1.</span><span>=E4=B8=8E=
+=E5=9B=9E=E8=AE=BF=E5=90=8C=E4=BA=8B=E5=85=B1=E5=90=8C=E8=AE=BE=E8=AE=A1</s=
+pan><span style=3D"color: rgb(0,0,0);">=E5=A4=A7=E5=AE=A2=E6=88=B7=E8=B0=83=
+=E7=A0=94=E9=A2=98=E7=9B=AE</span></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h4 id=3D"id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=
+=A5-20061116=E5=91=A8-=E2=91=A2=E6=B5=8B=E8=AF=95=E6=95=88=E8=83=BD=E6=8F=
+=90=E5=8D=87=E7=9B=B8=E5=85=B3=E5=85=B3=E9=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=
+=E8=A1=8C=E5=8F=8A=E4=B8=8B=E5=91=A8=E8=AE=A1=E5=88=92">=E2=91=A2 =E6=B5=8B=
+=E8=AF=95=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=87=E7=9B=B8=E5=85=B3=E5=85=B3=E9=
+=94=AE=E4=BA=8B=E9=A1=B9=E8=BF=9B=E8=A1=8C=E5=8F=8A=E4=B8=8B=E5=91=A8=E8=AE=
+=A1=E5=88=92</h4>
+<div class=3D"table-wrap">
+<table class=3D"wrapped fixed-table confluenceTable">
+<colgroup>
+<col style=3D"width: 180.0px;">=20
+<col style=3D"width: 370.0px;">=20
+<col style=3D"width: 321.0px;">=20
+<col style=3D"width: 322.0px;">=20
+<col style=3D"width: 226.0px;">
+<col style=3D"width: 407.0px;">=20
+</colgroup>
+<tbody>
+<tr>
+<th rowspan=3D"2" class=3D"confluenceTh">=E4=BA=8B=E9=A1=B9</th>
+<th rowspan=3D"2" class=3D"confluenceTh">=E5=85=B7=E4=BD=93=E7=9B=AE=E6=A0=
+=87</th>
+<th rowspan=3D"2" class=3D"confluenceTh">=E5=BD=93=E5=89=8D=E6=95=B4=E4=BD=
+=93=E8=BF=9B=E5=B1=95</th>
+<th style=3D"text-align: center;" colspan=3D"2" class=3D"confluenceTh">=E8=
+=AE=A1=E5=88=92=E5=AE=8C=E6=88=90=E6=9B=B4=E6=96=B0</th>
+<th rowspan=3D"2" class=3D"confluenceTh">=E6=9C=AC=E5=91=A8=E8=AE=A1=E5=88=
+=92</th>
+</tr>
+<tr>
+<th class=3D"confluenceTh">=E4=B8=8A=E5=91=A8=E8=AE=A1=E5=88=92</th>
+<th class=3D"confluenceTh">=E8=AE=A1=E5=88=92=E5=AE=8C=E6=88=90=E6=83=85=E5=
+=86=B5=E5=A4=8D=E7=9B=98</th>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><strong>NMC=E4=BA=A7=E5=93=81-=E6=8C=81=E7=BB=AD=
+=E8=90=BD=E5=9C=B0AI=E6=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=A1=E5=8F=8A=E4=B8=80=
+=E4=BD=93=E5=8C=96=E6=B5=8B=E8=AF=95=E8=87=AA=E5=8A=A8=E5=8C=96=E6=96=B9=E6=
+=A1=88</strong></td>
+<td class=3D"confluenceTd"><p><span style=3D"color: rgb(0,0,0);">1=E3=80=81=
+AI=E6=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=A1=E6=A8=A1=E5=9D=97=E6=B5=8B=E8=AF=95=
+=E8=AE=BE=E8=AE=A1=E5=8F=AF=E4=BB=A5=E5=9C=A8AI-agent=E9=A1=B9=E7=9B=AE=E8=
+=90=BD=E5=9C=B0=E4=BD=BF=E7=94=A8=EF=BC=8C=E8=AE=BE=E8=AE=A1=E6=95=88=E7=8E=
+=87=E6=8F=90=E9=AB=9850%=E4=BB=A5=E4=B8=8A=EF=BC=8C=E5=B9=B6=E5=B0=81=E8=A3=
+=85=E6=88=90=E6=8F=92=E4=BB=B6=E5=8C=96=E6=96=B9=E5=BC=8F=EF=BC=8C=E5=8F=AF=
+=E4=BB=A5=E4=BE=BF=E4=BA=8E=E8=9E=8D=E5=90=88=E5=88=B0cospowers=E6=B5=81=E7=
+=A8=8B</span></p><p><span style=3D"color: rgb(0,0,0);">2=E3=80=81=E6=9E=84=
+=E5=BB=BA=E8=87=AA=E5=8A=A8=E5=8C=96=E8=B0=83=E5=BA=A6=E3=80=81=E5=B7=A5=E5=
+=85=B7=E5=B9=B3=E5=8F=B0=E4=B8=80=E4=BD=93=E5=8C=96=E7=9A=84=E8=87=AA=E6=84=
+=88=E6=96=B9=E6=A1=88=EF=BC=8C=E5=AE=9E=E7=8E=B0=E8=87=AA=E5=8A=A8=E5=8C=96=
+=E4=BB=BB=E5=8A=A1-=E5=B7=A5=E5=85=B7=E8=87=AA=E4=B8=BB=E8=B0=83=E5=BA=A6-=
+=E7=94=A8=E4=BE=8B=E8=87=AA=E6=84=88=E8=B0=83=E8=AF=95=E7=9A=84=E8=87=AA=E5=
+=8A=A8=E5=8C=96=E6=96=B9=E6=A1=88=E5=9F=BA=E7=BA=BF=EF=BC=8C=E5=B9=B6=E5=AE=
+=8C=E6=88=90NMC=E5=8F=91=E5=B8=83=E9=A1=B9=E6=B5=81=E7=A8=8B=E7=94=A8=E4=BE=
+=8B834=E6=9D=A1=EF=BC=9B</span></p><p><span style=3D"color: rgb(0,0,0);">3=
+=E3=80=81AI-agent=E5=9C=A812=E6=9C=88=E4=BB=BD=E5=8F=AF=E4=BB=A5=E4=BD=BF=
+=E7=94=A8=E8=87=AA=E5=8A=A8=E5=8C=96=E6=96=B9=E6=A1=88=E5=AE=8C=E6=88=90=E8=
+=87=AA=E5=8A=A8=E5=8C=96=E7=94=A8=E4=BE=8B=EF=BC=8C=E6=95=88=E7=8E=87=E5=8F=
+=AF=E4=BB=A5=E7=A8=B3=E5=AE=9A=E8=BE=BE=E6=88=9025=E4=B8=AA/=E5=A4=A9</span=
+></p><p><span style=3D"color: rgb(0,0,0);">4=E3=80=81=E5=AE=8C=E6=88=90=E8=
+=87=AA=E5=8A=A8=E5=8C=96=E5=B7=A5=E5=85=B7=E8=B0=83=E5=BA=A6=E5=B9=B3=E5=8F=
+=B0=EF=BC=8C=E5=8F=AF=E9=80=9A=E8=BF=87=E8=AF=A5=E5=B9=B3=E5=8F=B0=E5=BF=AB=
+=E9=80=9F=E5=AE=9E=E7=8E=B0=E5=B7=A5=E5=85=B7=E7=9A=84=E5=AE=9E=E7=8E=B0=E3=
+=80=81=E5=B0=81=E8=A3=85=E4=B8=8E=E8=B0=83=E7=94=A8=EF=BC=8C=E5=B9=B6=E5=8F=
+=AF=E4=BE=9B=E5=85=B6=E4=BB=96=E4=BA=A7=E5=93=81=E7=BA=BF=E5=BF=AB=E9=80=9F=
+=E5=A4=8D=E7=94=A8</span></p><p><br></p></td>
+<td class=3D"confluenceTd"><p><span style=3D"color: rgb(0,0,0);">1=E3=80=81=
+AI=E6=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=A1=E7=9B=AE=E5=89=8D=E5=B7=B2=E7=BB=8F=
+=E5=AE=8C=E6=88=90=E5=88=9D=E7=89=88=E4=BA=86=EF=BC=8C=E5=9C=A8=E9=9B=86=E7=
+=BE=A4=EF=BC=8C=E5=8C=85=E6=8B=AC=E6=97=A0=E6=8D=9F=E5=9D=87=E6=9C=89=E6=B5=
+=8B=E8=AF=95=E6=8F=90=E6=95=88=EF=BC=8C=E9=A2=84=E8=AE=A111=E6=9C=88=E4=BB=
+=BD=E6=8A=95=E5=85=A5=E4=BD=BF=E7=94=A8AI-=E6=A1=88=E4=BE=8B=E8=AE=BE=E8=AE=
+=A1=E9=AA=8C=E8=AF=81=E6=B5=8B=E8=AF=95=E7=82=B9=E5=87=86=E7=A1=AE=E6=80=A7=
+=EF=BC=8C=E5=90=8C=E6=97=B6=E8=B0=83=E6=95=B4=E6=88=90=E6=8F=92=E4=BB=B6=E5=
+=8C=96=E7=9A=84=E6=96=B9=E5=BC=8F=EF=BC=8C=E5=90=88=E5=85=A5cospowers=E6=B5=
+=81=E7=A8=8B</span></p><p><span style=3D"color: rgb(0,0,0);">2=E3=80=81=E6=
+=88=AA=E6=AD=A2=E7=9B=AE=E5=89=8D=E5=85=B1=E8=AE=A1=E5=AE=9E=E7=8E=B0=E4=BA=
+=86700=E6=9D=A1=E8=87=AA=E5=8A=A8=E5=8C=96=EF=BC=8C26=E4=B8=AA=E5=B7=A5=E5=
+=85=B7=EF=BC=8C=E6=95=B4=E4=BD=93=E5=AE=8C=E6=88=9046%=EF=BC=8C=E5=89=A9=E4=
+=BD=99134=E6=9D=A1=E6=9C=AA=E5=AE=8C=E6=88=90=EF=BC=8C=E7=9B=AE=E6=A0=87=E6=
+=98=AF1109=E5=91=A8=E5=AE=8C=E6=88=90</span></p><p><span style=3D"color: rg=
+b(0,0,0);">3=E3=80=81=E8=87=AA=E5=8A=A8=E5=8C=96=E5=B7=A5=E5=85=B7=E8=B0=83=
+=E5=BA=A6=E5=B9=B3=E5=8F=B0=E5=B7=B2=E7=BB=8F=E5=AE=9E=E7=8E=B0=E5=AE=8C=E6=
+=88=90=EF=BC=8C=E9=83=A8=E7=BD=B2=E5=A5=BD=EF=BC=8C=E7=9B=AE=E5=89=8D=E5=B7=
+=B2=E7=BB=8F=E5=AE=9E=E7=8E=B0=E4=BA=8626=E4=B8=AA=E5=B7=A5=E5=85=B7=EF=BC=
+=8C=E5=B7=B2=E5=8F=AF=E4=BB=A5=E5=BF=AB=E9=80=9F=E8=B0=83=E7=94=A8=E5=B7=A5=
+=E5=85=B7=E5=AE=8C=E6=88=90=E8=87=AA=E5=8A=A8=E5=8C=96</span></p></td>
+<td class=3D"confluenceTd"><p><span>=E6=9C=AC=E5=91=A8=E8=AE=A1=E5=88=92:&n=
+bsp;</span><br><span>1.&nbsp;=E7=BB=A7=E7=BB=AD=E5=AE=9E=E7=8E=B0=E5=89=A9=
+=E4=BD=99=E7=9A=8460=E6=9D=A1=E6=A1=88=E4=BE=8B</span><br><span>2.&nbsp;UI=
+=E8=87=AA=E5=8A=A8=E5=8C=96=E5=AE=9E=E7=8E=B0200=E6=9D=A1=EF=BC=8C=E5=B9=B6=
+=E9=80=9A=E8=BF=87=E7=81=B5=E6=B5=8B=E5=AE=8C=E6=95=B4=E7=9A=84=E6=89=A7=E8=
+=A1=8C=E4=B8=80=E8=BD=AE=E3=80=82</span></p></td>
+<td class=3D"confluenceTd"><p>1=E3=80=81=E5=B7=B2=E5=AE=8C=E6=88=90=E9=9C=
+=80=E8=A6=81=E5=AE=9E=E7=8E=B0=E7=9A=84=E8=87=AA=E5=8A=A8=E5=8C=96=E9=83=A8=
+=E5=88=86=EF=BC=8C=E4=BD=86=E6=98=AF=E5=85=A8=E8=87=AA=E5=8A=A8=E5=8C=96=E8=
+=B7=91=E9=80=9A=E7=9B=AE=E5=89=8D=E5=9B=A0=E4=B8=BA=E6=96=B0=E8=80=81wtp=E4=
+=BA=A4=E6=9B=BF=E5=88=87=E6=8D=A2=E4=BB=A5=E5=8F=8A=E7=8E=AF=E5=A2=83=E9=97=
+=AE=E9=A2=98=EF=BC=8C=E8=BF=98=E9=9C=80=E8=A6=81=E5=AE=8C=E6=95=B4=E8=B7=91=
+=E9=80=9A1=E8=BD=AE=EF=BC=8C=E5=81=8F=E5=B7=AE1=E5=A4=A9</p><p>2=E3=80=81=
+=E6=88=AA=E6=AD=A2=E7=9B=AE=E5=89=8DUI=E7=9B=AE=E5=89=8D=E5=B7=B2=E5=AE=9E=
+=E7=8E=B0303=E6=9D=A1=EF=BC=8C=E5=89=A9=E4=BD=99700=E6=9D=A1=E5=B7=A6=E5=8F=
+=B3=E6=9C=AA=E5=AE=9E=E7=8E=B0</p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1=E3=80=81=E5=AE=8C=E6=88=90=E5=
+=8F=91=E5=B8=83=E9=A1=B9=E8=87=AA=E5=8A=A8=E5=8C=96=E6=94=B6=E5=B0=BE=E8=B0=
+=83=E9=80=9A</p><p>2=E3=80=81=E7=BB=A7=E7=BB=AD=E5=AE=8C=E6=88=90=E7=81=B5=
+=E6=B5=8B=E8=87=AA=E5=8A=A8=E5=8C=96200=E6=9D=A1</p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd"><strong>=E4=BA=A4=E6=8D=A2=E6=9C=
+=BA=E4=BA=A7=E5=93=81-SONIC=E6=B5=8B=E8=AF=95AI=E6=A1=88=E4=BE=8B=E6=89=A7=
+=E8=A1=8C</strong></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span style=3D"color: rgb(0,0,0=
+);">1=E3=80=81=E5=AE=8C=E6=88=902=E4=B8=AA=E4=B8=8D=E5=90=8C=E7=B1=BB=E5=9E=
+=8B=E6=A8=A1=E5=9D=97=E9=AA=8C=E8=AF=81=EF=BC=8C=E4=BF=9D=E8=AF=81=E6=A1=88=
+=E4=BE=8B=E8=B4=A8=E9=87=8F=E3=80=81=E6=B5=8B=E8=AF=95=E6=89=A7=E8=A1=8C=E8=
+=B4=A8=E9=87=8F-10.31</span></p><p><span style=3D"color: rgb(0,0,0);">2=E3=
+=80=81=E6=94=B9=E8=BF=9B=E4=B8=80=E7=89=88AI=E6=89=A7=E8=A1=8C=E8=B4=A8=E9=
+=87=8F=EF=BC=8C=E8=BE=BE=E5=88=B0=E6=94=BE=E5=BF=83=E7=A8=8B=E5=BA=A6-11.10=
+</span></p><p><span style=3D"color: rgb(0,0,0);">3=E3=80=81=E5=AE=8C=E6=88=
+=90=E8=B7=8C=E4=BB=A30=E6=89=80=E6=9C=89=E6=A8=A1=E5=9D=97AI=E6=B5=8B=E8=AF=
+=95=E6=89=A7=E8=A1=8C--11.30</span></p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span style=3D"color: rgb(0,0,0=
+);">1=E3=80=81=E5=B7=B2=E7=BB=8F=E5=AE=8C=E6=88=90mlag=E6=A8=A1=E5=9D=97=E7=
+=9A=84AI=E6=B5=8B=E8=AF=95=E6=89=A7=E8=A1=8C540=E6=9D=A1=E6=A1=88=E4=BE=8B=
+=EF=BC=8C=E5=8F=91=E7=8E=B030+=E9=97=AE=E9=A2=98</span></p><p><span style=
+=3D"color: rgb(0,0,0);">2=E3=80=81=E5=AE=8C=E6=88=90BGP=E6=A8=A1=E5=9D=97=
+=E7=9A=84AI=E6=A1=88=E4=BE=8B=E7=94=9F=E6=88=902000+(=E6=AF=8F=E4=B8=80=E4=
+=B8=AA=E9=83=BD=E5=AE=A1=E6=A0=B8=E8=BF=87)=EF=BC=8C=E6=9A=82=E6=97=B6=E6=
+=89=A7=E8=A1=8C=E4=BA=86500=E6=9D=A1</span></p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1=E3=80=81=E5=AE=8C=E6=88=90ACL=
+=E7=9A=84=E6=A1=88=E4=BE=8B=E6=89=A7=E8=A1=8C</p><p>2=E3=80=81=E8=AE=BE=E8=
+=AE=A1LACP=E6=A8=A1=E5=9D=97=E6=A1=88=E4=BE=8B=E5=B9=B6=E6=89=A7=E8=A1=8C</=
+p></td>
+<td colspan=3D"1" class=3D"confluenceTd">1=E3=80=81=E5=AE=8C=E6=88=90=E6=89=
+=A7=E8=A1=8CACL=E6=A1=88=E4=BE=8B1000=E6=9D=A1=EF=BC=8C=E5=8F=91=E7=8E=B050=
++=E9=97=AE=E9=A2=98</td>
+<td colspan=3D"1" class=3D"confluenceTd"><p>1=E3=80=81=E8=AE=BE=E8=AE=A1LAC=
+P=E6=A8=A1=E5=9D=97=E6=A1=88=E4=BE=8B=E5=B9=B6=E6=89=A7=E8=A1=8C</p></td>
+</tr>
+<tr>
+<td colspan=3D"1" class=3D"confluenceTd"><strong>=E6=97=A0=E7=BA=BF=E4=BA=
+=A7=E5=93=81=E2=80=93AI=E8=BE=85=E5=8A=A9=E6=B5=8B=E8=AF=95=E7=82=B9=E3=80=
+=81=E6=B5=8B=E8=AF=95=E6=AD=A5=E9=AA=A4=E8=AE=BE=E8=AE=A1=E3=80=81=E6=B5=8B=
+=E8=AF=95=E6=A1=88=E4=BE=8B=E6=89=A7=E8=A1=8C=E5=85=A8=E6=B5=81=E7=A8=8B=E8=
+=87=AA=E5=8A=A8=E5=8C=96=E6=95=88=E8=83=BD=E6=8F=90=E5=8D=87</strong></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span style=3D"color: rgb(0,0,0=
+);">1=E3=80=81=E7=89=88=E6=9C=AC=E6=B5=8B=E8=AF=95=E6=A1=88=E4=BE=8B=EF=BC=
+=9A</span></p><p><span style=3D"color: rgb(0,0,0);">=E6=B5=8B=E8=AF=95=E7=
+=82=B9=E8=AE=BE=E8=AE=A1=E7=BC=96=E5=86=99--=E5=85=A8=E9=A1=B9=E7=9B=AE=E4=
+=BD=BF=E7=94=A8=EF=BC=8C=E6=95=88=E7=8E=87=E6=8F=90=E5=8D=87=E8=87=B3 200=
+=E4=B8=AA/d</span></p><p><span style=3D"color: rgb(0,0,0);">=E6=B5=8B=E8=AF=
+=95=E7=82=B9=E6=AD=A5=E9=AA=A4=E7=BC=96=E5=86=99--=E5=85=A8=E9=A1=B9=E7=9B=
+=AE=E4=BD=BF=E7=94=A8=EF=BC=8C=E6=95=88=E7=8E=87=E6=8F=90=E5=8D=87=E8=87=B3=
+ 100=E4=B8=AA/d</span></p><p><span style=3D"color: rgb(0,0,0);">=E7=89=88=
+=E6=9C=AC=E5=8A=9F=E8=83=BD=E6=A1=88=E4=BE=8B=E6=89=A7=E8=A1=8C-=E5=8D=95=
+=E9=A1=B9=E7=9B=AE=E7=9A=84=E8=87=AA=E5=8A=A8=E5=8C=96=E5=8D=A0=E6=AF=94=E6=
+=8F=90=E5=8D=87 20%</span></p><p><span style=3D"color: rgb(0,0,0);">2=E3=80=
+=81=E5=8F=91=E5=B8=83=E9=A1=B9=E6=B5=8B=E8=AF=95=E6=A1=88=E4=BE=8B=EF=BC=9A=
+=E8=BD=AC=E6=8D=A2=E7=8E=87=E6=8F=90=E5=8D=8780%</span></p><p><span style=
+=3D"color: rgb(0,0,0);">3=E3=80=81=E6=96=B0=E7=A1=AC=E4=BB=B6=E6=B5=8B=E8=
+=AF=95=E6=A1=88=E4=BE=8B=EF=BC=9A=E8=BD=AC=E6=8D=A2=E7=8E=87=E6=8F=90=E5=8D=
+=8790%</span></p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span style=3D"color: rgb(0,0,0=
+);">1=E3=80=81=E5=9C=A8=E6=8E=A5=E4=B8=8B=E6=9D=A5=E7=9A=84=E6=96=B0=E9=A1=
+=B9=E7=9B=AE=E4=B8=AD=E8=BF=9B=E8=A1=8C=E6=96=B9=E6=A1=88=E9=AA=8C=E8=AF=81=
+</span></p><p><span style=3D"color: rgb(0,0,0);">2=E3=80=81=E5=8F=91=E5=B8=
+=83=E9=A1=B9=E6=A1=88=E4=BE=8B=E8=87=AA=E5=8A=A8=E5=8C=96=E6=AF=94=E4=BE=8B=
+=EF=BC=9A=E6=9C=AA=E5=BC=80=E5=A7=8B=E8=BD=AC=E6=8D=A2</span></p><p><span s=
+tyle=3D"color: rgb(0,0,0);">3=E3=80=81=E6=96=B0=E7=A1=AC=E4=BB=B6=E8=87=AA=
+=E5=8A=A8=E5=8C=96=E6=A1=88=E4=BE=8B=E6=AF=94=E4=BE=8B=EF=BC=9A67%</span></=
+p></td>
+<td colspan=3D"1" class=3D"confluenceTd"><p><span>=E6=A2=B3=E7=90=86=E8=90=
+=BD=E5=9C=B0=E6=96=B9=E6=A1=88=EF=BC=8C=E7=A1=AE=E5=AE=9A=E5=A6=82=E4=BD=95=
+=E6=9C=AC=E5=9C=B0=E5=8C=96=E5=AE=9E=E7=8E=B0</span></p></td>
+<td colspan=3D"1" class=3D"confluenceTd">=E5=B7=B2=E5=AE=8C=E6=88=90=E5=88=
+=9D=E6=AD=A5=E8=90=BD=E5=9C=B0=E6=96=B9=E6=A1=88=EF=BC=8C=E5=90=8C=E7=BB=BC=
+=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E6=B2=9F=E9=80=9A=E4=BA=86=E6=96=B9=E6=
+=A1=88=E8=90=BD=E5=9C=B0=E7=9A=84=E4=BA=8B=E9=A1=B9</td>
+<td colspan=3D"1" class=3D"confluenceTd">1=E3=80=81=E5=90=8C=E7=BB=9F=E5=90=
+=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=AF=B9=E9=BD=90=E8=90=BD=E5=9C=B0=E7=BB=86=
+=E8=8A=82=EF=BC=8C=E6=98=8E=E7=A1=AE=E8=90=BD=E5=9C=B0=E4=BB=BB=E5=8A=A1</t=
+d>
+</tr>
+<tr>
+<td class=3D"confluenceTd">=E6=97=A0=E7=BA=BF=E4=BA=A7=E5=93=81=E7=BA=BF=E5=
+=8F=AF=E9=9D=A0=E6=80=A7=E6=B5=8B=E8=AF=95=E8=83=BD=E5=8A=9B=E5=BB=BA=E8=AE=
+=BE</td>
+<td class=3D"confluenceTd"><span>=E6=90=AD=E5=BB=BA=E5=AE=A2=E6=88=B7=E8=B5=
+=84=E6=96=99=E5=BA=93=EF=BC=8C=E6=B2=89=E6=B7=80=E5=AE=A2=E6=88=B7=E4=BF=A1=
+=E6=81=AF=E3=80=81=E6=B5=8B=E8=AF=95=E9=9C=80=E6=B1=82=E5=8F=8A POC =E9=97=
+=AE=E9=A2=98=EF=BC=9B=E6=8E=A8=E8=BF=9B A1 =E6=97=A0=E7=BA=BF=E7=8E=AF=E5=
+=A2=83=E5=AE=A2=E6=88=B7=E5=8C=96=E6=94=B9=E9=80=A0=EF=BC=8C=E8=90=BD=E5=9C=
+=B0=E4=BD=93=E9=AA=8C=E7=B1=BB=E6=B5=8B=E8=AF=95=E8=83=BD=E5=8A=9B=EF=BC=8C=
+=E6=8C=81=E7=BB=AD=E5=B0=86=E5=AE=A2=E6=88=B7=E7=9C=9F=E5=AE=9E=E9=97=AE=E9=
+=A2=98=E8=BD=AC=E5=8C=96=E4=B8=BA WTP =E5=8F=AF=E8=87=AA=E5=8A=A8=E5=8C=96=
+=E6=89=A7=E8=A1=8C=E7=9A=84=E6=B5=8B=E8=AF=95=E5=9C=BA=E6=99=AF</span></td>
+<td class=3D"confluenceTd"><p><span>1. =E7=B4=AF=E8=AE=A1=E5=85=A5=E5=BA=93=
+=E5=AE=A2=E6=88=B7=E6=95=85=E9=9A=9C=E5=BA=9324=E4=B8=AA=EF=BC=8C=E5=B7=B2=
+=E8=BD=AC=E5=85=A5WTP=E5=8F=AF=E6=89=A7=E8=A1=8C=E5=9C=BA=E6=99=AF8=E4=B8=
+=AA=EF=BC=8C=E5=9B=BA=E5=8C=96=E5=9C=BA=E6=99=AF30=E4=B8=AA=EF=BC=9B=E6=8C=
+=81=E7=BB=AD=E9=80=9A=E8=BF=87=E7=BD=91=E4=B8=8A=E9=97=AE=E9=A2=98=E3=80=81=
+=E7=89=88=E6=9C=AC=E5=A4=8D=E7=9B=98=E6=94=B6=E9=9B=86=E5=AE=A2=E6=88=B7=E7=
+=9C=9F=E5=AE=9E=E5=9C=BA=E6=99=AF=E3=80=82</span><br><span>2. =E5=AE=8C=E6=
+=88=90L2=E3=80=81L5=E6=BC=AB=E6=B8=B8=E7=8E=AF=E5=A2=83=E6=94=B9=E9=80=A0=
+=EF=BC=8C=E5=8D=8F=E5=8A=A9=E5=BC=80=E5=B1=95=E7=89=88=E6=9C=AC=E4=BD=93=E9=
+=AA=8C=E6=B5=8B=E8=AF=95=EF=BC=8C=E5=8F=91=E7=8E=B022=E4=B8=AA=E7=BC=BA=E9=
+=99=B7=EF=BC=9B=E4=B8=93=E9=A1=B9=E6=90=AD=E5=BB=BA=E7=A8=B3=E5=AE=9A=E6=80=
+=A7=E5=A4=8D=E7=8E=B0=E7=8E=AF=E5=A2=83=EF=BC=8C=E9=92=88=E5=AF=B9=E5=8E=86=
+=E5=8F=B2=E9=9A=BE=E4=BB=A5=E5=A4=8D=E7=8E=B0=E7=9A=84=E7=BD=91=E4=B8=8A=E9=
+=97=AE=E9=A2=98=E5=BC=80=E5=B1=95=E9=AA=8C=E8=AF=81=EF=BC=8C=E5=85=B1=E8=AE=
+=A17=E4=B8=AA=E9=97=AE=E9=A2=98=EF=BC=8C=E6=88=90=E5=8A=9F=E5=A4=8D=E7=8E=
+=B02=E4=B8=AA=EF=BC=9B</span></p></td>
+<td class=3D"confluenceTd"><p><span>=E6=8C=81=E7=BB=AD=E8=BF=90=E8=90=A5=E5=
+=9C=BA=E6=99=AF=E5=BB=BA=E8=AE=BE</span></p></td>
+<td class=3D"confluenceTd"><a rel=3D"nofollow" href=3D"http://docs.sundray.=
+work/pages/viewpage.action?pageId=3D48818899">=E7=A8=B3=E5=AE=9A=E6=80=A7=
+=E6=B5=8B=E8=AF=95=E6=83=85=E5=86=B5 - =E6=97=A0=E7=BA=BF=E6=B5=8B=E8=AF=95=
+=E9=83=A8 - Sundray=E6=96=87=E6=A1=A3=E7=AE=A1=E7=90=86</a></td>
+<td class=3D"confluenceTd"><p>=E6=8C=81=E7=BB=AD=E8=BF=90=E8=90=A5=E5=9C=BA=
+=E6=99=AF=E5=BB=BA=E8=AE=BE</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<h3 id=3D"id-=E7=BB=BC=E5=90=88=E7=AE=A1=E7=90=86=E9=83=A8=E5=91=A8=E6=8A=
+=A5-20061116=E5=91=A8-4=E3=80=81=E9=A1=B9=E7=9B=AE=E7=BA=A2=E9=BB=91=E4=BA=
+=8B=E4=BB=B6">4=E3=80=81=E9=A1=B9=E7=9B=AE=E7=BA=A2=E9=BB=91=E4=BA=8B=E4=BB=
+=B6</h3>
+<div class=3D"table-wrap">
+<table class=3D"relative-table wrapped confluenceTable" style=3D"width: 98.=
+2466%;">
+<colgroup>
+<col style=3D"width: 42.4107%;">
+<col style=3D"width: 57.5893%;">
+</colgroup>
+<tbody>
+<tr>
+<th class=3D"confluenceTh">=E7=BA=A2=E4=BA=8B=E4=BB=B6</th>
+<th class=3D"confluenceTh">=E9=BB=91=E4=BA=8B=E4=BB=B6</th>
+</tr>
+<tr>
+<td class=3D"confluenceTd"><p><span>=E6=9C=AC=E5=91=A8=E6=97=A0</span></p><=
+/td>
+<td class=3D"confluenceTd"><span>=E6=9C=AC=E5=91=A8=E6=97=A0</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+    </div>
+</body>
+</html>
+------=_Part_1668_966920379.1795490352422
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Location: file:///C:/25caf84f9ca0351e1ff5499f62378543
+
+iVBORw0KGgoAAAANSUhEUgAAAhcAAAB3CAIAAAA/0PVsAAAQAElEQVR4AeydCXwURdrGe7pncpKQ
+BAJJCC4CHqBkEZBLUFR2QeBbDl13OXZxFZVTRAOsXCIICAQPMIAX6iq4q66IsggeiCCnXIKAXBEh
+5JBAApM709Pf010znZ4jk5kckzlef5We6rfet7rq3516uqqGyEvKf+dzCpRPOhCBuieAp6u03ESp
+zglUmMQ6r5MqBAECCwjuJ56j/4gAESACRIAI1JQAqUhNyVEcEagZAYoiAoFFgFQksO4n9YYIEAEi
+4F0CpCLe5U1XIwJEgAgEFgHfV5HA4k29IQJEgAgEFgFSkcC6n9QbDwlkrp87eOSkCetzXMTJPtM3
+ZrrwoCIiEMQESEWC+OYHb9dzPpo+CeKBNOHjy8CQ+fEC5JU096Os/ctGWkoHj8QpyoMsVdNdLR8Z
+lK0Ga0tBT3s6abBVjGVhtkBevbuKy+1OR+VVllYRFBDmLOOD4/I7aNL0Hyr7dXFDQWXRqmLOzhkW
+2bd4ujX8wQ2lssH2R1PJtR22RTU4IxWpATQKCQgCPUdvWLvCJk25RelYl6cr7XOT10+SlSZzywQ2
+6qXvV3zoUElA1mCGZf/qwSPf3V5Z4pADRnhmbVykiLdSfOwFWJScelD0Y9ILu1RDsGc2rclXxKD0
+3Tn5/TdLrnAcKYPnjlVlm6xOJzaXvptlPWGfWcYplZWI4y3Cw8o47odrlSpllaIO41yJDamIlR19
+BhuBXe8OZsKgHl865sigx4QV6Q804ZL7pa9d8c+ejuXBalGAyBrMpHfX/t3c/mUKwDunWLV5ShcL
+HYvz6DtxLnsmjFrKfBTL+Rwnq4XJ/UYFOe2U0KOrYpE299cB24kDFQc2lKZd4rh4/WbFfnRVeGoS
+SpTEnGfr23EcPC930cZKxy8qPpUHYdJsueajq0IHwJgt2pTfHr0yBVabNODh6N42BpsTUhEbHDU6
+oSD/JOA4F5GnIHN77JV3SlSBwXLNhSx51YvjcjLP+2dP67XVXcYq4pqTeTgnAxfqOfppq3ZwXQb9
+WR3mUMRScnLLpC49mD1LDknu3iWZFVmPUO4NiwfZGa2FQffZYnBYajzHXZL2ZWEWoksdG9XCwiBs
+9OAIS1b7kSgMud1iz5BDhEG3a4s5Limit4W/+AvHtetssFZoces9WFYjywk+UkIX29UAoyaRimhg
+aLJ7D554dGoa0tT5q9/6YBMy2gRjVm7eglfe1xrV/Cebar/SqGkKZeuHQHJSjmb/A0vwLK2+MHTu
+BuX9mr1Tpw9NqJ/rB2atyUnOBn8sZMkTPnmxS9UMedlq6pbMnqNlwlkbLQuGI4NyI8SDZ4FvzQTA
+LuRImbwMNd90guMGdFEkRNkvGX9ElzpbnkbsWGXZaMF6FwuVLfBPCf1wcBizVB6ToiZVTkd0qU61
+qtKbIxXRwNBku3Vqd9/d3WKiGz0zacQjwwe8sTQVp6Ghhmnj/4r80tljYxtHwb3jLW1xqqbFMx9D
+COyUfJtA5nnrGgqTCnllBhMRRTzQ8t17sbR1C7eX7QYrU5DrEpyNjvAN+rR/tbKBkZDcMaE1x2GP
+ZJm6c7R/40e2K/LJD8yUNYOTv93wwq4m8rrWBGXmkjQIC4bKXRjbwx2iweRz0bKQpeuahKUtcfwc
+o3UBqvTdDcV2JAY8HCvPG7C3oSjE0VUxoxXV6T2OLWHFKpoh768oAhN7dJwiOXa1cFzldCQlhNXg
+4FJpIBWpZFFtLjw0tElsdLVu5ODrBJSFlNYtq5pk7N+1i0t+YMjTE0bfmbllUfqn2zI556/Yvt7P
++myfZXoxabBlLwSjf5e/YAOJ47a/xGZ1KLLqiWVfZEW6MrHLXL/6fVnFL78/VfG0fnGrPpvrh3Wz
+6cU4tp0uL2R1Hhwib2NcMvW3bHqXpKkizfZFVikSwhVPXyPKHbbWoP2KF+wXmSxxUtp8ZYJSKUso
+tKakqJfk/ZjqJyIIIBUBhGoSVqiwWvXFt3sLrhVOX/A68unvfMpiDh87g1M1oRQ+rIiOPksgc+/+
+TO6WnspLcOWQhyUXZUDk9u/frrxTs68bZe46BudRyvCHHpGcAIJtkqcUbC8k2boYaHVISFZehK2n
+ls8Lln0myyl9VEdAWGmZUkQsXhUu75FYA9olORvAs+TdDquLk09ls8SJ3c7UYnBIav+waiciiHLW
+CJgp2RJolZywfP4krFzhiLxa6CcrWmp7KSMTwCiGqQZbOXGyotVlrLK0onyJaGk/LGTBuaX8jxMX
+vJ/ZpE+3qmYwcs3B8aP9JjQozbXZQtfSWytPUJ7GUqHtVrm8eQ6jmmxLVYaKG2pQDUGTSYr60PIt
+LLYMJW9sWDsfNnoeM8pHeXmKOWsXpphFU4O8xmWNx6e6unWU+cxTt+tRqE0Rox23TLTl1jypiJVE
+dZ+nf8mcOOuVvYewfVXpSnORShb+k8PwlC7PLeTRkL1EW9ouj4C2w5ayXg9n+S1bHvVsR0xLGH0Q
+gaAmQCriwe0PCw2Ji5E31dUYmouoKPw4Y8w7fjr7nNF5D7LPXzyeVei8jKwuCQDd0fP5Ll0Ct7CB
+elaQlX00I6/Au1cnFXGX95UCo47TNYlp7G4A+fk6gfwzpy8eRcopEzmzMUfJn7545iJExZq/5Ot9
+8OX2JYbrubJSVZ7lAQ60QTirkrDMv2oJ9+Xe+WbbYqIMgliWpz63l3IVwngTyrM87cotgPGM6lPr
+npCKuEKIrfI5aW93aHf9U4//eee+n3C6KH3tg3/qM+GhISzsMO2uMxD+euSjElp0uEFNjaMEjgtp
+2t5qaVqRnVfGiUVX8Vvn/Vc8P4UqT0HYUFVg4jTynMVFNQ3lhMjGbZNkwshzoREK/MRWNjN8P+13
+QzZbVeij8isRV1JgeQ06WhLSMpIH5/ZJTdve0ELOC6Etlce7bXydNZhUxDnKvQdPfPHtXmykL501
+Njkx/sXXPopp3OiNpan39Oy0ZOW/UcrCaEWLcaj1saEqqJyCHJUHvqtGEZqRreTl30N14OsQo2+o
+JvrddROviwjnuPAYW20OjWif1MjSF+UFGfLMlRXLqGnVy8Kl5h8xSVF4AYJCK6osk5dFGoJxXayl
+UnnZ9uKFIjMnll3Ao16nq16kIhbIdh/dOrV7Y2nqzMmjvti674nZK/r27szmH8MG9B4zfODH//uu
+pLQMpcyoxsbFRC+dPRY+qoUyvk2At52LyL9+N7VKlF/ZlNfkyoHPt7vhY62LbRrJlxitq/PG0mKR
+j4q1DmesrRjglDdiGTWz0LFWBBq1itKLRUXZlkryi8q48KimMZZT9qFvqjCv81ciUhHGt8ojJAFy
+AlFRPZCHVEAwVAtl/JKAUSzneM5YOfM4inc0eY2+sKDULHDlx0/nZnOFZSYuxGB9ifbLfjZAo5XV
++YoC5QsLBcYKUTDYfitFaRJmJBl5JUqWDnVAID4knDMVsd2OS+UlnD4y3qFWeUaCp1qx192BVKTu
+WFJN/kWgVBRZg5Vph7IUIC/FcCXyu3NEbPPYUFN+VqlJ5PVhXEGFmdMLtm92LJiOzghECSGcudhY
+yHGKJIeFqeiwyXTcaEZMiYIUa1/IU6oLAga9wJWUyF+Kyy4xcaEhiWqlWDm8VCGf4ZkXhDpnTioi
+s6WfICQgC0NoiDq6VRIwiaKyJ4yFe7GorITjQ2nvt5KOm7nYyFBOLC0tuFRkFPWxyo4IdoCBFGv3
+7VsndogS87BGX1Z8oYhvqq7du1k3uTkn0CgmjOfKyrONefll1iXES7nyXgjek1ontk8Q8gtMHPZF
+CsxR8XaLXc5rdNNKKuImKHILNAIlJnN4uLJYjzc1eS0L2+nF8gJLVHNlXoI9EnlqIkQKRacvXigy
+C3pDoCGol/5Yvj8NwVAGLBPHmfIUvBdMYQDbPqlC/sqpUWDfFOoQw+XJK4f10pSgqbTwXAaeXmXz
+HLTlr2mZjTmy5SjjfJ1BdsgRY9m+SIKhOKfKfyBVA2ikIjWARiGBQCDxuhZt47mYpEQMbZqk/dZp
+bNsbWrCvSMKBdtrdu+syNOBykixzDsWhtfVdOB6a3bxy7cW9a5CXLYFGrVrjpcdZsnBmDlbOUU3b
+36B9zm0r8/yMVMRzZhRBBIgAESACVgL1pSLW+umTCBABIkAEApkAqUgg313qGxEgAkSgvgmQitQ3
+YaqfCHiHAF2FCDQMAVKRhuFOVyUCRIAIBAYBUpHAuI/UCyJABIhAwxAIXhVpGN50VSJABIhAYBEg
+FQms+0m9IQJEgAh4lwB/rbgcCRfFkRIRqA8CeLrKKkRKdU7A38D6zTNAYD16VvnoiBCkZnGNcKRE
+BOqDQOOo8PqolurEYEcQ6oMAgfWIKq1o4YGhRASIABEgAjUkQCpSQ3BeCKNLEAEiQAR8nwCpiO/f
+I2ohESACRMB3CZCK+O69oZYRASLgXQJ0tZoQIBWpCTWKIQJEgAgQAUaAVIRxoCMRIAJEgAjUhACp
+SE2oUQwjQEciQASIAKkIPQNEgAgQASJQcwKkIjVnR5FEgAgQAe8S8MWrkYr44l2hNhEBIkAE/IUA
+qYi/3ClqJxEgAkTAFwmQivjiXaE21RUBd+qRLp0Vv3654rU/lz+XUj4tSU7PpeAURhS5UwP5OCUA
+emAIkgTWKZ/6MDYIc1KR+riVVKd/EDD/dsa0dlzF4p7i5kXS6e2cMZczi3Iy5uIURhTBAW7+0R+f
+aSWIgRvogSFIElgv3JkGZE4q4oX7S5fwRQLinvdMaXeaD33iunFwgBucXbtRqUoArEAM3FSL0wwc
+4AZnp6Vk9IgAMAImkLqOggPc4OzazdNSWxXxNJr8iYB/EhC/eVn8OFWedrjTfrMIZ4S44xvkPqAE
+VgTWm49BgzMnFfHm7aZr+QQBvIuJXyzytCkIQaCnUUHlDz6g5GmXEYJAT6PInxEAOgBkefePCEGg
++/6uPUlFXPOh0kAjgOVj8ZPpNesVAhFes9iqogLGDjLgU7PuIBDhNYsN5ihAA7qaEUAgwmsWaxdF
+KmIHhE4DmYAkSeJXae6utziSwNLWV2moxLEkyC1gQmC9/Az4DnNSES/ferpcQxKQLp2VDq2vTQsQ
+jkpqU0NAxoIJyNSmawhHJbWpIdhigQvQatNrhKOS2tTAYv1NRVir6UgEakTA/OPn7scJd0/ku410
+9PeoEsfwgLR4xITA1skz4BHzqq5YJ5WQilSFl+yBRgArAFLGLjd7JQycJQycrYuIc/RHJajK0R60
+FtAAEze7LxBYN0m5dPOIuYuacONQlQsHd4pIRdyhRD4BQkDK+dmdngiDnhXuniRuWyl+u8LR381K
+HAP91OJOs91kQmDdgemmj5vMXddWJ5WQiriGTKWBQ0B+5yrMc+wP3/1vQp8Jql0YMFPoM17culzc
++JxqtMkU5slV2ZiC+kSmQWC9+whUxdzjVtTFw0wq4jF2CvCUwE7zL18Wn2rw9FXxKclZ07FsJQya
+IwyYiUIchXuekCVk0wKcOk2oBFU1eHfQgE9LfsKxwRNoBLZ/IwAAEABJREFUgIkjKwJbf7emKuaO
+d8G1BTcOVdWynaQiriF7XkoRPkygPDLGsXXi1lfEbekQD8PEz3F0LSEId1oJ7MGcnDIhsPX6SDhl
+7ukV66QSUhFPsZO/xwTu4K//Y8SNDZ7+EHFjaMItTlsvbpwHIdG16lqthCAclaCqBu8OGjAk/FYc
+GzyBBpiAjGMisPV0d1wwd7wLLiy4caiqlo0kFXFBmIoCioAO/7XuWVWXMN5VLO8vVr2QpQbqWvdE
+TeopZUADTKri4AWwVV06gO2umbvfcdw4VOW+v1NPUhGnWMgYmAR0KYNcdEw6f8hFqVrkuhLVLagy
+rpkQ2Pp4GFwzd/OKdVIJqYibtMnN7wngnUsX34b7/ZBa9eT3Q1AJqqpVJYEVDBpgQmC9eVd9ijmp
+iDdvvW9cK4hbwfO8ru9THC/UkAEvIByV1DA8cMPABGQIrDfvsO8wJxXx5n2nazU8Ab5ZW27wwhq2
+Y/BCObyGwQEeJpMhsN69yT7CnFTEu7edrtagBLAOgDc4vtso6Q/TPG0IQhCIcFTiaWzA+4MJyIAP
+KHnaWYQgEOGoxNNYf/Gvj3YCF6ABHQB6Wj9CEIhwVOJprKN/XapI1hVzr9Qrw54vMJZI7ErL/lvU
+ccLl/acr2CkdiUCDE8CvjYD/7p0sDVns7goML8BZuHcy4hDe4F3wzQaADPiAElgRWO/cIx9h7paK
+QAxuHJP32Z4y12g++LbktwLzT+dMnSddhv9zawvf21paXCaNWHwVp0jjX71mVwMsEB7Ij50dp7io
+qkCQJYiTeopSNaFVqBlHWBCCvJoQgkDY3U92NahVsQxK3a+KPH2WgOV3r/so7smtUspg1+2UHZ7c
+KnQfhSESga6dg7wUfEAJrAis154EX2BevYpgJgExAJTUN41sMIU8YIBmeRzZ4I5x/LUvStLGRPXt
+GBIRqnvtiegffzE1CtdtWxLHLOumN145MRr1qAlDfE6BGcID+VGNTjPT3zJCnLSCVNWAjkvjQrho
+s5jKrkGr0E6Wpr5phG6xvPYIH/XS6MWpN5tqEyxqKWXqnUD9X8Dyu9f8Bn54ujRlm7nvVKlNLy6q
+Gafj5RTVDKeycco2OAjNb8DgqNPp6r9dfn8FnU4HViAGbgTWO7ezwZnz1fYz67K5daKAcfnWVnro
+AcbWp4ZFIorl1eF18/6yVs0FKM3Xh8sx3D++/BrGfShEn2lXmGXNlhJEYbBWx25MWeADI+RHNSJj
+pxA4RQ24+oEVTZCQgVTclRKCQNSGKyKDI4StsNSykgaLNkG9Hr8vHFEQmKVjor5Pi0Mv0H5mQR4J
+PtoQygc8AfzuYV1Yj/8SbtT3fZIf82/umQPcgl/l9MwBnMKoR5FeDzc4BzyQuuogWIEYuMr0CGxd
+YXVZT8Myr15FIA8Y6yEGOGI0xyjfO/VKbr7ZrlMYhft1kmchGKkxKGsTFEidGcANRRjTEa4O4swB
+wzqKkJ6+PxLyAGmBGmE1DBk4P9Q3PCpc9+2P5WhGz3aGLjcYYERtrKq0MVGfzIppFObu2yKbBqEG
+pwmahG5qEyxOPcno1wTwu4ckvzsLgjzq2f4wOxyQ/Lqb3m88iCExgLZQ5TNmhwOS99sWqFcETCTG
+VqZs+8PscEBySqA2xupVBCM1RnYM8ZgEdL/ZgOOm+bHNY3mmKHbDKxv3teMv8n2mXcGkRG0lUwjU
+syMtjokBitY8GX3knAnOWBnDKS4KeWAyA4WABRdCKY7I49K9Uq9gNwVisPOEZ1v3WKDDEhybBqmt
+hQV21MwSroguaxMsrIiOAUkAv1pIeINWE06RArKz3uwUGCKpVJHBKZI32xBs1wJeJKBWE06R6o9D
+9SqCa2NNadeJihl/iUyfEI3T59cV4sVfHWQPpzdRxYCN+2oRy7CpBgKRUBU0AIPyq+OjsdsBGYAR
+k4yXPy3+cEYMlAM6wYQEdozyY16+duhsBasWpWoGpUgnM00Z2SIy2iicVptQFWsbjshX608ORIAI
+EAEi4JRA9SqCcR9rShjQsbjEXuEhA5gWqEkd9HEB5qYWsYx2LoLVKgzcf+oeCilCPVihQhSOyMOi
+lmJmwLb0sXh1Wxt58Qpujgl7Lbgi7Kn3R77zdUmOwzobiqpKuASmIOhdVQ5kJwJVEqACIkAErASq
+VxGM7Jg6wB9HCIA2wQK7NrG5gtYHee1cRHV+uJ+83b3k46IDpytwxALX4keiWCkmKAv/UwR5QG1w
+Y8aqjlhqQ1FCLI/pUZHD7vqLnxRhAQ0OjinrshmXuKGF3rEIMxumf+oRFkc3shABIkAEiED1KqIy
+wkiqjqosA4tayjIYlzFlYaXqUTsXYW44YhHsb/eEYb9k+OKrOMUCF9a1kEFCBpLAFpr+t68MV2HV
+qlMiZBA4ceW14X3CO9rOVBqF65KaCKhETTkFZsiSeqpmTl80QaWSmjghAHWE+GkTLGogZYgAESAC
+REAl4GQMVcvsMhhJtQMr8rBofTBrYd/EbRbDb1sif5sWPn07hjSL4XGKDXOtM/LD7w6HJzJMEpyO
+9QO7hqISpHXTG2PQhzNmLbgKLFCa3rcaMAuBEQmb7difT2mlT4qz6VRCDA9ZggOTouUbipEvLJWw
+LQ8L1sRwSokIEAEiQARqRsBmwHVdBeYE6vSCZWBhIRCAYc8XwMg2TqAKmH/gFAkbHuopfOCJEIz4
+vVKvwGdoD1kkMO34SfkX71XtUmDrBVMc7JFAjVDb6GVXWT2oSk3YVikskexWwM4qe+9Y1ML0BYqF
+8H+lNj6c3gR7LdiW736zAc2DnGi/LYYK0S+0XJtggZ0SESACRIAI2BHwQEUw88AMQJtgYdXhZR8z
+A4zRGKlhgV1162udi8ACn+lvyf8AHvox7YFIWDB9gT+OyCMKYz3Gbgz6SMi3ThROXRRhwcYJKsds
+BvOM79Pi7mhngFzBB7EsYV8dExEskWGhDBa4YVICZdrzc0X/LqEIRP0IhB2l0Cqowry/NYKiYIoD
+Oblvdj6EDUUsoSXw1yZYWBEdiYB/EKBWEgFvEXBLRf7UXZ4x4GjXKlgw1OLI7C99UiRJHCYWqoXZ
+tUc2oGuj1FJEwY4EHyRkoDoj+oQhowoAc2aqAx+csqjH7guHD+ywsIRSBCLBgVlwZN/LwuQDa2LM
+DtXBRATih6kMHFCDXQiMSHCGHaXIUyICRIAIEAGVgFsqonq7ziwdE7VzWZzdUIvRHOM7mwS4DvdC
+KTQDy1kQJ0ye1MshDwvaqVooE2wECotLSkotf2y0vKLiqlF+H7KDAAe4qUbkYVFPKeNIwGyWrl4r
+Mpnkf9GFUqfE8N4J2mAOByS7EFgoeUpAyxlggReQ7SrBows31Yg8LOqpp5m6VBFPr+1L/tSWQCbw
+yaYdj05NQ5o485XdB45puyqK5jc/+N8/F74+df7qnT/8tPfgidR5q+YsXZP+7vqy8so/i7D/x5Mz
+Fr057fnXFq/8oLCoRBuirS3Y8i7A5l25+mza27OXvjV76Zqs3MsgNmPRG9MXvLZ150EtpdfXfj43
+7Z0nZq/47Mtd2pDcS/laN8qrBPCI4klGGvfPlz77cqdWIRrqYSYVUe8OZQKZQKvkhFfmTezWqd3W
+7w9lnM/Oys1jvc04n3U6IzP18b/cc0enbbsPf7v7UJ8et82Z8vesnMunf8lkPjh26nDji3MnTPrH
+sGvGopMZF9SQ7/b8WFpWDoegTVqwR05kFJeUMhTb9xyJjAybl/pwo4jwr3ccOJ1xcdLDw0YM7fvd
+7iPGIvl7ksxtzPCBLz03oU/PjheyftOG7Dl4nDnQ0ZFATHSjxTMfe2DgXTv2Hv35zK8N/jCTijje
+I7IEJoHikjLM7g0G/aate7767gDr5JV8IzKNoyNbJDTNLyg0i2b4XM6/Bm0oKrIMiHAoLi1d+8lX
+a9d/dWPrlmVl8hzFGmIsto6bcAvOVKyARd8/+PSbM+cuIoOU/dvlxlGNYhrL6be8fLPZDNRY4ALJ
+igoTHDjl59yFnPR3Pj1w5FTXjjdrQzKzLynldHBOoLzcdCm/AA/zl9v3N/jDTCri/CaRNcAIYFR6
+4dV1GMVGDL134kNDRz/YT+2gIAi8Tv5FEATdgHu7n7uQvWHLrtAQAwa7V976b+r8VYd+OmPQ629u
+e13r6xJPnr1QXFIqCJYQntfhP7WqIMyoYIF00TOPprRro0IIDbH8YYjIiPB7et22fvP3pzIyQwx6
+6PT8l/81c/Fbv1zIjmkc2eHm1lGR4YeOnZEkSQ3hefmOqFVRRkvgWmHRklX/PnHq178OvmfyI/eD
+vFoqCIL3H2a6VSp/ygQygeTE+PnTHp75xChksJGIxHobFxslimL+VePFnLwmsY1vatPyudR//N8f
+e/A83+b6Fg892H/GpJG33PQ7ntd1TrmpX5+u5eUVeA3UhkRGhLGqgvMIngxsi4R4Y2Gxupee2KzJ
+b5cLCq4WIl1/XUK/u7pCY5KaN2neNC45oRnWBlPHPohMdFTknd1T7ujSAZOSJrHR2pDg5OlOr6Mb
+Rc6aPAoPakq71niSkVhUXAM9zKQijL/vH6mFdUOgwmRa/d5n73y4hVV3fcvENq1apK3+z/f7jg7p
+32vzth8mz3n11TXr7+hyS0J8XOOoyLiY6BCDYdM3e5989tWFy9e2bNHsjttv1YaglFUV5Eeszs99
+8Z3Dx84wDqBUWFQya8lber1we8rNS1Z+8OSzK/YdPjHw3u4Gg4CVrtjGUaJZXLb6wynPpq/fvKPX
+7bfe3bOTGtK7awqrh44uCPjIw0wq4uIeUVGAEBg2oPfMyaPCw0LRH6xNYRHg8VGDkEfCGPfYyEHL
+5oxPmzPuxtbJQ/v3WjLz8eXzn8DSlk7z/zwb3O+OtDljsT+PWOyIaENQSdAmLdgWCU1fmPEYZmyM
+RvP42PlTH0mbM276hOFN4qKnTxixeObjSG1aJTEHHMNCQ/45ccSiGY+ueH4ygCc0qwwJ8hke4FSV
+unVqt3T2WLzcwMFHHmZSEdwLSsFFgFf+0/Y5NNSANStm0eaZhR3xGwvJYXkcq3JDUdAmINJKL/LQ
+CUZDm2cW9QgflLJTZHDK8g1/9IcWKM+yzTCufTK1eW1vcKfq8GG2ubz2MpQnAkSACBABIlAtAVKR
+ahGRAxEgAkSACFRJgFSkSjRU4CEBcicCRCAYCZCKBONdpz7bEzCbpGs5nPWvSUjXcrlih7/AAZ/8
+TM5UZoktK5IKLqohFiN92BEwlUlGzb8fBNWyIjsXTktSkmSqjj72MXTuQwRIRXzoZlBT6o+A+MXC
+8tTm4sZ59peQJPO+dRUv9DC9/heupIAzlZveHl2xqFv5/I7ijjdUZyn3dMUL3SvS7qxY1F3KPm7e
+9U75vA4VS+80vfYAVyr/63fVM9gypnf+UT6tBRjad9xUJn79cvnzt4nrxqFIys80/WtM+bwU84GP
+cKom8cu08rntZbZLekE/TGtGVSy7u3z2jeJnc1QfylRJwKFA+kzCgfIAAAWJSURBVGVv+awbKl7q
+683HklTE4T6QIfAIlBrNJ7fpEm42//wNJhnSpbPmMzst04jSq+aft+qSf886bT6zQzp/UD9mHX/7
+cHlkhK4oBeLOt7jwGMNT33Lh0ebd74o/fMB3ftAwebOU94v55LeKSzAepMvnpJwTurjrzIc/BU8t
+WOlqjvTrfj6xPeOC0Q3TOF10AjtVj/xtQ0Pmn9L/fY10LVs69Z1+9Ns45Tv/GVKt+lDGfQLmY1t0
+4dHctVzzuX2c2WQ+/qVUaPmTce5X4qknqYinxMjf/wjIv1FFl4U+EyAh5ow94vbXxM2LuPJiuSfh
+Mfq/v8m37SXn8XPlAg66mCQ+4WbJmCsVXsapnC6d0UXF65r8Dkcp95RsKbwk5Z2Tyou4oivyaVD+
+SFBQnSDcNRZMpKyftGDBSv/I+1x8WwaG73S//q/LuZAIdqoedfFtOCFE1hhDmK5FB3PGLkzvpBNf
+8Sl/Un0o4y6B4nzzz9/w3f7GNWll/vEz6bez4n+nS6d3uBteUz9SkZqSozj/IYDfKE7HS1fO42g+
+tll//xLDxI1caKTzHggGjtejSKcTMCxivQVLMTjl9Na/dGIIE+57Rrr4k/j1Mp3BfliUPYPkx1Qu
+/vgZMEpXs6WyIjNmEq7BqlhKCipWDgFY8/4PMUExrRsn7n1P/3/zoCK6mBa6m+7GtM984kusLqoR
+lHGHAN6QJGzvleTr9Abp3A9cZJxh9iHM9lisuGkhmFseZmaqoyOpSB2BpGp8lQB+r6SMPVxYNJaq
+uMgmyEt5GRL2z502OK4lJ1ZIV86bc37mYpL09zxhmPC5MGQB3qml/AvS5V+xV4zBjm/d0/DMXuHe
+KRzP637X2WlNAW+Ucn+Wck9ygl7KPKKLjDMf24KpXpVgtTjCGutHpAMs32Gg+OUyKWOvYdx6vvMD
+nCTpYpMxZeQ7DZOyjkvG37RBlK+WgPnoRp1gkHJPw1MyXpIydkHgodM4RRL6jANz+WHGSZ0mUpE6
+xUmV+R4B6dR2qaRAP3QhdjtwRN60boLpjb/Ke+kOrcXSlq7l701vDjcfXi/8cSoXm4wlF110c6HH
+3+GP3XVOCOF7PSp+Prd8VlvT+4/xHYfqkm51qCYoDOYjG3X6MP2o1wFW+MPTUu6pivceqwqsDRGd
+Tp5zYC0rNFK6cFC6miXvqKc2N29fXbFikLy1vnU5f9sw+NhE0YlLAlJ+pnR2N991BG6H/h/v6eJb
+m3e+DbCVX2eIiNXFt8HD7LKamhS6UpGa1EcxRMDHCPBdHgyZd1J3fTe0C0fkDRM/x8Y4lk1gYYnv
++ZAh9TsuIpbTh+offj/k2aMhc4/x7fqyUhx1ie0Nz/wQMudHw5SvsDUiDF0YMutgyIKzwsBZnE7z
+97bgGjRJuG+GYdZBzB7QYx6Q5580PPqBHVj9sBf0j38MBzlFxAIyUMt56w9KQ9JyWeLvGmd46puQ
+GftCFp4LZrBWNp594kbgduCmyGGhkYbJW/TjPw2ZfYjvOlK21OcPqUh90qW6fZMAr4dauGpaWDQH
+HzsPqEV4TKXNqU9lcVDmAE0v/8nLWnUekIG6VlVQsJWAIdwLbzmkIlbc9EkEGp4AtYAI+B8BUhH/
+u2fUYiJABIiA7xAgFfGde0EtIQJEgAj4HwH/VhH/400tJgJEgAgEFgFSkcC6n9QbIkAEiIB3CZCK
+eJc3XY0I+DcBaj0RsCdAKmJPhM6JABEgAkTAfQKkIu6zIk8iQASIABGwJ0AqYk+kbs+pNiJABIhA
+YBMgFQns+0u9IwJEgAjULwFSkfrlS7UTASLgXQJ0NW8TIBXxNnG6HhEgAkQgkAiQigTS3aS+EAEi
+QAS8TYBUxNvEfe161B4iQASIQG0IkIrUhh7FEgEiQASCncD/AwAA//83UIufAAAABklEQVQDAJhq
+IWkzJyDMAAAAAElFTkSuQmCC
+------=_Part_1668_966920379.1795490352422
+Content-Type: application/octet-stream
+Content-Transfer-Encoding: base64
+Content-Location: file:///C:/f62cd02d33d7f057cbd6e894d18c590d
+
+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
+------=_Part_1668_966920379.1795490352422--

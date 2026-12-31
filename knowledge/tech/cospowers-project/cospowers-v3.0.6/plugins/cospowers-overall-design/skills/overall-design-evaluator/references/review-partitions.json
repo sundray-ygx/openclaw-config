@@ -1,0 +1,88 @@
+{
+  "reviews": [
+    {
+      "reviewId": 1,
+      "scopeId": "EVAL-ARCHITECTURE",
+      "reviewArea": "architecture-and-consistency",
+      "assignedCheckIds": [
+        "SYS-ARCH-01",
+        "SYS-CONSISTENCY-01"
+      ]
+    },
+    {
+      "reviewId": 2,
+      "scopeId": "EVAL-INTEGRATION",
+      "reviewArea": "api-and-external-integration",
+      "assignedCheckIds": [
+        "SYS-INTEGRATION-01"
+      ]
+    },
+    {
+      "reviewId": 3,
+      "scopeId": "EVAL-PERFORMANCE",
+      "reviewArea": "performance-capacity-and-critical-path",
+      "assignedCheckIds": [
+        "SYS-PERFTEST-01",
+        "SYS-CAPACITY-01",
+        "SYS-CRITICALPAT-01"
+      ]
+    },
+    {
+      "reviewId": 4,
+      "scopeId": "EVAL-RELIABILITY",
+      "reviewArea": "reliability-resilience-and-redline",
+      "assignedCheckIds": [
+        "SYS-DR-01",
+        "SYS-RESILIENCE-01",
+        "R2"
+      ]
+    },
+    {
+      "reviewId": 5,
+      "scopeId": "EVAL-OPERABILITY",
+      "reviewArea": "debuggability-and-monitoring",
+      "assignedCheckIds": [
+        "SYS-DEBUGGABILITY-01",
+        "SYS-MONITORING-01"
+      ]
+    },
+    {
+      "reviewId": 6,
+      "scopeId": "EVAL-SECURITY",
+      "reviewArea": "security-coverage-and-redline",
+      "assignedCheckIds": [
+        "SYS-COVERAGE-01",
+        "R3"
+      ]
+    },
+    {
+      "reviewId": 7,
+      "scopeId": "EVAL-UPGRADE",
+      "reviewArea": "upgrade-compatibility-and-i18n",
+      "assignedCheckIds": [
+        "SYS-UPGRADE-01"
+      ]
+    },
+    {
+      "reviewId": 8,
+      "scopeId": "EVAL-RULES",
+      "reviewArea": "document-rules-and-chapter-redline",
+      "assignedCheckIds": [
+        "R1"
+      ]
+    }
+  ],
+  "dimensions": {
+    "technical_feasibility": 0.3,
+    "requirements_completeness": 0.25,
+    "testability": 0.2,
+    "standards_compliance": 0.15,
+    "architecture_quality": 0.1
+  },
+  "deductions": {
+    "Critical": 40,
+    "Error": 20,
+    "Warning": 8,
+    "Info": 0
+  }
+}

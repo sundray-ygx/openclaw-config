@@ -1,0 +1,31 @@
+{
+  "name": "cospowers-requirements",
+  "version": "3.0.5",
+  "description": "CoSpowers 3.0 TR1 user-requirements workflow for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "requirements",
+    "tr1",
+    "product-management",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Requirements",
+    "shortDescription": "Create and evaluate TR1 user requirements",
+    "longDescription": "Run the CoSpowers TR1 user-requirements workflow with discovery, planning, execution, and quality evaluation.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create the TR1 user requirements for this feature.",
+      "Evaluate and improve the current user requirements."
+    ]
+  }
+}

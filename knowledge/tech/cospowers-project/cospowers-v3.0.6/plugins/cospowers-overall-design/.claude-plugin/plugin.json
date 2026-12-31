@@ -1,0 +1,7 @@
+{
+  "name": "cospowers-overall-design",
+  "description": "CoSpowers 3.0 overall-design workflow with foreground Discovery, one unified Plan, wave Execute leaves, a bounded Repair coordinator, and parallel read-only Reviewers",
+  "version": "3.0.8",
+  "author": {"name": "CoSpowers Team"},
+  "keywords": ["skills", "overall-design", "architecture", "trd", "openapi", "workflow"]
+}

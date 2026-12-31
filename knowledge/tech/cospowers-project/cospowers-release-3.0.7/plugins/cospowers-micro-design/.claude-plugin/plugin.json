@@ -1,0 +1,15 @@
+{
+  "name": "cospowers-micro-design",
+  "description": "CoSpowers 3.0 micro-design workflow for small single-module changes with one interactive main flow, self-minted MD anchors, quality-gated PEV, and a published design handoff",
+  "version": "3.0.7",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "micro-design",
+    "lightweight-design",
+    "patch",
+    "workflow"
+  ]
+}

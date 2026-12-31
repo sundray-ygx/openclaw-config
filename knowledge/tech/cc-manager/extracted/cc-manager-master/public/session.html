@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirecting...</title>
+    <script>
+        // 立即重定向到 index.html 并保留 id 参数
+        (function() {
+            const params = new URLSearchParams(window.location.search);
+            const sessionId = params.get('id');
+            if (sessionId) {
+                window.location.replace('index.html?id=' + encodeURIComponent(sessionId));
+            } else {
+                window.location.replace('index.html');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <p>Redirecting to session...</p>
+</body>
+</html>

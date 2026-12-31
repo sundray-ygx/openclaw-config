@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoSpowers TD Investigate"
+  short_description: "fixbug 阶段2：证据驱动根因分析、KB 定位代码、假设置信度"
+  default_prompt: "调查根因并定位代码。"

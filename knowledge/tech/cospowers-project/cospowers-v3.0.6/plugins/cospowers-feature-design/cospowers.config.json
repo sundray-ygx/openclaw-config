@@ -1,0 +1,22 @@
+{
+  "_version": "3.2.3",
+  "skillSupplements": {},
+  "templates": {
+    "feature-design": ".cospowers/templates/3-feature-design/index.md"
+  },
+  "rules": {
+    "authoring": ".cospowers/rules/3-feature-design/authoring-rules.md",
+    "design-review": ".cospowers/rules/3-feature-design/rules/design-review",
+    "dfx": ".cospowers/rules/3-feature-design/rules/dfx",
+    "business": ".cospowers/rules/3-feature-design/rules/business"
+  },
+  "evaluators": {
+    "feature-design": "cospowers-feature-design:evaluate-feature-design"
+  },
+  "workflow": {
+    "driveMode": "decompose"
+  },
+  "integrations": {
+    "workflowMcp": "cosworkflow"
+  }
+}

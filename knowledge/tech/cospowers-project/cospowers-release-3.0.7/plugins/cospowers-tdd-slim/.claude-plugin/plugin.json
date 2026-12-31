@@ -1,0 +1,7 @@
+{
+  "name": "cospowers-tdd-slim",
+  "description": "CoSpowers 轻量编码执行：coder 是唯一固定槽位，写测试、跑测试、围栏、平台测试全部是可替换的 step。",
+  "version": "0.4.1",
+  "author": { "name": "CoSpowers Team" },
+  "keywords": ["skills", "tdd", "coding", "workflow", "slim"]
+}

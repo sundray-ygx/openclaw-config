@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#101A2E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1440" fill="url(#bg3)"/>
+
+  <text x="80" y="118" fill="#5B7CFA" font-size="28" letter-spacing="4">02 · 方法</text>
+  <text x="78" y="216" fill="#FFFFFF" font-size="74" font-weight="700">别想「有线还是无线」</text>
+  <text x="78" y="296" fill="#8FA6D6" font-size="38">只给网卡分两个角色，规则就顺了</text>
+
+  <rect x="80" y="350" width="436" height="330" rx="22" fill="#151F34" stroke="#2F4C86" stroke-width="2"/>
+  <text x="112" y="410" fill="#7C9BFF" font-size="28" letter-spacing="3">UPLINK</text>
+  <text x="112" y="470" fill="#FFFFFF" font-size="46" font-weight="700">上外网</text>
+  <text x="112" y="536" fill="#9DB4DE" font-size="27">本机是 Wi-Fi</text>
+  <text x="112" y="586" fill="#9DB4DE" font-size="27">判据：有默认路由</text>
+  <text x="112" y="632" fill="#9DB4DE" font-size="27">且能出公网</text>
+
+  <rect x="564" y="350" width="436" height="330" rx="22" fill="#151F34" stroke="#2F6B52" stroke-width="2"/>
+  <text x="596" y="410" fill="#5FD79E" font-size="28" letter-spacing="3">CORPORATE</text>
+  <text x="596" y="470" fill="#FFFFFF" font-size="46" font-weight="700">走内网</text>
+  <text x="596" y="536" fill="#9DB4DE" font-size="27">本机是 USB 有线</text>
+  <text x="596" y="586" fill="#9DB4DE" font-size="27">判据：地址落在</text>
+  <text x="596" y="632" fill="#9DB4DE" font-size="27">声明的内网段里</text>
+
+  <text x="540" y="736" fill="#41547A" font-size="30" text-anchor="middle">角色可以互换，脚本不用改</text>
+
+  <line x1="80" y1="790" x2="1000" y2="790" stroke="#24304A" stroke-width="2"/>
+
+  <text x="80" y="866" fill="#DCE6F8" font-size="34" font-weight="700">然后守三条规矩</text>
+
+  <circle cx="106" cy="944" r="22" fill="#5B7CFA"/>
+  <text x="106" y="955" fill="#0B1224" font-size="26" font-weight="700" text-anchor="middle">1</text>
+  <text x="152" y="937" fill="#EDF2FF" font-size="32">默认路由只能来自 uplink</text>
+  <text x="152" y="978" fill="#7B8FB8" font-size="25">corporate 在系统层面被禁止安装默认路由</text>
+
+  <circle cx="106" cy="1080" r="22" fill="#5B7CFA"/>
+  <text x="106" y="1091" fill="#0B1224" font-size="26" font-weight="700" text-anchor="middle">2</text>
+  <text x="152" y="1073" fill="#EDF2FF" font-size="32">corporate 只承载声明的内网段</text>
+  <text x="152" y="1114" fill="#7B8FB8" font-size="25">例如十几条 /16，全部指向同一个内网网关</text>
+
+  <circle cx="106" cy="1216" r="22" fill="#5B7CFA"/>
+  <text x="106" y="1227" fill="#0B1224" font-size="26" font-weight="700" text-anchor="middle">3</text>
+  <text x="152" y="1209" fill="#EDF2FF" font-size="32">uplink 真断满 3 分钟才接管</text>
+  <text x="152" y="1250" fill="#7B8FB8" font-size="25">抖一下不动；它一恢复，立刻把默认路由交还</text>
+
+  <rect x="80" y="1310" width="920" height="78" rx="16" fill="#141E33" stroke="#25314C" stroke-width="2"/>
+  <text x="540" y="1360" fill="#9DB4DE" font-size="28" text-anchor="middle">三条同时成立，这个方案在任何时刻都只有一个上网出口</text>
+</svg>

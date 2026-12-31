@@ -1,0 +1,5 @@
+interface:
+  display_name: "Pev Tdd Loop"
+  short_description: "Help with Pev Tdd Loop tasks"
+policy:
+  allow_implicit_invocation: false

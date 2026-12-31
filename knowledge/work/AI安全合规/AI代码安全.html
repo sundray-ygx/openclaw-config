@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 代码安全合规 - 进展与策略</title>
+<style>
+  :root {
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --text: #1f2733;
+    --muted: #667085;
+    --accent: #2563eb;
+    --accent-soft: #eaf0fe;
+    --border: #e4e7ec;
+    --ok: #12805c;
+    --ok-bg: #e7f6ef;
+    --warn: #b25e09;
+    --warn-bg: #fdf2e3;
+    --block: #b42318;
+    --block-bg: #fdeceb;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.7;
+    font-size: 15px;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; }
+  header.doc-head {
+    background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 32px 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 24px rgba(37, 99, 235, .18);
+  }
+  header.doc-head h1 { margin: 0 0 8px; font-size: 26px; letter-spacing: .5px; }
+  header.doc-head p { margin: 0; opacity: .85; font-size: 14px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(16, 24, 40, .05);
+  }
+  .card.accent { border-left: 4px solid var(--accent); }
+  h2 {
+    font-size: 18px;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  h2 .idx {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 26px;
+    height: 26px;
+    padding: 0 7px;
+    border-radius: 8px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 14px;
+    font-weight: 700;
+  }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+  ul.rules { margin: 0 0 16px; padding-left: 20px; }
+  ul.rules li { margin-bottom: 6px; }
+  ul.rules li strong { color: var(--accent); }
+  a { color: var(--accent); word-break: break-all; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 4px;
+    font-size: 14px;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th { background: #f0f4fb; font-weight: 600; }
+  tbody tr:nth-child(even) { background: #fafbfc; }
+
+  .timeline { position: relative; margin: 6px 0 4px; padding-left: 4px; }
+  .tl-item {
+    display: flex;
+    gap: 14px;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border);
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-date {
+    flex: 0 0 92px;
+    font-weight: 600;
+    color: var(--accent);
+    font-size: 13px;
+    padding-top: 2px;
+  }
+  .tl-body { flex: 1; }
+  .note {
+    margin-top: 6px;
+    padding: 8px 12px;
+    background: var(--accent-soft);
+    border-radius: 8px;
+    color: #354a7a;
+    font-size: 13px;
+  }
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    padding: 2px 9px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
+  .tag.ok { background: var(--ok-bg); color: var(--ok); }
+  .tag.warn { background: var(--warn-bg); color: var(--warn); }
+  .tag.block { background: var(--block-bg); color: var(--block); }
+  .status-list { list-style: none; padding: 0; margin: 6px 0 0; }
+  .status-list li { padding: 7px 0; border-bottom: 1px dashed var(--border); display: flex; gap: 10px; align-items: flex-start; }
+  .status-list li:last-child { border-bottom: none; }
+  .box {
+    background: #fbfcfe;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin-top: 10px;
+  }
+  .box.warn { background: var(--warn-bg); border-color: #f5dcb5; }
+  .box strong { color: #8a4a04; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 30px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="doc-head">
+    <h1>AI 代码安全合规 —— 进展与策略</h1>
+    <p>信锐 · AI 效能组 &nbsp;|&nbsp; 更新至 9月24日</p>
+  </header>
+
+  <!-- 第 0 节 -->
+  <section class="card accent">
+    <h2><span class="idx">0</span>代码层权限与模型使用规则（落地方案）</h2>
+    <p class="sub">按是否具备 B 类代码仓权限划分人员，明确可用模型与强制工具</p>
+    <ul class="rules">
+      <li><strong>规则一：</strong>所有涉及 <b>B 类代码仓</b>权限的同事，均采用 <b>csc 本地模型</b>的方式（后续会将 csc 限制为仅可使用内网模型）。</li>
+      <li><strong>规则二：</strong>不涉及 B 类代码仓权限的同事，可以使用<b>外网（国内公网）模型</b>；此类人员不能使用 csc，<b>只能使用 claude code</b>。</li>
+      <li><strong>规则三：</strong>使用外网模型的同事必须安装<b>安全插件</b>，具体到个人：
+        <a href="https://wiki.sangfor.com/pages/viewpage.action?pageId=297492825" target="_blank" rel="noopener">wiki.sangfor.com/…pageId=297492825</a>
+      </li>
+      <li><strong>插件机制：</strong>在个人 PC 上安装插件后，A 类代码仓库可以使用国内公网模型；B 类代码仓库直接被拦截（只要上下文里包含 B 类内容即拦截）。</li>
+    </ul>
+
+    <p class="sub" style="margin-bottom:6px;"><b>权限矩阵</b></p>
+    <table>
+      <thead>
+        <tr><th>人员类型</th><th>可用模型</th><th>强制工具</th><th>约束</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>有 B 类仓权限</td>
+          <td>csc 本地模型</td>
+          <td>csc</td>
+          <td>后续限制 csc 使用外网模型</td>
+        </tr>
+        <tr>
+          <td>无 B 类仓权限</td>
+          <td>国内公网模型</td>
+          <td>claude code</td>
+          <td>必须安装安全插件（逐人落实），不可使用 csc</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 1 -->
+  <section class="card">
+    <h2><span class="idx">1</span>在项目主管群及例会上，讲解 AI 代码安全与分层策略</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">9月8日</div><div class="tl-body">项目主管例会，会议主题提到 AI 代码安全与分层策略。</div></div>
+      <div class="tl-item"><div class="tl-date">9月11日</div><div class="tl-body">输出 AI 代码分层权限管控方案。</div></div>
+      <div class="tl-item"><div class="tl-date">9月14日</div><div class="tl-body">在项目主管群以及项目主管例会上，再次讲解 AI 代码安全与分层策略的具体方案。</div></div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="card">
+    <h2><span class="idx">2</span>拉齐数通各产线及架构师，讨论代码层 A/B 分类可行性方案</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">9月14日<br>–16日</div>
+        <div class="tl-body">
+          多次与各产线架构师讨论代码层 A/B 分类可行性方案。计划 NMC 优先梳理给出一版；AP 与 SW 对于主业务模块，无法区分 A/B 类，计划将研发人员切到 B 类，需要集团协商资源，确定切换时间。
+          <div class="note">说明：人工预分类无法覆盖 AP/SW 主业务模块，现改为由安全插件在运行时按上下文实时判定拦截，见第 0 节。</div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">9月17日</div>
+        <div class="tl-body">通过对数通三个产品线所有研发进行筛选，在现有基础上拟定 <b>56 人</b>需切换到 csc 内网模型。与集团 AI 效能部协商，告知当前集团也在做代码安全管控，共计有 <b>12 个部门从 A 切到 B</b>，当前算力紧张，需晚几天优化后再支撑信锐这边。</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-date">9月21日</div>
+        <div class="tl-body">前往集团找 AI 效能部面聊，集团一整个网段的带宽被打满了，导致 new-api 出口延迟高，正投入资源处理此问题。</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="card">
+    <h2><span class="idx">3</span>重新盘点公共账号，清理私自使用 / 滥用</h2>
+    <div class="timeline">
+      <div class="tl-item"><div class="tl-date">9月14日</div><div class="tl-body">AI 效能组重新盘点 GitLab 公共账号，并收回旧 token 以及发布新的 token。</div></div>
+      <div class="tl-item"><div class="tl-date">9月15日<br>–18日</div><div class="tl-body">给所有 GitLab 账号加上一层审计，公共账号加上一层 IP 白名单，非此白名单直接阻止拦截，统一找 AI 效能部报备。</div></div>
+      <div class="tl-item"><div class="tl-date">9月24日</div><div class="tl-body">NMC 测试又新增个人账号自费购买国内公网模型，找 AI 效能组申请，对接审计和管控。</div></div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="card">
+    <h2><span class="idx">4</span>各产线主管内部确认个人采购外网模型并报备</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-date">9月16日</div>
+        <div class="tl-body">
+          针对 NMC 使用个人账号自费购买国内公网模型，拉群统一通过 new-api 进行审计和管控，分别有
+          <b>郑泽滨18483、商书畅37791、孙忠彦97224、张碧玲89594</b> 四人。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心变化 -->
+  <section class="card">
+    <h2>核心变化</h2>
+    <p>策略从"内部主动分级管控"演变成<b>"被集团算力瓶颈牵着走的被动应对"</b>，A/B 分类名存实亡，管控重心从"分类"转向"堵回流"。</p>
+  </section>
+
+  <!-- 落地进展 -->
+  <section class="card">
+    <h2>当前落地进展</h2>
+    <ul class="status-list">
+      <li><span class="tag ok">已完成</span><span>分层策略宣讲；GitLab 账号 token 更换 + 审计层 + IP 白名单；四人个人账号纳入 new-api 审计。</span></li>
+      <li><span class="tag warn">卡住了</span><span>56 人切 csc 内网模型的切换时间未定（等集团资源）；AP/SW 的 A/B 分类未解决。</span></li>
+      <li><span class="tag block">未完成</span><span>集团侧算力与带宽问题未解决，需在沟通评估中。</span></li>
+    </ul>
+  </section>
+
+  <!-- 障碍 -->
+  <section class="card">
+    <h2>当前主要障碍</h2>
+    <div class="box warn">
+      <p style="margin:0 0 8px;"><strong>障碍 1：</strong>集团侧不可控。集团同步做代码安全管控、算力接近饱和、12 个部门 A→B，算力负载过高，反而把信锐研发挤回国内公网模型（合规管控产生反效果）。</p>
+      <p style="margin:0;"><strong>障碍 2：</strong>B 类人员模型供给集中在 csc/内网模型链路上，而该链路正卡在集团算力，供给紧张。</p>
+    </div>
+  </section>
+
+  <!-- 举措 -->
+  <section class="card">
+    <h2>应对性举措</h2>
+    <p style="margin:0 0 8px;"><b>1、结构性阻断回流</b></p>
+    <p style="margin:0 0 14px; padding-left:14px;">找原本高费用人员回流到信锐 new-api 模型的同事，沟通切回 sxf 内网模型。</p>
+    <p style="margin:0 0 8px;"><b>2、落实第 0 节权限规则</b></p>
+    <ul style="margin:0; padding-left:34px;">
+      <li>按有无 B 类仓权限划分人员，明确可用模型与强制工具；</li>
+      <li>推广安全插件安装，做到具体到个人，并核查安装率；</li>
+      <li>后续将 csc 限制为仅可使用内网模型，移除信锐白名单。</li>
+    </ul>
+  </section>
+
+  <footer>信锐 · AI 效能组 &nbsp;|&nbsp; 本文档由 AI代码安全.md 生成</footer>
+</div>
+</body>
+</html>

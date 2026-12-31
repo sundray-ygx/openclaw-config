@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCP2-2 立项阶段协同配合工作坊方案（专题一）</title>
+<style>
+  :root {
+    --ink: #1f2733;
+    --ink-soft: #4a5568;
+    --muted: #718096;
+    --line: #e2e8f0;
+    --bg: #f4f6f9;
+    --card: #ffffff;
+    --brand: #2b5c8a;
+    --brand-deep: #1e4368;
+    --accent: #0e7c66;
+    --check: #0e7c66;
+    --warn: #b45309;
+    --info-bg: #eef4fb;
+    --info-border: #bcd0e8;
+    --code-bg: #f6f8fa;
+    --ans-bg: #fffdf5;
+    --ans-border: #e6d9a8;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 32px 40px 72px;
+    background: var(--card);
+    box-shadow: 0 1px 3px rgba(0,0,0,.06);
+  }
+  h1 {
+    font-size: 26px;
+    line-height: 1.4;
+    margin: 0 0 16px;
+    color: var(--brand-deep);
+    letter-spacing: .5px;
+  }
+  .meta {
+    background: var(--info-bg);
+    border: 1px solid var(--info-border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 8px 0 24px;
+    font-size: 13.5px;
+    color: var(--ink-soft);
+    line-height: 1.9;
+  }
+  .meta b { color: var(--brand-deep); }
+  nav.toc {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 14px 20px;
+    margin: 0 0 32px;
+    font-size: 14px;
+  }
+  nav.toc .toc-title { font-weight: 700; color: var(--brand-deep); margin-bottom: 8px; }
+  nav.toc a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    margin-right: 16px;
+    line-height: 2;
+    white-space: nowrap;
+  }
+  nav.toc a:hover { color: var(--brand); text-decoration: underline; }
+  h2 {
+    font-size: 20px;
+    margin: 42px 0 16px;
+    padding: 10px 0 10px 14px;
+    border-left: 5px solid var(--brand);
+    background: linear-gradient(90deg, #eef4fb, transparent);
+    color: var(--brand-deep);
+  }
+  h3 {
+    font-size: 16.5px;
+    margin: 30px 0 12px;
+    color: var(--brand-deep);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 6px;
+  }
+  h4 {
+    font-size: 15.5px;
+    margin: 28px 0 10px;
+    padding: 6px 0 6px 10px;
+    color: var(--accent);
+    border-left: 3px solid var(--accent);
+    background: #f2faf7;
+  }
+  p { margin: 10px 0; }
+  a { color: var(--brand); word-break: break-all; }
+  blockquote {
+    margin: 14px 0;
+    padding: 10px 16px;
+    background: var(--info-bg);
+    border-left: 4px solid var(--brand);
+    border-radius: 0 6px 6px 0;
+    color: var(--ink-soft);
+  }
+  blockquote p { margin: 4px 0; }
+  /* 引导动作高亮 */
+  .guide {
+    margin: 16px 0;
+    padding: 14px 18px;
+    background: #f0f7ff;
+    border: 1px solid #c3daf5;
+    border-radius: 8px;
+    font-size: 15.5px;
+    color: var(--brand-deep);
+  }
+  .guide::before {
+    content: "引导动作";
+    display: inline-block;
+    background: var(--brand);
+    color: #fff;
+    font-size: 11.5px;
+    font-weight: 700;
+    border-radius: 4px;
+    padding: 1px 8px;
+    margin-right: 10px;
+    vertical-align: 1px;
+    letter-spacing: .5px;
+  }
+  table {
+    border-collapse: collapse;
+    width: 100%;
+    margin: 14px 0 20px;
+    font-size: 13.5px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  th, td {
+    border: 1px solid var(--line);
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: top;
+  }
+  th {
+    background: var(--brand-deep);
+    color: #fff;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  tbody tr:nth-child(even) { background: #f8fafc; }
+  tbody tr:hover { background: #eef4fb; }
+  table.raci th, table.raci td { text-align: center; }
+  table.raci td:first-child { text-align: left; font-weight: 600; }
+  td.hit { color: var(--check); font-weight: 700; font-size: 15px; }
+  td.blank { color: #cbd5e0; font-size: 12.5px; text-align: center; }
+  table.raci td.blank { font-size: 12.5px; }
+  pre {
+    background: var(--code-bg);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 14px 16px;
+    overflow-x: auto;
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink);
+    white-space: pre;
+  }
+  ol, ul { margin: 8px 0 8px 4px; padding-left: 26px; }
+  li { margin: 4px 0; }
+  ol.nested { list-style-type: lower-roman; }
+  hr { border: none; border-top: 1px dashed var(--line); margin: 26px 0; }
+  .muted { color: var(--muted); }
+  .crop { color: var(--warn); font-weight: 600; }
+  .endmark { text-align: center; color: var(--muted); font-style: italic; margin-top: 40px; }
+
+  /* ===== 折叠参考答案 ===== */
+  details.answer {
+    margin: 12px 0 22px;
+    border: 1px solid var(--ans-border);
+    border-radius: 8px;
+    background: var(--ans-bg);
+    overflow: hidden;
+  }
+  details.answer > summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--warn);
+    background: #fdf6e3;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  details.answer > summary::-webkit-details-marker { display: none; }
+  details.answer > summary::before {
+    content: "▶";
+    font-size: 11px;
+    transition: transform .15s ease;
+    display: inline-block;
+  }
+  details.answer[open] > summary::before { transform: rotate(90deg); }
+  details.answer > summary:hover { background: #fbecd0; }
+  details.answer > summary::after {
+    content: "（点击展开/收起）";
+    font-weight: 400;
+    color: #a98b52;
+    font-size: 12px;
+  }
+  details.answer > .body { padding: 4px 18px 14px; }
+  details.answer > .body table { margin-top: 10px; }
+
+  @media print {
+    body { background: #fff; }
+    .page { box-shadow: none; padding: 16px; }
+    nav.toc { display: none; }
+    h2 { page-break-after: avoid; }
+    table { page-break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>DCP2-2 立项阶段协同配合工作坊方案（专题一）</h1>
+
+<div class="meta">
+  <b>版本：</b>V1.0 · 专题一独立版 &nbsp;·&nbsp; <b>日期：</b>2026-09-18 &nbsp;·&nbsp; <b>状态：</b>待评审 &nbsp;·&nbsp; <b>编制：</b>综合管理部<br>
+  <b>来源：</b>摘自《产研角色协同实战工作坊方案》V1.0（2026-09-03）<br>
+  <b>用途：</b>"1+3+N"工作坊模式中<b>专题一</b>的独立执行文档，可脱离母文档单独组织本专题工作坊
+</div>
+
+<nav class="toc">
+  <div class="toc-title">目录</div>
+  <a href="#agenda">议程安排</a>
+  <a href="#s1">一、专题定位</a>
+  <a href="#s2">二、DCP2-2 准入准出标准</a>
+  <a href="#s3">三、关键角色职责与权利</a>
+  <a href="#s4">四、关键动作共识案例素材</a>
+  <a href="#s5">五、行动项清单</a>
+  <a href="#app-a">附录 A：引导者指南</a>
+</nav>
+
+<hr>
+
+<h2 id="agenda">议程安排（95 分钟）</h2>
+
+<table>
+  <thead>
+    <tr><th>时间</th><th>环节</th><th>内容</th><th>方式</th><th>产出</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><b>0-10min</b></td><td>导入</td><td>本次专题目标 + DCP2-2 阶段在 IPD 中的位置</td><td>快速导入</td><td>目标对齐</td></tr>
+    <tr><td><b>10-30min</b></td><td><b>DCP2-2 准入准出</b></td><td>逐条过 DCP2-2 的准入标准、交付件与准出标准，明确各角色在准入准出各项上的责任与举证要求</td><td>逐条宣讲 + 现场答疑</td><td>DCP2-2 准入准出标准</td></tr>
+    <tr><td><b>30-70min</b></td><td><b>关键动作共识</b></td><td>共创并确认 DCP2-2 阶段各关键节点的关键动作清单（会前/会中/会后）</td><td>共创 + 确认</td><td>准入准出 RACI 责任矩阵 + 各角色关注点</td></tr>
+    <tr><td><b>70-90min</b></td><td>灰色地带澄清</td><td>讨论中暴露的"不知道谁负责"的环节，现场讨论明确 A 角和 C/I 角色</td><td>现场讨论 + 投票确认</td><td class="muted">——</td></tr>
+    <tr><td><b>90-95min</b></td><td>总结与行动</td><td>本次核心共识 + 各产线下步动作（1 周内要落地的 1-2 件事）</td><td>总结发布</td><td>行动项清单</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2 id="s1">一、专题定位</h2>
+
+<h3>1.1 IPD 开发流程</h3>
+
+<p><a href="https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=185431079">https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=185431079</a></p>
+
+<h3>1.2 在"1+3+N"工作坊框架中的位置</h3>
+
+<pre>1次启动工作坊（全局视角+痛点摸底）
+  ↓
+3次专题工作坊（沿IPD主流程推进）
+  ├─ 专题一：DCP2-2立项阶段（TR1+TR2+DCP2-2决策）   ← 本文档
+  ├─ 专题二：DCP3计划阶段（TR3-1+TR3-2+DCP3决策+启动会）
+  └─ 专题三：迭代开发阶段（TR4→RMT/RAT→特性开发→TR5）
+  ↓
+N次产线内固化（各产线结合实际落地，综合管理部跟进）</pre>
+
+<p><b>本文档对应：</b>3 次专题工作坊中的<b>第 1 次</b>，是沿 IPD 主流程推进的起点。</p>
+
+<h3>1.3 本专题聚焦问题</h3>
+
+<table>
+  <thead><tr><th>聚焦问题</th><th>具体表现</th></tr></thead>
+  <tbody>
+    <tr><td>立项阶段需求模糊</td><td>需求范围、优先级、验收标准在 TR1/TR2 阶段未充分澄清，带入 DCP2-2 决策会</td></tr>
+    <tr><td>角色不知怎么参与</td><td>各角色只知道自己在立项阶段"要交东西"，不清楚别人要什么、自己何时介入</td></tr>
+    <tr><td>DCP 决策效率低</td><td>DCP2-2 会议冗长、多头决策或无人拍板，决策机制停留在纸面</td></tr>
+  </tbody>
+</table>
+
+<blockquote>根因：角色视角局限（各角色只知道自己的事，不知道别人的事）+ 决策机制未固化为可执行的关键动作。</blockquote>
+
+<h3>1.4 覆盖的 IPD 活动与关键角色</h3>
+
+<table>
+  <tbody>
+    <tr><th>覆盖 IPD 活动</th><td>技术需求设计、需求测试_场景测试设计、系统需求、项目沙盘</td></tr>
+    <tr><th>关键角色</th><td>产品线主管（最终决策 A）、规划经理（商业侧 A）、项目主管（项目侧 A）、架构师（技术侧 A）、TL、测试主管、TSE</td></tr>
+  </tbody>
+</table>
+
+<h2 id="s2">二、DCP2-2 准入准出标准</h2>
+
+<blockquote>说明：本附录整理 DCP2-2 节点的准入条件、交付件与准出标准，作为本专题准入准出宣讲环节的逐条对照依据，以及各角色判断立项是否通过的标准。</blockquote>
+
+<h3>2.1 准入标准（DCP2-1 完成质量要求）</h3>
+
+<ol>
+  <li><b>DCP2-1 质量问题和新需求符合排序原则</b>
+    <ol class="nested">
+      <li>关键质量问题符合《常见质量问题分类》中的处理要求；</li>
+      <li>质量问题和新需求排序符合优先级排序原则；</li>
+      <li>关键质量问题在排序过程中不要将不做的删掉，要以附件方式放到 DCP2-1 立项决策报告的附件中。</li>
+    </ol>
+  </li>
+  <li><b>DCP2-1 新价值规划竞争分析</b><br>产品的主要价值点功能至少有 2~3 家竞争对手产品的分析报告，识别其中的可借鉴点并落到产品的功能规划和设计中。</li>
+  <li><b>（DCP2-1）质量改进需求的问题描述标准</b><br>质量改进需求的问题描述清晰，是否采纳结论明确，"需求分类"和实现效果定义合理。</li>
+  <li><b>（DCP2-1）新增价值的需求质量要求</b>
+    <ol class="nested">
+      <li>新增价值部分的所选战场信息、客户 job、痛点清晰且符合真实客户情况；</li>
+      <li>主打价值、及价值分类合理；</li>
+      <li>价值实现程度的清晰；</li>
+      <li>规划的关键价值能比较好的满足客户 job。</li>
+    </ol>
+  </li>
+  <li><b>（DCP2-1）立项决策报告的质量标准</b>
+    <ol class="nested">
+      <li>需要按照《DCP2-1 立项决策评审模版》及指导书的要求，确保每个章节完整，不要有留空；</li>
+      <li>在《DCP2-1 立项决策评审模版》的附件部分，带上 DCP2-1 阶段各代表输入的原始问题清单，及决策后的结论。</li>
+    </ol>
+  </li>
+  <li><b>DCP2-1 立项开发与技术预研的有效衔接</b><br>DCP2-1 立项开发与技术预研流程有效衔接：
+    <ol class="nested">
+      <li>关键技术预研项：在战略技术规划识别，DCP2-1 前完成；</li>
+      <li>需求验证性的预研：在需求设计中识别，在 DCP2-2 做预研计划。</li>
+    </ol>
+  </li>
+</ol>
+
+<h3>2.2 交付件</h3>
+
+<ol>
+  <li>《DCP2-2 立项决策评审报告》</li>
+  <li>DCP2-2 立项决策评审会议纪要</li>
+  <li>DCP2-2 立项决策结论及意见反馈表（PDT 代表签字）：DCP2-2 立项决策结论及意见反馈表 V2.1</li>
+</ol>
+
+<h3>2.3 准出标准</h3>
+
+<ol>
+  <li><b>（DCP2）产品包需求完成基线</b><br>① 产品用户需求已完成 TR1 评审；② 产品的 MR1 营销需求、SR1 服务需求已经评审对齐。</li>
+  <li><b>（DCP2）技术风险已消除</b><br>技术预研已验收完成，风险已消除。</li>
+  <li><b>（DCP2）跨部门协作项与关联方充分对齐</b><br>立项中涉及其他产品线/部门/体系需完成的需求，与责任人对齐方案及研发交付计划，并由产品线主管确认。</li>
+  <li><b>（DCP2）研发项目启动可达性评估（未完成立项不通过）</b><br>项目沙盘已完成评审，前置风险已经消除，未消除的风险已在计划中跟踪；通过沙盘模拟已确定项目整体的可行性，项目研发的可达性达到 90%。</li>
+  <li><b>人力资源到位情况</b><br>① 立项所需关键资源可在立项后按计划到位，例如：PM、架构师、TL、TSE 等；② 研发项目启动时，预估人力 80% 以上资源可以按计划到位。</li>
+  <li><b>（DCP2）清晰定义立项目标，目标需要可衡量</b><br>清晰定义立项目标，目标需要可衡量。需包括产品体验目标、关键质量问题 TopN（如有）、质量底线。</li>
+  <li><b>（DCP2）立项决策报告中对要有 10 个以上的 Beta 客户，并明确 Beta 客户名称</b><br>立项决策报告中针对"关键价值"要有 10 个以上的 Beta 客户，并明确 Beta 客户名称。关键价值如涉及海外市场，需考虑寻找海外的 Beta 客户来验证。如存在一些价值因外部、市场因素等影响，Beta 客户数不够 10 个时，需要作为立项决策项之一，决策是否投入该价值开发。</li>
+  <li><b>（DCP2）主线版本需要考虑云化版本（NFV）</b><br>NFV 支持要求：
+    <ol class="nested">
+      <li>NFV 部门在版本上市时需同步支持需做到 NFV 版本同步发布，即必须同步提供 NFV 升级包和支持平台的镜像。NFV 设备包括：vAC、vAF、vAD、aTrust、aES、EDR、vWOC、vSSL、OSM、BVT、LAS、aMC 等，如要裁剪不做需要联系 CSSP 产线主管、托管云产线主管、HCI 产线主管邮件确认同意。</li>
+      <li>按需求支持主流云平台（华为、阿里、腾讯、天翼、移动、微软云、亚马逊云等），只要支持的都需要做到最新版本同步支持，并支持升降级。</li>
+    </ol>
+  </li>
+  <li><b>（DCP2）主线版本需要支持海外版本发布</b><br>主线版本需要支持海外版本（仅针对支持了海外的产品）。</li>
+  <li><b>（DCP2）新业务标准化立项目标梳理</b><br>新业务已完成 1-3 阶段的标准化结项标准对齐，在新业务标准化结项标准中输出"对齐的目标&amp;主导人"。</li>
+  <li><b>在 DCP2 立项阶段，已将标准化结项标准作为核心目标，并制定了详细的分解计划</b></li>
+  <li><b>（DCP2）涉及到新硬件导入和硬件配件变更，需要提交硬件导入流程（每款设备一个流程）</b><br>涉及到新硬件导入和硬件配件变更，需要提交硬件导入流程（每款设备一个流程）。</li>
+  <li><b>（DCP2）涉及到第三方 OEM 产品导入或第三方 OEM 产品软件更新，需要提交 OEM-IN 相关流程（每款产品一个流程）</b><br>涉及到第三方 OEM 产品导入或第三方 OEM 产品软件更新，需要提交 OEM-IN 相关流程（每款产品一个流程），参考 OEM-IN 流程：<a href="https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=33738860">https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=33738860</a></li>
+</ol>
+
+<hr>
+
+<h2 id="s3">三、关键角色职责与权利（DCP2-2 节点）</h2>
+
+<h3>3.1 角色职责讨论</h3>
+
+<div class="guide">每个人分享下在 DCP2-2 环节，觉得各自的职责和权利是什么？</div>
+
+<h3>3.2 关键角色职责与权利</h3>
+
+<h4>产品线主管（最终决策 A）</h4>
+<p><b>职责：</b></p>
+<ol><li>代表体系对 DCP 节点内容做业务评审，检视是否支撑商业目标的可达，把关其中风险。</li></ol>
+<p><b>权利：</b></p>
+<ol><li>基于商业投资决策视角，对本 DCP 节点做表决，是否认同通过。</li></ol>
+
+<h4>项目主管（项目侧 A）</h4>
+<p><b>职责：</b></p>
+<ol>
+  <li>参与 DCP2-2 立项评审，对本次立项的目标、用户需求设计、技术需求设计、需求及产品包交付计划、项目端到端计划合理性、关键风险应对计划等进行把关。</li>
+  <li>对立项业务成功整体负责。</li>
+  <li>负责研发投入资源需求（人天工时/设备等）分析。</li>
+</ol>
+<p><b>权利：</b></p>
+<ol><li>站到项目整体视角提出合理建议的权利，行使表决权。</li></ol>
+
+<h4>规划经理（商业侧 A）</h4>
+<p><b>职责：</b></p>
+<ol>
+  <li>负责整体拉通立项产品/特性的市场分析、产品概念、应用场景分析、竞争分析、盈利模式分析。</li>
+  <li>负责立项产品的构思和需求包定义，确定产品的实现策略。</li>
+  <li>对 Charter 细分市场需求负责，根据市场细分和客户细分，完成细分市场用户需求和竞争需求分析，预测细分市场机会和价格。整体负责细分市场需求收集、调研、分析、确认工作。</li>
+  <li>从公司业务利润率目标的视野，分解目标成本，进行财务评估，输出投资回报率等财务指标以及达成方案。</li>
+  <li>为客户对价值的认可度负责。</li>
+</ol>
+<p><b>权利：</b></p>
+<ol>
+  <li>推动相关方闭环评审问题。</li>
+  <li>向上级主管反馈获取支持的权利。</li>
+</ol>
+
+<h4>架构师（技术侧 A）</h4>
+<p><b>职责：</b></p>
+<ol>
+  <li>对 Charter 产品构想的可选架构及技术可行性负责。</li>
+  <li>评估技术准备度、成熟度情况，负责产品实现关键技术分析及方案输出。</li>
+  <li>提出包括软硬件平台、芯片、关键部件、关键技术在内的关键实现路径，明确大概的时间交付要求、关键需求落地的跟踪责任人，给出技术分析结论。</li>
+  <li>分析竞争对手产品未来技术发展趋势。</li>
+  <li>分析竞争对手产品架构、成本和技术。</li>
+  <li>分析竞争对手知识产权。</li>
+  <li>分析影响产品竞争力的关键技术的战略控制点、专利布局。</li>
+  <li>识别技术风险，并给出解决措施或预研任务。</li>
+  <li>对规划的价值的落地质量负责。</li>
+</ol>
+<p><b>权利：</b></p>
+<ol><li>对本 DCP 节点做评审表决，是否认同通过。</li></ol>
+
+<h4>TL</h4>
+<p><b>职责：</b></p>
+<ol>
+  <li>技术风险分析及预研，确认技术风险消除。</li>
+  <li>细化和把关非功能性需求、功能性需求、异常场景的完整性、以及验收目标合理性。</li>
+  <li>把关版本整体架构的设计质量，确保总体设计任务书的合理性。</li>
+  <li>在初步估算工作量的情况下，给出本次立项初步的发布时间计划、资源投入、技术风险等。</li>
+</ol>
+<p><b>权利：</b></p>
+<ol><li>对本节点做评审表决，是否认同通过。</li></ol>
+
+<h4>TSE</h4>
+<p><b>职责：</b></p>
+<ol>
+  <li>进行用户旅程和场景关键因子分析梳理，输出《客户画像》、《需求测试表》和《用户场景测试设计》</li>
+  <li>确保所有需求问题100%录入TD系统，主导历史问题与新增需求的冲突分析</li>
+  <li>细化和把关非功能性需求、功能性需求、异常场景的完整性、以及验收目标合理性</li>
+</ol>
+<p><b>权利：</b></p>
+<ol>
+  <li>要求产品/规划/服务代表提供客户运营数据（至少3组/场景或3个以上客户画像信息）</li>
+  <li>对不符合验收标准的需求提出否决权</li>
+  <li>当验收标准存在分歧时，牵头由产品经理+测试代表+客户代表三方会议决策</li>
+</ol>
+
+<h4>测试主管</h4>
+<p><b>职责：</b></p>
+<ol>
+  <li>把关非功能性需求、功能性需求、异常场景的完整性、以及验收目标合理性。</li>
+  <li>把关测试工作估算的准确性。</li>
+  <li>需求测试报告中未达成价值目标的场景在会上提出来决策并确保有结论。</li>
+</ol>
+<p><b>权利：</b></p>
+<ol><li>对本节点做评审表决，是否认同通过。</li></ol>
+
+<hr>
+
+<h2 id="s4">四、关键动作共识案例素材</h2>
+
+<blockquote>说明：本案例作为"关键动作共识"环节的讨论素材，帮助各角色带入真实立项场景，梳理会前/会中/会后的关键动作，并暴露需要澄清的灰色地带。</blockquote>
+
+<h3>4.1 案例背景</h3>
+
+<p><b>"AI Agent项目"立项</b></p>
+<ul>
+  <li><b>立项目标：</b>完成AI Native运维智能体首个版本，聚焦(业务异常责任定界与网络侧根因分析、告警降噪触达、关键变更安全)三大Job场景；网络全局可视为基础功能（基座）</li>
+  <li><b>当前状态：</b>DCP2-1 初步通过，需要做 DCP2-2 详细立项</li>
+</ul>
+
+<h3>4.2 关键活动</h3>
+
+<h4>技术需求设计</h4>
+
+<p><b>问题1：</b>技术需求设计的交付物和对应的质量标准是什么？</p>
+
+<details class="answer">
+  <summary>参考答案</summary>
+  <div class="body">
+    <p>参考链接：<a href="https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=190298244">https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=190298244</a></p>
+    <p><b>交付物：</b>总体设计说明书，"引言"、"技术需求设计"和"设计目标"三个章节</p>
+    <ol>
+      <li>引言：定义需求范围；</li>
+      <li>技术需求设计：
+        <ol>
+          <li>架构技术需求设计
+            <ol class="nested">
+              <li>架构需求分析：业务场景需求分析、产品长期演进架构需求分析、解决方案长期演进架构需求分析、中台需求分析</li>
+              <li>架构领先性需求分析：架构现状分析、全球架构领先性分析、构领先性对比分析、架构领先性需求分析</li>
+            </ol>
+          </li>
+          <li>特性技术需求分析：需求分析、方案设计、方案选型</li>
+        </ol>
+      </li>
+	   <li>设计目标：非功能性要求；</li>
+    </ol>
+  </div>
+</details>
+
+<p><b>问题2：</b>各角色关注点是什么？</p>
+<table class="raci">
+  <thead><tr><th>角色</th><th>在当前活动中的关注点</th></tr></thead>
+  <tbody>
+    <tr><td>项目主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>规划经理</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>架构师</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TL</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TSE</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>测试主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>产品线主管</td><td class="blank">（现场共创填写）</td></tr>
+  </tbody>
+</table>
+
+<details class="answer">
+  <summary>参考答案：RACI 矩阵</summary>
+  <div class="body">
+    <table class="raci">
+      <thead><tr><th>角色</th><th>R 执行</th><th>A 负责</th><th>C 咨询</th><th>I 知会</th></tr></thead>
+      <tbody>
+        <tr><td>产品线主管</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>规划经理</td><td></td><td></td><td></td><td class="hit">✓</td></tr>
+        <tr><td>项目主管</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+        <tr><td>架构师</td><td class="hit">✓</td><td class="hit">✓</td><td></td><td></td></tr>
+        <tr><td>TL</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+        <tr><td>测试主管</td><td></td><td></td><td></td><td class="hit">✓</td></tr>
+        <tr><td>TSE</td><td></td><td></td><td></td><td class="hit">✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<h4>需求测试_场景测试设计</h4>
+
+<p><b>问题1：</b>需求测试_场景测试设计的交付物和对应的质量标准是什么？</p>
+
+<details class="answer">
+  <summary>参考答案</summary>
+  <div class="body">
+    <p>参考链接：<a href="https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=186939147">https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=186939147</a></p>
+    <p><b>交付物：</b>《客户画像》、 《需求测试表》 、《用户场景测试设计》</p>
+  </div>
+</details>
+
+<p><b>问题2：</b>各角色关注点是什么？</p>
+<table class="raci">
+  <thead><tr><th>角色</th><th>在当前活动中的关注点</th></tr></thead>
+  <tbody>
+    <tr><td>项目主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>规划经理</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>架构师</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TL</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TSE</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>测试主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>产品线主管</td><td class="blank">（现场共创填写）</td></tr>
+  </tbody>
+</table>
+
+<details class="answer">
+  <summary>参考答案：RACI 矩阵</summary>
+  <div class="body">
+    <table class="raci">
+      <thead><tr><th>角色</th><th>R 执行</th><th>A 负责</th><th>C 咨询</th><th>I 知会</th></tr></thead>
+      <tbody>
+        <tr><td>产品线主管</td><td></td><td></td><td></td><td class="hit">✓</td></tr>
+        <tr><td>规划经理</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>项目主管</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>架构师</td><td></td><td></td><td></td><td class="hit">✓</td></tr>
+        <tr><td>TL</td><td></td><td></td><td></td><td class="hit">✓</td></tr>
+        <tr><td>测试主管</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>TSE</td><td class="hit">✓</td><td class="hit">✓</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<h4>系统需求</h4>
+
+<p><b>问题1：</b>系统需求对应的质量标准是什么？</p>
+
+<details class="answer">
+  <summary>参考答案</summary>
+  <div class="body">
+    <p>参考链接：<a href="https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=185432795">https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=185432795</a></p>
+  </div>
+</details>
+
+<p><b>问题2：</b>各角色关注点是什么？</p>
+<table class="raci">
+  <thead><tr><th>角色</th><th>在当前活动中的关注点</th></tr></thead>
+  <tbody>
+    <tr><td>项目主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>规划经理</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>架构师</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TL</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TSE</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>测试主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>产品线主管</td><td class="blank">（现场共创填写）</td></tr>
+  </tbody>
+</table>
+
+<details class="answer">
+  <summary>参考答案：RACI 矩阵</summary>
+  <div class="body">
+    <table class="raci">
+      <thead><tr><th>角色</th><th>R 执行</th><th>A 负责</th><th>C 咨询</th><th>I 知会</th></tr></thead>
+      <tbody>
+        <tr><td>产品线主管</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>规划经理</td><td class="hit">✓</td><td class="hit">✓</td><td></td><td></td></tr>
+        <tr><td>项目主管</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>架构师</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>TL</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+        <tr><td>测试主管</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>TSE</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<h4>项目沙盘</h4>
+
+<p><b>问题1：</b>项目沙盘对应的质量标准是什么？</p>
+
+<details class="answer">
+  <summary>参考答案</summary>
+  <div class="body">
+    <p>参考链接：<a href="https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=186913410">https://cms.atrust.sangfor.com/pages/viewpage.action?pageId=186913410</a></p>
+  </div>
+</details>
+
+<p><b>问题2：</b>各角色关注点是什么？</p>
+<table class="raci">
+  <thead><tr><th>角色</th><th>在当前活动中的关注点</th></tr></thead>
+  <tbody>
+    <tr><td>项目主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>规划经理</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>架构师</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TL</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>TSE</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>测试主管</td><td class="blank">（现场共创填写）</td></tr>
+    <tr><td>产品线主管</td><td class="blank">（现场共创填写）</td></tr>
+  </tbody>
+</table>
+
+<details class="answer">
+  <summary>参考答案：RACI 矩阵</summary>
+  <div class="body">
+    <table class="raci">
+      <thead><tr><th>角色</th><th>R 执行</th><th>A 负责</th><th>C 咨询</th><th>I 知会</th></tr></thead>
+      <tbody>
+        <tr><td>产品线主管</td><td></td><td></td><td class="hit">✓</td><td></td></tr>
+        <tr><td>规划经理</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+        <tr><td>项目主管</td><td class="hit">✓</td><td class="hit">✓</td><td></td><td></td></tr>
+        <tr><td>架构师</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+        <tr><td>TL</td><td></td><td class="hit">✓</td><td></td><td></td></tr>
+        <tr><td>测试主管</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+        <tr><td>TSE</td><td class="hit">✓</td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+</details>
+
+<h3>4.3 预设争议点（讨论时随机抽 1-2 个）</h3>
+
+<p>结合案例讨论关键动作时，引入以下争议点，用于检验动作清单是否覆盖了真实的协作与决策场景：</p>
+<ul>
+  <li>需求效果与技术实现存在冲突</li>
+  <li>测试资源紧张，质量目标可能无法达成</li>
+</ul>
+
+<hr>
+
+<h2 id="s5">五、行动项清单</h2>
+
+<blockquote>说明：总结与行动环节（90-95min）的产出。各产线在会上明确 1 周内要落地的 1-2 件事，由引导者现场填写并会后发布。</blockquote>
+
+<table>
+  <thead><tr><th>序号</th><th>行动项</th><th>责任角色</th><th>完成时间</th><th>验收标准</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>IPD应知应会考试</td><td>all</td><td>10月30号</td><td>通过考试</td></tr>
+    <tr><td>2</td><td>AI agent 项目架构演进</td><td>架构师</td><td>10月30号</td><td>通过评审</td></tr>
+    <tr><td>3</td><td>用户画像和测试设计场景基线</td><td>测试主管</td><td>10月30号</td><td>通过评审</td></tr>
+    <tr><td>4</td><td>AInative 脚手架和 AI 质量保证产品线集通用策略</td><td>项目主管</td><td>10月30号</td><td>通过评审</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<h2 id="app-a">附录 A：引导者指南（通用，本专题沿用）</h2>
+
+<h3>A.1 引导者角色分工</h3>
+
+<table>
+  <thead><tr><th>角色</th><th>职责</th><th>人选</th></tr></thead>
+  <tbody>
+    <tr><td><b>总引导者</b></td><td>控制时间、引导讨论、确保参与度、把控节奏</td><td>综合管理部</td></tr>
+    <tr><td><b>专题引导者</b></td><td>引导本专题的核心讨论，确保深度</td><td><b>本专题：规划经理 / 项目主管</b></td></tr>
+    <tr><td><b>记录员</b></td><td>现场记录关键产出，会后整理发布</td><td>综合管理部 + 各产线项目主管轮换</td></tr>
+    <tr><td><b>时间官</b></td><td>提醒时间，确保议程按时推进</td><td>综合管理部</td></tr>
+  </tbody>
+</table>
+
+<h3>A.2 引导原则</h3>
+
+<ol>
+  <li><b>全员参与原则</b> — 每个角色都要发言，不能只听几个人说</li>
+  <li><b>角色带入原则</b> — 讨论时带入角色身份，不说"我觉得"，说"作为 XX 角色，我会..."</li>
+  <li><b>冲突欢迎原则</b> — 鼓励不同观点碰撞，不怕有分歧，分歧是灰色地带的信号</li>
+  <li><b>现场决策原则</b> — 能现场澄清的灰色地带，现场拍板不拖延</li>
+  <li><b>行动导向原则</b> — 每次工作坊必须产出可落地的行动项，不空谈</li>
+  <li><b>保密原则</b> — 工作坊内的具体讨论内容不对外传播，只分享共识结论</li>
+</ol>
+
+<h3>A.3 常见问题应对</h3>
+
+<table>
+  <thead><tr><th>问题</th><th>应对方式</th></tr></thead>
+  <tbody>
+    <tr><td>某角色一直不发言</td><td>点名提问："作为 XX 角色，你怎么看这个环节？"</td></tr>
+    <tr><td>讨论跑题</td><td>温和拉回："这个话题很有价值，我们先记下来，会后/下次专题再深入，先回到本次主题"</td></tr>
+    <tr><td>两个角色争持不下</td><td>引导大家看 RACI："我们看看这个事项的 A 角色是谁，让 A 角色来拍板"</td></tr>
+    <tr><td>时间不够</td><td>优先保证关键动作共识和总结环节，其他讨论环节可以压缩</td></tr>
+    <tr><td>冷场没人说话</td><td>用具体问题引导："在用户需求评审中，测试主管一般什么时候介入？介入什么？"</td></tr>
+  </tbody>
+</table>
+
+<hr>
+
+<blockquote><b>本文档摘自《产研角色协同实战工作坊方案》V1.0 中与 DCP2-2 专题相关的内容，并重组为可独立执行的专题文档。</b><br>
+<b>母文档中的通用机制说明（1+3+N 完整框架、DCP3/迭代开发专题、产线内固化机制）请参见母文档。</b></blockquote>
+
+<p class="endmark">— END —</p>
+
+</div>
+</body>
+</html>

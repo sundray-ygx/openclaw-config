@@ -1,0 +1,9 @@
+{
+  "protocolVersion": "3.0",
+  "immutable": true,
+  "tasks": [
+    {"id": "TASK-001", "objective": "implement base", "outputs": ["src/base"], "dependencies": []},
+    {"id": "TASK-002", "objective": "implement consumer", "outputs": ["src/consumer"], "dependencies": ["TASK-001"]},
+    {"id": "TASK-003", "objective": "implement peer", "outputs": ["src/peer"], "dependencies": ["TASK-001"]}
+  ]
+}

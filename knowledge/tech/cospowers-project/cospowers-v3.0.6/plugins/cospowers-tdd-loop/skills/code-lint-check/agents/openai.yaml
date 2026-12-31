@@ -1,0 +1,5 @@
+interface:
+  display_name: "代码规范检查"
+  short_description: "默认扫描修改代码，也支持全仓代码规范与静态分析"
+policy:
+  allow_implicit_invocation: false

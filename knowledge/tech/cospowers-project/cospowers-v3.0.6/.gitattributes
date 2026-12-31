@@ -1,0 +1,14 @@
+# 统一 LF 行尾。
+# Windows 上 core.autocrlf=true 会把文本文件检出为 CRLF，导致 SKILL.md 动态块中的
+# heredoc（如 cos-master 的 pilot.mjs 调用）在生成的 shell 命令里混入 \r，
+# 从而被 shell 权限检查（shell-quote / bash tokenize）拒绝。
+*.md       text eol=lf
+*.markdown text eol=lf
+*.mjs      text eol=lf
+*.js       text eol=lf
+*.cjs      text eol=lf
+*.json     text eol=lf
+*.yaml     text eol=lf
+*.yml      text eol=lf
+*.py       text eol=lf
+*.sh       text eol=lf

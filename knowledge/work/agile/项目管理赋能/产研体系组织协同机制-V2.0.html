@@ -1,0 +1,4372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>产研体系组织协同机制 V2.0</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    line-height: 1.8;
+    color: #333;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+    background: #f5f7fa;
+}
+.container {
+    background: #fff;
+    padding: 60px;
+    border-radius: 12px;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+}
+h1 {
+    color: #1a365d;
+    font-size: 32px;
+    border-bottom: 3px solid #3182ce;
+    padding-bottom: 16px;
+    margin-bottom: 24px;
+}
+h2 {
+    color: #2c5282;
+    font-size: 24px;
+    margin-top: 48px;
+    margin-bottom: 16px;
+    padding-left: 16px;
+    border-left: 4px solid #3182ce;
+    padding-bottom: 8px;
+}
+h3 {
+    color: #2b6cb0;
+    font-size: 20px;
+    margin-top: 32px;
+    margin-bottom: 12px;
+}
+h4 {
+    color: #2d3748;
+    font-size: 16px;
+    margin-top: 24px;
+    margin-bottom: 8px;
+}
+p { margin: 12px 0; }
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 14px;
+}
+th {
+    background: #2b6cb0;
+    color: #fff;
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 600;
+}
+td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e2e8f0;
+}
+tr:nth-child(even) { background: #f7fafc; }
+tr:hover { background: #ebf8ff; }
+blockquote {
+    border-left: 4px solid #63b3ed;
+    padding: 8px 16px;
+    margin: 16px 0;
+    background: #ebf8ff;
+    color: #2c5282;
+    border-radius: 0 8px 8px 0;
+}
+code {
+    background: #edf2f7;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: "SF Mono", Monaco, "Courier New", monospace;
+    font-size: 13px;
+    color: #e53e3e;
+}
+pre {
+    background: #1a202c;
+    color: #e2e8f0;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 16px 0;
+    font-size: 13px;
+    line-height: 1.6;
+}
+pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    color: #e2e8f0;
+}
+ul, ol { margin: 12px 0 12px 24px; }
+li { margin: 4px 0; }
+hr {
+    border: none;
+    border-top: 2px solid #e2e8f0;
+    margin: 32px 0;
+}
+.toc {
+    background: #f0f7ff;
+    padding: 20px 32px;
+    border-radius: 8px;
+    margin-bottom: 32px;
+    border: 1px solid #bee3f8;
+}
+.toc ul { list-style: none; margin-left: 0; }
+.toc li { margin: 4px 0; }
+.toc a { color: #2b6cb0; text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+strong { color: #1a365d; }
+.info-box {
+    background: #f0fff4;
+    border-left: 4px solid #38a169;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+}
+.warning-box {
+    background: #fffff0;
+    border-left: 4px solid #d69e2e;
+    padding: 12px 16px;
+    margin: 16px 0;
+    border-radius: 0 8px 8px 0;
+}
+@page { size: A4; margin: 2cm; }
+@media print {
+    body { background: #fff; padding: 0; }
+    .container { box-shadow: none; padding: 0; }
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1 id="_1">产研体系组织协同机制</h1>
+<blockquote>
+<p><strong>版本：</strong> V2.0<br />
+<strong>日期：</strong> 2026-09-03<br />
+<strong>状态：</strong> 待评审<br />
+<strong>编制：</strong> 综合管理部<br />
+<strong>适用范围：</strong> 全部产品线（含研发、测试、规划、项目管理、AI布道）<br />
+<strong>版本说明：</strong> V2.0基于IPD2.0知识库全面升级，对齐DCP2-2、DCP3及迭代开发阶段的关键活动，新增AI布道师角色及AI-Native协同机制，适配当前角色兼职实际情况。</p>
+</blockquote>
+<hr />
+<h2 id="_2">第一章 总则</h2>
+<h3 id="11">1.1 目的</h3>
+<p>本机制旨在系统性地定义产研体系各核心角色之间的<strong>协同界面、运作节奏、决策权责和冲突解决路径</strong>，以实现以下目标：</p>
+<ol>
+<li><strong>消除协作灰色地带</strong> — 明确"谁在什么时机、以什么方式、与谁协作、产出什么"</li>
+<li><strong>提升决策效率</strong> — 每个关键场景有且仅有一个决策者（A），避免多头决策或无人决策</li>
+<li><strong>咬合IPD与敏捷双轨</strong> — IPD阶段门径管"做什么/值不值得做"，敏捷迭代管"怎么做/快速交付"</li>
+<li><strong>降低管理损耗</strong> — 通过固定节奏和标准化SOP，减少临时协调和重复沟通</li>
+<li><strong>融入AI-Native模式</strong> — 明确AI工具在研发全流程中的角色定位和质量保障机制</li>
+</ol>
+<h3 id="12">1.2 适用范围</h3>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>角色范围</strong></td>
+<td>产线主管、项目主管、规划经理、测试经理、架构师、TL、TSE、AI布道师（共8个核心角色）</td>
+</tr>
+<tr>
+<td><strong>流程范围</strong></td>
+<td>IPD全流程（DCP2-1→DCP6、TR1→TR7、MR、SR）+ 敏捷迭代交付</td>
+</tr>
+<tr>
+<td><strong>组织范围</strong></td>
+<td>各产品线内部 + 跨产品线协同</td>
+</tr>
+<tr>
+<td><strong>重点聚焦</strong></td>
+<td>DCP2-2立项阶段、DCP3计划阶段、迭代开发阶段</td>
+</tr>
+</tbody>
+</table>
+<h3 id="13">1.3 术语表</h3>
+<table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称/含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPD</strong></td>
+<td>集成产品开发（Integrated Product Development），公司产品研发主线流程</td>
+</tr>
+<tr>
+<td><strong>DCP</strong></td>
+<td>决策检查点（Decision Check Point），IPD中的商业/投资决策门</td>
+</tr>
+<tr>
+<td><strong>DCP2-1</strong></td>
+<td>立项初步决策（价值判断）</td>
+</tr>
+<tr>
+<td><strong>DCP2-2</strong></td>
+<td>立项详细决策（需求+技术+计划完整评审）</td>
+</tr>
+<tr>
+<td><strong>DCP3</strong></td>
+<td>项目计划决策（总体设计+测试策略+全局计划评审）</td>
+</tr>
+<tr>
+<td><strong>TR</strong></td>
+<td>技术评审（Technical Review），IPD中的技术质量评审门</td>
+</tr>
+<tr>
+<td><strong>TR1</strong></td>
+<td>用户需求评审</td>
+</tr>
+<tr>
+<td><strong>TR2</strong></td>
+<td>系统需求评审</td>
+</tr>
+<tr>
+<td><strong>TR3-1</strong></td>
+<td>总体设计评审</td>
+</tr>
+<tr>
+<td><strong>TR3-2</strong></td>
+<td>测试总体策略评审</td>
+</tr>
+<tr>
+<td><strong>TR4</strong></td>
+<td>迭代准入 &amp; 模块设计评审</td>
+</tr>
+<tr>
+<td><strong>TR5</strong></td>
+<td>迭代准出 &amp; 转集成评审</td>
+</tr>
+<tr>
+<td><strong>TR5-A</strong></td>
+<td>集成转系统评审</td>
+</tr>
+<tr>
+<td><strong>TR6</strong></td>
+<td>版本预发布评审</td>
+</tr>
+<tr>
+<td><strong>TR7</strong></td>
+<td>正式发布评审</td>
+</tr>
+<tr>
+<td><strong>MR</strong></td>
+<td>上市发布评审（Market Release）</td>
+</tr>
+<tr>
+<td><strong>SR</strong></td>
+<td>服务发布评审（Service Release）</td>
+</tr>
+<tr>
+<td><strong>PDT</strong></td>
+<td>产品开发团队（Product Development Team），IPD重量级团队</td>
+</tr>
+<tr>
+<td><strong>E2E项目经理</strong></td>
+<td>端到端项目经理，IPD流程中项目交付的总协调人（由项目主管承担）</td>
+</tr>
+<tr>
+<td><strong>项目CTO</strong></td>
+<td>项目技术总负责人（由架构师承担）</td>
+</tr>
+<tr>
+<td><strong>铁三角</strong></td>
+<td>特性团队核心组：规划经理（需求）+ 项目主管（交付）+ TL（技术）</td>
+</tr>
+<tr>
+<td><strong>RMT</strong></td>
+<td>需求管理团队（Requirements Management Team），需求优先级决策</td>
+</tr>
+<tr>
+<td><strong>RAT</strong></td>
+<td>需求分析团队（Requirements Analysis Team），需求分析质量保障</td>
+</tr>
+<tr>
+<td><strong>TL</strong></td>
+<td>技术组长（Tech Lead），特性团队负责人</td>
+</tr>
+<tr>
+<td><strong>TSE</strong></td>
+<td>测试系统工程师（Test System Engineer）</td>
+</tr>
+<tr>
+<td><strong>SBL</strong></td>
+<td>迭代需求列表（Sprint Backlog）</td>
+</tr>
+<tr>
+<td><strong>AI布道师</strong></td>
+<td>AI-Native变革及研发效能提升负责人</td>
+</tr>
+<tr>
+<td><strong>DoD</strong></td>
+<td>完成定义（Definition of Done）</td>
+</tr>
+<tr>
+<td><strong>SPIKE</strong></td>
+<td>技术探针，用于技术不确定性的时间盒调研</td>
+</tr>
+<tr>
+<td><strong>RACI</strong></td>
+<td>责任分配模型：R=执行，A=决策/负责，C=咨询，I=知会</td>
+</tr>
+</tbody>
+</table>
+<h3 id="14">1.4 修订记录</h3>
+<table>
+<thead>
+<tr>
+<th>版本</th>
+<th>日期</th>
+<th>修订内容</th>
+<th>编制/修订人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1.0</td>
+<td>2026-06-05</td>
+<td>初版发布</td>
+<td>综合管理部</td>
+</tr>
+<tr>
+<td>V2.0</td>
+<td>2026-09-03</td>
+<td>基于IPD2.0知识库全面升级：①角色模型调整为8个（含兼职+AI布道师）②RACI对齐IPD2.0的DCP2-2/DCP3/迭代开发关键活动③新增AI-Native协同机制④补充决策会标准动作（会前/会中/会后）⑤优化迭代开发阶段协同SOP</td>
+<td>综合管理部</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_3">第二章 角色全景与分层定位</h2>
+<h3 id="21">2.1 角色分层模型</h3>
+<p>产研体系8个核心角色按职能定位分为三层：</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────────┐
+│                        管理决策层                                     │
+│   对产品线整体成功负责，聚焦战略、经营、资源决策                          │
+│                                                                     │
+│   ┌────────────┐  ┌────────────┐  ┌────────────┐                    │
+│   │  产线主管    │  │  测试经理    │  │  规划经理    │                    │
+│   │（兼研发主管） │  │            │  │（兼PD）     │                    │
+│   └────────────┘  └────────────┘  └────────────┘                    │
+├─────────────────────────────────────────────────────────────────────┤
+│                        执行核心层                                     │
+│   对特性/版本交付负责，聚焦需求落地、技术实现、质量保障                   │
+│                                                                     │
+│   ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────┐ ┌──────────┐    │
+│   │ 项目主管  │ │   TL     │ │  架构师   │ │ TSE  │ │AI布道师  │    │
+│   │（兼PMO）  │ │          │ │（项目CTO）│ │      │ │          │    │
+│   └──────────┘ └──────────┘ └──────────┘ └──────┘ └──────────┘    │
+└─────────────────────────────────────────────────────────────────────┘
+</code></pre>
+<h3 id="22">2.2 各角色核心定位</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>角色</th>
+<th>一句话定位</th>
+<th>核心产出</th>
+<th>向谁汇报</th>
+<th>兼职说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><strong>产线主管</strong></td>
+<td>产品线经营总负责人，对商业成功和技术竞争力双重负责</td>
+<td>经营目标、人才梯队、组织效能</td>
+<td>—</td>
+<td>兼研发主管职责，排兵布阵、技术战略</td>
+</tr>
+<tr>
+<td>2</td>
+<td><strong>规划经理</strong></td>
+<td>产品规划周期的Owner，从洞察到需求细化的端到端负责</td>
+<td>Charter、用户需求、系统需求、价值评估</td>
+<td>产线主管</td>
+<td>兼PD职责，需求厚度第一责任人</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>项目主管</strong></td>
+<td>项目交付成功第一责任人，跨团队资源拉通与端到端进度管控</td>
+<td>项目计划、风险报告、交付看板、DCP决策材料</td>
+<td>产线主管</td>
+<td>兼产线PMO，承担研发主管部分价值落地职责；IPD中为E2E项目经理</td>
+</tr>
+<tr>
+<td>4</td>
+<td><strong>TL</strong></td>
+<td>特性团队核心，产品竞争力构建者+技术领先+团队建设</td>
+<td>迭代交付、模块设计、架构看护、团队成长</td>
+<td>产线主管（通过项目主管虚线）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>5</td>
+<td><strong>架构师</strong></td>
+<td>核心架构设计者与技术战略制定者</td>
+<td>总体架构、架构规范、技术路线、设计评审</td>
+<td>产线主管</td>
+<td>IPD中为项目CTO</td>
+</tr>
+<tr>
+<td>6</td>
+<td><strong>测试经理</strong></td>
+<td>测试体系构建者，产品质量的最终把关人</td>
+<td>测试战略、质量报告、人才梯队、质量叫停</td>
+<td>产线主管</td>
+<td>—</td>
+</tr>
+<tr>
+<td>7</td>
+<td><strong>TSE</strong></td>
+<td>测试过程质量保障者，测试技术创新推动者</td>
+<td>测试策略、质量评估、流程改进、TR5评审</td>
+<td>测试经理</td>
+<td>主线TSE对测试总体策略负责</td>
+</tr>
+<tr>
+<td>8</td>
+<td><strong>AI布道师</strong></td>
+<td>AI-Native变革推动者，研发效能提升负责人</td>
+<td>AI工具落地、AIcoding质量保证、效能度量、AI赋能培训</td>
+<td>产线主管</td>
+<td>新增角色，贯穿研发全流程</td>
+</tr>
+</tbody>
+</table>
+<h3 id="23">2.3 角色兼职协同原则</h3>
+<p>由于当前存在角色兼职情况，需遵循以下协同原则：</p>
+<table>
+<thead>
+<tr>
+<th>原则</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>角色身份切换原则</strong></td>
+<td>同一人在不同场景中扮演不同角色，必须明确"此刻我是谁"，避免角色混淆</td>
+<td>规划经理在RMT中是"需求方代表"，在铁三角中是"需求负责人"，身份不同权责不同</td>
+</tr>
+<tr>
+<td><strong>决策与执行分离原则</strong></td>
+<td>同一人不能同时担任某一事项的决策者（A）和执行者（R），需升级或授权他人</td>
+<td>项目主管兼PMO时，项目交付的决策者应是产线主管，项目主管作为执行人</td>
+</tr>
+<tr>
+<td><strong>利益冲突回避原则</strong></td>
+<td>涉及跨角色利益冲突时，由上一级决策</td>
+<td>规划经理兼PD时，需求范围变更的最终决策不在规划经理，而在RMT/产线主管</td>
+</tr>
+<tr>
+<td><strong>不越界原则</strong></td>
+<td>兼职角色不利用A角色的权力为B角色谋利</td>
+<td>项目主管不能因PMO身份跳过TL直接安排开发任务</td>
+</tr>
+<tr>
+<td><strong>补位原则</strong></td>
+<td>角色空缺时，由上一级代理，但必须明确标注代理身份和期限</td>
+<td>某TL空缺时，由项目主管临时代理TL职责，但需在团队内公示</td>
+</tr>
+</tbody>
+</table>
+<h3 id="24">2.4 角色关系全景图</h3>
+<pre><code>                           ┌─────────────┐
+                           │   产线主管    │
+                           │（兼研发主管）  │
+                           └──────┬──────┘
+        ┌───────────────────────────┼───────────────────────────┐
+        │                           │                           │
+ ┌──────┴──────┐            ┌──────┴──────┐            ┌──────┴──────┐
+ │  规划经理    │            │  项目主管    │            │  测试经理    │
+ │（兼PD）     │            │（兼PMO）     │            │            │
+ └──────┬──────┘            └──────┬──────┘            └──────┬──────┘
+        │                           │                           │
+        │                    ┌─────┴─────┐                     │
+        │                    │           │                     │
+        │              ┌─────┴──┐  ┌────┴─────┐         ┌─────┴────┐
+        │              │ 架构师  │  │   TL     │         │   TSE    │
+        │              │（CTO）  │  │（特性团队）│         │（主线TSE）│
+        │              └─────┬──┘  └────┬─────┘         └──────────┘
+        │                    │           │
+        │              ┌─────┴───────────┴─────┐
+        │              │      AI布道师          │
+        │              │（贯穿全流程赋能）        │
+        │              └───────────────────────┘
+        │
+ 铁三角：规划经理（需求） + 项目主管（交付） + TL（技术）
+        │
+  ┌─────┴─────┐
+  │  特性团队   │（开发+测试）
+  └───────────┘
+</code></pre>
+<p><strong>关键关系说明：</strong></p>
+<table>
+<thead>
+<tr>
+<th>关系</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>产线主管→项目主管</strong></td>
+<td>产线主管对经营结果负责，项目主管对交付结果负责；项目主管同时承担PMO横向拉通职责</td>
+</tr>
+<tr>
+<td><strong>产线主管→规划经理</strong></td>
+<td>规划经理负责"做正确的事"（Charter/需求/价值），向产线主管汇报</td>
+</tr>
+<tr>
+<td><strong>规划经理→TL（铁三角-需求侧）</strong></td>
+<td>规划经理兼PD，负责需求What和验收；TL负责技术How</td>
+</tr>
+<tr>
+<td><strong>项目主管→TL（铁三角-交付侧）</strong></td>
+<td>项目主管管进度/资源/风险（管事不管人），TL对本团队交付和人员负责</td>
+</tr>
+<tr>
+<td><strong>架构师↔TL</strong></td>
+<td>架构师负责全局架构设计和规范（有架构叫停权），TL在本领域内执行和看护</td>
+</tr>
+<tr>
+<td><strong>测试经理→TSE</strong></td>
+<td>测试经理管质量决策和组织，TSE管过程质量和测试技术</td>
+</tr>
+<tr>
+<td><strong>TSE↔TL（转测协同）</strong></td>
+<td>TSE从测试侧看护质量（转测准入把关），TL从研发侧看护质量</td>
+</tr>
+<tr>
+<td><strong>AI布道师↔所有角色</strong></td>
+<td>AI布道师是赋能者而非管理者，推动AI工具落地，协助各角色提升效能</td>
+</tr>
+</tbody>
+</table>
+<h3 id="25-ipd">2.5 角色与IPD关键阶段的对应关系</h3>
+<table>
+<thead>
+<tr>
+<th>IPD阶段</th>
+<th>主导角色</th>
+<th>核心参与角色</th>
+<th>关键协同活动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DCP2-2（立项）</strong></td>
+<td>规划经理（需求侧）+ 项目主管（项目侧）</td>
+<td>架构师、TL、测试经理、TSE</td>
+<td>TR1用户需求评审、TR2系统需求评审、项目沙盘、DCP2-2决策</td>
+</tr>
+<tr>
+<td><strong>DCP3（计划）</strong></td>
+<td>项目主管（E2E）</td>
+<td>架构师、TL、TSE、规划经理</td>
+<td>TR3-1总体设计、TR3-2测试策略、项目启动会、DCP3决策</td>
+</tr>
+<tr>
+<td><strong>迭代开发</strong></td>
+<td>TL（特性团队）+ 项目主管（横向）</td>
+<td>规划经理、TSE、AI布道师</td>
+<td>TR4准入、RMT/RAT需求治理、特性开发测试、铁三角周协同、TR5准出</td>
+</tr>
+<tr>
+<td><strong>验证阶段</strong></td>
+<td>项目主管（E2E）</td>
+<td>测试经理、TSE、TL</td>
+<td>集成测试、系统测试、TR6预发布、DCP4 Beta决策</td>
+</tr>
+<tr>
+<td><strong>预发布Beta</strong></td>
+<td>规划经理（价值侧）+ 项目主管（交付侧）</td>
+<td>测试经理、TSE</td>
+<td>Beta验证、TR7正式发布、DCP5上市决策</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_4">第三章 核心协同机制</h2>
+<h3 id="31">3.1 铁三角运作机制</h3>
+<h4 id="311">3.1.1 定义</h4>
+<p>铁三角是特性团队的核心运作单元，由<strong>规划经理（需求）+ 项目主管（交付）+ TL（技术）</strong>三方组成虚拟核心组，对特性团队的目标和交付共同负责。</p>
+<blockquote>
+<p><strong>注意：</strong> 由于角色兼职，铁三角三人同时可能承担其他职责。在铁三角会议中，三方的身份是"铁三角成员"，而非部门管理者，决策基于团队共同目标。</p>
+</blockquote>
+<h4 id="312">3.1.2 铁三角职责分工</h4>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>规划经理（需求）</th>
+<th>项目主管（交付）</th>
+<th>TL（技术）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>核心视角</strong></td>
+<td>做什么（价值）</td>
+<td>什么时候做（计划）</td>
+<td>怎么做（技术）</td>
+</tr>
+<tr>
+<td><strong>需求</strong></td>
+<td>需求细化、用户故事编写、验收</td>
+<td>需求优先级排序跟进、变更管理</td>
+<td>需求技术可行性评估、工作量估算</td>
+</tr>
+<tr>
+<td><strong>计划</strong></td>
+<td>需求厚度领先2迭代</td>
+<td>迭代排期、资源协调、风险管控</td>
+<td>技术方案、技术风险识别</td>
+</tr>
+<tr>
+<td><strong>执行</strong></td>
+<td>开卡确认、验卡、需求验收</td>
+<td>进度跟踪、风险消除、跨团队协调</td>
+<td>技术方案、代码质量、团队管理</td>
+</tr>
+<tr>
+<td><strong>质量</strong></td>
+<td>需求质量、验收质量</td>
+<td>交付质量、过程质量</td>
+<td>技术质量、代码质量</td>
+</tr>
+<tr>
+<td><strong>AI协同</strong></td>
+<td>AI辅助需求分析</td>
+<td>AI辅助项目管理/风险预测</td>
+<td>AI coding质量保证、AI辅助测试</td>
+</tr>
+</tbody>
+</table>
+<h4 id="313-sop">3.1.3 铁三角运作SOP</h4>
+<p><strong>SOP-01：铁三角启动会</strong></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>时机</strong></td>
+<td>新特性团队组建 / 版本启动时 / DCP3后正式启动</td>
+</tr>
+<tr>
+<td><strong>参与</strong></td>
+<td>规划经理、项目主管、TL（必须）；产线主管（可选）</td>
+</tr>
+<tr>
+<td><strong>输入</strong></td>
+<td>版本目标、团队人员清单、迭代周期、DCP2-2/DCP3决策结论</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>①团队共同目标 ②迭代日历 ③DoD定义 ④分工矩阵 ⑤AI工具引入计划</td>
+</tr>
+<tr>
+<td><strong>时长</strong></td>
+<td>2小时</td>
+</tr>
+<tr>
+<td><strong>负责人</strong></td>
+<td>TL（召集）、三人共同决策</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SOP-02：铁三角周协同</strong></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>时机</strong></td>
+<td>每周固定时间（建议周一上午，迭代计划会之后）</td>
+</tr>
+<tr>
+<td><strong>参与</strong></td>
+<td>规划经理、项目主管、TL；AI布道师按需参加</td>
+</tr>
+<tr>
+<td><strong>议程</strong></td>
+<td>①上周交付回顾（项目主管） ②需求进展与风险（规划经理） ③技术进展与风险（TL） ④AI效能进展（按需） ⑤本周重点对齐</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>铁三角周报（1页，共享文档）</td>
+</tr>
+<tr>
+<td><strong>时长</strong></td>
+<td>30分钟（严格控制）</td>
+</tr>
+<tr>
+<td><strong>决策规则</strong></td>
+<td>三人协商一致；无法达成一致时升级至产线主管</td>
+</tr>
+</tbody>
+</table>
+<p><strong>SOP-03：铁三角迭代共评</strong></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>时机</strong></td>
+<td>每个迭代末（迭代评审会+回顾会后）</td>
+</tr>
+<tr>
+<td><strong>参与</strong></td>
+<td>规划经理、项目主管、TL</td>
+</tr>
+<tr>
+<td><strong>议程</strong></td>
+<td>①迭代目标达成度评估 ②需求交付质量评估 ③技术债务与架构健康度 ④团队健康度评估 ⑤下迭代改进项</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>迭代共评记录（纳入迭代回顾报告）</td>
+</tr>
+<tr>
+<td><strong>时长</strong></td>
+<td>30分钟</td>
+</tr>
+</tbody>
+</table>
+<h4 id="314">3.1.4 铁三角协作纪律</h4>
+<ol>
+<li><strong>共同目标优先</strong> — 铁三角三人共享团队目标，不允许"这不是我的事"</li>
+<li><strong>信息透明</strong> — 三人之间的信息默认全透明，不搞信息壁垒</li>
+<li><strong>决策不越界</strong> — 规划经理不替TL做技术决策，TL不替规划经理做需求价值决策，项目主管不替任何人做专业决策</li>
+<li><strong>冲突内部消化</strong> — 分歧先在铁三角内部讨论，达成共识后再对外；内部无法一致时升级</li>
+<li><strong>角色身份明确</strong> — 每次会议开始时明确"本次会议的身份"，避免兼职角色混淆</li>
+</ol>
+<hr />
+<h3 id="32-rmtrat">3.2 需求治理协同机制（RMT/RAT）</h3>
+<blockquote>
+<p>基于IPD2.0的迭代需求制定&amp;评审流程，RMT/RAT嵌入迭代开发全流程。</p>
+</blockquote>
+<h4 id="321">3.2.1 需求治理全流程</h4>
+<pre><code>立项目标/需求输入 → 需求池管理 → RMT决策筛选 → RAT拆解细化 → 迭代开发 → 验收闭环
+ ──── 立项阶段 ────   ──决策阶段──   ──细化阶段──   ──── 交付阶段 ────
+</code></pre>
+<h4 id="322-rmt">3.2.2 RMT（需求管理团队）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>需求优先级和价值决策的最高机构</td>
+</tr>
+<tr>
+<td><strong>组成</strong></td>
+<td>产线主管（主席）、规划经理（需求方）、项目主管（交付方）、TL（技术方）；测试经理（可选）</td>
+</tr>
+<tr>
+<td><strong>决策权</strong></td>
+<td>需求优先级排序、需求范围变更审批、需求取消/挂起决策</td>
+</tr>
+<tr>
+<td><strong>运作频率</strong></td>
+<td>双周1次（固定），紧急需求可临时召集</td>
+</tr>
+<tr>
+<td><strong>输入</strong></td>
+<td>RAT分析结果、需求池状态、业务优先级输入、立项目标（变更需走DCP调整流程）</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>迭代需求列表（SBL）初稿、需求优先级排序列表、决策记录</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RMT决策SOP（SOP-04）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>负责人</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 需求池盘点</td>
+<td>项目主管</td>
+<td>需求池当前状态（新增/变更/积压）</td>
+</tr>
+<tr>
+<td>2. 需求价值说明</td>
+<td>规划经理</td>
+<td>各需求的价值评估、业务优先级</td>
+</tr>
+<tr>
+<td>3. 技术可行性说明</td>
+<td>TL / 架构师</td>
+<td>技术风险、工作量估算、架构影响</td>
+</tr>
+<tr>
+<td>4. 优先级讨论</td>
+<td>全员</td>
+<td>基于"价值÷成本×紧迫度"排序</td>
+</tr>
+<tr>
+<td>5. 决策</td>
+<td>产线主管（A）</td>
+<td>最终优先级列表 + Go/No-Go/Hold</td>
+</tr>
+<tr>
+<td>6. 发布</td>
+<td>项目主管</td>
+<td>更新SBL、通知相关方</td>
+</tr>
+</tbody>
+</table>
+<h4 id="323-rat">3.2.3 RAT（需求分析团队）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>定位</strong></td>
+<td>需求分析质量保障，为RMT和迭代开发提供高质量需求</td>
+</tr>
+<tr>
+<td><strong>组成</strong></td>
+<td>TL（主持）、规划经理、TSE、AI布道师（按需）</td>
+</tr>
+<tr>
+<td><strong>运作频率</strong></td>
+<td>每迭代1次（RMT前完成）</td>
+</tr>
+<tr>
+<td><strong>输入</strong></td>
+<td>RMT决策的迭代需求范围</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>SBL（用户需求维度+系统需求维度均完善）、需求评审结论</td>
+</tr>
+</tbody>
+</table>
+<p><strong>RAT分析SOP（SOP-05）：</strong></p>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>负责人</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 需求预读与交互设计</td>
+<td>规划经理</td>
+<td>需求背景、业务场景、高保真原型</td>
+</tr>
+<tr>
+<td>2. 系统需求细化</td>
+<td>TL</td>
+<td>模块系统需求规格、技术方案初判、SPIKE需求识别</td>
+</tr>
+<tr>
+<td>3. 测试分析</td>
+<td>TSE</td>
+<td>测试策略初判、测试场景识别、质量风险</td>
+</tr>
+<tr>
+<td>4. 需求评审会</td>
+<td>TL（主持）</td>
+<td>逐项评审需求可行性、验收条件、风险</td>
+</tr>
+<tr>
+<td>5. SBL基线</td>
+<td>TL + 规划经理</td>
+<td>SBL最终版（纳入千流平台）</td>
+</tr>
+</tbody>
+</table>
+<h4 id="324">3.2.4 需求分层与角色分工</h4>
+<pre><code>Epic（史诗）       规划经理主导
+  └── Feature（特性）  规划经理主导，TL辅助
+        └── Story（用户故事）  规划经理编写，TL评审
+              └── Tech Story   TL编写，规划经理确认优先级
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>需求层级</th>
+<th>主导角色</th>
+<th>评审角色</th>
+<th>准入标准</th>
+<th>准出标准</th>
+<th>对应IPD活动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Epic</td>
+<td>规划经理</td>
+<td>RMT / DCP2-2</td>
+<td>战略对齐、价值清晰</td>
+<td>DCP2-2评审通过</td>
+<td>DCP2-2立项</td>
+</tr>
+<tr>
+<td>Feature</td>
+<td>规划经理</td>
+<td>TL + 架构师</td>
+<td>场景完整、价值明确</td>
+<td>RAT分析通过</td>
+<td>TR1/TR2</td>
+</tr>
+<tr>
+<td>Story</td>
+<td>规划经理</td>
+<td>TL + TSE</td>
+<td>INVEST合规、AC明确</td>
+<td>钻石需求标准 + SBL基线</td>
+<td>TR4迭代准入</td>
+</tr>
+<tr>
+<td>Tech Story</td>
+<td>TL</td>
+<td>架构师 + 规划经理</td>
+<td>技术债/架构改进有明确收益</td>
+<td>纳入迭代Backlog</td>
+<td>迭代内</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="33">3.3 技术决策协同机制</h3>
+<h4 id="331">3.3.1 技术决策权责分层</h4>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│  Level 1：产品级技术战略决策                            │
+│  决策者：产线主管（A）                                  │
+│  参与者：架构师、TL、AI布道师                           │
+│  场景：技术路线选型、重大架构演进、技术平台投入            │
+│  机制：技术战略评审会（季度）                            │
+├─────────────────────────────────────────────────────┤
+│  Level 2：系统级架构决策                               │
+│  决策者：架构师（A，项目CTO）                            │
+│  参与者：TL、AI布道师、产线主管（C）                      │
+│  场景：总体架构设计、架构规范、组件规划、架构变更          │
+│  机制：TR3-1总体设计评审 / 架构评审会（AR）              │
+├─────────────────────────────────────────────────────┤
+│  Level 3：模块级技术方案决策                            │
+│  决策者：TL（A）                                       │
+│  参与者：架构师（C）、TSE（C）、开发成员                 │
+│  场景：模块设计、接口定义、实现方案                      │
+│  机制：模块设计评审 / TR4准入评审                       │
+├─────────────────────────────────────────────────────┤
+│  Level 4：实现级技术决策                               │
+│  决策者：开发人员                                       │
+│  审核者：TL                                            │
+│  场景：编码方式、命名规范、重构决策、AI代码审查            │
+│  机制：Code Review / AI代码质量检查                     │
+└─────────────────────────────────────────────────────┘
+</code></pre>
+<h4 id="332-tr3-1sopsop-06">3.3.2 TR3-1总体设计评审SOP（SOP-06）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>时机</strong></td>
+<td>DCP2-2立项后 / DCP3前</td>
+</tr>
+<tr>
+<td><strong>主导</strong></td>
+<td>架构师（项目CTO，A）</td>
+</tr>
+<tr>
+<td><strong>参与</strong></td>
+<td>TL、规划经理、项目主管、TSE、AI布道师（按需）</td>
+</tr>
+<tr>
+<td><strong>输入</strong></td>
+<td>用户需求规格说明书、系统需求规格说明书、总体设计任务书</td>
+</tr>
+<tr>
+<td><strong>评审内容</strong></td>
+<td>①架构合理性 ②扩展性 ③性能可达成性 ④技术风险 ⑤AI技术选型 ⑥与现有架构的一致性</td>
+</tr>
+<tr>
+<td><strong>决策</strong></td>
+<td>架构师做Go/No-Go/有条件通过决策；TL有本领域可行性否决权</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>总体设计说明书（基线）、评审意见书、TMG评审结论（如需外评）</td>
+</tr>
+<tr>
+<td><strong>前置动作</strong></td>
+<td>会前48小时发起千流电子流，各评委至少提1个问题</td>
+</tr>
+<tr>
+<td><strong>时效</strong></td>
+<td>评审后1周内完成会议纪要闭环和文档基线</td>
+</tr>
+</tbody>
+</table>
+<p><strong>裁剪原则：</strong> 以下情况不可裁剪，其他可申请裁剪备案：<br />
+- 新产品、新架构、重大重构版本<br />
+- 需求复杂、多特性多子系统强关联<br />
+- 涉及跨产线对接<br />
+- 技术方案与研发规范冲突<br />
+- 中台已有成熟方案但未选用</p>
+<h4 id="333-tr4sopsop-07">3.3.3 TR4迭代准入&amp;模块设计评审SOP（SOP-07）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>负责人</th>
+<th>产出</th>
+<th>关键动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 迭代计划制定</td>
+<td>TL</td>
+<td>模块开发及测试计划</td>
+<td>含特性设计/编码/测试/上车计划</td>
+</tr>
+<tr>
+<td>2. 迭代计划评审</td>
+<td>TL（主持）</td>
+<td>评审结论</td>
+<td>规划经理、项目主管、TSE参与评估</td>
+</tr>
+<tr>
+<td>3. 计划汇总</td>
+<td>项目主管</td>
+<td>更新后的项目计划</td>
+<td>TL计划汇总到全局计划，项目主管最终负责</td>
+</tr>
+<tr>
+<td>4. TR4准入自检</td>
+<td>TL</td>
+<td>TR4准入Checklist自检</td>
+<td>在千流平台完成</td>
+</tr>
+<tr>
+<td>5. TR4准入评审</td>
+<td>TL（A）</td>
+<td>TR4准出电子流</td>
+<td>按角色职责和权利添加评审人</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TR4准入Checklist核心项：</strong><br />
+- 迭代需求范围和优先级已确认<br />
+- SBL中用户需求和系统需求维度均完善<br />
+- 模块概要设计完成（AInative模式可使用skill生成）<br />
+- 工作量评估和责任人已明确<br />
+- 测试资源和测试策略初步确认<br />
+- 技术风险已识别并有应对措施</p>
+<h4 id="334">3.3.4 架构变更管控</h4>
+<table>
+<thead>
+<tr>
+<th>变更级别</th>
+<th>定义</th>
+<th>发起</th>
+<th>审批</th>
+<th>执行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1重大变更</strong></td>
+<td>影响总体架构或跨产品线</td>
+<td>架构师/TL</td>
+<td>产线主管（A）+ 架构师评审</td>
+<td>制定迁移计划</td>
+</tr>
+<tr>
+<td><strong>L2中等变更</strong></td>
+<td>影响子系统/模块间接口</td>
+<td>TL</td>
+<td>架构师（A）评审</td>
+<td>版本内执行</td>
+</tr>
+<tr>
+<td><strong>L3轻微变更</strong></td>
+<td>模块内部、不影响接口</td>
+<td>开发人员</td>
+<td>TL审核</td>
+<td>即可执行</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="34">3.4 质量保障协同机制</h3>
+<h4 id="341">3.4.1 质量责任三层防线</h4>
+<pre><code>第一道防线（研发侧）：TL + 开发人员 + AI辅助
+  - 编码规范、单元测试、Code Review
+  - 开卡确保需求理解正确
+  - 验卡确保实现符合AC
+  - AI代码质量检查
+
+第二道防线（测试过程）：TSE + 测试团队
+  - 测试策略设计评审（TR3-2）
+  - 测试用例质量把关
+  - TR4转测准入检查
+  - 特性测试质量把控
+
+第三道防线（质量决策）：测试经理
+  - 版本质量评估与发布建议
+  - 质量叫停权
+  - 质量趋势分析
+</code></pre>
+<h4 id="342-tr3-2sopsop-08">3.4.2 TR3-2测试总体策略评审SOP（SOP-08）</h4>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>时机</strong></td>
+<td>TR3-1总体设计后、DCP3前</td>
+</tr>
+<tr>
+<td><strong>主导</strong></td>
+<td>主线TSE（A）</td>
+</tr>
+<tr>
+<td><strong>参与</strong></td>
+<td>TL、规划经理、项目主管、测试经理、AI布道师（AI测试策略）</td>
+</tr>
+<tr>
+<td><strong>输入</strong></td>
+<td>用户需求规格、系统需求规格、总体设计说明书、缺陷逃逸率基线</td>
+</tr>
+<tr>
+<td><strong>核心内容</strong></td>
+<td>①项目质量目标 ②特性树和分层测试策略 ③关键里程碑准入准出标准 ④多产品联动测试策略 ⑤AI测试应用策略 ⑥测试风险管理 ⑦测试人员技能与培养计划</td>
+</tr>
+<tr>
+<td><strong>产出</strong></td>
+<td>测试总体策略文档（基线）</td>
+</tr>
+<tr>
+<td><strong>前置动作</strong></td>
+<td>会前48小时发起千流电子流</td>
+</tr>
+</tbody>
+</table>
+<h4 id="343-tr5sopsop-09">3.4.3 TR5迭代准出&amp;转集成SOP（SOP-09）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>负责人</th>
+<th>产出</th>
+<th>关键动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 特性开发测试完成</td>
+<td>TL + TSE</td>
+<td>特性测试报告</td>
+<td>所有特性完成开发和测试</td>
+</tr>
+<tr>
+<td>2. TR5准出自检</td>
+<td>TL</td>
+<td>TR5准出Checklist</td>
+<td>敏捷版/瀑布版分别对应</td>
+</tr>
+<tr>
+<td>3. TR5准出评审</td>
+<td>TL（A）</td>
+<td>TR5准出电子流</td>
+<td>TSE、项目主管参与评审</td>
+</tr>
+<tr>
+<td>4. 上车评审</td>
+<td>TL + TSE + 项目主管</td>
+<td>分支合入主线-测试加强建议</td>
+<td>核心特性需测试主管+产线主管参加</td>
+</tr>
+<tr>
+<td>5. 合入主线</td>
+<td>TL</td>
+<td>转集成产品包</td>
+<td>解决冲突，提出合入缺陷预防TD</td>
+</tr>
+</tbody>
+</table>
+<p><strong>TR5准出Checklist核心项：</strong><br />
+- 所有计划内特性开发完成并通过测试<br />
+- AC全部通过，验卡完成<br />
+- 高优缺陷全部修复<br />
+- 特性质量分析报告完成<br />
+- 技术债在可控范围内<br />
+- 转集成产品包可正常运行</p>
+<h4 id="344">3.4.4 质量叫停机制</h4>
+<table>
+<thead>
+<tr>
+<th>触发条件</th>
+<th>叫停权</th>
+<th>流程</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TR4准入不通过</td>
+<td>TL（自检）/ TSE</td>
+<td>退回→整改→重新申请</td>
+</tr>
+<tr>
+<td>TR5准出不通过</td>
+<td>TL + TSE</td>
+<td>整改→重新评审</td>
+</tr>
+<tr>
+<td>测试过程发现严重质量风险</td>
+<td>TSE</td>
+<td>暂停测试→通知TL+项目主管→问题分析→整改后恢复</td>
+</tr>
+<tr>
+<td>版本质量不达发布标准</td>
+<td>测试经理</td>
+<td>拒绝发布建议→通知项目主管+产线主管→延期或整改</td>
+</tr>
+<tr>
+<td>架构层面严重风险</td>
+<td>架构师</td>
+<td>架构叫停→通知产线主管→架构整改</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="35-dcp">3.5 DCP决策协同机制</h3>
+<blockquote>
+<p>IPD2.0中DCP决策是关键协同节点，遵循"会前充分准备→会中坦诚深入→会后闭环跟踪"三段式。</p>
+</blockquote>
+<h4 id="351-dcp">3.5.1 DCP决策通用原则</h4>
+<table>
+<thead>
+<tr>
+<th>原则</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>会前充分准备</strong></td>
+<td>决策代表提前审阅材料，形成体系内共识，不在会上临时思考</td>
+</tr>
+<tr>
+<td><strong>充分表达</strong></td>
+<td>主动表达，鼓励不同观点碰撞，不怕冲突</td>
+</tr>
+<tr>
+<td><strong>共识优先</strong></td>
+<td>通过讨论达成组织深刻共识，不追求表面和谐</td>
+</tr>
+<tr>
+<td><strong>客户视角</strong></td>
+<td>围绕客户价值，不限于功能本身</td>
+</tr>
+<tr>
+<td><strong>坚决执行</strong></td>
+<td>共识后不得会后反对，干扰执行</td>
+</tr>
+<tr>
+<td><strong>表决不可缺席</strong></td>
+<td>可授权但不授责</td>
+</tr>
+</tbody>
+</table>
+<h4 id="352-dcp2-2sopsop-10">3.5.2 DCP2-2立项决策SOP（SOP-10）</h4>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>关键动作</th>
+<th>负责人</th>
+<th>产出</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>会前</strong></td>
+<td>①决策代表审阅材料，形成自己意见 ②与本体系关键干系人沟通，形成体系级评审观点 ③会前1天提交评审意见</td>
+<td>各决策代表</td>
+<td>DCP2-2会前意见收集表</td>
+<td>会前1天</td>
+</tr>
+<tr>
+<td><strong>会中</strong></td>
+<td>①版本意图和目标分段评审 ②用户需求基线逐点讨论 ③技术方案和风险评审 ④项目沙盘和计划评审 ⑤各代表表决</td>
+<td>PDT经理/项目主管主持</td>
+<td>会议纪要 + 表决结果</td>
+<td>会议当天</td>
+</tr>
+<tr>
+<td><strong>会后</strong></td>
+<td>①纪要基线和公告 ②一周内完成会议纪要闭环 ③DCP2-2电子流基线</td>
+<td>项目主管（E2E）</td>
+<td>DCP2-2决策报告（基线）</td>
+<td>1周内</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DCP2-2决策输入物：</strong><br />
+- DCP2-2立项决策报告（必须）<br />
+- 用户需求文档（必须，TR1评审通过）<br />
+- 系统需求文档（TR2评审通过）<br />
+- 关键技术预研结论（按需）<br />
+- 竞争对手分析报告（按需）<br />
+- 客户洞察、验证结论（按需）<br />
+- 产品战略与年度规划报告（按需）<br />
+- 项目沙盘</p>
+<p><strong>DCP2-2决策者（A）：</strong> 产线主管（PDT经理）<br />
+<strong>决策形式：</strong> PDT集体决策，产线主管最终拍板</p>
+<h4 id="353-dcp3sopsop-11">3.5.3 DCP3项目计划决策SOP（SOP-11）</h4>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>关键动作</th>
+<th>负责人</th>
+<th>产出</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>会前</strong></td>
+<td>①特性计划、迭代计划、跨部门协作计划完成 ②TR3-1总体设计、TR3-2测试策略评审通过 ③人力投入和风险管理完成 ④会前48小时发起电子流</td>
+<td>项目主管（E2E）</td>
+<td>项目计划 + 各专项计划</td>
+<td>会前48h</td>
+</tr>
+<tr>
+<td><strong>会中</strong></td>
+<td>①全局计划讲解 ②关键里程碑和资源评审 ③风险和应对措施讨论 ④各代表表决</td>
+<td>项目主管主持</td>
+<td>会议纪要 + 表决结果</td>
+<td>会议当天</td>
+</tr>
+<tr>
+<td><strong>会后</strong></td>
+<td>①纪要基线和公告 ②一周内完成会议纪要闭环 ③DCP3电子流基线 ④按时发送项目周报</td>
+<td>项目主管（E2E）</td>
+<td>项目计划（基线）</td>
+<td>1周内</td>
+</tr>
+</tbody>
+</table>
+<p><strong>DCP3决策输入物：</strong><br />
+- 项目沙盘<br />
+- 立项决策报告<br />
+- 总体设计说明书（TR3-1通过）<br />
+- 总体测试策略（TR3-2通过）<br />
+- 跨部门协作计划<br />
+- MR1营销计划、SR1服务计划<br />
+- 立项阶段项目计划</p>
+<p><strong>DCP3决策者（A）：</strong> 产线主管<br />
+<strong>核心目标：</strong> 全局计划可达性达到95%以上</p>
+<hr />
+<h3 id="36-ai-native">3.6 AI-Native协同机制（新增）</h3>
+<h4 id="361-ai">3.6.1 AI布道师角色定位</h4>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>角色定位</strong></td>
+<td>AI-Native变革推动者，研发效能提升赋能者</td>
+</tr>
+<tr>
+<td><strong>核心职责</strong></td>
+<td>①AI工具引入和落地 ②AIcoding质量保证机制建设 ③AI测试技术推广 ④AI赋能培训 ⑤效能度量和改进</td>
+</tr>
+<tr>
+<td><strong>角色性质</strong></td>
+<td>赋能者（C/I为主），不承担业务决策（A）</td>
+</tr>
+<tr>
+<td><strong>汇报关系</strong></td>
+<td>向产线主管汇报</td>
+</tr>
+</tbody>
+</table>
+<h4 id="362-ai">3.6.2 AI在各阶段的协同界面</h4>
+<table>
+<thead>
+<tr>
+<th>IPD阶段</th>
+<th>AI布道师参与的活动</th>
+<th>协同方式</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DCP2-2立项</strong></td>
+<td>技术需求设计中的AI方案评估</td>
+<td>咨询（C）：评估AI技术选型可行性</td>
+<td>AI技术方案建议</td>
+</tr>
+<tr>
+<td><strong>DCP3计划</strong></td>
+<td>项目沙盘中的AI脚手架策划</td>
+<td>咨询（C）：提供AI工具和流程建议</td>
+<td>AI脚手架准备计划</td>
+</tr>
+<tr>
+<td><strong>迭代开发-TR4前</strong></td>
+<td>模块设计中的AI辅助</td>
+<td>赋能（I）：推广AI设计工具、提供prompt模板</td>
+<td>AI辅助设计指南</td>
+</tr>
+<tr>
+<td><strong>迭代开发-编码</strong></td>
+<td>AIcoding质量保证</td>
+<td>支持（C）：制定AI代码审查规则、质量检查方法</td>
+<td>AI coding质量标准</td>
+</tr>
+<tr>
+<td><strong>迭代开发-测试</strong></td>
+<td>AI测试技术落地</td>
+<td>赋能（C/I）：推广AI用例生成、AI自动化测试</td>
+<td>AI测试策略</td>
+</tr>
+<tr>
+<td><strong>TR5准出</strong></td>
+<td>AI质量验证</td>
+<td>支持（C）：协助制定AI产出物质量评估标准</td>
+<td>AI质量评估checklist</td>
+</tr>
+<tr>
+<td><strong>全流程</strong></td>
+<td>效能度量和改进</td>
+<td>数据支持（I）：提供效能数据和改进建议</td>
+<td>效能分析报告</td>
+</tr>
+</tbody>
+</table>
+<h4 id="363-aicodingsopsop-12">3.6.3 AIcoding质量保证协同SOP（SOP-12）</h4>
+<table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>负责人</th>
+<th>协同角色</th>
+<th>关键动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. AI工具选用</td>
+<td>AI布道师</td>
+<td>TL、架构师</td>
+<td>评估和选型AI编码工具，制定使用规范</td>
+</tr>
+<tr>
+<td>2. 代码生成规范</td>
+<td>AI布道师</td>
+<td>TL</td>
+<td>制定prompt模板、代码风格规范、安全规范</td>
+</tr>
+<tr>
+<td>3. 开发人员使用</td>
+<td>开发人员</td>
+<td>—</td>
+<td>使用AI工具生成代码，遵循规范</td>
+</tr>
+<tr>
+<td>4. AI代码自检</td>
+<td>开发人员</td>
+<td>AI工具</td>
+<td>使用AI辅助检查代码质量、安全性、性能</td>
+</tr>
+<tr>
+<td>5. Code Review</td>
+<td>TL / 开发人员</td>
+<td>AI辅助</td>
+<td>AI辅助Code Review + 人工最终审核</td>
+</tr>
+<tr>
+<td>6. 质量回溯</td>
+<td>TSE</td>
+<td>AI布道师</td>
+<td>分析AI生成代码的缺陷率，持续优化规范</td>
+</tr>
+</tbody>
+</table>
+<p><strong>核心原则：</strong><br />
+- AI是助手，开发者对代码质量负最终责任<br />
+- AI生成的代码必须经过人工Code Review<br />
+- AI工具使用情况纳入效能度量，但不做KPI考核</p>
+<hr />
+<h3 id="37-pmo">3.7 PMO统筹协同机制</h3>
+<h4 id="371-pmo">3.7.1 项目主管（PMO）的定位</h4>
+<p>项目主管是<strong>横向拉通角色</strong>，承担E2E项目经理和产线PMO双重职责：</p>
+<pre><code>         项目主管（横向拉通，兼E2E PM + 产线PMO）
+    ┌─────────┬─────────┬─────────┐
+    │         │         │         │
+  TL-1     TL-2     TL-3     TL-N
+  团队     团队     团队     团队
+</code></pre>
+<p><strong>"管事不管人"原则：</strong><br />
+- ✅ 管项目计划、进度、风险、跨团队资源协调<br />
+- ✅ 管需求在TL团队间的有序流转<br />
+- ✅ 管DCP/TR节点的组织和材料跟进<br />
+- ✅ 管项目交付全流程的质量看护<br />
+- ❌ 不管人员绩效、考核、晋升（由产线主管负责）<br />
+- ❌ 不直接给开发人员分配任务（通过TL）</p>
+<h4 id="372">3.7.2 项目主管与各角色协同界面</h4>
+<table>
+<thead>
+<tr>
+<th>协同对象</th>
+<th>协同内容</th>
+<th>协同机制</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>产线主管</strong></td>
+<td>项目资源投入分析、交付风险上报、DCP决策汇报</td>
+<td>月度交付报告、风险升级、DCP评审</td>
+</tr>
+<tr>
+<td><strong>规划经理</strong></td>
+<td>需求输入节奏、版本范围、需求变更管理</td>
+<td>RMT联席、版本范围确认</td>
+</tr>
+<tr>
+<td><strong>TL</strong></td>
+<td>迭代进度、技术风险、跨团队依赖、计划汇总</td>
+<td>铁三角周协同、迭代评审、TR4/TR5评审</td>
+</tr>
+<tr>
+<td><strong>测试经理</strong></td>
+<td>测试计划对齐、质量报告、发布决策支持</td>
+<td>联合质量评估、DCP4/5评审</td>
+</tr>
+<tr>
+<td><strong>TSE</strong></td>
+<td>测试资源协调、转测安排、质量风险</td>
+<td>TR5评审、质量例会</td>
+</tr>
+<tr>
+<td><strong>架构师</strong></td>
+<td>架构变更对版本计划的影响、TR3-1组织</td>
+<td>TR3-1评审、架构风险跟踪</td>
+</tr>
+<tr>
+<td><strong>AI布道师</strong></td>
+<td>效能改进计划、AI工具落地支持</td>
+<td>效能例会、AI项目群</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="raci">第四章 关键协同场景RACI矩阵</h2>
+<blockquote>
+<p><strong>RACI说明：</strong> R=执行（Responsible）| A=决策/负责（Accountable，每行仅一个）| C=咨询（Consulted）| I=知会（Informed）<br />
+<strong>角色缩写：</strong> 主管=产线主管 | 规划=规划经理 | 主官=项目主管 | TL=技术组长 | 架构=架构师 | 测经=测试经理 | TSE=测试系统工程师 | AI=AI布道师</p>
+</blockquote>
+<h3 id="41-dcp2-2">4.1 DCP2-2立项阶段</h3>
+<h4 id="raci-01tr1">RACI-01：TR1用户需求评审</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户需求规格书编写</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>交互设计方案</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR1评审会前准备</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR1评审会议组织</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR1评审表决（Go/No-Go）</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR1纪要闭环和基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>用户需求基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-02tr2">RACI-02：TR2系统需求评审</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>系统需求细化计划制定</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>模块系统需求编写</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>技术方案选型评估</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>技术创新点/专利识别</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>TR2评审会议组织</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR2评审表决</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR2纪要闭环和基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>系统需求基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-03">RACI-03：项目沙盘设计和评审</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目目标定义</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>风险识别和举措</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>流程策略（裁剪/自定义）</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>排兵布阵</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>脚手架准备（含AI）</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+</tr>
+<tr>
+<td>AI-Native质量保证策略</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+</tr>
+<tr>
+<td>项目章程定义</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>沙盘评审表决</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>沙盘基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-04dcp2-2">RACI-04：DCP2-2立项决策</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>会前体系内共识形成</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>会前意见收集和汇总</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>版本意图和目标评审</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>用户需求基线评审</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>技术方案和风险评审</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>项目沙盘和计划评审</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>DCP2-2最终表决</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>DCP2-2纪要和基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h3 id="42-dcp3">4.2 DCP3计划阶段</h3>
+<h4 id="raci-05tr3-1">RACI-05：TR3-1总体设计评审</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总体设计文档编写</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>研发设计checklist自检</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR3-1评审会议组织</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>架构合理性评审</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>技术风险评审</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>DFX目标评审</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>TMG外评（如需）</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR3-1表决</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>总体设计文档基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>设计评分表输出</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-06tr3-2">RACI-06：TR3-2测试总体策略评审</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>项目质量目标分析</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>特性树和分层测试策略</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>测试关键里程碑定义</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>多产品联动测试策略</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>AI测试应用策略</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+</tr>
+<tr>
+<td>测试风险管理</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>测试人员技能和培养</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>TR3-2评审会议组织</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>TR3-2表决</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>测试策略文档基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-07">RACI-07：项目启动会</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>启动会材料准备</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>项目背景和目标宣讲</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>团队任命和分工</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>项目运作机制讲解</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>AI脚手架传递</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+</tr>
+<tr>
+<td>启动会会议纪要</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-08dcp3">RACI-08：DCP3项目计划决策</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>特性计划制定</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>迭代计划制定</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>跨部门协作计划</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>MR/SR装备计划</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>项目主线计划</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>人力投入计划</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>关键风险管理</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>DCP3评审会议组织</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>DCP3最终表决</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>项目计划基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h3 id="43">4.3 迭代开发阶段</h3>
+<h4 id="raci-09rmt">RACI-09：RMT需求决策</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求池盘点</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>需求价值评估</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>技术可行性评估</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>优先级讨论</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>优先级决策</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>需求范围变更审批</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>SBL发布</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-10rat-tr4">RACI-10：RAT需求细化 &amp; TR4准入</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求交互设计</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>系统需求细化</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>测试场景初判</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>需求评审会组织</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR4准入自检</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>TR4准入评审表决</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>SBL基线</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>迭代计划汇总</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-11">RACI-11：特性开发 &amp; 测试</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>模块设计评审</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>特性编码开发</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>AI coding质量保证</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+</tr>
+<tr>
+<td>Code Review</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>场景用例设计</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>特性功能测试</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>特性质量分析</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>铁三角周协同</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-12tr5">RACI-12：TR5迭代准出 &amp; 转集成</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TR5准出自检</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>特性验收（验卡）</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>TR5准出评审</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>上车（合入主线）评审</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>核心特性上车评审</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>转集成产品包输出</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>合入缺陷预防TD</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>分支合入测试加强建议</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+</tr>
+</tbody>
+</table>
+<h3 id="44">4.4 管理与改进</h3>
+<h4 id="raci-13">RACI-13：迭代回顾 &amp; 持续改进</h4>
+<table>
+<thead>
+<tr>
+<th>活动</th>
+<th style="text-align: center;">主管</th>
+<th style="text-align: center;">规划</th>
+<th style="text-align: center;">主官</th>
+<th style="text-align: center;">TL</th>
+<th style="text-align: center;">架构</th>
+<th style="text-align: center;">测经</th>
+<th style="text-align: center;">TSE</th>
+<th style="text-align: center;">AI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>迭代回顾会组织</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>迭代目标回顾</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>问题根因分析</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>改进项制定</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>改进项跟踪闭环</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+</tr>
+<tr>
+<td>版本复盘</td>
+<td style="text-align: center;"><strong>A</strong></td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">C</td>
+</tr>
+<tr>
+<td>效能度量和分析</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">R</td>
+<td style="text-align: center;">I</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><strong>A/R</strong></td>
+</tr>
+</tbody>
+</table>
+<h4 id="raci-14">RACI-14：冲突解决 &amp; 升级</h4>
+<table>
+<thead>
+<tr>
+<th>冲突类型</th>
+<th>第一解决人</th>
+<th>升级路径</th>
+<th>最终决策者（A）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求价值/优先级冲突</td>
+<td>铁三角协商 → RMT</td>
+<td>→产线主管</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>技术方案/架构冲突</td>
+<td>TL vs 架构师评审</td>
+<td>→产线主管</td>
+<td>架构师（架构层面）/ 产线主管（战略层面）</td>
+</tr>
+<tr>
+<td>质量vs进度冲突</td>
+<td>铁三角协商</td>
+<td>→测试经理（质量叫停）→产线主管</td>
+<td>产线主管（底线不可破）</td>
+</tr>
+<tr>
+<td>跨团队资源冲突</td>
+<td>项目主管协调</td>
+<td>→产线主管</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>DCP决策分歧</td>
+<td>会上充分讨论</td>
+<td>→产线主管最终裁决</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>AI工具使用争议</td>
+<td>AI布道师协调</td>
+<td>→产线主管</td>
+<td>产线主管</td>
+</tr>
+</tbody>
+</table>
+<p><strong>冲突升级SLA：</strong></p>
+<table>
+<thead>
+<tr>
+<th>升级层级</th>
+<th>响应时限</th>
+<th>决策时限</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>L1：铁三角内部</strong></td>
+<td>4h内启动讨论</td>
+<td>24h内出结论</td>
+<td>优先内部消化</td>
+</tr>
+<tr>
+<td><strong>L2：产线内职能经理</strong></td>
+<td>8h内响应</td>
+<td>1-2个工作日内决策</td>
+<td>管理层介入</td>
+</tr>
+<tr>
+<td><strong>L3：产线主管</strong></td>
+<td>24h内响应</td>
+<td>2-3个工作日内决策</td>
+<td>高层裁决</td>
+</tr>
+<tr>
+<td><strong>L4：跨产线/公司级</strong></td>
+<td>2个工作日内响应</td>
+<td>5个工作日内决策</td>
+<td>战略级</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="ipd">第五章 IPD与敏捷双轨运作</h2>
+<h3 id="51">5.1 总体框架</h3>
+<h4 id="511">5.1.1 双轨定位</h4>
+<pre><code>┌───────────────────────────────────────────────────────────────────┐
+│                          IPD 主线                                   │
+│     管&quot;做什么、值不值得做、什么时候上市&quot;                              │
+│     里程碑驱动 · 阶段门径控制 · 商业决策导向                         │
+│                                                                   │
+│  DCP2-1 ─→ DCP2-2 ─→ DCP3 ─→ ... ─→ DCP4 ─→ DCP5 ─→ DCP6        │
+│    立项初评    立项详评    计划决策        Beta   上市发布  生命周期  │
+│                                                                   │
+│   TR1 ─ TR2 ─ TR3-1/TR3-2 ─ TR4 ─ TR5 ─ TR5-A ─ TR6 ─ TR7       │
+│  用户需求 系统需求  总设/测试策  迭代  迭代  集转系  预发布  正式发布 │
+│                                                                    │
+├───────────────────────────────────────────────────────────────────┤
+│                        敏捷 软件实施层                              │
+│     管&quot;怎么做、快速交付、持续反馈&quot;                                   │
+│     迭代驱动 · 价值流动 · 质量内建 · AI-Native                     │
+│                                                                   │
+│  Sprint-1 → Sprint-2 → Sprint-3 → ... → Sprint-N                 │
+│  ┌──────┐  ┌──────┐  ┌──────┐                                   │
+│  │TR4准入│  │TR4准入│  │TR4准入│                                   │
+│  │开发   │  │开发   │  │开发   │                                   │
+│  │测试   │  │测试   │  │测试   │                                   │
+│  │评审   │  │评审   │  │评审   │                                   │
+│  │TR5准出│  │TR5准出│  │TR5准出│                                   │
+│  └──────┘  └──────┘  └──────┘                                   │
+└───────────────────────────────────────────────────────────────────┘
+</code></pre>
+<p><strong>核心原则：</strong><br />
+- IPD管<strong>价值决策</strong>（DCP门径），敏捷管<strong>价值交付</strong>（迭代流动）<br />
+- DCP决策门不取消，但TR1-TR5的软件部分用敏捷迭代承载<br />
+- TR4（准入）和TR5（准出）是敏捷迭代的质量门，每个迭代必须严格执行<br />
+- AI-Native模式下，设计文档可采用MD格式，效率优先但质量不降低</p>
+<h4 id="512">5.1.2 双轨分工</h4>
+<table>
+<thead>
+<tr>
+<th>维度</th>
+<th>IPD主线</th>
+<th>敏捷层</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>决策内容</strong></td>
+<td>投资/立项/发布/上市</td>
+<td>迭代范围/技术方案/优先级</td>
+</tr>
+<tr>
+<td><strong>驱动方式</strong></td>
+<td>DCP/TR里程碑/阶段门</td>
+<td>固定时间盒（2-3周迭代）</td>
+</tr>
+<tr>
+<td><strong>质量保证</strong></td>
+<td>TR评审 + DCP表决 + 千流电子流</td>
+<td>TR4/TR5 + DoD + 持续集成 + AI辅助</td>
+</tr>
+<tr>
+<td><strong>计划方式</strong></td>
+<td>项目沙盘 + 全局项目计划</td>
+<td>SBL + 燃尽图 + 看板</td>
+</tr>
+<tr>
+<td><strong>变更管理</strong></td>
+<td>DCP变更控制流程</td>
+<td>RMT动态排序·迭代间调整</td>
+</tr>
+<tr>
+<td><strong>度量指标</strong></td>
+<td>里程碑达成率·预算执行·DCP材料质量</td>
+<td>迭代速率·交付吞吐量·缺陷逃逸率·AI效能</td>
+</tr>
+</tbody>
+</table>
+<h3 id="52">5.2 重点阶段角色协同详解</h3>
+<h4 id="521-dcp2-2">5.2.1 DCP2-2立项阶段</h4>
+<p><strong>阶段目标：</strong> 完成需求细化和技术可行性评估，做出立项决策。</p>
+<p><strong>关键活动链：</strong></p>
+<pre><code>用户分析建模 → TR1用户需求评审 → 系统需求设计 → TR2系统需求评审
+                                                          ↓
+DCP2-2决策 ← 项目沙盘 ← 技术预研/方案选型 ← 交互设计评审
+</code></pre>
+<p><strong>各角色在DCP2-2的核心动作：</strong></p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>核心动作</th>
+<th>关键产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>规划经理</strong></td>
+<td>主导用户需求细化、TR1组织、交互设计、MR1计划</td>
+<td>用户需求规格书、交互设计方案、MR1计划</td>
+</tr>
+<tr>
+<td><strong>项目主管</strong></td>
+<td>TR1/TR2会议组织、项目沙盘制定、DCP2-2材料汇总和组织</td>
+<td>项目沙盘、DCP2-2决策报告、会议纪要</td>
+</tr>
+<tr>
+<td><strong>架构师</strong></td>
+<td>技术方案选型、技术可行性评估、TR2评审</td>
+<td>技术方案选型报告、专利识别</td>
+</tr>
+<tr>
+<td><strong>TL</strong></td>
+<td>系统需求细化、技术需求识别、工作量初步估算</td>
+<td>模块系统需求、技术需求清单</td>
+</tr>
+<tr>
+<td><strong>测试经理/TSE</strong></td>
+<td>质量需求评估、测试资源初判</td>
+<td>质量需求清单</td>
+</tr>
+<tr>
+<td><strong>AI布道师</strong></td>
+<td>AI技术方案评估、AI工具初步规划</td>
+<td>AI技术方案建议</td>
+</tr>
+<tr>
+<td><strong>产线主管</strong></td>
+<td>最终决策、资源承诺</td>
+<td>DCP2-2决策结论</td>
+</tr>
+</tbody>
+</table>
+<h4 id="522-dcp3">5.2.2 DCP3计划阶段</h4>
+<p><strong>阶段目标：</strong> 完成总体设计和测试策略，制定全局项目计划，做出计划决策。</p>
+<p><strong>关键活动链：</strong></p>
+<pre><code>项目启动会 → 需求讲解会 → TR3-1总体设计评审 → TR3-2测试策略评审
+                                                          ↓
+DCP3决策 ← 全局计划制定 ← 特性/迭代/跨部门/MR/SR计划
+</code></pre>
+<p><strong>各角色在DCP3的核心动作：</strong></p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>核心动作</th>
+<th>关键产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>项目主管</strong></td>
+<td>启动会组织、全局计划制定、DCP3材料和会议组织</td>
+<td>项目计划（基线）、DCP3决策报告</td>
+</tr>
+<tr>
+<td><strong>架构师</strong></td>
+<td>TR3-1总体设计、架构规范制定、设计评审</td>
+<td>总体设计说明书、设计评分表</td>
+</tr>
+<tr>
+<td><strong>TSE</strong></td>
+<td>TR3-2测试策略制定、测试资源和风险评估</td>
+<td>测试总体策略文档</td>
+</tr>
+<tr>
+<td><strong>TL</strong></td>
+<td>特性计划制定、模块设计启动、工作量确认</td>
+<td>特性开发测试计划</td>
+</tr>
+<tr>
+<td><strong>规划经理</strong></td>
+<td>需求讲解、MR1营销计划细化</td>
+<td>MR1营销计划</td>
+</tr>
+<tr>
+<td><strong>测试经理</strong></td>
+<td>测试资源确认、质量目标确认</td>
+<td>质量目标承诺</td>
+</tr>
+<tr>
+<td><strong>AI布道师</strong></td>
+<td>AI脚手架准备、AI测试策略评审</td>
+<td>AI工具落地计划</td>
+</tr>
+<tr>
+<td><strong>产线主管</strong></td>
+<td>最终决策、资源确认</td>
+<td>DCP3决策结论</td>
+</tr>
+</tbody>
+</table>
+<h4 id="523">5.2.3 迭代开发阶段</h4>
+<p><strong>阶段目标：</strong> 通过多个迭代增量交付，实现版本目标。</p>
+<p><strong>单个迭代活动链：</strong></p>
+<pre><code>TR4迭代准入 → RMT/RAT需求治理 → 特性开发 → 特性测试 → TR5迭代准出 → 转集成
+   ↑                                                                    ↓
+   └──────────────────── 下一个迭代 ←──────────────────────────────────┘
+</code></pre>
+<p><strong>迭代节奏示意（2周迭代）：</strong></p>
+<pre><code>第1天（周一）          第2-8天              第9-10天
+┌─────────────┐   ┌─────────────────┐  ┌─────────────┐
+│  迭代计划会   │   │                 │  │  迭代评审会   │
+│  TR4准入评审 │   │  开发 + 测试     │  │  TR5准出评审 │
+│  铁三角周协同 │   │  每日站会        │  │  铁三角共评   │
+│             │   │  RAT需求细化     │  │  迭代回顾会   │
+└─────────────┘   │  RMT需求决策     │  └─────────────┘
+                  │  模块设计评审     │
+                  │  特性测试         │
+                  └─────────────────┘
+</code></pre>
+<p><strong>各角色在迭代中的核心动作：</strong></p>
+<table>
+<thead>
+<tr>
+<th>角色</th>
+<th>迭代开始</th>
+<th>迭代中</th>
+<th>迭代结束</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>规划经理</strong></td>
+<td>确认迭代需求范围、AC对齐</td>
+<td>需求澄清、开卡/验卡</td>
+<td>需求验收、迭代评审参与</td>
+</tr>
+<tr>
+<td><strong>项目主管</strong></td>
+<td>迭代计划确认、资源协调</td>
+<td>进度跟踪、风险处理、铁三角周协同</td>
+<td>TR5评审参与、迭代共评</td>
+</tr>
+<tr>
+<td><strong>TL</strong></td>
+<td>TR4准入组织、迭代计划制定</td>
+<td>技术方案、Code Review、团队管理、RAT主持</td>
+<td>TR5准出、迭代评审、回顾会</td>
+</tr>
+<tr>
+<td><strong>架构师</strong></td>
+<td>总体设计把关</td>
+<td>技术方案评审、架构看护</td>
+<td>架构健康度检查</td>
+</tr>
+<tr>
+<td><strong>TSE</strong></td>
+<td>测试计划确认、准入检查</td>
+<td>测试执行、缺陷跟踪</td>
+<td>TR5评审、质量分析</td>
+</tr>
+<tr>
+<td><strong>AI布道师</strong></td>
+<td>AI工具准备、培训</td>
+<td>效能数据收集、问题诊断</td>
+<td>效能分析、改进建议</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_5">第六章 协同运作节奏</h2>
+<h3 id="61-2">6.1 迭代日历（2周迭代示例）</h3>
+<pre><code>第1天（周一）          第2-8天             第9天（周五）        第10天（周一）
+┌─────────────┐   ┌─────────────┐   ┌─────────────┐   ┌─────────────┐
+│  迭代计划会   │   │             │   │  迭代评审会   │   │  迭代回顾会   │
+│  （全员·2h）  │   │  开发+测试   │   │  （铁三角+   │   │  （全员·1h） │
+│             │   │             │   │   干系人·1h）│   │             │
+│  TR4准入评审 │   │  每日站会    │   │  TR5准出评审 │   │  下迭代       │
+│  （1h）      │   │  （15min）   │   │  （1h）      │   │  准备         │
+│  铁三角周协同 │   │  RAT需求细化 │   │  铁三角共评   │   │             │
+│  （30min）   │   │  （1h/迭代） │   │  （30min）   │   │             │
+└─────────────┘   └─────────────┘   └─────────────┘   └─────────────┘
+</code></pre>
+<h3 id="62">6.2 协同日历</h3>
+<h4 id="621">6.2.1 迭代内周级节奏</h4>
+<table>
+<thead>
+<tr>
+<th>频次</th>
+<th>会议/活动</th>
+<th>参与</th>
+<th>时长</th>
+<th>产出</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>每日</strong></td>
+<td>每日站会</td>
+<td>全特性团队</td>
+<td>15min</td>
+<td>进度/阻碍/今日计划</td>
+<td>TL</td>
+</tr>
+<tr>
+<td><strong>每周</strong></td>
+<td>铁三角周协同</td>
+<td>规划经理+项目主管+TL</td>
+<td>30min</td>
+<td>铁三角周报</td>
+<td>轮值</td>
+</tr>
+<tr>
+<td><strong>每周</strong></td>
+<td>项目主管交付看板刷新</td>
+<td>项目主管</td>
+<td>—</td>
+<td>看板更新</td>
+<td>项目主管</td>
+</tr>
+<tr>
+<td><strong>每周</strong></td>
+<td>技术例会（可选）</td>
+<td>TL+架构师+技术骨干</td>
+<td>1h</td>
+<td>技术风险/架构问题</td>
+<td>TL</td>
+</tr>
+</tbody>
+</table>
+<h4 id="622-2">6.2.2 迭代级节奏（每2周）</h4>
+<table>
+<thead>
+<tr>
+<th>会议</th>
+<th>参与</th>
+<th>时长</th>
+<th>产出</th>
+<th>负责人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TR4迭代准入评审</td>
+<td>TL+规划经理+项目主管+TSE</td>
+<td>1h</td>
+<td>TR4准入结论</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>迭代计划会</td>
+<td>全特性团队</td>
+<td>2h</td>
+<td>迭代目标+Backlog</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>RAT需求细化会</td>
+<td>TL+规划经理+TSE</td>
+<td>1h</td>
+<td>SBL（系统需求维度）</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>RMT需求决策会</td>
+<td>产线主管+规划经理+项目主管+TL</td>
+<td>1h</td>
+<td>SBL（优先级决策）</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>迭代评审会</td>
+<td>铁三角+干系人</td>
+<td>1h</td>
+<td>迭代Demo+反馈</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>TR5迭代准出评审</td>
+<td>TL+TSE+项目主管</td>
+<td>1h</td>
+<td>TR5准出结论</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>铁三角共评</td>
+<td>规划经理+项目主管+TL</td>
+<td>30min</td>
+<td>共评记录</td>
+<td>轮值</td>
+</tr>
+<tr>
+<td>迭代回顾会</td>
+<td>全特性团队</td>
+<td>1h</td>
+<td>改进项清单</td>
+<td>TL</td>
+</tr>
+</tbody>
+</table>
+<h4 id="623-ipd">6.2.3 IPD里程碑节奏</h4>
+<table>
+<thead>
+<tr>
+<th>节点</th>
+<th>参与</th>
+<th>产出</th>
+<th>决策者（A）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TR1用户需求评审</td>
+<td>规划经理主持，多角色参与</td>
+<td>用户需求基线</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>TR2系统需求评审</td>
+<td>项目主管主持，多角色参与</td>
+<td>系统需求基线</td>
+<td>架构师（技术）/规划经理（需求）</td>
+</tr>
+<tr>
+<td>TR3-1总体设计评审</td>
+<td>架构师主导</td>
+<td>总体设计基线</td>
+<td>架构师</td>
+</tr>
+<tr>
+<td>TR3-2测试策略评审</td>
+<td>TSE主导</td>
+<td>测试策略基线</td>
+<td>测试经理</td>
+</tr>
+<tr>
+<td>DCP2-2立项决策</td>
+<td>产线主管主持</td>
+<td>立项决策报告</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>DCP3计划决策</td>
+<td>产线主管主持</td>
+<td>项目计划基线</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>TR4迭代准入</td>
+<td>TL主持</td>
+<td>准入结论</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>TR5迭代准出</td>
+<td>TL主持</td>
+<td>准出结论</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>DCP4 Beta发布</td>
+<td>产线主管主持</td>
+<td>Beta发布决策</td>
+<td>产线主管</td>
+</tr>
+<tr>
+<td>DCP5上市发布</td>
+<td>产线主管主持</td>
+<td>上市决策</td>
+<td>产线主管</td>
+</tr>
+</tbody>
+</table>
+<h3 id="63">6.3 协同日历总览图</h3>
+<pre><code>         周一    周二    周三    周四    周五
+         ──────────────────────────────────
+每日     ┃ 站会  站会   站会   站会   站会   ┃
+         ──────────────────────────────────
+每周     ┃ 铁三角                      技术例会┃
+         ──────────────────────────────────
+迭代①    ┃ TR4/计划会                    评审会 ┃
+                                          TR5
+                                          共评
+                                          回顾会
+         ──────────────────────────────────
+迭代②    ┃ RAT                        RMT   ┃
+         ──────────────────────────────────
+IPD里程碑 ━ TR1 ━ TR2 ━ TR3-1/TR3-2 ━ DCP3 ━ DCP4 ━ DCP5 ━
+         （立项阶段）   （计划阶段）   （验证）（发布）
+</code></pre>
+<hr />
+<h2 id="_6">第七章 冲突解决与升级机制</h2>
+<h3 id="71">7.1 冲突类型与升级路径</h3>
+<h4 id="711">7.1.1 需求冲突</h4>
+<pre><code>规划经理 vs TL：需求价值 vs 技术可行性
+  ↓ 铁三角内部协商（24h内）
+  未解决 → RMT决策（产线主管裁决）
+  ↓
+  仍未解决 → 产线主管最终裁决
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>冲突场景</th>
+<th>第一解决人</th>
+<th>升级路径</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>需求范围变更争议</td>
+<td>RMT</td>
+<td>→产线主管</td>
+<td>2个工作日</td>
+</tr>
+<tr>
+<td>需求优先级冲突</td>
+<td>产线主管（RMT主席）</td>
+<td>—</td>
+<td>当场决策</td>
+</tr>
+<tr>
+<td>需求价值认定分歧</td>
+<td>规划经理</td>
+<td>→RMT</td>
+<td>2个工作日</td>
+</tr>
+<tr>
+<td>验收标准争议</td>
+<td>规划经理+TL协商</td>
+<td>→产线主管</td>
+<td>1个工作日</td>
+</tr>
+</tbody>
+</table>
+<h4 id="712">7.1.2 技术冲突</h4>
+<pre><code>TL vs 架构师：模块设计 vs 架构规范
+  ↓ TR3-1/TR4设计评审讨论
+  未解决 → 架构师做架构层面决策，TL保留技术异议记录
+  涉及产品级影响 → 升级至产线主管
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>冲突场景</th>
+<th>第一解决人</th>
+<th>升级路径</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构选型争议</td>
+<td>架构师</td>
+<td>→产线主管</td>
+<td>3个工作日</td>
+</tr>
+<tr>
+<td>技术方案分歧</td>
+<td>设计评审会</td>
+<td>→架构师→产线主管</td>
+<td>3个工作日</td>
+</tr>
+<tr>
+<td>架构叫停争议</td>
+<td>架构师</td>
+<td>→产线主管</td>
+<td>1个工作日</td>
+</tr>
+<tr>
+<td>AI技术选型争议</td>
+<td>AI布道师+架构师</td>
+<td>→产线主管</td>
+<td>3个工作日</td>
+</tr>
+</tbody>
+</table>
+<p><strong>原则：</strong> 技术冲突的最终决策权归架构师（架构层面）或产线主管（战略层面）。</p>
+<h4 id="713">7.1.3 资源冲突</h4>
+<pre><code>TL-A vs TL-B：跨团队资源争抢
+  ↓ 项目主管协调
+  未解决 → 产线主管排兵布阵决策
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>冲突场景</th>
+<th>第一解决人</th>
+<th>升级路径</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>跨TL团队人力争抢</td>
+<td>项目主管</td>
+<td>→产线主管</td>
+<td>2个工作日</td>
+</tr>
+<tr>
+<td>测试资源分配冲突</td>
+<td>项目主管+测试经理协商</td>
+<td>→产线主管</td>
+<td>2个工作日</td>
+</tr>
+<tr>
+<td>跨产线资源冲突</td>
+<td>产线主管</td>
+<td>→研发总监</td>
+<td>5个工作日</td>
+</tr>
+</tbody>
+</table>
+<h4 id="714">7.1.4 质量冲突</h4>
+<pre><code>TSE/测试经理 vs TL：质量标准 vs 进度压力
+  ↓ 铁三角协商（质量底线不可协商）
+  未解决 → 测试经理行使质量叫停权 → 升级产线主管
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>冲突场景</th>
+<th>第一解决人</th>
+<th>升级路径</th>
+<th>时限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TR4准入争议</td>
+<td>TL+TSE协商</td>
+<td>→测试经理→产线主管</td>
+<td>当天</td>
+</tr>
+<tr>
+<td>TR5准出争议</td>
+<td>TL+TSE协商</td>
+<td>→测试经理→产线主管</td>
+<td>当天</td>
+</tr>
+<tr>
+<td>发布质量争议</td>
+<td>测试经理</td>
+<td>→产线主管</td>
+<td>1个工作日</td>
+</tr>
+<tr>
+<td>缺陷定级争议</td>
+<td>TSE+TL协商</td>
+<td>→测试经理</td>
+<td>当天</td>
+</tr>
+</tbody>
+</table>
+<p><strong>原则：</strong> 质量底线（DoD/准入准出标准）不可作为trade-off的筹码。例外必须由产线主管书面审批。</p>
+<h4 id="715-dcp">7.1.5 DCP决策冲突</h4>
+<pre><code>决策代表意见不一致
+  ↓ 会上充分讨论，各抒己见
+  未达成共识 → 产线主管最终裁决（拍板）
+  ↓
+  决议后坚决执行，不得会后反对
+</code></pre>
+<p><strong>原则：</strong><br />
+- 会前充分表达，不怕冲突<br />
+- 共识优先，但不追求表面和谐<br />
+- 产线主管有最终裁决权<br />
+- 决议后坚决执行，"胜则举杯相庆，败则拼死相救"</p>
+<h3 id="72">7.2 冲突预防机制</h3>
+<table>
+<thead>
+<tr>
+<th>机制</th>
+<th>目的</th>
+<th>频次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>铁三角周协同</td>
+<td>尽早暴露分歧，防止升级</td>
+<td>每周</td>
+</tr>
+<tr>
+<td>RMT/RAT固定运作</td>
+<td>需求争议前置讨论</td>
+<td>每迭代</td>
+</tr>
+<tr>
+<td>TR3-1/TR4设计评审</td>
+<td>技术分歧在评审中解决</td>
+<td>阶段/迭代</td>
+</tr>
+<tr>
+<td>项目主管交付看板</td>
+<td>进度和风险透明化</td>
+<td>每日刷新</td>
+</tr>
+<tr>
+<td>迭代回顾会</td>
+<td>复盘协作问题，改进流程</td>
+<td>每迭代</td>
+</tr>
+<tr>
+<td>DCP会前共识</td>
+<td>会前充分沟通，减少会上冲突</td>
+<td>每DCP节点</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_7">第八章 协同效能度量</h2>
+<h3 id="81">8.1 协同健康度指标</h3>
+<h4 id="811">8.1.1 交付效率</h4>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>目标值</th>
+<th>度量频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>迭代交付达成率</td>
+<td>实际完成Story数/计划Story数</td>
+<td>≥85%</td>
+<td>每迭代</td>
+<td>项目管理平台</td>
+</tr>
+<tr>
+<td>需求Lead Time</td>
+<td>需求进入RMT→验收完成的时长</td>
+<td>≤2个迭代</td>
+<td>每迭代</td>
+<td>SBL/需求管理</td>
+</tr>
+<tr>
+<td>需求返工率</td>
+<td>需求验收后返工的Story占比</td>
+<td>≤10%</td>
+<td>每迭代</td>
+<td>缺陷管理</td>
+</tr>
+<tr>
+<td>TR4通过率</td>
+<td>首次TR4准入通过的迭代比例</td>
+<td>≥90%</td>
+<td>每迭代</td>
+<td>千流电子流</td>
+</tr>
+<tr>
+<td>TR5通过率</td>
+<td>首次TR5准出通过的迭代比例</td>
+<td>≥85%</td>
+<td>每迭代</td>
+<td>千流电子流</td>
+</tr>
+<tr>
+<td>DCP按期召开率</td>
+<td>DCP按计划召开的比例</td>
+<td>≥90%</td>
+<td>每版本</td>
+<td>项目计划</td>
+</tr>
+</tbody>
+</table>
+<h4 id="812">8.1.2 质量指标</h4>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>目标值</th>
+<th>度量频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>缺陷逃逸率（转测后）</td>
+<td>转测后发现的缺陷/总缺陷</td>
+<td>≤5%</td>
+<td>月度</td>
+<td>缺陷管理平台</td>
+</tr>
+<tr>
+<td>自动化测试覆盖率</td>
+<td>自动化用例/总用例</td>
+<td>≥75%</td>
+<td>月度</td>
+<td>测试平台</td>
+</tr>
+<tr>
+<td>一次转测通过率</td>
+<td>首次TR5准出通过的特性比例</td>
+<td>≥80%</td>
+<td>每迭代</td>
+<td>TSE记录</td>
+</tr>
+<tr>
+<td>线上问题MTTR</td>
+<td>线上问题平均修复时长</td>
+<td>P0≤24h, P1≤3天</td>
+<td>月度</td>
+<td>工单系统</td>
+</tr>
+<tr>
+<td>质量叫停次数</td>
+<td>每迭代质量叫停事件</td>
+<td>趋势下降</td>
+<td>月度</td>
+<td>测试经理</td>
+</tr>
+<tr>
+<td>AI代码缺陷率</td>
+<td>AI生成代码的缺陷占比</td>
+<td>低于人工基线</td>
+<td>月度</td>
+<td>质量分析</td>
+</tr>
+</tbody>
+</table>
+<h4 id="813">8.1.3 协作指标</h4>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>目标值</th>
+<th>度量频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RMT决策SLA达成率</td>
+<td>RMT在规定时限内完成决策的比例</td>
+<td>≥90%</td>
+<td>月度</td>
+<td>项目主管</td>
+</tr>
+<tr>
+<td>冲突升级率</td>
+<td>升级到L2以上的冲突数/总冲突数</td>
+<td>≤20%</td>
+<td>月度</td>
+<td>综合管理部</td>
+</tr>
+<tr>
+<td>铁三角周协同执行率</td>
+<td>实际执行次数/计划次数</td>
+<td>≥95%</td>
+<td>月度</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>需求厚度领先</td>
+<td>规划经理需求池领先迭代数</td>
+<td>≥2个迭代</td>
+<td>每迭代</td>
+<td>规划经理</td>
+</tr>
+<tr>
+<td>跨团队依赖阻塞时长</td>
+<td>因跨团队依赖导致的阻塞时长</td>
+<td>≤2天</td>
+<td>每迭代</td>
+<td>项目主管</td>
+</tr>
+<tr>
+<td>迭代回顾改进项闭环率</td>
+<td>上迭代改进项在本迭代闭环的比例</td>
+<td>≥80%</td>
+<td>每迭代</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>DCP材料质量评分</td>
+<td>DCP评审材料的质量评分</td>
+<td>≥4.0/5.0</td>
+<td>每DCP</td>
+<td>评委评分</td>
+</tr>
+</tbody>
+</table>
+<h4 id="814-ai">8.1.4 AI效能指标（新增）</h4>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>目标值</th>
+<th>度量频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI工具渗透率</td>
+<td>使用AI工具的开发人员比例</td>
+<td>≥80%</td>
+<td>月度</td>
+<td>AI布道师</td>
+</tr>
+<tr>
+<td>AI代码贡献率</td>
+<td>AI生成/辅助代码占总代码量比例</td>
+<td>持续提升</td>
+<td>月度</td>
+<td>AI工具统计</td>
+</tr>
+<tr>
+<td>AI辅助设计采纳率</td>
+<td>AI生成设计文档的采纳率</td>
+<td>持续提升</td>
+<td>月度</td>
+<td>AI布道师</td>
+</tr>
+<tr>
+<td>AI测试用例生成率</td>
+<td>AI生成的测试用例占比</td>
+<td>持续提升</td>
+<td>月度</td>
+<td>TSE</td>
+</tr>
+</tbody>
+</table>
+<h4 id="815">8.1.5 团队健康度</h4>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th>定义</th>
+<th>目标值</th>
+<th>度量频率</th>
+<th>数据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>团队稳定率</td>
+<td>团队成员变动率</td>
+<td>≤10%/季度</td>
+<td>季度</td>
+<td>HR</td>
+</tr>
+<tr>
+<td>一对一辅导执行率</td>
+<td>TL每月1v1执行次数/计划次数</td>
+<td>≥90%</td>
+<td>月度</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>技术分享频次</td>
+<td>团队内技术分享次数</td>
+<td>≥2次/月</td>
+<td>月度</td>
+<td>TL</td>
+</tr>
+<tr>
+<td>组织健康度调研</td>
+<td>标准化问卷得分</td>
+<td>≥4.0/5.0</td>
+<td>季度</td>
+<td>综合管理部</td>
+</tr>
+</tbody>
+</table>
+<h3 id="82">8.2 度量看板</h3>
+<p>项目主管维护<strong>协同效能仪表盘</strong>，按月向产线主管汇报。核心包含：</p>
+<pre><code>┌──────────────────────┬──────────────────────┬──────────────────────┐
+│      交付效率          │      质量指标          │      协作指标          │
+│                      │                      │                      │
+│  迭代达成率：87%  ✅   │  缺陷逃逸率：4.2% ✅   │  RMT SLA：92%   ✅    │
+│  Lead Time：1.8迭代✅ │  自动化率：78%    ✅   │  冲突升级率：15% ✅    │
+│  返工率：8%       ✅   │  TR5通过率：82%  ✅   │  铁三角执行：96% ✅    │
+│  TR4通过率：91%  ✅   │  MTTR：18h       ✅   │  需求领先：2.1迭代✅   │
+│  DCP按期率：93%  ✅   │  质量叫停：1次    ⚠️   │  改进闭环率：85% ✅    │
+├──────────────────────┼──────────────────────┼──────────────────────┤
+│      AI效能           │      团队健康度        │     DCP材料质量        │
+│                      │                      │                      │
+│  AI渗透率：85%   ✅   │  团队稳定率：92% ✅   │  DCP2-2评分：4.2  ✅  │
+│  AI代码贡献：30% ↑    │  1v1执行率：91%  ✅   │  DCP3评分：4.1    ✅  │
+│  AI测试用例：25% ↑    │  技术分享：3次/月 ✅   │  TR1评分：4.0    ✅  │
+└──────────────────────┴──────────────────────┴──────────────────────┘
+</code></pre>
+<h3 id="83">8.3 持续改进机制</h3>
+<table>
+<thead>
+<tr>
+<th>频次</th>
+<th>活动</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每迭代</td>
+<td>迭代回顾会改进项</td>
+<td>改进清单+负责人+截止日</td>
+</tr>
+<tr>
+<td>每月</td>
+<td>月度交付报告中的协同分析</td>
+<td>协同问题识别+趋势分析</td>
+</tr>
+<tr>
+<td>每季</td>
+<td>协同机制运作复盘</td>
+<td>机制优化提案</td>
+</tr>
+<tr>
+<td>每半年</td>
+<td>协同机制整体评审</td>
+<td>机制修订V+1版本</td>
+</tr>
+<tr>
+<td>每版本</td>
+<td>版本复盘</td>
+<td>跨团队协同改进项</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="_8">附录</h2>
+<h3 id="a">附录A：关键会议模板</h3>
+<h4 id="a1">A.1 铁三角周协同模板</h4>
+<pre><code>日期：YYYY-MM-DD（第N周/第N迭代）
+参与：规划经理、项目主管、TL；AI布道师（按需）
+
+1. 上周回顾
+   项目主管：交付进度（计划vs实际，偏差原因）
+   规划经理：需求进展（细化进度，需求厚度，验收结果）
+   TL：技术进展（技术风险，架构问题，团队状态）
+   AI布道师：AI效能进展（按需）
+
+2. 本周重点
+   - 本周关键交付项
+   - 需要协同解决的问题
+   - 风险更新
+
+3. 决策项
+   - 需要铁三角共同决策的事项
+
+产出：铁三角周报（≤1页，共享文档）
+</code></pre>
+<h4 id="a2-rmt">A.2 RMT决策会模板</h4>
+<pre><code>日期：YYYY-MM-DD 第N迭代RMT
+参与：产线主管（主席）、规划经理、项目主管、TL；测试经理（可选）
+
+1. 需求池盘点（10min）— 项目主管
+   - 新增需求数
+   - 变更需求数
+   - 当前积压
+
+2. 需求价值与可行性（20min）— 规划经理 + TL
+   - 每个待决策需求：价值/成本/风险/建议优先级
+
+3. 优先级讨论与决策（20min）— 产线主管
+   - 基于&quot;价值÷成本×紧迫度&quot;排序
+   - 决策：Go/No-Go/Hold
+
+4. 变更审批（10min）
+   - 需求范围变更审批
+
+产出：SBL初稿（更新需求池）+ RMT决策记录
+</code></pre>
+<h4 id="a3-tr4tr5">A.3 TR4/TR5评审会议模板</h4>
+<pre><code>会议名称：XX团队 Sprint-N TR4迭代准入评审 / TR5迭代准出评审
+日期：YYYY-MM-DD
+参与：TL（主持）、规划经理、项目主管、TSE
+
+议程：
+1. 准入/准出Checklist自检结果汇报（TL）— 10min
+2. 迭代计划/交付内容讲解（TL）— 15min
+3. 需求范围确认（规划经理）— 10min
+4. 质量情况汇报（TSE）— 10min
+5. 风险和依赖说明（项目主管/TL）— 10min
+6. 评审讨论和表决 — 15min
+
+产出：
+- TR4/TR4评审结论（通过/不通过/有条件通过）
+- 待整改项清单 + 责任人 + 截止日
+- 电子流审批记录
+</code></pre>
+<h4 id="a4-grai">A.4 迭代回顾会模板（GRAI法）</h4>
+<pre><code>日期：YYYY-MM-DD
+参与：全员
+
+1. Goal — 目标回顾（5min）
+   - 本迭代原定目标
+   - 目标是否合理
+
+2. Result — 结果对照（10min）
+   - 实际完成了什么
+   - 差距在哪里
+   - 数据呈现（燃尽图/速率/缺陷/TR5结果）
+
+3. Analysis — 根因分析（30min）
+   - 做得好的（继续保持）
+   - 做得不够的（5 Whys深挖根因）
+   - 不在控制范围内的（记录并升级）
+
+4. Insight — 改进洞察（15min）
+   - 改进项（SMART原则）
+   - 负责人+截止日期
+   - 下迭代验证
+
+产出：改进项清单（纳入下迭代跟踪）
+</code></pre>
+<h3 id="b">附录B：关键文档/交付物索引</h3>
+<table>
+<thead>
+<tr>
+<th>文档/交付物</th>
+<th>责任角色</th>
+<th>用途</th>
+<th>对应IPD活动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户需求规格说明书</td>
+<td>规划经理</td>
+<td>TR1/DCP2-2输入</td>
+<td>TR1</td>
+</tr>
+<tr>
+<td>系统需求规格说明书</td>
+<td>TL/架构师</td>
+<td>TR2/DCP2-2输入</td>
+<td>TR2</td>
+</tr>
+<tr>
+<td>技术方案选型报告</td>
+<td>架构师</td>
+<td>DCP2-2技术评估输入</td>
+<td>DCP2-2</td>
+</tr>
+<tr>
+<td>项目沙盘计划</td>
+<td>项目主管</td>
+<td>DCP2-2/DCP3输入</td>
+<td>沙盘评审</td>
+</tr>
+<tr>
+<td>总体设计说明书</td>
+<td>架构师</td>
+<td>TR3-1/DCP3输入</td>
+<td>TR3-1</td>
+</tr>
+<tr>
+<td>测试总体策略</td>
+<td>主线TSE</td>
+<td>TR3-2/DCP3输入</td>
+<td>TR3-2</td>
+</tr>
+<tr>
+<td>项目计划（全局）</td>
+<td>项目主管</td>
+<td>DCP3输入+版本跟踪</td>
+<td>DCP3</td>
+</tr>
+<tr>
+<td>迭代需求列表（SBL）</td>
+<td>TL + 规划经理</td>
+<td>迭代开发输入</td>
+<td>RMT/RAT/TR4</td>
+</tr>
+<tr>
+<td>模块概要设计说明书</td>
+<td>TL</td>
+<td>TR4准入输入</td>
+<td>TR4</td>
+</tr>
+<tr>
+<td>特性质量分析报告</td>
+<td>TSE + TL</td>
+<td>TR5准出输入</td>
+<td>TR5</td>
+</tr>
+<tr>
+<td>转集成产品包</td>
+<td>TL</td>
+<td>验证阶段输入</td>
+<td>TR5</td>
+</tr>
+<tr>
+<td>DCP决策报告</td>
+<td>项目主管</td>
+<td>DCP决策输出</td>
+<td>DCP2-2/DCP3/DCP4/DCP5</td>
+</tr>
+<tr>
+<td>会议纪要（通用）</td>
+<td>活动主导人</td>
+<td>各评审决策记录</td>
+<td>所有评审</td>
+</tr>
+</tbody>
+</table>
+<h3 id="craci">附录C：RACI快速查阅卡（打印版）</h3>
+<pre><code>┌──────────────────┬─────────────────────────────────────────────┐
+│    场景           │  决策人(A) / 执行人(R) / 咨询人(C)            │
+├──────────────────┼─────────────────────────────────────────────┤
+│ DCP2-2立项决策    │ A:产线主管  R:规划经理/项目主管  C:TL/架构/测经│
+│ DCP3计划决策      │ A:产线主管  R:项目主管      C:TL/架构/测经/规划│
+│ TR1用户需求评审    │ A:产线主管  R:规划经理      C:TL/架构/测经    │
+│ TR2系统需求评审    │ A:架构师    R:TL/规划经理   C:测经/TSE       │
+│ TR3-1总体设计      │ A:架构师    R:TL           C:测经/TSE/规划   │
+│ TR3-2测试策略      │ A:测试经理  R:TSE          C:TL/架构/项目主管│
+│ TR4迭代准入        │ A:TL        R:TL/规划经理   C:TSE/项目主管   │
+│ TR5迭代准出        │ A:TL        R:TL/TSE       C:项目主管/规划   │
+│ 需求优先级(RMT)    │ A:产线主管  R:规划经理/项目主管 C:TL/测经    │
+│ 架构设计/叫停      │ A:架构师    R:TL           C:产线主管        │
+│ 转测准入/准出      │ A:TSE(测试侧) R:TL(研发侧) C:项目主管       │
+│ 质量评估/叫停      │ A:测试经理  R:TSE          C:TL/项目主管     │
+│ 发布决策           │ A:产线主管  R:项目主管/TL  C:测试/规划       │
+│ 需求验收           │ A:规划经理  R:TL           C:项目主管        │
+│ 人员绩效/排兵布阵   │ A:产线主管  R:TL/测试经理   —               │
+│ 跨团队资源         │ A:产线主管  R:项目主管     C:TL/测试经理     │
+│ AI工具/质量策略     │ A:AI布道师  R:TL/TSE      C:架构师/项目主管 │
+│ 冲突升级最终裁决    │ A:产线主管  —             —                │
+└──────────────────┴─────────────────────────────────────────────┘
+</code></pre>
+<h3 id="d">附录D：角色兼职速查表</h3>
+<pre><code>┌─────────────┬──────────────────────────────────┬─────────┐
+│  兼任角色     │  兼任的职责                       │  注意事项 │
+├─────────────┼──────────────────────────────────┼─────────┤
+│ 产线主管      │ + 研发主管（技术战略/排兵布阵）     │ 技术决策  │
+│             │ + PDT经理（DCP最终决策）           │  不可越界 │
+├─────────────┼──────────────────────────────────┼─────────┤
+│ 规划经理      │ + PD（需求细化/验收）              │ 需求决策  │
+│             │ + RMT需求方代表                   │  价值把关 │
+├─────────────┼──────────────────────────────────┼─────────┤
+│ 项目主管      │ + 产线PMO（横向拉通）             │ 管事不管人│
+│             │ + E2E项目经理（DCP材料/会议组织）   │  进度总控 │
+│             │ + 研发主管部分价值落地职责          │  需明确边界│
+├─────────────┼──────────────────────────────────┼─────────┤
+│ 架构师        │ + 项目CTO（技术总负责）            │ 架构决策  │
+│             │ + TR2/TR3-1技术评审主持            │  技术权威 │
+├─────────────┼──────────────────────────────────┼─────────┤
+│ TSE          │ + 测试策略制定（主线TSE）          │ 过程质量  │
+│             │ + TR3-2评审主持                    │  测试总控 │
+└─────────────┴──────────────────────────────────┴─────────┘
+
+核心原则：决策与执行分离 → 利益冲突回避 → 角色身份明确 → 不越界
+</code></pre>
+<hr />
+<blockquote>
+<p><strong>本机制为V2.0版本，基于IPD2.0流程框架和当前组织实际情况编制。</strong><br />
+<strong>将根据实际运作情况持续迭代优化。</strong><br />
+<strong>反馈渠道：</strong> 综合管理部<br />
+<strong>评审周期：</strong> 每季度评审一次，重大组织调整或IPD流程变更时即时修订。</p>
+</blockquote>
+<hr />
+<p><em>— END —</em></p>
+</div>
+</body>
+</html>

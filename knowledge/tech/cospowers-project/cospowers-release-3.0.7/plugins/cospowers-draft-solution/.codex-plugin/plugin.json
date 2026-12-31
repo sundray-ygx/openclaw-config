@@ -1,0 +1,17 @@
+{
+  "name": "cospowers-draft-solution",
+  "version": "3.0.6",
+  "description": "CoSpowers 0-stage solution draft workflow for Codex and Claude Code.",
+  "author": {"name": "CoSpowers Team"},
+  "keywords": ["skills", "draft-solution", "solution", "workflow"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Draft Solution",
+    "shortDescription": "Confirm an early solution direction before downstream stages",
+    "longDescription": "Create a user-confirmed lightweight solution draft from raw requirements and expose it as an optional reference to downstream clarification stages.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": ["Create a lightweight solution draft from the provided requirement."]
+  }
+}

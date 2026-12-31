@@ -1,0 +1,26 @@
+{
+  "protocolVersion": "3.0",
+  "levels": ["L1", "L2"],
+  "maxTotalRounds": 6,
+  "stagnationLimit": 2,
+  "checkerRoots": ["stages"],
+  "extensions": {
+    "pre-L1": null,
+    "post-L1": null,
+    "finally-L1": null,
+    "pre-L2": null,
+    "test-L2": "cospowers-tdd-loop:auto-test",
+    "post-L2": null,
+    "finally-L2": "cospowers-tdd-loop:cos-code-review"
+  },
+  "levelInputs": {
+    "L1": {
+      "gate": "stages/levels/L1/gate.json",
+      "execute": {"initialTaskType": "coding", "retryTaskType": "coding"}
+    },
+    "L2": {
+      "gate": "stages/levels/L2/gate.json",
+      "execute": {"initialTaskType": "testing", "retryTaskType": "coding", "framework": "mcp", "testConfig": ".cospowers/rules/6-tdd-loop/auto-test/config.yaml"}
+    }
+  }
+}

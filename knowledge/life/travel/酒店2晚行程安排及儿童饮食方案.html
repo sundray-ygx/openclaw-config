@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:'Source Serif 4';font-weight:400;font-style:normal;font-display:swap;src:url(ss4_400.woff2) format('woff2');}
+@font-face{font-family:'Source Serif 4';font-weight:700;font-style:normal;font-display:swap;src:url(ss4_700.woff2) format('woff2');}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#2f5d4e; --green-d:#1e4237; --green-l:#eaf3ef;
+  --sand:#f6f2e9; --gold:#c08a3e; --ink:#26322e; --ink2:#5c6b65; --line:#d9e0dc;
+}
+html,body{background:#e9eeec}
+body{font-family:'Source Serif 4','Noto Sans CJK SC',serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+img{break-inside:avoid;page-break-inside:avoid}
+
+@page{size:A4;margin:0}
+.page{width:210mm;height:297mm;background:#fff;position:relative;overflow:hidden;break-after:page;page-break-after:always;break-inside:avoid;page-break-inside:avoid}
+.page:last-child{break-after:auto;page-break-after:auto}
+.inner{position:absolute;inset:0;padding:15mm 15mm 16mm}
+
+/* run head */
+.runhead{position:absolute;top:8mm;left:15mm;right:15mm;display:flex;justify-content:space-between;align-items:center;
+  font-family:'Noto Sans CJK SC',sans-serif;font-size:8.5pt;letter-spacing:.16em;color:var(--ink2);
+  border-bottom:.5pt solid var(--line);padding-bottom:4mm}
+.pno{font-weight:700;color:var(--green);letter-spacing:.2em}
+.pfoot{position:absolute;bottom:7mm;left:15mm;right:15mm;display:flex;justify-content:space-between;
+  font-family:'Noto Sans CJK SC',sans-serif;font-size:7.5pt;color:#94a19c;letter-spacing:.1em;
+  border-top:.5pt solid var(--line);padding-top:3mm}
+
+.eyebrow{font-family:'Noto Sans CJK SC',sans-serif;font-size:8.5pt;letter-spacing:.3em;color:var(--gold);text-transform:uppercase;margin-top:4mm}
+.title{font-size:24pt;font-weight:700;letter-spacing:.02em;color:var(--green);margin-top:2mm}
+.subtitle{font-size:9.5pt;color:var(--ink2);margin-top:2mm;line-height:1.6}
+.rule{width:34mm;height:2px;background:var(--gold);margin:5mm 0 6mm}
+
+/* ============ COVER ============ */
+.cover{height:100%;display:flex;flex-direction:column}
+.cover-head{display:flex;justify-content:space-between;align-items:flex-start;font-family:'Noto Sans CJK SC',sans-serif;font-size:8.5pt;letter-spacing:.16em;color:var(--ink2)}
+.cover-head .rh{font-weight:700;color:var(--green);letter-spacing:.2em}
+.cover-tag{margin-top:10mm}
+.tagchip{display:inline-flex;align-items:center;justify-content:center;line-height:1;
+  font-family:'Noto Sans CJK SC',sans-serif;font-size:8.5pt;letter-spacing:.2em;color:var(--green);
+  border:1pt solid var(--green);border-radius:30px;padding:5px 13px}
+.tagchip.fill{background:var(--green);color:#fff}
+.cover-img{margin-top:7mm;height:132mm;position:relative;border-radius:4px;overflow:hidden}
+.cover-img .photo{width:100%;height:100%;position:relative}
+.cover-img img{width:100%;height:100%;object-fit:cover;display:block}
+.cover-img .cap{position:absolute;left:6mm;bottom:5mm;color:#fff;font-size:9pt;letter-spacing:.16em;
+  font-family:'Noto Sans CJK SC',sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.cover-img .cap b{display:block;font-size:16pt;font-weight:700;letter-spacing:.04em;margin-top:1mm}
+.cover-img::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(30,66,55,.55) 100%)}
+.cover-text{margin-top:9mm}
+.cover-text .big{font-size:31pt;font-weight:700;color:var(--green-d);line-height:1.05;letter-spacing:.01em}
+.cover-text .big .it{color:var(--gold);font-style:italic}
+.cover-meta{margin-top:5mm;display:flex;justify-content:space-between;align-items:flex-end;border-top:1pt solid var(--line);padding-top:4mm}
+.cover-meta .l{font-size:11pt;color:var(--ink);font-weight:700}
+.cover-meta .l span{display:block;font-size:8.5pt;color:var(--gold);font-weight:400;letter-spacing:.2em;margin-top:2mm}
+.cover-meta .r{text-align:right;font-size:8.5pt;color:var(--ink2);line-height:1.9;letter-spacing:.06em}
+
+/* ============ OVERVIEW ============ */
+.ov-list{margin-top:2mm}
+.ov-row{display:flex;gap:6mm;padding:5.2mm 0;border-bottom:1pt solid var(--line)}
+.ov-row:last-child{border-bottom:0}
+.ov-row .idx{font-family:'Noto Sans CJK SC',sans-serif;font-weight:700;font-size:15pt;color:var(--gold);line-height:1;min-width:9mm}
+.ov-row .lab{font-family:'Noto Sans CJK SC',sans-serif;font-size:8pt;letter-spacing:.16em;color:var(--green);margin-bottom:1mm}
+.ov-row .ttl{font-size:12pt;font-weight:700;color:var(--ink);margin-bottom:1.5mm}
+.ov-row .dsc{font-size:8.5pt;color:var(--ink2);line-height:1.65;max-width:86mm}
+.ov-row .meta{font-family:'Noto Sans CJK SC',sans-serif;font-size:8pt;color:var(--ink2);line-height:2;margin-left:auto;min-width:48mm}
+.ov-row .meta b{color:var(--ink);font-weight:700}
+
+/* ============ DAILY ============ */
+.day-top{display:flex;gap:8mm;align-items:stretch}
+.day-summary{flex:1;background:var(--green-l);border-left:3px solid var(--green);padding:4.5mm 5mm;
+  font-size:8.8pt;line-height:1.75;color:var(--ink);border-radius:0 4px 4px 0}
+.day-chips{margin-top:3mm;display:flex;gap:2.5mm;flex-wrap:wrap}
+.chip{font-family:'Noto Sans CJK SC',sans-serif;font-size:7.8pt;letter-spacing:.06em;color:var(--green);
+  border:.7pt solid var(--green);border-radius:20px;padding:2.5px 9px;line-height:1.5;display:inline-flex;align-items:center;justify-content:center}
+.chip.o{background:var(--green);color:#fff}
+.day-img{width:54mm;height:54mm;border-radius:4px;overflow:hidden;flex-shrink:0;position:relative}
+.day-img img{width:100%;height:100%;object-fit:cover;display:block}
+.day-img .cap{position:absolute;left:0;right:0;bottom:0;padding:4mm 3mm 2.5mm;color:#fff;font-size:8pt;letter-spacing:.14em;
+  font-family:'Noto Sans CJK SC',sans-serif;text-align:center;background:linear-gradient(0deg,rgba(30,66,55,.75),transparent)}
+.day-list{margin-top:6mm;position:relative;padding-left:10mm}
+.day-list::before{content:'';position:absolute;left:3.6mm;top:2mm;bottom:6mm;width:1.4px;background:var(--line)}
+.day-item{position:relative;padding-bottom:4.6mm}
+.day-item:last-child{padding-bottom:0}
+.day-item::before{content:'';position:absolute;left:-10mm;top:1mm;width:8px;height:8px;border-radius:50%;
+  background:#fff;border:2px solid var(--green)}
+.day-item.hl::before{background:var(--gold);border-color:var(--gold)}
+.day-item .time{font-family:'Noto Sans CJK SC',sans-serif;font-weight:700;font-size:10pt;color:var(--green);letter-spacing:.02em;margin-bottom:1.5mm}
+.day-item .num{font-family:'Noto Sans CJK SC',sans-serif;font-size:7pt;letter-spacing:.2em;color:var(--gold);display:block;margin-bottom:1mm}
+.day-item .t{font-size:11pt;font-weight:700;color:var(--ink);margin-bottom:1.5mm}
+.day-item .d{font-size:8.6pt;line-height:1.65;color:var(--ink2)}
+.day-item .facts{display:flex;gap:5mm;flex-wrap:wrap;margin-top:2.5mm}
+.fact{font-family:'Noto Sans CJK SC',sans-serif;font-size:7.8pt;color:var(--ink2);background:var(--sand);border-radius:4px;padding:2.5px 8px;line-height:1.5;
+  display:inline-flex;align-items:center}
+.fact .fl{color:var(--green);font-weight:700;margin-right:3px}
+.tipline{margin-top:2.5mm;font-family:'Noto Sans CJK SC',sans-serif;font-size:7.6pt;color:var(--gold);line-height:1.6}
+
+/* ============ BUDGET ============ */
+.budget{margin-top:2mm}
+.brow{display:flex;align-items:center;gap:5mm;padding:4mm 0;border-bottom:.7pt solid var(--line)}
+.brow .cat{width:32mm;font-size:10pt;font-weight:700;color:var(--ink)}
+.brow .det{width:34mm;font-size:8pt;color:var(--ink2);line-height:1.5}
+.brow .bar{flex:1;height:7px;background:var(--sand);border-radius:6px;overflow:hidden;position:relative}
+.brow .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--green),var(--gold));border-radius:6px}
+.brow .bar span{position:absolute;right:4px;top:-3.4mm;font-family:'Noto Sans CJK SC',sans-serif;font-size:7pt;color:var(--gold);font-weight:700}
+.brow .amt{width:24mm;text-align:right;font-family:'Noto Sans CJK SC',sans-serif;font-size:10.5pt;font-weight:700;color:var(--green-d)}
+.brow.hl .amt{color:var(--gold)}
+.btotal{margin-top:7mm;display:flex;align-items:baseline;justify-content:flex-end;gap:4mm;border-top:1.5px solid var(--green);padding-top:4mm}
+.btotal .k{font-family:'Noto Sans CJK SC',sans-serif;font-size:9pt;letter-spacing:.16em;color:var(--ink2)}
+.btotal .v{font-family:'Noto Sans CJK SC',sans-serif;font-size:22pt;font-weight:700;color:var(--gold)}
+.btotal .v .c{font-size:12pt;margin-right:1px}
+.bnote{margin-top:6mm;background:var(--sand);border-radius:6px;padding:4.5mm 5mm;font-size:8pt;line-height:1.8;color:var(--ink2)}
+.bnote b{color:var(--green-d)}
+
+/* ============ KITCHENETTE ============ */
+.kv-grid{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-top:2mm}
+.kv-block{border:1pt solid var(--line);border-radius:6px;overflow:hidden}
+.kv-block .h{background:var(--green);color:#fff;font-family:'Noto Sans CJK SC',sans-serif;font-size:9pt;letter-spacing:.14em;
+  padding:3mm 4mm;display:flex;justify-content:space-between;align-items:center}
+.kv-block .h em{font-style:normal;font-size:7.6pt;opacity:.85;letter-spacing:.06em;font-weight:400}
+.kv-block ul{list-style:none;padding:3.5mm 4mm}
+.kv-block li{font-size:8.6pt;line-height:1.9;color:var(--ink);padding-left:5mm;position:relative}
+.kv-block li::before{content:'✓';position:absolute;left:0;color:var(--gold);font-size:8pt;top:.1em}
+.kv-block li b{color:var(--green-d)}
+.warn{border-left:3px solid var(--gold);background:#fdf6ea;padding:3.5mm 4mm;margin-top:4mm;font-size:8.4pt;line-height:1.75;color:#6b5326;border-radius:0 4px 4px 0}
+.warn b{color:#8a6420}
+.wmenu{margin-top:4mm;display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm}
+.mcard{border:1pt solid var(--line);border-radius:6px;overflow:hidden}
+.mcard .mh{background:var(--green-l);padding:2.6mm 3mm;font-family:'Noto Sans CJK SC',sans-serif;font-size:8.5pt;font-weight:700;color:var(--green-d);letter-spacing:.08em}
+.mcard ul{list-style:none;padding:3mm}
+.mcard li{font-size:8.2pt;line-height:1.85;color:var(--ink2);padding-left:4mm;position:relative}
+.mcard li::before{content:'·';position:absolute;left:0;color:var(--gold);font-weight:700;left:-0.5mm}
+.mcard li b{color:var(--ink)}
+
+/* ============ HIGHLIGHT ============ */
+.hl-band{display:flex;gap:7mm;margin-top:2mm;height:186mm}
+.hl-img{width:86mm;flex-shrink:0;border-radius:4px;overflow:hidden;position:relative}
+.hl-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hl-img .cap{position:absolute;left:0;right:0;bottom:0;padding:5mm 4mm 3mm;color:#fff;font-size:8pt;letter-spacing:.16em;
+  font-family:'Noto Sans CJK SC',sans-serif;background:linear-gradient(0deg,rgba(30,66,55,.78),transparent)}
+.hl-quote{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 3mm}
+.hl-quote .sub{font-family:'Noto Sans CJK SC',sans-serif;font-size:8.5pt;letter-spacing:.24em;color:var(--gold);text-transform:uppercase}
+.hl-quote .t{font-size:22pt;font-weight:700;color:var(--green-d);margin:2.5mm 0 5mm;line-height:1.2}
+.hl-quote .d{font-size:9.4pt;line-height:1.95;color:var(--ink2)}
+
+/* ============ CHECKLIST ============ */
+.cl-grid{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin-top:3mm}
+.cl-col h4{font-family:'Noto Sans CJK SC',sans-serif;font-size:9pt;letter-spacing:.14em;color:var(--green);
+  border-bottom:1.5px solid var(--green);padding-bottom:2.5mm;margin-bottom:3mm}
+.cl-col ul{list-style:none}
+.cl-col li{font-size:8.6pt;line-height:2;color:var(--ink);padding-left:6mm;position:relative}
+.cl-col li::before{content:'☐';position:absolute;left:0;color:var(--gold);font-size:9pt}
+.cl-col li b{color:var(--green-d)}
+.alert{border:1.5px solid var(--gold);border-radius:6px;padding:4mm 5mm;margin-top:6mm;background:#fdf8ef}
+.alert h4{font-family:'Noto Sans CJK SC',sans-serif;font-size:9pt;letter-spacing:.14em;color:#8a6420;margin-bottom:2.5mm}
+.alert ul{list-style:none}
+.alert li{font-size:8.5pt;line-height:1.85;color:#6b5326;padding-left:5mm;position:relative;margin-bottom:1.5mm}
+.alert li::before{content:'!';position:absolute;left:0;color:#b7802a;font-weight:700}
+.alert li b{color:#5c4218}
+
+/* ============ MAP ============ */
+.mapwrap{margin-top:3mm;display:flex;gap:7mm;height:180mm}
+.mapbox{flex:1;border:1pt solid var(--line);border-radius:6px;overflow:hidden;position:relative}
+.mapbox img{width:100%;height:100%;object-fit:cover;display:block}
+.mapbox .lbl{position:absolute;background:rgba(255,255,255,.93);border:1pt solid var(--green);border-radius:20px;
+  padding:2px 9px;font-family:'Noto Sans CJK SC',sans-serif;font-size:7.6pt;color:var(--green-d);font-weight:700;
+  display:inline-flex;align-items:center;justify-content:center;line-height:1.5;white-space:nowrap}
+.mapbox .lbl em{font-style:normal;color:var(--gold);margin-right:2px}
+.mapbox .lbl.kid{background:var(--green);color:#fff;border-color:var(--green)}
+.maptext{width:58mm;display:flex;flex-direction:column;justify-content:center;gap:4mm}
+.mstep{display:flex;gap:3mm;align-items:flex-start}
+.mstep .n{font-family:'Noto Sans CJK SC',sans-serif;font-weight:700;font-size:10pt;color:#fff;background:var(--green);
+  width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;line-height:1;flex-shrink:0;margin-top:1mm}
+.mstep .tx{font-size:8.6pt;line-height:1.7;color:var(--ink2)}
+.mstep .tx b{display:block;color:var(--green-d);font-size:9pt;margin-bottom:.5mm}
+</style>
+</head>
+<body>
+
+<!-- ==================== P1 封面 ==================== -->
+<div class="page">
+  <div class="inner">
+    <div class="cover">
+      <div class="cover-head"><span>东莞迎宾馆 · 中秋自驾亲子行</span><span class="rh">ITINERARY</span></div>
+      <div class="cover-tag"><span class="tagchip fill">Itinerary 行程计划书</span></div>
+      <div class="cover-img">
+        <div class="photo"><img src="http://yb.woa.com/LpBEz5HrAws" alt="东莞迎宾馆湖畔别墅"></div>
+        <div class="cap">Dongguan Yingbin Hotel<b>湖畔园林 · 室内恒温玩水 · 娃自带餐</b></div>
+      </div>
+      <div class="cover-text">
+        <div class="big">松湖避秋<span class="it">.</span></div>
+        <div class="cover-meta">
+          <div class="l">东莞迎宾馆中秋2晚自驾行程<span>带娃（&lt;3 岁）· 玩水 · 遮阳 · 宝宝自备餐食</span></div>
+          <div class="r">2026.09.25 — 09.27<br>3 天 2 晚 · 2 大 1 小 · 深圳自驾<br>全程约 180 km · 单程 1 小时 20 分</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== P2 行程总览 ==================== -->
+<div class="page">
+  <div class="inner">
+    <div class="runhead"><span>东莞迎宾馆 · 中秋亲子自驾</span><span class="pno">行程总览</span></div>
+    <div class="eyebrow">Overview</div>
+    <div class="title">Trip Overview</div>
+    <div class="subtitle">三天行程总览 · 一图看懂每日主线</div>
+    <div class="rule"></div>
+    <div class="ov-list">
+      <div class="ov-row">
+        <div class="idx">01</div>
+        <div><div class="lab">Day 01 · 09.25 周五</div><div class="ttl">抵达 · 泳池初体验</div>
+          <div class="dsc">深圳自驾约1小时20分抵达，午餐后娃午睡，下午室内恒温泳池，傍晚小火车绕园。</div></div>
+        <div class="meta"><b>交通</b>深圳自驾约90km/1h20m<br><b>玩水</b>室内恒温泳池（08:00-22:00）<br><b>餐饮</b>娃：房里自带煮面</div>
+      </div>
+      <div class="ov-row">
+        <div class="idx">02</div>
+        <div><div class="lab">Day 02 · 09.26 周六</div><div class="ttl">玩水日 · 桨板 · 乐园</div>
+          <div class="dsc">上午桨板体验+城堡乐园挖沙，午休后恒温泳池或室内波波池，傍晚湖边散步喂黑天鹅。</div></div>
+        <div class="meta"><b>玩水</b>桨板+恒温泳池/波波池<br><b>户外</b>9:30前/16:30后安排<br><b>餐饮</b>娃：全天房内自备餐</div>
+      </div>
+      <div class="ov-row">
+        <div class="idx">03</div>
+        <div><div class="lab">Day 03 · 09.27 周日</div><div class="ttl">植物园 · 返程</div>
+          <div class="dsc">退房后步行500米游东莞植物园，12点前离园，13点前回到深圳。</div></div>
+        <div class="meta"><b>游玩</b>东莞植物园（一路之隔）<br><b>返程</b>13:00出发避高峰<br><b>餐饮</b>园区外简餐后返程</div>
+      </div>
+    </div>
+    <div class="btotal" style="margin-top:9mm;justify-content:space-between">
+      <span class="k">家庭总预算 Total Budget（2大1小 · 2晚）</span>
+      <span class="v"><span class="c">¥</span>4,298</span>
+    </div>
+    <div class="pfoot"><span>东莞迎宾馆 · 中秋自驾亲子行程</span><span>02 / 07</span></div>
+  </div>
+</div>
+
+<!-- ==================== P3 Day01 ==================== -->
+<div class="page">
+  <div class="inner">
+    <div class="runhead"><span>Day 01 · 每日行程</span><span class="pno">03 / 07</span></div>
+    <div class="eyebrow">Day 01 · 09.25 周五</div>
+    <div class="title">抵达 · 泳池初体验</div>
+    <div class="subtitle">先让娃睡饱午觉，再下水，是这三天不崩溃的唯一秘诀</div>
+    <div class="rule"></div>
+    <div class="day-top">
+      <div>
+        <div class="day-summary">今天是"落地日"，只安排一项玩水。上午尽量别让娃在车上睡着（睡了下午就不睡了），中午务必完成午睡——下午的体力全靠它。所有户外项目都在傍晚 4 点半后。</div>
+        <div class="day-chips"><span class="chip o">09.25 周五</span><span class="chip">天气 雷阵雨转多云 · 26–32℃</span><span class="chip">遮阴重点日</span></div>
+      </div>
+      <div class="day-img"><img src="http://yb.woa.com/2CYOzJWUfzp" alt="室内恒温泳池"><span class="cap">室内恒温泳池</span></div>
+    </div>
+    <div class="day-list">
+      <div class="day-item">
+        <div class="time">09:00</div>
+        <div><span class="num">NO.01</span><div class="t">深圳出发</div>
+          <div class="d">导航"东莞迎宾馆 主入口"，走东莞大道/莞深高速，全程约90km。建议 8:30 前出发，避开早高峰尾巴。</div>
+          <div class="facts"><div class="fact"><span class="fl">车程</span>约 1 小时 20 分</div><div class="fact"><span class="fl">里程</span>约 90 km</div><div class="fact"><span class="fl">油费</span>约 ¥55 / 程</div><div class="fact"><span class="fl">过路</span>约 ¥35 / 程</div></div>
+          <div class="tipline">贴士：车上别让娃睡，把午觉留到中午；堵车就改走环莞快速路。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">10:30</div>
+        <div><span class="num">NO.02</span><div class="t">到店 · 先吃午饭</div>
+          <div class="d">抵达时距入住时间 14:00 还有 3.5 小时。先在<b>莞臻园中餐厅</b>落地窗外就是映月湖，点荔枝木烧鹅、宝宝蒸水蛋，人均约 80 元。</div>
+          <div class="facts"><div class="fact"><span class="fl">人均</span>约 ¥80</div><div class="fact"><span class="fl">位置</span>酒店主楼内</div><div class="fact"><span class="fl">娃餐</span>蒸水蛋/粥可点</div></div>
+          <div class="tipline">贴士：旗峰楼与餐厅不同楼，可先问前台能否提前寄存行李。</div></div>
+      </div>
+      <div class="day-item hl">
+        <div class="time">12:00</div>
+        <div><span class="num">NO.03</span><div class="t">娃午睡 · 全天的分水岭</div>
+          <div class="d">此时若房间已好可直接入住；未好就在大堂或餐厅休息区陪娃躺一躺。<b>宁可少玩一个项目，也不要砍掉这觉。</b></div>
+          <div class="facts"><div class="fact"><span class="fl">建议时长</span>1.5 - 2 小时</div><div class="fact"><span class="fl">房间</span>40㎡ 山景房</div><div class="fact"><span class="fl">婴儿床</span>可免费申请</div></div>
+          <div class="tipline">贴士：提前告知前台要婴儿床，到店前电话确认已备好。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">15:00</div>
+        <div><span class="num">NO.04</span><div class="t">室内恒温泳池玩水</div>
+          <div class="d">康体楼独栋泳池，<b>住客免费、08:00-22:00</b>。水温恒定不冻，泳池周圈石材防滑，是全程最放心的玩水点。自带宝宝泳圈、浴巾、替换衣物 2 套。</div>
+          <div class="facts"><div class="fact"><span class="fl">费用</span>免费（住客）</div><div class="fact"><span class="fl">时长</span>约 1.5 小时</div><div class="fact"><span class="fl">水温</span>恒温全年</div></div>
+          <div class="tipline">贴士：全程室内，今天有雷阵雨也不受影响，这是选这里的核心理由。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">17:00</div>
+        <div><span class="num">NO.05</span><div class="t">小火车游园 + 晚餐</div>
+          <div class="d">大堂门口乘<b>粉色小火车</b>绕园一圈（住客免费、可多次坐，下雨或检修会停运）。回房后给娃煮面，大人点酒店餐或外卖解决。</div>
+          <div class="facts"><div class="fact"><span class="fl">费用</span>免费（住客）</div><div class="fact"><span class="fl">晚餐</span>娃房内自带煮面</div><div class="fact"><span class="fl">餐费</span>大人约 ¥80</div></div>
+          <div class="tipline">贴士：火车路线绕过小山包，傍晚凉爽，是娃入睡前的最后放电环节。</div></div>
+      </div>
+    </div>
+    <div class="pfoot"><span>Day 01 · 09.25 周五</span><span>03 / 07</span></div>
+  </div>
+</div>
+
+<!-- ==================== P4 Day02 ==================== -->
+<div class="page">
+  <div class="inner">
+    <div class="runhead"><span>Day 02 · 每日行程</span><span class="pno">04 / 07</span></div>
+    <div class="eyebrow">Day 02 · 09.26 周六</div>
+    <div class="title">玩水日 · 桨板 · 乐园</div>
+    <div class="subtitle">唯一一天把玩水排满，正午全在室内，晒不到也淋不到</div>
+    <div class="rule"></div>
+    <div class="day-top">
+      <div>
+        <div class="day-summary">这天是"娃最开心的一天"，也是"大人最累的一天"。上午先完成桨板和水上项目，午饭后回房午睡，下午再刷一次泳池或转战室内波波池。户外项目严格压在 9:30 前和 16:30 后。</div>
+        <div class="day-chips"><span class="chip o">09.26 周六</span><span class="chip">天气 多云 · 27–33℃</span><span class="chip">全天 3 个玩水点</span></div>
+      </div>
+      <div class="day-img"><img src="http://yb.woa.com/ynfRTeb410" alt="游园小火车"><span class="cap">粉色游园小火车</span></div>
+    </div>
+    <div class="day-list">
+      <div class="day-item">
+        <div class="time">07:00</div>
+        <div><span class="num">NO.01</span><div class="t">湖畔西餐厅自助早餐</div>
+          <div class="d">落地玻璃正对湖面，有现做肠粉、粥和面包。<b>1.2m 以下娃早餐免费</b>；周末人多，8 点前到基本不用等位。</div>
+          <div class="facts"><div class="fact"><span class="fl">娃</span>1.2m以下免费</div><div class="fact"><span class="fl">建议</span>08:00 前到</div></div>
+          <div class="tipline">贴士：先给娃盛粥和软食，再自己去取餐，别把娃单独留在座位。</div></div>
+      </div>
+      <div class="day-item hl">
+        <div class="time">09:30</div>
+        <div><span class="num">NO.02</span><div class="t">桨板体验 · 映月湖</div>
+          <div class="d">映月湖上的桨板，<b>住客免费 1 小时</b>，法定节假日开放时段约 09:30-12:00。需现场问清楚补票规则：不满 3 岁能否单独上板、是否需大人同板。</div>
+          <div class="facts"><div class="fact"><span class="fl">费用</span>住客免费 1h</div><div class="fact"><span class="fl">时段</span>09:30-12:00</div><div class="fact"><span class="fl">注意</span>需现场确认娃上板规则</div></div>
+          <div class="tipline">贴士：若当天大风/雷雨停开，直接改成再刷一次泳池，体验几乎不受损。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">11:00</div>
+        <div><span class="num">NO.03</span><div class="t">城堡乐园挖沙</div>
+          <div class="d">沙坑+攀爬+滑梯组合，<b>园区电瓶车可摆渡直达</b>（招手即停）。沙质柔软，低龄也能玩，自带挖沙工具；玩完有冲洗水池。</div>
+          <div class="facts"><div class="fact"><span class="fl">费用</span>免费</div><div class="fact"><span class="fl">交通</span>园区电瓶车摆渡</div><div class="fact"><span class="fl">自带</span>挖沙工具/换洗</div></div>
+          <div class="tipline">贴士：11 点前结束，赶在太阳最毒之前回房午睡。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">12:00</div>
+        <div><span class="num">NO.04</span><div class="t">午餐 + 娃午睡</div>
+          <div class="d">午餐随便吃（园区外简餐约 30 元/人），<b>娃回房煮面</b>，然后午睡 1.5-2 小时。这两天能不能玩得尽兴，全看这一觉。</div>
+          <div class="facts"><div class="fact"><span class="fl">娃餐</span>房内自带煮面</div><div class="fact"><span class="fl">大人</span>约 ¥30 / 人</div></div>
+          <div class="tipline">贴士：趁娃睡了，大人可以喝杯茶或补个觉，下午才扛得住。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">15:00</div>
+        <div><span class="num">NO.05</span><div class="t">再刷泳池 / 室内波波池</div>
+          <div class="d">方案 A：再去一次室内恒温泳池。方案 B：<b>欢笑世界波波池</b>（旗峰楼 3 楼，限 14 岁以下），有空调，是全天最凉快的选择。</div>
+          <div class="facts"><div class="fact"><span class="fl">A</span>恒温泳池 免费</div><div class="fact"><span class="fl">B</span>波波池 旗峰楼3楼</div><div class="fact"><span class="fl">建议</span>二选一，别都排</div></div>
+          <div class="tipline">贴士：娃精力一般，下午只选一个点就够，留体力给傍晚散步。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">17:00</div>
+        <div><span class="num">NO.06</span><div class="t">湖边散步 · 喂黑天鹅</div>
+          <div class="d">环湖步道偶遇<b>孔雀</b>，湖里有黑天鹅和小鸭子。傍晚光线柔和、树荫多，是全程最不晒的一段，也最适合拍亲子照。</div>
+          <div class="facts"><div class="fact"><span class="fl">自带</span>无盐面包（禁饼干）</div><div class="fact"><span class="fl">费用</span>免费</div></div>
+          <div class="tipline">贴士：喂天鹅时别靠太近，天鹅护崽会啄人，抱娃在安全距离外。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">18:30</div>
+        <div><span class="num">NO.07</span><div class="t">小涮锅海鲜自助火锅</div>
+          <div class="d">晚餐可选<b>小涮锅海鲜自助</b>：鲍鱼、黑虎虾现捞现煮，90 分钟用餐。<b>2 大可免费带 1 名 1.2m 以下娃</b>；1.2-1.4m 娃按 118 元/位补。</div>
+          <div class="facts"><div class="fact"><span class="fl">娃</span>1.2m以下免费随大人</div><div class="fact"><span class="fl">补差</span>1.2-1.4m ¥118</div><div class="fact"><span class="fl">高峰</span>建议 17:30 到</div></div>
+          <div class="tipline">贴士：娃当天已经吃自备面，大人去吃就好，别勉强娃坐 90 分钟。</div></div>
+      </div>
+    </div>
+    <div class="pfoot"><span>Day 02 · 09.26 周六</span><span>04 / 07</span></div>
+  </div>
+</div>
+
+<!-- ==================== P5 Day03 ==================== -->
+<div class="page">
+  <div class="inner">
+    <div class="runhead"><span>Day 03 · 每日行程</span><span class="pno">05 / 07</span></div>
+    <div class="eyebrow">Day 03 · 09.27 周日</div>
+    <div class="title">植物园 · 返程</div>
+    <div class="subtitle">退房后步行500米，最后半天在最阴凉的地方收尾</div>
+    <div class="rule"></div>
+    <div class="day-top">
+      <div>
+        <div class="day-summary">这天主打"不赶、不晒、好收尾"。东莞植物园与酒店一路之隔，7000 亩 12 个专类园，树荫覆盖率极高，是全行程最阴凉的一段。10 点后开始闷热，11 点半前必须撤。</div>
+        <div class="day-chips"><span class="chip o">09.27 周日</span><span class="chip">天气 阵雨转多云 · 26–31℃</span><span class="chip">预计阵雨</span></div>
+      </div>
+      <div class="day-img"><img src="http://yb.woa.com/BukKHJmM0vs" alt="东莞植物园"><span class="cap">东莞植物园</span></div>
+    </div>
+    <div class="day-list">
+      <div class="day-item">
+        <div class="time">07:30</div>
+        <div><span class="num">NO.01</span><div class="t">早餐后办理退房</div>
+          <div class="d">正常 12:00 前退房；若下午返程从容，可向前台<b>申请延迟退房</b>（视当天房态）。退房前给娃煮个面再出发。</div>
+          <div class="facts"><div class="fact"><span class="fl">退房</span>12:00 前</div><div class="fact"><span class="fl">延迟</span>视房态申请</div><div class="fact"><span class="fl">娃餐</span>退房前房内煮面</div></div>
+          <div class="tipline">贴士：一次性洗漱用品东莞已不主动提供，忘了带可问前台索取。</div></div>
+      </div>
+      <div class="day-item hl">
+        <div class="time">09:00</div>
+        <div><span class="num">NO.02</span><div class="t">东莞植物园</div>
+          <div class="d">距酒店仅 510 米，步行可达。<b>沙生植物园、荔枝园</b>是低龄娃最爱看的区域；园内电瓶车 15 元/人往返，1.2m 以下免费。</div>
+          <div class="facts"><div class="fact"><span class="fl">距离</span>约 510 米</div><div class="fact"><span class="fl">电瓶车</span>¥15 / 人往返</div><div class="fact"><span class="fl">娃</span>1.2m以下免费</div></div>
+          <div class="tipline">贴士：树荫多、蚊虫多，务必给娃喷驱蚊液；园内无室内避雨点，遇阵雨就近撤。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">11:30</div>
+        <div><span class="num">NO.03</span><div class="t">午餐 + 返程准备</div>
+          <div class="d">植物园旁或园区外简餐解决（人均约 40 元），给娃收拾换洗衣物，检查泳具和玩具是否遗漏。</div>
+          <div class="facts"><div class="fact"><span class="fl">午餐</span>约 ¥40 / 人</div></div>
+          <div class="tipline">贴士：返程前先去酒店侧大堂借个袋子装湿泳衣，别塞进干净行李里。</div></div>
+      </div>
+      <div class="day-item">
+        <div class="time">13:00</div>
+        <div><span class="num">NO.04</span><div class="t">返深</div>
+          <div class="d">走莞深高速，避开 15:00 后的返程高峰，约 14:20 前可到深圳。雨天高速注意限速与车距。</div>
+          <div class="facts"><div class="fact"><span class="fl">车程</span>约 1 小时 20 分</div><div class="fact"><span class="fl">过路</span>约 ¥35</div><div class="fact"><span class="fl">油费</span>约 ¥55</div></div>
+          <div class="tipline">贴士：娃这天大概率在车上睡一觉，枕头和小毯子提前放副驾位置。</div></div>
+      </div>
+    </div>
+    <div class="pfoot"><span>Day 03 · 09.27 周日</span><span>05 / 07</span></div>
+  </div>
+</div>
+
+<!-- ==================== P6 宝宝餐食方案 ==================== -->
+<div class="page">
+  <div class="inner">
+    <div class="runhead"><span>宝宝餐食 · 房内自制</span><span class="pno">06 / 07</span></div>
+    <div class="eyebrow">Kitchenette</div>
+    <div class="title">娃的吃 · 全靠房内电器</div>
+    <div class="subtitle">冰箱有 / 电水壶有 / 煮面可行——但不能煮大餐</div>
+    <div class="rule"></div>
+    <div class="kv-grid">
+      <div class="kv-block">
+        <div class="h">✓ 房里确实有的<span class="em">旗峰楼山景房 / 亲子房实测</span></div>
+        <ul>
+          <li><b>小冰箱</b> · 每间客房都有，可冻冰块、存母乳与成品辅食</li>
+          <li><b>电热水壶</b> · 烧水泡面、冲奶粉都够用</li>
+          <li><b>迷你吧 / 瓶装水</b> · 免费提供</li>
+          <li><b>保险箱</b> · 放证件与现金</li>
+          <li><b>吹风机 / 浴缸</b> · 娃洗完澡好弄干</li>
+          <li><b>免费婴儿床</b> · 订房时备注即可</li>
+        </ul>
+      </div>
+      <div class="kv-block">
+        <div class="h">✗ 房里没有的<span class="em">关键限制</span></div>
+        <ul>
+          <li><b>无电磁炉 / 微波炉 / 厨房</b> · 普通客房不能做饭</li>
+          <li><b>无明火</b> · 煮面只能用自带便携电器</li>
+          <li><b>无抽油烟 / 排气</b> · 不建议在房里煮气味重的食物</li>
+          <li>亲子庭院汤泉房才带独立私汤与庭院</li>
+          <li>套房（82㎡）有浴缸，但仍无炉具</li>
+          <li>一次性洗漱用品已不主动提供</li>
+        </ul>
+      </div>
+    </div>
+    <div class="warn">
+      <b>重要：自带电器要提前报备。</b>便携电煮锅/电热杯属于大功率电器，五星级酒店通常有消防管理规定，<b>入住当天务必先问前台或客房部</b>能否在房内使用、是否可在指定区域煮。若酒店不允许，改走"开水泡即食"方案（见右），一样能吃上热的。
+    </div>
+    <div class="wmenu">
+      <div class="mcard"><div class="mh">A · 可煮方案（已报备）</div><ul>
+        <li><b>宝宝面条</b> + 冻干汤料包</li><li>即食燕麦粥/小米粥</li><li>速冻小馄饨（用冰箱冷冻层）</li><li>水煮蛋/玉米（提前备）</li><li>常温奶 + 开水冲调</li></ul></div>
+      <div class="mcard"><div class="mh">B · 开水冲泡方案（备选）</div><ul>
+        <li>冻干粥/冻干汤（热水即冲）</li><li>即食拌饭料 + 白米饭</li><li>婴幼儿肉泥/菜泥辅食罐</li><li>泡腾型米糊</li><li>常温奶、果泥吸吸袋</li></ul></div>
+      <div class="mcard"><div class="mh">C · 必带清单</div><ul>
+        <li>便携电煮锅（1.0-1.2L）</li><li>小奶锅/折叠碗</li><li>娃专属餐具 + 硅胶围兜</li><li>小毛巾 + 洗碗布</li><li>保鲜袋（装湿垃圾/脏衣）</li><li>湿纸巾 + 消毒湿巾</li></ul></div>
+    </div>
+    <div class="pfoot"><span>宝宝餐食 · 房内自制方案</span><span>06 / 07</span></div>
+  </div>
+</div>
+
+<!-- ==================== P7 预算 / 清单 / 提示 ==================== -->
+<div class="page">
+  <div class="inner">
+    <div class="runhead"><span>Budget &amp; Checklist · 预算与须知</span><span class="pno">07 / 07</span></div>
+    <div class="eyebrow">Budget &amp; Checklist</div>
+    <div class="title">预算明细 &amp; 行前须知</div>
+    <div class="subtitle">一家三口 · 2 晚 · 中秋档期估算（含娃自带餐）</div>
+    <div class="rule"></div>
+    <div class="budget">
+      <div class="brow"><div><div class="cat">住宿 2 晚</div></div><div class="det">旗峰楼山景房 含双早 ¥1,126/晚</div><div class="bar"><i style="width:53%"></i><span>53%</span></div><div class="amt">¥2,252</div></div>
+      <div class="brow"><div><div class="cat">大人餐食</div></div><div class="det">莞臻园+自助火锅+简餐</div><div class="bar"><i style="width:22%"></i><span>22%</span></div><div class="amt">¥946</div></div>
+      <div class="brow"><div><div class="cat">自驾交通</div></div><div class="det">油费+过路费 往返 2 程</div><div class="bar"><i style="width:5%"></i><span>5%</span></div><div class="amt">¥180</div></div>
+      <div class="brow"><div><div class="cat">娃自带餐食材</div></div><div class="det">面条/冻干/辅食/水果 3 天</div><div class="bar"><i style="width:4%"></i><span>4%</span></div><div class="amt">¥120</div></div>
+      <div class="brow"><div><div class="cat">玩水/游乐</div></div><div class="det">泳池·桨板·小火车·乐园 全免费</div><div class="bar"><i style="width:0%"></i><span>0%</span></div><div class="amt">¥0</div></div>
+      <div class="brow"><div><div class="cat">停车</div></div><div class="det">园区大型停车场</div><div class="bar"><i style="width:0%"></i><span>0%</span></div><div class="amt">免费</div></div>
+    </div>
+    <div class="btotal"><span class="k">家庭合计 Total</span><span class="v"><span class="c">¥</span>4,298</span></div>
+
+    <div class="cl-grid" style="margin-top:7mm">
+      <div class="cl-col"><h4>玩水 &amp; 游乐</h4><ul>
+        <li>宝宝泳圈、浮力臂圈（泳池免费）</li>
+        <li>换洗衣物 <b>2-3 套</b> + 浴巾 + 浴袍</li>
+        <li>泳帽（部分场馆要求）</li>
+        <li>挖沙工具（城堡乐园沙坑）</li>
+        <li>驱蚊液（园区绿化 80%，蚊虫多）</li>
+      </ul></div>
+      <div class="cl-col"><h4>宝宝专用</h4><ul>
+        <li>便携电煮锅 + 折叠碗 + 餐具</li>
+        <li>辅食 / 冻干粥 / 果泥吸吸袋</li>
+        <li>常温奶 + 小零食（车上备用）</li>
+        <li>纸尿裤、湿纸巾、换洗 2 套</li>
+        <li>退烧贴、常用药、体温计</li>
+      </ul></div>
+    </div>
+    <div class="alert">
+      <h4>行前必看 · 四条会直接影响体验</h4>
+      <ul>
+        <li><b>自带电器先问前台。</b>电煮锅属大功率电器，入住当天报备后再用，避免被要求停用导致娃没饭吃。</li>
+        <li><b>桨板对娃的限制。</b>不满 3 岁现场可能不让单独上板或要求大人同板，当天先去服务台确认规则；遇大风/雷雨会停，直接换泳池。</li>
+        <li><b>身高决定钱。</b>娃若已超 1.2m：小涮锅自助按 118 元/位补、早餐和桨板也需确认是否补差，预算要相应上调约 240 元。</li>
+        <li><b>中秋天气有阵雨。</b>9/25 雷阵雨、9/27 阵雨；室内泳池+波波池+房内煮食三段都是雨天不受影响的，这也是选这里比南昆山更稳的地方。</li>
+      </ul>
+    </div>
+    <div class="pfoot"><span>预算明细 &amp; 行前须知</span><span>07 / 07</span></div>
+  </div>
+</div>
+
+</body></html>

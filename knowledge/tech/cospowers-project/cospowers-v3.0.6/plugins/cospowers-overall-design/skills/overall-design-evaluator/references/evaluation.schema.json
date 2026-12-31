@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Overall Design Evaluation",
+  "type": "object",
+  "required": [
+    "round",
+    "status",
+    "score",
+    "grade",
+    "mode",
+    "reviewExecution",
+    "scan",
+    "redlines",
+    "dimensions",
+    "findings"
+  ],
+  "properties": {
+    "round": { "type": "integer", "minimum": 1, "maximum": 4 },
+    "status": { "enum": ["passed", "revision_required"] },
+    "score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "grade": { "enum": ["A", "B", "C", "D", "F"] },
+    "mode": { "const": "full" },
+    "reviewExecution": {
+      "type": "object",
+      "required": ["strategy", "baseRound", "reusedReviewIds", "executedReviewIds", "inputHashes", "resultHashes"],
+      "properties": {
+        "strategy": { "enum": ["full", "incremental"] },
+        "baseRound": { "type": ["integer", "null"], "minimum": 1, "maximum": 3 },
+        "reusedReviewIds": { "$ref": "#/$defs/reviewIds" },
+        "executedReviewIds": { "$ref": "#/$defs/reviewIds" },
+        "inputHashes": { "$ref": "#/$defs/reviewHashes" },
+        "resultHashes": { "$ref": "#/$defs/reviewHashes" }
+      },
+      "additionalProperties": false
+    },
+    "scan": {
+      "type": "object",
+      "required": ["requiredRuleIds", "completedRuleIds"],
+      "properties": {
+        "requiredRuleIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "completedRuleIds": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      },
+      "additionalProperties": false
+    },
+    "redlines": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["id", "passed", "details"],
+        "properties": {
+          "id": { "enum": ["R1", "R2", "R3"] },
+          "passed": { "type": "boolean" },
+          "details": { "type": "string", "minLength": 1 }
+        },
+        "additionalProperties": false
+      }
+    },
+    "dimensions": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["name", "weight", "score", "deductions"],
+        "properties": {
+          "name": { "enum": ["technical_feasibility", "requirements_completeness", "testability", "standards_compliance", "architecture_quality"] },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "score": { "type": "number", "minimum": 0, "maximum": 100 },
+          "deductions": { "type": "array", "items": { "type": "string" } }
+        },
+        "additionalProperties": false
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/finding" }
+    }
+  },
+  "$defs": {
+    "reviewIds": {
+      "type": "array",
+      "items": { "type": "integer", "minimum": 1, "maximum": 8 },
+      "uniqueItems": true
+    },
+    "reviewHashes": {
+      "type": "object",
+      "required": ["1", "2", "3", "4", "5", "6", "7", "8"],
+      "properties": {
+        "1": { "type": "string", "minLength": 1 },
+        "2": { "type": "string", "minLength": 1 },
+        "3": { "type": "string", "minLength": 1 },
+        "4": { "type": "string", "minLength": 1 },
+        "5": { "type": "string", "minLength": 1 },
+        "6": { "type": "string", "minLength": 1 },
+        "7": { "type": "string", "minLength": 1 },
+        "8": { "type": "string", "minLength": 1 }
+      },
+      "additionalProperties": false
+    },
+    "finding": {
+      "type": "object",
+      "required": ["id", "checkId", "ruleId", "severity", "blocking", "owner", "status", "file", "location", "excerpt", "problem", "evidence", "dimension", "repair", "affectedReqs", "authorityRefs", "artifactRefs"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "checkId": { "type": "string", "minLength": 1 },
+        "ruleId": { "type": "string", "minLength": 1 },
+        "severity": { "enum": ["Critical", "Error", "Warning", "Info"] },
+        "blocking": { "type": "boolean" },
+        "owner": { "type": ["string", "null"], "enum": ["main", "execute", null] },
+        "status": { "enum": ["open", "addressed"] },
+        "file": { "type": "string", "minLength": 1 },
+        "location": { "type": "string", "minLength": 1 },
+        "excerpt": { "type": "string", "minLength": 1 },
+        "problem": { "type": "string", "minLength": 1 },
+        "evidence": { "type": "string", "minLength": 1 },
+        "dimension": { "enum": ["technical_feasibility", "requirements_completeness", "testability", "standards_compliance", "architecture_quality"] },
+        "repair": { "type": "string", "minLength": 1 },
+        "affectedReqs": { "type": "array", "items": { "type": "string" } },
+        "authorityRefs": { "type": "array", "items": { "type": "string" } },
+        "artifactRefs": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

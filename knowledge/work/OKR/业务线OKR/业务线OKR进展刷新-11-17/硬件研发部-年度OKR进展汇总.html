@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>硬件研发部 2026 年度 OKR 进展汇总</title>
+<style>
+:root{--ink:#1a2233;--ink2:#4a5568;--paper:#f7f4ee;--card:#fffdf8;--green:#1a7f4f;--green-bg:#e6f4ec;--yellow:#b07d10;--yellow-bg:#fdf3dd;--red:#b42318;--red-bg:#fde8e5;--gray:#8a94a6;--blue:#1e5fa8;--accent:#0f4c81}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:14.5px}
+.layout{display:flex;max-width:1360px;margin:0 auto;gap:26px;padding:30px 22px}
+nav{width:240px;flex-shrink:0;position:sticky;top:30px;align-self:flex-start;background:var(--card);border:1px solid #e5e0d5;border-radius:10px;padding:16px 14px;max-height:calc(100vh - 60px);overflow-y:auto}
+nav h3{font-size:11.5px;color:var(--gray);letter-spacing:2px;margin:10px 0 8px}
+nav a{display:block;color:var(--ink2);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px}
+nav a:hover{background:#efe9dd;color:var(--accent)}
+nav .nav-sub{margin:2px 0 6px;padding-left:16px;border-left:2px solid #e5e0d5;margin-left:8px}
+nav .nav-sub a{font-size:12px;color:var(--gray);padding:2px 8px}
+nav .nav-sub a:hover{color:var(--accent)}
+h3{scroll-margin-top:16px}
+main{flex:1;min-width:0}
+header.hero{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:30px 34px;margin-bottom:24px}
+.hero h1{font-size:25px;letter-spacing:1px;margin-bottom:8px}
+.hero .sub{color:var(--ink2);font-size:13px}
+section.card{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:28px 32px;margin-bottom:24px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:14px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+h4{font-size:13.5px;margin:14px 0 6px}
+p{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+th{background:#efe9dd;text-align:left;padding:7px 9px;border:1px solid #e0dacb;font-weight:600}
+td{padding:7px 9px;border:1px solid #e8e2d4;vertical-align:top}
+tr:nth-child(even) td{background:#fbf8f1}
+blockquote{border-left:4px solid var(--accent);background:#e3edf8;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0;font-size:13px;color:var(--ink2)}
+blockquote p{margin:0}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+code{background:#efe9dd;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{color:var(--gray);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:900px){.layout{flex-direction:column}nav{position:static;width:auto;max-height:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="nav-title" style="font-weight:700;font-size:13px;margin-bottom:8px">文档导航</div>
+<a href="#sec-1">总览 · 四维红绿灯</a>
+<a href="#sec-2">一、质量 OKR 🟢</a>
+<div class="nav-sub"><a href="#sec-2-1">KR 达成明细</a><a href="#sec-2-2">批次问题闭环明细（闭环率 7/9）</a><a href="#sec-2-3">场景化 / 多视角拦截</a></div>
+<a href="#sec-3">二、供应 OKR 🟢</a>
+<div class="nav-sub"><a href="#sec-3-1">KR 达成明细</a></div>
+<a href="#sec-4">三、降本 OKR 🟡</a>
+<div class="nav-sub"><a href="#sec-4-1">KR 达成明细</a><a href="#sec-4-2">关键举措进展</a></div>
+<a href="#sec-5">四、规划 OKR 🟡</a>
+<div class="nav-sub"><a href="#sec-5-1">规划项目清单（10 项：硬件主导 7，已立项 5）</a></div>
+<a href="#sec-6">五、组织能力 OKR（专项）🟡</a>
+<a href="#sec-7">六、年底冲刺 Top 风险</a>
+</nav>
+<main>
+<header class="hero"><h1>硬件研发部 2026 年度 OKR 进展汇总</h1><div class="sub">年度 OKR 进展汇总 · 基准：2026 H2 OKR · 数据截至刷新材料</div></header>
+<blockquote><p>基准：2026 H2 OKR（质量 / 降本 / 供应 / 规划 四维 + 组织能力专项）· 数据截至 2026-11-17（源：OKR进展汇报 pptx）</p><p>呈现口径：四维红绿灯 + KR 明细（目标 / 实测 / 状态）</p></blockquote>
+<section class="card" id="sec-1"><h2>总览 · 四维红绿灯</h2>
+<table><tr><th>维度</th><th>判断</th><th>一句话说明</th></tr><tr><td>质量 🟢</td><td>接近达成</td><td>H2 至今未新增批次事故，提前拦截 7 起；批次问题闭环率 7/9；智恒星新品单体问题已收敛</td></tr><tr><td>供应 🟢</td><td>接近达成</td><td>项目进度达成，无批次断货；PCN 全部提前 3 个月通知；适配前置平均缩短 1~2 周</td></tr><tr><td>降本 🟡</td><td>部分达成</td><td>澎湃框超额达成（降本 20%）；受内存/存储涨价影响，AP 涨幅抑制为 23%（未压到 15% 内）；累计抑制上涨 50W+</td></tr><tr><td>规划 🟡</td><td>部分达成</td><td>规划 10 项、硬件主导 7 项、已立项 5 项；工业网关/下一代光预计 12 月评审；防爆 AP 已暂停</td></tr></table>
+<p><strong>年度一句话</strong>：质量与供应守住底线、零批次事故、零断货；降本与规划受外部涨价和市场节奏影响，均有明确追赶路径。</p>
+</section>
+<section class="card" id="sec-2"><h2>一、质量 OKR 🟢</h2>
+<p><strong>O</strong>：26 年 H2 实现"高质量杠杆"型号的零批次事故。聚焦 20% 高杠杆 SKU（尖刀产品、央国企/金融客户、整网关键位置、Top5 销量），批次事故定义：同一根因批次不良率 &gt;1.5% 或 &gt;10 台（框 &gt;3 台）。</p>
+<h3 id="sec-2-1">KR 达成明细</h3>
+<table><tr><th>衡量维度</th><th>计算方式</th><th>目标</th><th>实测</th><th>状态</th></tr><tr><td>批次问题拦截率</td><td>已消除风险数 / 可能演变为批次事故的个数</td><td>100%</td><td><strong>80%</strong>：9 项中 7 项已查明拦截，2 项疑难排查中</td><td>🟡</td></tr><tr><td>场景化问题消除率</td><td>已消除数 / (客户反馈+主动发现)场景化问题总数</td><td>100%</td><td><strong>67%</strong>：运维 3 个场景化问题，2 个已解决</td><td>🟡</td></tr><tr><td>客诉与满意度</td><td>icare 硬件问题数、P1/P2 工单分布</td><td>无投诉</td><td>icare 硬件问题 138 个（25 年 132 个）；硬件部无直接投诉，但智恒星质量表现引发市场/技服不满；P1/P2 共 21 个（25 年 15 个），<strong>同比上升 40%</strong></td><td>🟡</td></tr></table>
+<p><strong>总体</strong>：H2 至今未新增批次事故，提前拦截 7 起，智恒星新品上市后单体问题较多、已收敛。</p>
+<h3 id="sec-2-2">批次问题闭环明细（闭环率 7/9）</h3>
+<table><tr><th>问题/型号</th><th>根因</th><th>闭环周期</th><th>状态</th></tr><tr><td>TS79 风扇异常满转（5例）</td><td>供应商组装应力</td><td>约2月</td><td>✅ 9月闭环，未再出现</td></tr><tr><td>TS79 异常重启（10+例）</td><td>EMMC 寿命到期</td><td>约3月</td><td>✅ 11月闭环（软件包+召回换件+导入标准）</td></tr><tr><td>全光4.0 散热超温/噪声、光电混合缆成品率低（10+例）</td><td>施工交付不规范</td><td>约1月</td><td>✅ 11月闭环（交付模板+施工规范），待反馈质量提升数据</td></tr><tr><td>TS79-LC-12C-NE 异常重启（5例）</td><td>排查中，有规避方案</td><td>预计2月</td><td>🟡 软件新包客户验证中</td></tr><tr><td>RS6800-56CQ 端口突 down/up（2例）</td><td>未复现、未定根因</td><td>—</td><td>🔴 分析+温箱复测+供应商沟通，进行中</td></tr><tr><td>智恒星 POC：PD8 离线（光衰减）等（5例）</td><td>光路脏异物（已确认）；其余排查中</td><td>3月</td><td>🟡 进行中</td></tr><tr><td>会议主机 SI-WM20-AV 电源芯片烧毁（5例）</td><td>产测治具问题</td><td>约1.3月</td><td>✅ 完成，出厂不良率降为 0</td></tr><tr><td>RS6300-26Q 40G 光口异常（2例）</td><td>压接不到位</td><td>2月</td><td>✅ 召回+新生产流程规范已落实</td></tr><tr><td>TS79-MSU-M3-E RGMII 不适配</td><td>软硬件接口不适配</td><td>约1.5月</td><td>✅ 小批量前验证解决</td></tr></table>
+<h3 id="sec-2-3">场景化 / 多视角拦截</h3>
+<ul><li><strong>客户视角</strong>：全光4.0 优化客户安装环境+风扇调速策略，噪音诟病消除 — 已达成</li><li><strong>技服视角</strong>：智恒星交付培训+以全光4.0为模板的交付规范，2 个客户顺利交付 — 已达成</li><li><strong>生产视角</strong>：产测加严在新国产化框/智恒星落实，出问题项已覆盖 — 已达成</li></ul>
+</section>
+<section class="card" id="sec-3"><h2>二、供应 OKR 🟢</h2>
+<p><strong>O</strong>：确保下半年项目按计划完成，加快底层硬件适配开发周期，消除现网断货风险（重点型号：全光4.0 POF）。</p>
+<h3 id="sec-3-1">KR 达成明细</h3>
+<table><tr><th>供应维度</th><th>目标</th><th>达成情况</th><th>状态</th></tr><tr><td>在研项目-国产化澎湃框</td><td>进度偏差 3% 内</td><td>4 款开发中，部分环节延期（1 款待 48V2CQ 高速信号测试后投板、1 款 PCB 选厂谈价延 2 周），通过换 PCB 供应商、扣卡分离、板材打样前置提拉</td><td>🟡</td></tr><tr><td>加快缩短研发周期</td><td>整体周期减少、不延期</td><td>适配组不依赖 charter 前置适配（云程/高通WIFI8，加快2周）；自研 test_os 通用适配框架（加快2周）；AI 原理图审查+硬件测试落地</td><td>🟢</td></tr><tr><td>产能保障</td><td>不断供</td><td>无生产问题断供；全光4.0 解决焊接工序产能瓶颈（仅剩光眼图仪数量限制）；智恒星射频阈值完善，不良降至原来 1/3</td><td>🟢</td></tr><tr><td>替代料 PCN</td><td>提前 3 个月通知</td><td>无替代料断供；PCN 系统上线，39 个 PCN，2 个关键芯片变更均提前 3 个月获通知</td><td>🟢</td></tr></table>
+<p><strong>适配前置效果</strong>：国产化机框/蜂速远端模块 1~2 周、云程WIFI7 / 高通WIFI8 预研 2 周、AP 塑胶壳体快速开模缩短 15~20 天。</p>
+<p><strong>总体</strong>：项目进度达成，未出现批次断货事故。</p>
+</section>
+<section class="card" id="sec-4"><h2>三、降本 OKR 🟡</h2>
+<p><strong>O</strong>：安全降本，提升产品竞争力（不引入质量/供应风险器件）。圈定型号：智恒星、WIFI7 AP、框。</p>
+<h3 id="sec-4-1">KR 达成明细</h3>
+<table><tr><th>项目</th><th>目标</th><th>实际</th><th>状态</th></tr><tr><td>智恒星</td><td>组网成本下降 20%</td><td>已提供 1U 方案（中心基站降本 25%，依赖研发投入）；WIFI8 一分八方案应用医疗场景分担成本</td><td>🟡（1U方案暂不投入——损失主备高稳定性核心价值，待决策）</td></tr><tr><td>WIFI6+WIFI7 AP</td><td>内存存储涨价后整体涨幅控制 15% 以内</td><td>器件成本+14倍（12→166 元，内存单项 +144 元），整机成本涨幅 34%；经降 DDR/存储容量、换射频 PA、去硬狗等措施压至 <strong>23%</strong>，还差 8%</td><td>🟡</td></tr><tr><td>国产化澎湃框</td><td>与目标价偏差 &lt;3%，低于博通型号成本</td><td><strong>达成</strong>：主芯片+PCB+外围器件+结构全面降本，较博通<strong>降本 20%</strong>。明细：TS79-LC-24T18X-XD 降 24%、TS79-LC-48V2CQ-XE 降 35%、TS79-MU-M3-E 降 15%，均达成</td><td>🟢</td></tr></table>
+<h3 id="sec-4-2">关键举措进展</h3>
+<ul><li>吸顶 AP 去硬狗芯片：年降 20W，<strong>已落地</strong></li><li>UAP 去 2G FEM 改内置 IPA：预计 15W，讨论中（压涨幅的关键）</li><li>WIFI8 预研 32M nor flash 替代 128MB nand：方案可行、软件跑通，待 demo 板验证，单价可降 20 元（但内存单项已涨 144 元，替代省额远不足以压回 15% 内）</li><li>澎湃框结构降本：14.3W/年，1 项完成、2 项设计打样中</li></ul>
+<p><strong>总体</strong>：受供应涨价影响成本上升超预期，能力范围内抑制上涨 11%，总金额 50W+。</p>
+</section>
+<section class="card" id="sec-5"><h2>四、规划 OKR 🟡</h2>
+<p><strong>O</strong>：瞄准战略方向，在硬件技术上挖掘有竞争力的产品，助力产线战略目标成功。</p>
+<h3 id="sec-5-1">规划项目清单（10 项：硬件主导 7，已立项 5）</h3>
+<table><tr><th>产品线</th><th>项目</th><th>立项情况</th><th>进展</th></tr><tr><td>无线</td><td>射频天线性能场景化（主导）</td><td>已立项</td><td>华勤高密天线样品预研，11月下旬客户现场 POC；12月智恒星+棒状天线完成制造业场景验证</td></tr><tr><td>无线</td><td>WIFI8 全行业 AP（主导）</td><td>已立项</td><td>竞品分析与市场洞察完成；一期 2 款 27年7月发布，二期 6~7 款 27H2~28 发布</td></tr><tr><td>无线</td><td>智联星 WIFI8 EAP（主导）</td><td>已立项</td><td>各方评审完成，医疗事业部 11 月补充洞察</td></tr><tr><td>无线</td><td>国产化 WIFI7 梯队</td><td>已立项</td><td>云程本地化 WIFI7 套片转落地，覆盖吸顶/面板/室外/网关</td></tr><tr><td>交换机</td><td>智算交换机</td><td>已立项</td><td>立项 3 款（400G/200G/100G），明年 2 月发布；另立项 2 款高速光模块</td></tr><tr><td>无线</td><td>工业网关（主导）</td><td>进行中（预计12月）</td><td>规格+成本评估完成，11月下旬开评审会</td></tr><tr><td>交换机</td><td>下一代光（主导）</td><td>进行中（预计12月）</td><td>无源场景方案验证中（技术/供应/交付维护多维风险）</td></tr><tr><td>交换机</td><td>国产化低端接入梯队设计</td><td>进行中（预计11月）</td><td>市场洞察完成：8亿可参与市场、5000万因缺方案丢失；明确两大核心差距，进入策略选择与目标分解</td></tr><tr><td>交换机</td><td>AI 场景新硬件（主导）</td><td>进行中</td><td>持续洞察 CXL、超节点、企业 AI 部署等需求</td></tr><tr><td>无线</td><td>防爆 AP（主导）</td><td><strong>已暂停</strong></td><td>认证/成本/市场通路评估已完成；暂停原因：防爆场景经营风险无法消除</td></tr></table>
+</section>
+<section class="card" id="sec-6"><h2>五、组织能力 OKR（专项）🟡</h2>
+<p><strong>3 个 KR · 7 个 Action｜达成 1 · 有关注 2｜标准沉淀扎实，量化证据缺位</strong></p>
+<table><tr><th>KR</th><th>Action</th><th>结果</th><th>下一步</th></tr><tr><td>KR1 开发周期缩短 30-50%（🟡 有关注）</td><td>战略型预研前置</td><td>机制建立；蜂速/WiFi8 demo/云程 SDK 均在 charter 前启动并跑通</td><td>选 2 个项目做周期基线对比</td></tr><tr><td></td><td>快速开模新模式</td><td>可行性报告已出（成本模型+适用范围），因项目延期暂结项</td><td>随新项目重启试点</td></tr><tr><td>KR2 AI-Native 提效工具（🟡 有关注）</td><td>AI 原理图审核</td><td>09-25 网页端上线；10-24 s11/E2000S 实践；11-06 知识库上线</td><td>11-30 试点验证报告</td></tr><tr><td></td><td>信号自动化测试平台</td><td>09-30 完成需求评审与方案设计</td><td>11-30 原型与试点验证</td></tr><tr><td>KR3 研发质量质变（🟢 达成）</td><td>能力库与标准沉淀</td><td>器件级规范成标杆；风扇/电源/BOSA 标准发布；check 标准制定；SOP 在 48V 落地</td><td>能力库上线可检索形态</td></tr><tr><td></td><td>IPD 优化</td><td>10-30 刷新测试用例，11-01 起执行新标准；非自研拉高至自研标准</td><td>27-03 完成 IPD 资料归档审核</td></tr><tr><td></td><td>梯队建设与培训</td><td>月度运营会与培训常态化；10-22 安装手册培训；智联星培训模版成型</td><td>11-25 前完成外部专家首训</td></tr></table>
+</section>
+<section class="card" id="sec-7"><h2>六、年底冲刺 Top 风险</h2>
+<ol><li><strong>AP 降本未收口</strong>：涨幅 23% vs 目标 15%，差 8%；关键在 UAP 去 FEM 方案拍板与 WIFI8 nor flash 替代落地（单价 -20 元）。</li><li><strong>批次问题剩余 2 项疑难</strong>（RS6800 端口突 down、智恒星 POC 杂项）：根因未定，直接影响"零批次事故"年终验收。</li><li><strong>P1/P2 工单同比 +40%</strong>（15→21），智恒星质量表现引发市场/技服不满，需专项收敛并修复满意度。</li><li><strong>规划两项评审到期</strong>：工业网关（11月下旬评审会）、下一代光（12月）——决定已立项数能否从 5 冲 7。</li><li><strong>组织维度量化指标缺位</strong>：周期缩短、AI 工具实效均无度量口径，年底考核易失分，需尽快建基线对比。</li></ol>
+</section>
+<footer>生成于 Hermes · 数据以各线分册 md 为准</footer>
+</main>
+</div>
+</body>
+</html>

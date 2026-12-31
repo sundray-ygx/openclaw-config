@@ -1,0 +1,31 @@
+{
+  "name": "cospowers-micro-design",
+  "version": "3.0.6",
+  "description": "CoSpowers 3.0 lightweight micro-design workflow for Codex and Claude Code.",
+  "author": {
+    "name": "CoSpowers Team"
+  },
+  "keywords": [
+    "skills",
+    "micro-design",
+    "lightweight-design",
+    "patch",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Micro Design",
+    "shortDescription": "Create quality-gated designs for small changes",
+    "longDescription": "Run a lightweight micro-design workflow for small single-module changes with discovery, planning, execution, evaluation, and published handoff.",
+    "developerName": "CoSpowers Team",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Create a micro design for this small module change.",
+      "Evaluate the current micro design."
+    ]
+  }
+}

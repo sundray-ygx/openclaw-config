@@ -1,0 +1,7 @@
+{
+  "name": "cospowers-draft-solution",
+  "description": "CoSpowers 0-stage solution draft workflow from user-provided requirements, with confirmed solution brief and optional downstream references",
+  "version": "3.0.6",
+  "author": {"name": "CoSpowers Team"},
+  "keywords": ["skills", "draft-solution", "solution", "workflow"]
+}

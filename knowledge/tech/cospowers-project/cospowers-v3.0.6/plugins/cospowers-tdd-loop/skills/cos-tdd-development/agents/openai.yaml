@@ -1,0 +1,4 @@
+interface:
+  display_name: "CoSpowers TDD 开发"
+  short_description: "按冻结任务运行多层 TDD、证据闸门、中断恢复与最终报告流程"
+  default_prompt: "Use $cos-tdd-development to run the configured TDD workflow for this project."

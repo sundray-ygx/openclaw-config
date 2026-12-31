@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知乎预览｜Windows 无线走外网、有线走内网</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#fff;color:#121212;
+       font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+  .topbar{position:sticky;top:0;z-index:9;background:#fff;border-bottom:1px solid #f0f0f0}
+  .topin{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:18px;height:52px;padding:0 20px}
+  .logo{font-size:23px;font-weight:800;color:#0084ff;letter-spacing:-1.5px}
+  .srch{flex:1;max-width:400px;background:#f6f6f6;border-radius:999px;height:32px;
+        display:flex;align-items:center;padding:0 14px;font-size:13px;color:#a5a5a5}
+  .wbtn{margin-left:auto;background:#0084ff;color:#fff;border-radius:4px;font-size:14px;padding:6px 15px}
+  .page{max-width:760px;margin:0 auto;padding:26px 20px 60px}
+  .crumb{font-size:12px;color:#999;margin-bottom:14px}
+  .crumb a{color:#0084ff;text-decoration:none}
+  h1{font-size:30px;line-height:1.42;margin:6px 0 18px;letter-spacing:-.3px}
+  .author{display:flex;align-items:center;gap:11px;padding:0 0 18px;border-bottom:1px solid #f0f0f0}
+  .aav{width:40px;height:40px;border-radius:50%;flex:0 0 auto;
+       background:linear-gradient(135deg,#4facfe,#0084ff);color:#fff;
+       display:flex;align-items:center;justify-content:center;font-size:14px}
+  .aname{font-size:15px;font-weight:600}
+  .adesc{font-size:12px;color:#999;margin-top:3px}
+  .follow2{margin-left:auto;border:1px solid #0084ff;color:#0084ff;background:#fff;
+           border-radius:4px;font-size:13px;padding:5px 15px}
+  .content{margin-top:26px;font-size:17px;line-height:1.9;color:#121212}
+  .content p{margin:0 0 20px}
+  .content h3{font-size:21px;line-height:1.5;margin:40px 0 15px;font-weight:700}
+  .content strong{font-weight:700}
+  .content code{background:#f2f3f5;border-radius:4px;padding:1px 5px;font-size:.9em;
+                font-family:Consolas,Menlo,monospace;color:#0b5fc7}
+  .content pre{background:#f6f8fa;border:1px solid #eaecef;border-radius:8px;
+               padding:16px 18px;overflow:auto;margin:0 0 22px}
+  .content pre code{background:none;padding:0;color:#24292e;font-size:13.5px;line-height:1.75}
+  .content ul,.content ol{margin:0 0 20px;padding-left:26px}
+  .content li{margin:7px 0}
+  .content blockquote{margin:0 0 20px;padding:2px 0 2px 16px;
+                      border-left:4px solid #e6e6e6;color:#5b5b5b}
+  .content blockquote p{margin:0}
+  .tblwrap{overflow-x:auto;margin:0 0 22px}
+  .content table{border-collapse:collapse;width:100%;font-size:15px}
+  .content th{background:#f7f7f7;font-weight:600;text-align:left;color:#333;
+              border:1px solid #ebebeb;padding:9px 12px;white-space:nowrap}
+  .content td{border:1px solid #ebebeb;padding:9px 12px;vertical-align:top;line-height:1.75}
+  .content hr{border:0;border-top:1px solid #eee;margin:32px 0}
+  figure{margin:26px 0}
+  figure img{width:100%;display:block;border-radius:10px;border:1px solid #eee}
+  figcaption{font-size:13px;color:#999;text-align:center;margin-top:10px}
+  .foot{margin-top:46px;padding-top:20px;border-top:1px solid #f0f0f0;display:flex;gap:12px;align-items:center}
+  .fbtn{border:1px solid #e6e6e6;border-radius:999px;padding:8px 22px;font-size:14px;color:#555}
+  .fbtn.primary{background:#0084ff;border-color:#0084ff;color:#fff}
+  .legend{max-width:760px;margin:0 auto;padding:0 20px 46px;font-size:12px;color:#999;line-height:1.75}
+</style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="topin">
+      <span class="logo">知乎</span>
+      <div class="srch">搜索你感兴趣的内容</div>
+      <span class="wbtn">写文章</span>
+    </div>
+  </div>
+
+  <div class="page">
+    <div class="crumb"><a href="01-小红书预览.html">← 看小红书版</a></div>
+
+    <h1>如何让 Windows 的无线只走外网、有线只走内网，并且长期自动维持？</h1>
+
+    <div class="author">
+      <div class="aav">你</div>
+      <div>
+        <div class="aname">你的昵称</div>
+        <div class="adesc">把重复劳动自动化 · 双网卡 / 键鼠共享</div>
+      </div>
+      <div class="follow2">+ 关注</div>
+    </div>
+
+    <div class="content">
+<h3>0. 先说结论</h3>
+<p>一台机器同时接"上网出口"和"内网出口"时，想让它长期稳定，靠的不是"发现偏差就纠正"，而是三件事：</p>
+<ol><li><strong>语义层禁止</strong>：内网那块网卡在系统层面拒绝安装默认路由（<code>IgnoreDefaultRoutes = Enabled</code>），而不是装上了再删。</li><li><strong>幂等守护</strong>：一个每分钟运行、只在有差异时才动手的看护任务，把"策略"变成"持续事实"。</li><li><strong>有界兜底</strong>：上网出口真的不可用满 N 分钟，才允许内网出口临时接管；它一恢复立刻交还。</li></ol>
+<p>下面解释为什么"删路由"这条路走不通，以及这套东西怎么落地。</p>
+<h3>1. 场景与拓扑</h3>
+<p>先把前提说清楚，因为这套东西只在一种场景下成立。</p>
+<pre data-lang="text"><code>外网（互联网）
+   ↕  Wi-Fi
+笔记本（主控）· 开会、出差，拔了就走
+   ↕  USB 转网口
+单位内网 10.10.20.0/24
+   ↕  网线
+内网台式机（固定端）10.10.20.3
+
+共用键鼠：笔记本 ⇄ 内网台式机（Mouse without Borders · 15101），
+走的就是上面那根 USB 网线。</code></pre>
+<p>三个角色，缺一不可：</p>
+<ul><li><strong>笔记本是主控，也是唯一会移动的那台。</strong> 开会、出差要拔了就走，所以上外网只能靠 Wi-Fi，接内网只能靠一个 USB 转网口。</li><li><strong>内网台式机是固定端。</strong> 内网系统、只能在网内跑的工具都装在它上面，它不动；笔记本连内网，本质上是为了连上它。</li><li><strong>两台机器共用一套键鼠。</strong> 鼠标从笔记本滑到台式机，键盘跟着走——这条会话（15101）跑在内网网段上，也就是跑在那根 USB 网线上。</li></ul>
+<p>所以读者很具体：内外网物理隔离（或半隔离）的单位里，用"一台笔记本 + 一台内网机"办公的人——研发、测试、运维、驻场。他们的处境几乎一样：笔记本必须移动，内网必须固定，中间只有一根 USB 网线。</p>
+<p>在这个场景里，一天通常是这么过的：</p>
+<div class="tblwrap"><table><thead><tr><th>现象</th><th>当时的判断</th></tr></thead><tbody><tr><td>换个网、锁个屏、待机醒来，内外网就打架，得手动删路由、改度量</td><td>"Windows 的网络真难用"</td></tr><tr><td>锁屏回来网页打不开，得把 Wi-Fi 重连一遍</td><td>"路由器又抽风了？"</td></tr><tr><td>鼠标卡在屏幕边缘，键鼠共享断了，得手动点一下重连</td><td>"这软件有 bug 吧"</td></tr></tbody></table></div>
+<h3>2. 一个物理根因</h3>
+<p>这三件事看起来毫无关联，实际根因是一条链：<strong>USB 转有线网卡挂在一个共享 Hub 上，Hub 允许"省电关闭"，加上 Modern Standby 反复进出，每次唤醒都会让 USB 链路重新枚举一次</strong>。链路一断一续：</p>
+<ul><li>DHCP 重新走一遍，把网关重新写回配置；</li><li>Windows 于是重新给这块网卡安装一条 <code>0.0.0.0/0</code>；</li><li>这条默认路由的 <code>InterfaceMetric + RouteMetric</code> 比无线那条小，<strong>所有上网流量改走它</strong>；</li><li>而它根本不是上网出口 → 外网不通。</li><li>同时，键鼠共享的 TCP 会话（15101）也挂在链路上，链路一抖就断。</li></ul>
+<p>所以"锁屏后网断了"和"键鼠要手动重连"是<strong>同一个物理事件的两个后果</strong>，分开治永远治不干净。</p>
+<h3>3. 为什么常见解法都不行</h3>
+<div class="tblwrap"><table><thead><tr><th>做法</th><th>看起来</th><th>为什么失效</th></tr></thead><tbody><tr><td>手动 <code>route delete 0.0.0.0</code></td><td>立刻恢复正常</td><td>下次链路重置/续租/唤醒，DHCP 客户端会把网关重新装回来。<strong>这是每小时都可能发生的事</strong></td></tr><tr><td>写脚本定时删</td><td>自动化了</td><td>还是在跟 DHCP 赛跑。删掉到它重装之间有个窗口，窗口内流量已经错了</td></tr><tr><td>把有线的 <code>InterfaceMetric</code> 调大</td><td>无线的默认路由赢了</td><td>只是改了竞争结果。下次有人重置成"自动"，或有软件改优先级，立刻翻回去。而且那块网卡<strong>仍然握着一条默认路由</strong></td></tr><tr><td>在 DHCP 客户端里不填网关</td><td>理论上最干净</td><td>很多企业 DHCP 是统一推送选项的，客户端侧不一定能改；一旦 DHCP 服务器配置变化又会回来</td></tr><tr><td>内网访问只改 DNS / hosts</td><td>不涉及路由</td><td>内网是网段访问，不是域名解析问题，无效</td></tr></tbody></table></div>
+<p>关键认知：<strong>"删掉"是状态操作，"不安装"才是策略操作。</strong> 前者是永远追不上的一次性动作，后者是一劳永逸的约束。</p>
+<figure><img src="../03-配图/02-why-drift.png" alt="两条默认路由"><figcaption>图 1｜两条默认路由并存时，度量值小的那条赢</figcaption></figure>
+<h3>4. 正确的抽象：别想"有线/无线"，只想两个角色</h3>
+<p>网络方案如果按"有线/无线"来写，换一台机器就得重写——因为有的人有线通外网、无线通内网（反向配置完全合法）。</p>
+<p>所以抽象成两个<strong>角色</strong>：</p>
+<ul><li><strong>uplink</strong>：上外网的出口。特征的判据不是"无线"，而是"它现在有默认路由、能出公网"。</li><li><strong>corporate</strong>：走内网的出口。判据是"它自己的地址落在某个内网段里"。</li></ul>
+<p>然后守三条不变式：</p>
+<ol><li>默认路由只允许来自 uplink；</li><li>corporate 只承载声明的内网网段（示例：<code>10.20.0.0/16</code>、<code>10.30.0.0/16</code>、<code>10.40.0.0/16</code> …… 实际十几条）；</li><li>uplink 连续不可用满 N 分钟（我用 3 分钟），corporate 才接管默认路由；uplink 恢复立刻交还。</li></ol>
+<p>这套抽象的好处：配置里只描述"谁是谁、网关是啥、内网有哪些段"，脚本完全不关心物理介质。</p>
+<figure><img src="../03-配图/03-two-roles.png" alt="两个角色"><figcaption>图 2｜把网卡分成两个角色，规则就只剩三条</figcaption></figure>
+<h3>5. 机制一：语义层禁止安装默认路由</h3>
+<pre data-lang="powershell"><code># 让这块网卡不再安装/使用默认路由
+Set-NetIPInterface -InterfaceIndex 12 -AddressFamily IPv4 -IgnoreDefaultRoutes Enabled</code></pre>
+<p>效果（实测）：执行后，该接口上已存在的 <code>0.0.0.0/0</code> 会被撤掉；之后 DHCP 重连、链路重置、待机唤醒，都不再把它装回来。</p>
+<p>为什么它比"删路由"强，可以从路由表本身看出来。DHCP 装的默认路由是 <code>Protocol = NetMgmt</code>、只存在于 ActiveStore 里的临时条目；它由 DHCP 客户端的配置驱动，所以只要你"删"，下一次租约事件它就会"照配置重装"。而 <code>IgnoreDefaultRoutes</code> 改变的是<strong>接口策略本身</strong>，DHCP 客户端在这个接口上不再产生默认路由。</p>
+<p>一个坑：这个开关是<strong>按接口</strong>的，且 IPv4 / IPv6 分开。别只设了 IPv4 就以为万无一失。</p>
+<h3>6. 机制二：幂等守护，而不是"修复脚本"</h3>
+<p>策略设好之后还需要一个东西持续证明它成立：VPN 客户端、虚拟网卡驱动、系统更新都可能把它改掉。</p>
+<p>守护的形态：<strong>每分钟运行一次的计划任务，先读状态、再和期望比对、只在有差异时才动手</strong>。</p>
+<p>两个细节值得抄：</p>
+<p><strong>（1）状态签名去重。</strong> 每轮把观测到的状态拼成一个字符串（<code>corporate=...;ip=...;metric=10/Disabled;ignore=Enabled;uplink=up;routes=...</code>），和上一次落盘的签名比较，相同就一个字都不写。这样一个每分钟跑的任务，日志只记录"变化"，一年也不会滚爆。</p>
+<p><strong>（2）失败要有可读的出口。</strong> 需要权限的操作失败时不要静默 <code>continue</code>，而是写一行带原因和命令输出的日志。判断"守护是不是真在跑"也不要依赖任务状态字段——让任务每分钟写一个心跳时间戳文件，看它的修改时间，这个信号最可靠（下面坑表第 3 条会解释为什么）。</p>
+<h3>7. 机制三：3 分钟去抖，不要用内存计时</h3>
+<p>"uplink 不可用多久才接管"这个判断，如果放在脚本内存里，脚本一重启计数就丢了。正确做法是落一个时间戳文件：</p>
+<div class="tblwrap"><table><thead><tr><th>观测</th><th>动作</th></tr></thead><tbody><tr><td>uplink 可用，且时间戳文件存在</td><td>删除文件，日志一行"恢复"，路由交还</td></tr><tr><td>uplink 不可用，文件不存在</td><td>写当前时间，进入宽限期</td></tr><tr><td>uplink 不可用，文件存在但未满 3 分钟</td><td>什么都不做</td></tr><tr><td>uplink 不可用，文件存在且已满 3 分钟</td><td>给 corporate 装默认路由（接管）</td></tr></tbody></table></div>
+<p>接管这一步有个容易漏掉的顺序问题。<code>IgnoreDefaultRoutes = Enabled</code> 的作用是"这个接口上的默认路由不参与转发"——它不区分是 DHCP 学来的还是你手动加的。所以接管时<strong>必须先把开关临时放开</strong>：</p>
+<pre data-lang=""><code>1) Set-NetIPInterface ... -IgnoreDefaultRoutes Disabled
+2) route.exe add 0.0.0.0 mask 0.0.0.0 10.10.20.1 metric 900
+3) uplink 恢复后：route delete，再改回 Enabled</code></pre>
+<p>改回 <code>Enabled</code> 之后，系统自己会把这条路由撤掉，但显式删一次更干净（见下面坑表第 2 条的同类问题）。</p>
+<p>用 <code>route.exe</code> 而不是 <code>New-NetRoute</code>，原因见坑表第 2 条。metric 给得足够大（我写了 900），是为了让 uplink 一恢复、它的正常默认路由立刻重新赢，不必等脚本删——恢复应该是<strong>无感</strong>的，而不是"先断一下再切回来"。</p>
+<p>如果 uplink 本身是 Wi-Fi（我这边就是），还有一层要处理：它可能不是"抖一下"，而是真的掉线（认证失败、走出覆盖范围）。这一层的顺序是"先把自己弄回来，再考虑要不要接管"：</p>
+<div class="tblwrap"><table><thead><tr><th>uplink 状态</th><th>动作</th></tr></thead><tbody><tr><td>网卡被禁用</td><td>先重新启用，下一轮再连</td></tr><tr><td>未连接 / 没拿到地址</td><td><code>netsh wlan connect</code> 连回指定 SSID，冷却 2 分钟</td></tr><tr><td>连回且拿到地址</td><td>同一轮里撤掉接管、把默认路由交还，日志一行 <code>uplink usable again</code></td></tr></tbody></table></div>
+<p>冷却的道理和上面一样：密码错或 AP 拒绝时，不能每分钟狂连刷日志。这层保活还有个前提——内网网卡必须在位、地址在声明的网段内；内网网卡拔掉时整个守护会先返回，保活也不会跑（见第 12 节）。</p>
+<figure><img src="../03-配图/04-grace.png" alt="去抖与键鼠看护"><figcaption>图 3｜3 分钟去抖时间线，以及键鼠为什么要两层看护</figcaption></figure>
+<h3>8. 机制四：键鼠共享为什么必须"两层看护"</h3>
+<p>键鼠共享（Mouse without Borders）在 Windows 上由两部分组成：一个 Windows 服务 + 一个桌面进程。这两者必须由<strong>不同身份</strong>看护：</p>
+<div class="tblwrap"><table><thead><tr><th>看护对象</th><th>运行身份</th><th>原因</th></tr></thead><tbody><tr><td>服务（<code>MouseWithoutBordersSvc</code>）</td><td>SYSTEM 计划任务</td><td>服务是全局对象，SYSTEM 有权限启停</td></tr><tr><td>桌面进程（<code>MouseWithoutBorders.exe</code>）</td><td>当前登录用户的计划任务</td><td>桌面程序必须在交互会话里启动；SYSTEM 启动会跑到 Session 0，看不见也连不上</td></tr></tbody></table></div>
+<p>判断"要不要重启"也有讲究，不能只看进程在不在：</p>
+<ul><li>服务：停了 <strong>且</strong> 没有任何已建立的 15101 会话 <strong>且</strong> 距上次尝试超过冷却（我用 10 分钟）→ 启动。加冷却是因为这个软件会把自己服务停掉，没冷却会变成每分钟刷日志。</li><li>进程：不在就启动；在但<strong>没有任何已建立会话</strong>时重启，冷却 15 分钟，避免跟用户自己的操作打架。</li></ul>
+<p>"进程在但连接死了"才是"需要手动重连"的真正来源，只做"进程存活检查"是治不好的。</p>
+<h3>9. 可移植：一个 JSON，六个命令</h3>
+<p>整套东西被收敛成一个包：所有机器相关的<strong>事实</strong>放在一个 JSON 里（谁是 uplink、谁是 corporate、网关、内网网段、键鼠参数、电源加固项），脚本只做逻辑。</p>
+<p>六个命令：</p>
+<div class="tblwrap"><table><thead><tr><th>命令</th><th>作用</th></tr></thead><tbody><tr><td><code>probe</code></td><td>只读探测本机网卡/地址/路由/USB 供电/会话，并打印可直接粘贴的配置段</td></tr><tr><td><code>status</code></td><td>逐项体检，输出 <code>OK/WARN/FAIL</code> 与退出码 0/1/2</td></tr><tr><td><code>apply</code></td><td>立刻执行一次策略（不用等下一分钟）——这就是"切回来"按钮</td></tr><tr><td><code>install</code></td><td>校验配置 → 加固 → 注册任务 → 注销旧任务 → 用心跳证明任务真的跑起来了</td></tr><tr><td><code>uninstall</code></td><td>注销任务、复位开关；<strong>保留</strong>持久路由（那是业务配置，误删代价大）</td></tr><tr><td><code>test -Scenario uplink-down</code></td><td>演练：临时禁用 uplink，验证宽限期→接管→交还，结束后自动恢复</td></tr></tbody></table></div>
+<p><code>test</code> 那个演练有个小技巧：不用真等 3 分钟——把"uplink 掉线起始时间戳"倒拨到 3 分钟前，下一轮守护就会进入接管分支，验证完再恢复网卡。整个过程可在十几秒内完成，而且不需要改任何代码。</p>
+<p>配置长这样（已脱敏）：</p>
+<pre data-lang="jsonc"><code>{
+  "machines": {
+    "MY-PC": {
+      "role": "master",
+      "uplink": {
+        "match": { "mediaType": "802\\.11" },
+        "usability": { "needAddress": true, "needDefaultRoute": true },
+        "reconnect": {
+          "enabled": true,
+          "ssid": "corp-wifi",
+          "cooldownMinutes": 2,
+          "enableIfDisabled": true
+        }
+      },
+      "corporate": {
+        "match": { "interfaceDescription": "ASIX|AX88772|AX88179" },
+        "addressPrefix": "10.10.20.",
+        "gateway": "10.10.20.1",
+        "interfaceMetric": 10,
+        "forbidDefaultRoute": true,
+        "takeover": { "enabled": true, "graceMinutes": 3 },
+        "routes": ["10.20.0.0/16", "10.30.0.0/16", "10.40.0.0/16"]
+      },
+      "inputSharing": {
+        "tool": "MouseWithoutBorders",
+        "peerAddress": "10.10.20.3",
+        "port": 15101,
+        "service": "MouseWithoutBordersSvc",
+        "process": "MouseWithoutBorders",
+        "restartDeadSession": true,
+        "processCooldownMinutes": 15
+      }
+    }
+  }
+}</code></pre>
+<p>注意 <code>match</code> 用的是网卡的 <code>PhysicalMediaType</code> / <code>InterfaceDescription</code> 正则，<strong>不是</strong>显示名。Windows 上同一台机器可能同时有 <code>以太网</code>、<code>以太网 4</code>（VPN 虚拟网卡）、<code>WLAN</code>，编号还会随插拔顺序变，按显示名匹配的脚本早晚会改错网卡。</p>
+<h3>10. 证据</h3>
+<p>体检输出（脱敏后）：</p>
+<pre data-lang=""><code>corporate NIC      OK    10.10.20.8  ifIndex 12
+uplink             OK    192.0.2.60  default -&gt; 192.0.2.1
+wifi auto-connect  OK    enabled (ssid corp-wifi), last attempt 12 min ago
+metric             OK    10/Disabled
+default isolate    OK    IgnoreDefaultRoutes=Enabled, corporate has no default route
+corporate routes   OK    11/11 via 10.10.20.1
+network guard      OK    heartbeat 0 min ago
+session guard      OK    heartbeat 1 min ago
+input session      OK    10.10.20.8 -&gt; 10.10.20.3:15101
+peer reachable     OK    10.10.20.3:15101 tcp open
+
+verdict: OK   (broken 0, warn 0)</code></pre>
+<p>另一条更容易被忽略的证据：<strong>装好之后守护每分钟都在跑，但日志一行都没新增</strong>。因为"没有差异就不写"——这正是幂等守护该有的样子。反过来说，如果每分钟都有日志，说明它在反复修同一个问题，那才是真的要排查。</p>
+<h3>11. 九个真实踩到的坑</h3>
+<div class="tblwrap"><table><thead><tr><th>#</th><th>坑</th><th>为什么会遇到</th><th>怎么绕</th></tr></thead><tbody><tr><td>1</td><td><code>Unregister-ScheduledTask</code> 卡死数分钟</td><td>删除一个"每分钟都在运行"的任务时，它会等待运行中的实例结束。实测一次卡了 4 分钟以上</td><td>一律改用 <code>schtasks /delete /f</code>，它杀实例、立即返回。<code>Get-ScheduledTask</code> 同样可能在任务运行时被 CIM 阻塞，需要读任务信息就放进带超时的作业里</td></tr><tr><td>2</td><td><code>New-NetRoute -PolicyStore PersistentStore</code> 报 <code>Invalid parameter</code></td><td>要加的前缀与网卡自身网段重叠（网卡在 <code>10.10.20.0/24</code>，却要加 <code>10.0.0.0/16</code>）</td><td>改用 <code>route.exe -p add &lt;dest&gt; mask &lt;mask&gt; &lt;gw&gt; metric &lt;n&gt;</code>，掩码自己按前缀算</td></tr><tr><td>3</td><td>非提权看不到 SYSTEM 计划任务</td><td><code>schtasks /query</code> 返回"拒绝访问"，<code>Get-ScheduledTask</code> 返回空。很容易误判成"任务没装"</td><td>判断守护存活看<strong>心跳文件的修改时间</strong>，不看任务列表</td></tr><tr><td>4</td><td>PowerShell 5.1 把无害的 stderr 变成致命错误</td><td><code>$ErrorActionPreference = 'Stop'</code> 下，原生命令只要往 stderr 写一行（哪怕只是打印用法提示），就会被包装成终止性错误</td><td>所有原生命令走一个统一封装：内部临时把偏好设为 <code>Continue</code>，自己取退出码</td></tr><tr><td>5</td><td>无 BOM 的 <code>.ps1</code> 里写中文导致乱码或语法错误</td><td>PS 5.1 用系统 ANSI 代码页解码无 BOM 脚本</td><td>脚本源码只用 ASCII，中文只放在配置（读写时显式 UTF-8）和文档里</td></tr><tr><td>6</td><td>网卡显示名会变</td><td>同一台机器上 <code>以太网</code>（物理）、<code>以太网 4</code>（VPN 虚拟）、<code>WLAN</code> 并存；换 USB 口后编号也会变</td><td>按 <code>InterfaceDescription</code> / <code>PhysicalMediaType</code> 正则匹配，永远不按别名</td></tr><tr><td>7</td><td>计划任务每隔一段时间闪一下 PowerShell 黑框</td><td>任务以交互式令牌运行 <code>powershell.exe</code>，控制台窗口是 conhost 在<strong>进程启动时</strong>就创建的；<code>-WindowStyle Hidden</code>、<code>-NonInteractive</code>、任务设置里的 <code>Hidden</code> 都只能"事后隐藏"，遮不住那一下（SYSTEM 任务跑在 Session 0，所以不闪）</td><td>动作改成 <code>wscript.exe //B //Nologo RunHidden.vbs "powershell.exe" ...</code>，VBS 里 <code>WScript.Shell.Run(cmd, 0, True)</code>。<code>wscript</code> 是 GUI 子系统程序、自身没有控制台，子进程以 <code>SW_HIDE</code> 创建；<code>True</code> 表示等待子进程，保留任务的"单实例"语义</td></tr><tr><td>8</td><td>演练判定"已恢复"用固定等待，报假失败</td><td>原来禁用网卡后固定等 6 秒就断言，但 Wi-Fi 重新关联实测约 20 秒，慢的时候要一分多钟</td><td>恢复阶段改成每 5 秒跑一次策略、最多轮询 120 秒，直到"uplink 可用且有线已隔离"同时成立；演练期间还要<strong>在内存里</strong>临时关掉 WiFi 保活，否则"网卡被禁用就重新启用"会把刚禁用的网卡打开，宽限期与接管两步永远不成立</td></tr><tr><td>9</td><td>目录改名之后两个计划任务悄悄失效</td><td>任务动作里硬编码了绝对路径 <code>...\Tools\NetSwitchKit\scripts\NetSwitch.ps1</code>。改名后任务照常按时触发，但每次都 <code>LastTaskResult=-196608</code>（<code>0xFFF30000</code>，动作无法启动），<code>state</code> 里的心跳随之冻结</td><td>心跳超过 3 分钟不更新时，<strong>第一步</strong>比对任务动作路径和实际目录名是否逐字一致，第二步才看脚本。留副本用复制，不要重命名目录</td></tr></tbody></table></div>
+<p>这九条里，第 1 条和第 3 条最容易浪费时间：一个让安装器静默卡死，一个让你误以为没装上。第 9 条最阴——它的症状和"守护在跑但什么都不做"完全一样，我先怀疑了脚本，实际是任务路径失效。</p>
+<h3>12. 边界（不适用的情况，先说清楚）</h3>
+<ul><li><strong>只有一块网卡</strong>：不需要这套，收益为零。</li><li><strong>两块网卡在同一网段</strong>：本方案的模型是"两个不同出口"，同网段场景不成立，路由可能互相覆盖。</li><li><strong>内网依赖动态路由协议</strong>（OSPF/BGP 等）：本方案只维护静态路由。</li><li><strong>内网地址不在声明的网段里</strong>：脚本会记录 <code>address=out-of-subnet</code> 后直接返回，不强行加路由——网段不对时硬加只会制造黑洞。同理，内网网卡不在位或地址不在声明网段时，WiFi 掉线重连和键鼠服务看护也一并跳过，不会在一块"不存在"的内网旁边乱动网络。</li><li><strong>Wi-Fi 保活只能连"已保存的 SSID"</strong>：<code>netsh wlan connect</code> 依赖系统里已有的无线配置文件。SSID 没存过、密码改过、AP 主动拒绝，这层都救不回来，日志里只会留下 <code>join ... FAILED</code>，要人工处理。</li><li><strong>不碰没有声明的网卡</strong>，包括第三方零信任/ VPN 客户端注入的路由。</li><li><strong>不替代键鼠软件的配对</strong>：首次配对仍需在界面上做一次。</li></ul>
+<h3>13. 资源</h3>
+<p>完整方案（配置模板、15 个坑的清单、18 项体检输出样式、落地步骤）我整理成了资料包；代码是配置驱动的单个入口，换机器只改 JSON。</p>
+<p>需要的在评论区说一声，或者直接看仓库里的 <code>README</code>。</p>
+    </div>
+
+    <div class="foot">
+      <div class="fbtn primary">▲ 赞同 1.2 万</div>
+      <div class="fbtn">分享</div>
+      <div class="fbtn">收藏</div>
+      <div class="fbtn">喜欢</div>
+    </div>
+  </div>
+
+  <div class="legend">
+    预览说明：顶部导航、作者信息、赞同数为示意；标题与正文从
+    <code>02-知乎长文.md</code> 的「二、正文」自动转换，图片引用 <code>03-配图/*.png</code> 原图。
+  </div>
+</body>
+</html>

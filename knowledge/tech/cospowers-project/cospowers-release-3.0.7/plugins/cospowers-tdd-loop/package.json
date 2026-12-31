@@ -1,0 +1,10 @@
+{
+  "name": "cospowers-tdd-loop-contracts",
+  "private": true,
+  "version": "3.3.11",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "doctor": "node scripts/doctor.js",
+    "validate": "node --check scripts/tdd_paths.js && node --check scripts/level_manager.js && node --check scripts/l1_task_manager.js && node --check scripts/l1_task_gate.js && node --check scripts/get_ext_skill.js && node --check scripts/doctor.js && node --check scripts/write_technical_failed.js && node --check scripts/run_sibling_gate.js && node --check skills/cos-tdd-init/scripts/init_project.js && node --check skills/cos-code-review/scripts/source_identity.js && node --check skills/cos-code-review/scripts/review_scope.js && node --check skills/cos-code-review/scripts/subrepos.js && node --check scripts/validate_tasks.js && node --check scripts/validate_execute_context.js && node --check scripts/prepare_execute_context.js && node --check scripts/validate_execute_result.js && node --check scripts/validate_coding_execution_result.js && node --check scripts/validate_test_execution_result.js && node --check scripts/derive_execute_brief.js && node framework/bin/pev doctor && node framework/bin/pev stage-lint --stage-dir stages && node --test tests/*.test.js"
+  }
+}

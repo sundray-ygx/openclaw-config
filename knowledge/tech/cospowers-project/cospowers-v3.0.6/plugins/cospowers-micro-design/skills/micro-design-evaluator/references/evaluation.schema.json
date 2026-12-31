@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "micro-design-evaluation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "status",
+    "score",
+    "grade",
+    "reviewRounds",
+    "contentRevision",
+    "scan",
+    "redlines",
+    "dimensions",
+    "findings"
+  ],
+  "properties": {
+    "status": { "enum": ["passed", "failed"] },
+    "score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "grade": { "enum": ["A", "B", "C", "D", "F"] },
+    "reviewRounds": { "type": "integer", "minimum": 1, "maximum": 3 },
+    "contentRevision": { "type": "integer", "minimum": 0 },
+    "specPath": { "type": "string", "minLength": 1 },
+    "scan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mechanicalCheck", "requiredRuleCount", "completedRuleIds"],
+      "properties": {
+        "mechanicalCheck": { "enum": ["passed", "failed"] },
+        "requiredRuleCount": { "const": 18 },
+        "completedRuleIds": {
+          "type": "array",
+          "minItems": 18,
+          "maxItems": 18,
+          "uniqueItems": true,
+          "items": { "type": "string", "pattern": "^MD-RULE-(0[1-9]|1[0-8])$" }
+        }
+      }
+    },
+    "redlines": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "triggered", "evidence"],
+        "properties": {
+          "id": { "enum": ["R1", "R2", "R3", "R4"] },
+          "triggered": { "type": "boolean" },
+          "evidence": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "changeDetailPrecision",
+        "impactCompleteness",
+        "testCaseExecutability",
+        "anchorConservation",
+        "aiNativeDocQuality"
+      ],
+      "properties": {
+        "changeDetailPrecision": { "$ref": "#/$defs/dimension" },
+        "impactCompleteness": { "$ref": "#/$defs/dimension" },
+        "testCaseExecutability": { "$ref": "#/$defs/dimension" },
+        "anchorConservation": { "$ref": "#/$defs/dimension" },
+        "aiNativeDocQuality": { "$ref": "#/$defs/dimension" }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "severity", "route", "location", "summary", "evidence"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^ISSUE-[0-9]{3,}$" },
+          "severity": { "enum": ["Critical", "Error", "Warning"] },
+          "route": { "enum": ["execute_repair", "user_decision"] },
+          "dimension": {
+            "enum": [
+              "changeDetailPrecision",
+              "impactCompleteness",
+              "testCaseExecutability",
+              "anchorConservation",
+              "aiNativeDocQuality"
+            ]
+          },
+          "ruleId": { "type": "string", "pattern": "^MD-RULE-(0[1-9]|1[0-8])$" },
+          "location": { "type": "string", "minLength": 1 },
+          "summary": { "type": "string", "minLength": 1 },
+          "evidence": { "type": "string", "minLength": 1 },
+          "affectedAnchors": {
+            "type": "array",
+            "items": { "type": "string", "pattern": "^MD-[0-9]{3,}$" }
+          },
+          "decisionOptions": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "minLength": 1 }
+          },
+          "recommendation": { "type": "string", "minLength": 1 },
+          "choiceImpact": { "type": "string", "minLength": 1 }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "route": { "const": "user_decision" } }, "required": ["route"] },
+            "then": { "required": ["decisionOptions", "recommendation", "choiceImpact"] }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "dimension": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["weight", "score"],
+      "properties": {
+        "weight": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+        "score": { "type": "number", "minimum": 0, "maximum": 100 },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

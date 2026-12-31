@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Native 建设全景及产线进展汇报</title>
+<style>
+  body{font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;margin:0;background:#f5f6fa;color:#222}
+  .wrap{max-width:2240px;margin:0 auto;padding:24px}
+  h1{font-size:22px;margin:0 0 4px}
+  .sub{color:#888;font-size:12px;margin-bottom:16px;line-height:1.7}
+  h2{font-size:18px;margin:28px 0 8px;border-left:4px solid #3b6fe0;padding-left:10px}
+  h3{font-size:15px;margin:20px 0 8px}
+  p{line-height:1.7;font-size:13px}
+  ul{line-height:1.7;font-size:13px}
+  .summary-card{border:1px solid #e8923b;background:#fff7ec;border-radius:8px;padding:12px 16px;font-size:13px;margin-bottom:16px;line-height:1.8}
+  .status-done{color:#1d8a3a;font-weight:600}
+  .status-doing{color:#b8860b;font-weight:600}
+  .status-pending{color:#c0392b;font-weight:600}
+  details{margin:16px 0;border:1px solid #c9cede;border-radius:8px;background:#fff;overflow:hidden}
+  details>summary{padding:12px 16px;background:#dbe4f4;font-weight:600;font-size:14px;cursor:pointer;list-style:auto}
+  details>summary:hover{background:#cbd8ef}
+  details[open]>summary{border-bottom:1px solid #c9cede}
+  .mgktip{padding:10px 16px;font-size:13px;line-height:1.8;background:#f4f6fb;border-bottom:1px solid #c9cede}
+  .mgktip b{color:#1d3f8f}
+  table{width:100%;border-collapse:collapse;background:#fff;font-size:11.5px}
+  th,td{border:1px solid #c9cede;padding:6px 8px;vertical-align:top;text-align:left;line-height:1.55}
+  thead th{background:#dbe4f4;font-weight:600;white-space:nowrap}
+  td.hd{background:#f4f6fb;font-weight:600;white-space:nowrap}
+  .mkt-title{white-space:nowrap}
+  .small{font-size:10.5px}
+  pre.quote{background:#f7f8fa;border:1px solid #e3e6ec;border-left:3px solid #3b6fe0;padding:10px 12px;border-radius:4px;font-size:11.5px;color:#444;line-height:1.6;overflow:auto}
+  .rule{border:1px solid #e8923b;background:#fff7ec;color:#b35a00;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:16px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>AI-Native 建设全景及产线进展汇报</h1>
+  <div class="sub">来源：okr-new/AI-Native 建设全景及产线进展汇报-new.md（2026-08-19 生成）｜表格已按整页宽度展示，无横向滚动条</div>
+
+  <h2>一、现状总览</h2>
+  <p>当前缺少完整 AI-Native 全景视图，各产线围绕自身 OKR 开展 AI 基建，产出均为零散具体事项，缺少统一成熟度汇总</p>
+  <p><b>分两阶段推进</b></p>
+  <ul>
+    <li><b>7月底至8月中</b>：提高认知，基建优先，在各个产线项目上试点，解决障碍，不做全维度评估
+      <ul>
+        <li>聚焦 AI 工程化能力单点突破，先把底座跑通能用，直接做为抓手；</li>
+        <li>借鉴 sxf AI-Native 具体业务场景进展，与自身产线 AI-Native 分析偏差多少，对齐目标和方向，输出改造周期和计划</li>
+        <li>在业务真实项目中试点，解决障碍并暴露其它维度短板，再逐步补齐，目标拿到真实提效</li>
+      </ul>
+    </li>
+    <li><b>下一阶段：体系化评估</b>
+      <ul>
+        <li>底座跑通后，用 6 维成熟度标尺，完成全产线盘点，输出完整 AI‑Native 全景图，进一步明确各产线等级、短板、行动计划</li>
+      </ul>
+    </li>
+  </ul>
+
+  <div class="summary-card">
+    <b>核心标尺：</b>6 大能力维度，L1~L4 成熟度分级（见附录），分别为：AI‑Native 覆盖度、AI 关键环节提效、AI 工程化建设、质量控制能力、合规与成本治理、交付与业务成果。
+  </div>
+
+  <h2>二、当前各个产线 AI Native 进展</h2>
+  <p><b>现状：</b>各产线零散开展 AI 基建，单点尝试多，资产分散在个人，缺少统一底座、统一流程、统一评估；尚未形成完整全景视图。</p>
+  <p><b>策略：</b>不追求 6 个维度同时齐头并进，优先把 AI 工程化建设底座落地，让团队具备可运行的 AI 研发基础能力；有了能力和认知，并在项目上试点后，补齐覆盖度、质量、合规、交付等维度的缺口。</p>
+  <p><b>目标：</b>先把底座用起来拿到真实提效，再做全维度体系评估，输出全景图。</p>
+
+  <h3>各产线当前成熟度评级（6 维×L1~L4）</h3>
+  <table>
+    <thead>
+      <tr><th>产线</th><th>当前成熟度</th><th>最强维度</th><th>最弱维度</th><th>关键依据</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="hd">前端（NMC-UED）</td>
+        <td>L2 底座打磨期</td>
+        <td>AI工程化（demo平台+VUE/EXT工作流跑通）</td>
+        <td>质量控制（门禁/设计/组件规范均未开始，L1）</td>
+        <td>全链路未贯通，质量门禁全部"未开始"</td>
+      </tr>
+      <tr>
+        <td class="hd">SW（HCI价值联动）</td>
+        <td>L2→L3 过渡期</td>
+        <td>AI工程化（L3：工作空间+CI/CD门禁已跑通，TDD-Loop黑灯达成）</td>
+        <td>质量控制（机制已建，但AI输出设计/代码质量待验证）</td>
+        <td>端到端≥50%是9-12月目标，尚未落地</td>
+      </tr>
+      <tr>
+        <td class="hd">NMC（支撑类）</td>
+        <td>L2 底座打磨期</td>
+        <td>关键环节提效（L3：定制100%、配置下发172%、磁盘清理118%）</td>
+        <td>质量控制（AI输出质量待验证/不规范）</td>
+        <td>4条中提效量化数据最实，cospower干线跑通、知识库基本完成，但质量输出未达标准</td>
+      </tr>
+      <tr>
+        <td class="hd">AP（AI Coding全流程）</td>
+        <td>L2 底座打磨期</td>
+        <td>AI工程化/质量（知识库+AI评审+根因分析已铺开）</td>
+        <td>交付（编译/联调skill缺失阻塞tdd-loop，全流程未贯通）</td>
+        <td>知识库效果量化（准确率100%、token降33%），但被关键skill缺口卡住</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ======= 前端 ======= -->
+  <details open>
+    <summary>前端：AI Native建设与前后端融合</summary>
+    <div class="mgktip">当前成熟度：<b>L2（底座打磨期）</b>｜最强：AI工程化（demo平台+VUE/EXT工作流已跑通）｜最弱：质量控制（门禁/设计规范未开始，L1）</div>
+
+    <p style="padding:10px 16px;margin:0"><b>代表：</b>NMC-UED<br><b>目标：</b>对齐 sxf UEDC AI Native建设，通过Demo平台实现黑灯开发，快速交付</p>
+
+    <h3 style="padding:0 16px">里程碑1：搭建demo平台部署成功</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>demo平台搭建和部署；接入AI CSC；仓库地址：<span class="small">https://git.sangfor.com/15264/open-design</span>，部署咨询陈锐15264</td>
+          <td>资源环境问题：部署环境、AI大模型问题；工程效能部协助搭建部署</td>
+          <td>demo平台搭建部署成功 2026‑8‑6</td>
+          <td class="hd">孙若淮</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>Webui代码部署到平台；验收标准：能够对话响应</td>
+          <td>联调风险：git仓库问题；node版本兼容问题</td>
+          <td>完成Webui代码部署到平台达成对话响应 2026‑8‑10</td>
+          <td class="hd">彭依岳</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>适配VUE框架开发工作流，并跑通一个示例；验收标准：VUE配置页面可以黑盒跑通；参考仓库：<span class="small">https://git.sangfor.com/uedc/architecture/skills</span></td>
+          <td>质量风险</td>
+          <td>VUE页面跑通示例，涉及核心skill改造和适配 2026‑8‑12</td>
+          <td class="hd">黄涛</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>适配EXT框架开发工作流，并跑通一个示例</td>
+          <td>&nbsp;</td>
+          <td>EXT页面跑通示例 2026‑8‑14</td>
+          <td class="hd">黄涛</td>
+          <td class="status-done">已完成</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑2：打磨demo平台</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>非复杂组件的需求页面，可以达到demo可以黑盒跑；AI基建完善；规划转设计的skill(prd‑design‑code)适配（已完成）；1）通用skill新增NMC产品线菜单结构；2）新增两条通用表单方法（顶部启用锁喝弹窗内多分组导航）；3）写了我们的业务skill，目前细化了认证配置模块的</td>
+          <td>&nbsp;</td>
+          <td>出适配方案和计划2026‑8‑12</td>
+          <td class="hd">黄涛</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>通用skill(prd‑design‑code)；知识库新增NMC业务线【0.5d】；提炼模板</td>
+          <td>&nbsp;</td>
+          <td>知识库新增NMC业务线【0.5d】，提炼模板</td>
+          <td class="hd">刘秋兰</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>NMC业务skill(nmc‑business‑design)；1）搭建系统整体业务框架，梳理整体判断逻辑【1d】；2）重要模块细化业务、提炼子判断逻辑：认证配置【2d】、SD‑ WLAN【1.5d】、SD‑ LAN【2d】、SD‑ WAN【1d】、SD‑Iot【0.5】；3）后续优化：对象定义【1d】、安全配置【1d】、平台管理【1d】、全网感知【1d】、灵眸驾驶舱【2d】</td>
+          <td>&nbsp;</td>
+          <td>搭建系统整体业务框架，梳理整体判断逻辑【1d】2026‑8‑14；认证配置【2d】2026‑8‑17；SD‑ LAN【2d】2026‑8‑20；SD‑Iot【0.5】2026‑8‑21；其余模块按工时排期</td>
+          <td class="hd">刘秋兰</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>持续跟踪规划输入的需求质量，是否符合demo规范要求</td>
+          <td>&nbsp;</td>
+          <td>持续跟踪</td>
+          <td class="hd">孙若淮</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>发布和分享链接功能；分享链接功能‑‑平台上已支持；发布（打包mock）‑‑优先级低不影响使用</td>
+          <td>&nbsp;</td>
+          <td>分享链接已支持，发布打包mock优先级低暂不处理</td>
+          <td class="hd">彭依岳</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>代码导出和查看文件</td>
+          <td>&nbsp;</td>
+          <td>平台导出代码文件 2026‑8‑10 已完成</td>
+          <td class="hd">彭依岳</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>智能mock；‑新增页面可以做到增删改查交互智能显示；index.db方案‑‑优先级低</td>
+          <td>&nbsp;</td>
+          <td>当前效果调优 2026‑8‑19；index.db方案优先级低</td>
+          <td class="hd">彭依岳</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑3：提升出码准确率70‑80% 提升到平均90%</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>建设门禁：1.待补齐设计规范checklist；2.组件使用规范checklist；参考：<span class="small">http://ui.sangfor.com.cn/studio/project_c4ff4952‑3ed2‑4f5d‑8572‑83a62354ee11/ws‑1785921724642‑kt676g</span></td>
+          <td>进度风险</td>
+          <td>初步补齐Vue页面相关的设计规范checklist 2026‑8‑21；初步补齐Vue页面相关的组件使用规范checklist 2026‑8‑27；初步补齐Ext页面相关的设计规范checklist 2026‑9‑4；初步补齐Ext页面相关的组件使用规范checklist 2026‑9‑9</td>
+          <td class="hd">黄涛</td>
+          <td class="status-pending">未开始</td>
+        </tr>
+        <tr>
+          <td>建设门禁：3.优秀编码模板；4.业务组件demo‑核心15个</td>
+          <td>进度风险</td>
+          <td>编码模板 2026‑8‑11；业务组件demo 2026‑8‑13</td>
+          <td class="hd">彭依岳</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑4：自动化测试建设</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1.为灵测打通无障碍：业务代码（Vue+Ext）、业务组件（Vue+Ext）、组件库（Ixs组件库、SXF‑Ext、底层Ext）添加utid；验收标准：端到端验证流程打通；2.引入agent‑browser建设：‑支持多模态资源申请和落地（研发解决js‑php代码隔离方案）‑效果评估skill‑自修复skill；验收：UI效果验收能做到demo可演示标准，解决白屏、报错等基础问题</td>
+          <td>进度风险；前端可以用多模态，PHP不能，全栈风险</td>
+          <td>utid添加‑ixs组件 2026‑8‑17；utid添加‑vue业务页面 2026‑8‑19；utid添加‑ext组件 2026‑8‑20；utid添加‑ext业务页面 2026‑8‑21；utid添加‑idux组件，vue3版本总部没加utid，优先级低</td>
+          <td class="hd">彭依岳</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>3.接口自动化测试‑‑提供接口文档、关联；‑‑加急</td>
+          <td>&nbsp;</td>
+          <td>接口文档生成方案 2026‑8‑7；配置类：实现配置类api skill、可支持30个配置类接口api黑灯生成，并完成接口文档准确率优化2026‑8‑12；生成所有待生成的【非优先级低】配置类接口api文档 2026‑8‑14；完成上面生成文档基本审核并交付给测试 2026‑8‑17；状态类：实现状态类api skill、可支持20个状态类接口api黑灯生成，并完成接口文档准确率优化 2026‑8‑19；生成所有待生成的【非优先级低】状态类接口api文档 2026‑8‑21；完成上面生成文档基本审核并交付给测试 2026‑8‑24；补齐低优先级接口文档：生成所有待生成的【优先级低】配置类接口api文档、审核完交付测试 2026‑8‑26；生成所有待生成的【优先级低】状态类接口api文档、审核完交付测试 2026‑8‑28</td>
+          <td class="hd">张洁</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑5：TD修复的工作流，达成准确率50%</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1.TD修复工作流落地实践和优化，让准确率达到50%；2.建设Agent Browser + Chrome DevTools MCP 确保验证可以依赖真实页面运行过程的调试，大幅提高分析排障能力；3.TD运营看板；测试TD标准规范反推</td>
+          <td>&nbsp;</td>
+          <td>TD修复工作流，根因分析准确率提升到50% 2026‑9‑15；TD修复工作流，最终修复准确率提升到50% 2026‑9‑18；TD修复工作流，改动影响面分析，准确率提升到90% 2026‑9‑24；TD修复工作流，打通Agent Browser + Chrome DevTools MCP动态分析能力，修复准确率提升到70%+ 2026‑10‑14</td>
+          <td class="hd">张洁/黄涛</td>
+          <td class="status-pending">未开始</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑6：与PHP流程整合，完成前端与Web服务端流程打通融合</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1.技术栈培训；2.前端以插件适配cospowers，提升项目前端开发效能；cospowers的外挂实现——SuperUEDC ，咨询李志伟84713</td>
+          <td>&nbsp;</td>
+          <td>JS‑PHP融合流程 2026‑8‑21</td>
+          <td class="hd">张洁/彭依岳</td>
+          <td class="status-pending">未开始</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑（过程提升）：EXT核心复杂业务出码率低问题需解决（优先级可放低）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1.识别复杂核心业务模块；2.制定重构方案和安排重构计划</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td>&nbsp;</td>
+          <td class="status-pending">未开始</td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+
+  <!-- ======= SW ======= -->
+  <details>
+    <summary>SW：HCI 业务连续性价值联动版本</summary>
+    <div class="mgktip">当前成熟度：<b>L2→L3 过渡期</b>｜最强：AI工程化（L3，工作空间+CI/CD门禁已跑通）｜最弱：质量控制（机制已建但AI输出设计/代码质量待验证）</div>
+
+    <p style="padding:10px 16px;margin:0"><b>代表：</b>SW（cospowres 试点项目）<br><b>目标：</b>部门全员 AI Coding 深度融合，开发类工作 AI 应用占比≥50%；自研 skills/hooks 工具包；以 HCI 价值联动版本为对象跑通端到端全流程提效≥50%<br>
+    <b>阶段性定位：</b>正处于「创新期（7-8月）」向「体系化期（9-10月）」过渡，底座（工作空间+CI/CD门禁+培训）已基本跑通，重点工作转为在真实项目（HCI价值联动版本、AI基座版本、新硬件适配）中落地拿到真实提效数据</p>
+
+    <h3 style="padding:0 16px">里程碑1：AI Native 流程标准化（工作空间沉淀）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>AI 工作空间建立：基于 cospowers 和已有 skills，标准化过程产物仓库，固化每个节点的输入输出、质量门禁，沉淀为一套可复用可持续的流程</td>
+          <td>借助 AI 导致产物不标准或返工</td>
+          <td>内部宣贯完成，待邮件公示；标准化每个节点的输入/输出/质量门禁 2026-8-31</td>
+          <td class="hd">李鑫</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>HCI（3.10.3）版本工作空间实践：迁移 cospowers 过程产物、部署 tdd-build/tdd-deploy/sw-emon-ssh/wns-unitest 技能，做 cospowers 设计复盘</td>
+          <td>版本内测试风险</td>
+          <td>版本结束后技能合并回主线并归档 2026-9-30；设计复盘问题解决&amp;效果跟踪 2026-8-18 出初稿</td>
+          <td class="hd">李鑫/孙若淮/向健鹏</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>里程碑1.3：完整跑通 TDD-Loop，让 AI 黑灯开发、自编码、自调试、自修改</td>
+          <td>&nbsp;</td>
+          <td>已达成，结合工作空间+自动化平台</td>
+          <td>&nbsp;</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>定制新功能开发工作流（Q in Q 定制）：覆盖预研、设计、编码、自测全流程，AI 定制提效沉淀为固定工作流</td>
+          <td>基线数据待跟进</td>
+          <td>沉淀固定工作流；Q in Q 定制结束后跟进提效数据 2026-8-31</td>
+          <td class="hd">金龙飞</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑2：CI/CD 质量门禁建设</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>AI Review：已在超融合版本实际使用，发现 cgi 编码 40 个问题（部分有效）；确定 CI/CD 愿景及各质量门禁预期/准入准出（单测、AI Review、功能自动化、代码扫描等）</td>
+          <td>存在误判，需人工确认</td>
+          <td>流水线中开启并跟踪代码提交拦截率；补齐 CI/CD 蓝图 2026-8-19 愿景&amp;计划（李鑫）、2026-9-15 标准化落地</td>
+          <td class="hd">王惠杰/向健鹏/李鑫/孙若淮</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>AI 单元测试：HCI 联合排障版本落实 AI 单测并集成 gitlab CI/CD；相关技能已放入工作空间</td>
+          <td>上手/适配成本略高，每个 cpu 架构需重新适配</td>
+          <td>新代码落实新编单测，跟踪拦截低级问题与改动引发问题；标准化做到代码提交后自动生成单测用例</td>
+          <td class="hd">王惠杰/向健鹏</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>功能自动化用例：Q3 当前累计 1080/4000 条，总用例数目标约 8500 条（历史约6000+新增2500）</td>
+          <td>人员交接，按新人效率或只达 8000 条左右（新增2500）</td>
+          <td>0831 前适配 1000 条、0930 前适配 4000 条；涉及挡路的低优先级接口自动化另计</td>
+          <td class="hd">刘菁/王伟臣/李鑫</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>单测+AI Review+静态代码扫描门禁在 HCI 排障项目使用</td>
+          <td>还未有效果产出（如发现问题数）</td>
+          <td>沉淀为一套完整发布文档</td>
+          <td class="hd">王惠杰</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑3：全员掌握 AI Native 开发（Skills/Hooks）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>AI Native 培训（Skills + Hooks）：产出 Skills 培训文档（生命周期、测试），用实际例子演示盲区；部门内个人 AI Native 成熟度摸底评估</td>
+          <td>培训目标是否达成需验收</td>
+          <td>0820 完成 Skills 培训+课后作业跟踪；0827 完成 Hooks 培训；0831 前完成第二阶段培训复盘（依据作业评估掌握情况）</td>
+          <td class="hd">李鑫/张怀志</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>Skills/Hooks 任务认领与分发：compile-deploy skills（已完成）、定制迁移流程插件、方案选型方法论 skills、简易功能自动化用例生成、交换机测试设计 skills、售前功能支持 skills；hooks（记录阶段时间、避免编码出错、提交信息）</td>
+          <td>&nbsp;</td>
+          <td>技能开发后提交到工具库 sw-ai-tool，50% 人员具备 Skill 开发能力、10% 具备 Hook 开发能力 2026-8-31</td>
+          <td class="hd">李鑫/王惠杰/凌通</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑4：发布 AI Coding 应用基准</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>发布部门级《AICoding 应用标准》（含编码规范、Prompt 规范、工具使用流程、质量检查点），搭建部门统一工具库并全员共享</td>
+          <td>需收集前期实践经验，时间紧凑</td>
+          <td>草案编写 2026-7-15、草案评审 2026-7-30、工具库平台搭建与工具迁入 2026-8-30；正式发布 2026-10-31</td>
+          <td class="hd">李鑫/韩云飞</td>
+          <td class="status-pending">未开始（体系化期：9-10月）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑5：AI 新硬件开发流程</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>新硬件适配全流程 AI Coding 落地：梳理适配流程、开发各环节 skills、以 8 口远端模块/POF 项目试点，适配周期缩短≥50%（2-3个月→1-1.5个月）</td>
+          <td>项目延期 1 个月</td>
+          <td>适配周期缩短≥50%；产测案例编写、配置文件生成 AI 覆盖率≥80%；沉淀落地案例文档 2026-9-30</td>
+          <td class="hd">肖劲/李鑫</td>
+          <td class="status-doing">进行中（基建已达成，预计 8-23 起投入 POF 项目）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑6：白盒测试 AI 化落地</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>新代码白盒测试 100% AI 辅助开发，效率提升≥50%；重点聚焦 harness 设计以脱离 AI 模型能力依赖</td>
+          <td>业务逻辑理解与边界条件覆盖的质量把控</td>
+          <td>AI 测试生成工具开发并集成进开发流程、cicd 体现；选 2-3 个模块试点对比效率 2026-9-30；全量推广与标准流程文档 2026-11-30</td>
+          <td class="hd">李鑫/向健鹏/吴亮</td>
+          <td class="status-doing">进行中（已纳入里程碑2 持续跟踪）</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑7：项目全流程整体提效（HCI 价值联动版本，端到端提效≥50%）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>里程碑7.1：建立项目级效率基线，端到端度量（周期/工时占比/等待/返工率），识别合计占周期≥50%的瓶颈环节并根因分析</td>
+          <td>工时数据分散需统一口径</td>
+          <td>度量指标体系设计 2026-8-31；HCI 价值联动版本基线采集 2026-9-15；瓶颈分析 2026-9-30</td>
+          <td class="hd">陈金标/吴亮/向健鹏</td>
+          <td class="status-pending">未开始</td>
+        </tr>
+        <tr>
+          <td>里程碑7.2：瓶颈环节 AI 工具嵌入与流程改造，联动 CI/CD 压缩环节间等待，关键路径等待缩短≥50%，CICD 全流程自动化率≥80%</td>
+          <td>瓶颈会转移，需持续监控；需产品/测试/运维协同</td>
+          <td>瓶颈环节 AI 工具开发嵌入 2026-9-30；跨环节自动化打通 2026-10-31</td>
+          <td class="hd">向健鹏/李鑫/陈金标</td>
+          <td class="status-pending">未开始</td>
+        </tr>
+        <tr>
+          <td>里程碑7.3：HCI 价值联动版本全流程 AI Coding 交付，二轮 vs 基线总周期或总投入工时缩短≥50%，沉淀《项目全流程提效方法论》</td>
+          <td>项目级 50% 是最高难度目标，首次可能不达标</td>
+          <td>全流程 AICoding 交付 2026-11-30；二轮度量与差距分析 2026-12-10；方法论沉淀 2026-12-20</td>
+          <td class="hd">向健鹏/吴亮/韩云飞</td>
+          <td class="status-pending">未开始</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">其余事项（AI 排障 / 知识库 / 数据度量）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>AI 排障工具：联动 chattd 和 opengrok，基于代码和历史工单描述定位排障；补充排障知识库（环路、光模块、MAC 漂移等）</td>
+          <td>&nbsp;</td>
+          <td>排障工具待与排障知识库一起发布；排障知识库补齐 2026-8-23</td>
+          <td class="hd">张友松</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>知识库建设：制定评测集与评测指标（召回率、准确率、成功率、误判率）</td>
+          <td>知识库还未评测</td>
+          <td>0821 前完成知识库一期评测集；针对 HCI 版本补充知识库内容</td>
+          <td class="hd">李鑫/向健鹏/张怀志</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>AI 数据度量：基于工作空间+AI 使用数据产出度量报告（使用趋势、痛点、高频问题、使用频率）</td>
+          <td>团队数据分析尚无清晰方法、看不到趋势</td>
+          <td>个人先出一版分析报告评审；与能效部 AI Native 摸排同步</td>
+          <td class="hd">李鑫</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+
+  <!-- ======= NMC ======= -->
+  <details>
+    <summary>NMC：支撑类项目</summary>
+    <div class="mgktip">当前成熟度：<b>L2（底座打磨期）</b>｜最强：关键环节提效｜最弱：质量控制（AI输出质量待验证/不规范）</div>
+
+    <p style="padding:10px 16px;margin:0"><b>代表：</b>NMC（cospower 试点项目，UED/研发/测试多团队）<br><b>目标：</b>完成 AI Native 转身，打造 AI 业务创新孵化池，大幅提升部门效能、创新能力；核心指标为测开效能提升 100%、项目周期缩短 40%（无 AI 介入情况下提前 40% 发布）<br>
+    <b>阶段性定位：</b>正处于「创新期」向「体系化期」过渡，cospower 全流程干线已基本跑通，重点工作转为在真实项目（质量 Q3 版本、无损版本、智能拓扑模块、大客户定制）中落地拿到真实提效数据，并补齐知识库、CI/CD 质量门禁、AI 排障等基建短板</p>
+
+    <h3 style="padding:0 16px">里程碑1：cospower 全流程干线跑通（需求→设计→编码→自动修复闭环）</h3>
+    <div class="rule" style="margin:0 16px 12px">cospower整体流程梳理：<span class="small">https://www.processon.com/view/link/6a6950806c83232732064c8e</span></div>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>按特性拆分任务下放：拆分为特性下发不同开发者，配合开发方法沉淀</td>
+          <td>当前 cospower 不支持一个需求拆多个特性分发给不同开发者</td>
+          <td>已向效能部反馈，已争取到修改排期（4161060580）；整理系统需求、总体设计归档规范</td>
+          <td class="hd">研发团队</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>设计准确性：cospower 融合测试用例设计 Agent，使开发需求细化与测试用例一致；以智能拓扑模块试点</td>
+          <td>设计场景缺少业务知识库、设计文档多审核压力大</td>
+          <td>智能拓扑模块用例设计与需求细化生成 story、基于 story 完成总设与模块设计（4161060530-533）</td>
+          <td class="hd">研发/测试</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>知识库建设提升设计准确性：代码图谱、固件资源知识库、知识库 demo 上线、一键部署、windows 侧适配增量更新</td>
+          <td>知识库覆盖不全，经验类问题难用规则自动识别</td>
+          <td>完成代码图谱、集群 1.0 版本 TD 实践效果分析、demo 上线、一键部署（4161060535-542）</td>
+          <td class="hd">研发</td>
+          <td class="status-done">已基本完成</td>
+        </tr>
+        <tr>
+          <td>编码提效与单测：cospower 集成单测用例并正确调用，SW 配置下发模块编码提效 172%、磁盘清理优化提效 118%</td>
+          <td>单测调用不稳定、质量无法校验</td>
+          <td>质量 Q3 版本 SW 配置下发模块编码提效 172%（4161060544-548）</td>
+          <td class="hd">研发</td>
+          <td class="status-done">完成（有效果数据）</td>
+        </tr>
+        <tr>
+          <td>TDD 自动修复 loop：对接 logs、北向接口并自动修复，整个流程跑通；E2E 自动化对接流水线</td>
+          <td>TDD 当前无正式模块跑通</td>
+          <td>已打通自动化测试执行+代码修复，工作重点转向日志抓取、真机部署（4161060546/547/567）</td>
+          <td class="hd">研发</td>
+          <td class="status-done">完成</td>
+        </tr>
+        <tr>
+          <td>代码 review 规则：基于 go 代码的 code review 规则整理</td>
+          <td>CI/CD 审核规则不完善</td>
+          <td>完成 go 代码 review 规则，高低版本编码 checklist 待架构师审核（4161060311/309）</td>
+          <td class="hd">研发</td>
+          <td class="status-doing">部分完成</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑2：定制整体提效 100%（人力减少一半）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>定制迁移 skill + 简单定制开发 skill + 定制一键打包</td>
+          <td>定制人力 6 人精简到 4 人，需标准化方案推动 NMC 推广复用</td>
+          <td>普通定制开发/出包/转测工作量由≥2d 降到 1d；迁移工作量由 1~3d 降到 0.5~1d（4161060140-142）</td>
+          <td class="hd">定制团队</td>
+          <td class="status-done">完成（有效果数据）</td>
+        </tr>
+        <tr>
+          <td>定制测试环境部署：归档、杀毒、KB 包下载/对比自动化</td>
+          <td>平台可靠性待完善</td>
+          <td>归档/杀毒/下载 KB 包/包对比已实现（6.30），流程与可靠性 7.30/8.30 推进（4161060015-017）</td>
+          <td class="hd">定制测试</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>定制评估机器人、通用定制效能提升（短信网关/http 认证服务器通用化）</td>
+          <td>定制评估工作量需减半</td>
+          <td>短信网关类定制减少 80%+、http 认证服务器对接减少 40%+</td>
+          <td class="hd">定制团队</td>
+          <td class="status-pending">待投入</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑3：自动化工具链建设（支撑集成阶段周期缩短 50%）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>工具链调度平台 + 无损版本工具开发</td>
+          <td>仅认证模块有 wtp 工具，其他模块缺工具；工具列表评审未通过（缺终端类型识别、ixia/思博伦打流及工作量评估）</td>
+          <td>完成《NMC 工具链调度平台设计方案及工作计划》评审，输出《无损版本自动化所需工具列表》（4161060651/695）</td>
+          <td class="hd">詹智钦/肖成晨</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>自动化框架梳理对齐 + 用例生成标准化</td>
+          <td>E2E 自动化专用 AI 认知不足，自然语言转自动化用例待优化</td>
+          <td>整理自动化框架并与架构师/自动化专家评审对齐；梳理自动化工具链规范</td>
+          <td class="hd">自动化团队</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>重点基线用例覆盖（AP/交换机配置下发、oauth2.0 认证 100 条）</td>
+          <td>复杂场景多轮 AI 迭代、场景频繁变更返工</td>
+          <td>完成单机+集中管理 AP 配置下发 119 条；交换机配置下发/oauth2.0 认证用例推进（440045/46/47）</td>
+          <td class="hd">孙忠彦/张碧玲</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑4：AI 创新与专利沉淀</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>全年不少于 10 项 AI 创新、10 篇 AI 专利</td>
+          <td>专利交底书需持续转化</td>
+          <td>已提交专利交底书：四维联动网络数字地图、意图驱动数据看板、多源设计图自动映射、AI 规划式网络预检查、运维意图配置自动化等（4161059998-9999、4161060000-001、4161060589-592）</td>
+          <td class="hd">NMC 团队</td>
+          <td class="status-done">已交底 6+ 项</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">其余事项（质量回退与排障）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>KR2 质量不回退：需求开发阶段无需求变更（&lt;5%）、编码用例缺陷比 15:1 且单测覆盖率≥90%、缺陷修复无 reopen/改动引发率&lt;2%</td>
+          <td>AI 输出需人工审核，场景易被 AI 带偏；缺口在验收标准不规范、边界场景依赖经验</td>
+          <td>需求/设计/编码/缺陷修复各环节建立人工审核+双人校验+CI/CD 单测覆盖率门禁；AI 产出缺陷可追溯到 skill+知识库版本+prompt</td>
+          <td class="hd">研发/测试</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>缺陷修复提效：知识库+代码图谱分析 TD 改动关联影响，skill 分析结果对接 TD 打「AI 修复」标记，统计 8 月 AI 修复 TD 采纳率</td>
+          <td>环境搭建/验证至少占用 50% 时间</td>
+          <td>梳理缺陷定位与修复 SOP 生成初版 skill；统计 AI 修复采纳率并优化缺陷修复 skill（4161060558-561）</td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>网上问题（如 SIG 内存泄漏）AI 排障辅助：结合知识库与历史工单定位</td>
+          <td>TOP1 性能类内存泄漏根治难，当前靠每周重启缓释</td>
+          <td>联动排障知识库与 opengrok 定位；SIG 内存泄漏与 2026080400418 同源需推动根治</td>
+          <td class="hd">技术支持</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+
+  <!-- ======= AP ======= -->
+  <details>
+    <summary>AP：AI Coding 全流程覆盖与质量提效</summary>
+    <div class="mgktip">当前成熟度：<b>L2（底座打磨期）</b>｜最强：AI工程化/质量（知识库+评审+根因已铺开）｜最弱：交付（编译/联调skill缺失阻塞tdd-loop，全流程未贯通）</div>
+
+    <p style="padding:10px 16px;margin:0"><b>代表：</b>AP（cospower 试点项目，研发/测试多团队）<br><b>目标：</b>完成需求 AI Coding 全流程覆盖（管理类 ≥80%、年末 ≥95%、开发工时下降 ≥30%），AI 代码评审/AI 根因分析/AI 风险识别落地生效；已完成知识库初版（wns-kbevo）与效果量化评估<br>
+    <b>阶段性定位：</b>正处于「创新期」，以知识库为底座 + cospower 全流程试点为主线，底座（知识库+风险识别+根因分析+覆盖率）已基本跑通，重点工作转为在真实版本（质量提升2.0、无线体验提升、智恒星）中落地拿到真实提效数据，并补齐编译/联调 skill、tdd-loop 等关键障碍</p>
+
+    <h3 style="padding:0 16px">里程碑1：需求 AI Coding 全流程覆盖（KR3.1/KR3.2）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>发布管理类需求 AI 全流程 SOP（PRD澄清→设计→编码→自检），完成首批管理类需求 AI 全流程试点（≥3 个）</td>
+          <td>编译/联调 skill 缺失阻塞流程落地</td>
+          <td>发布管理类 SOP；7月覆盖率≥20%、8月≥50%、9月≥80%；转发类 9月≥50%</td>
+          <td class="hd">祝显伟</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>质量提升2.0 版本落地 cospower 完整流程（重点事项）：DFS 需求按 cospower 流程跑通，结合 cosp-ap 插件正常使用，编码已完成</td>
+          <td>缺少编译和联调 skill，下周投入人力解决</td>
+          <td>覆盖控制器—AP 完整链路，及时暴露障碍点共同解决；<b>本周正着手：做编译/联调 skill（tdd-loop 关键障碍）、tdd-loop 标准化</b></td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>对接 cospower 完成全流程开发（cospower-ap 扩展包）</td>
+          <td>tdd-loop 无正式模块跑通</td>
+          <td>研究并落地 tdd-loop 方案；<b>本周正着手：补充 macro-query（各版本驱动宏判定）、ap-git-guide（可直接用）skill，调研编译打包部署 skill 优化方案，补 kb-query 样例；梳理 AF-SW 扩展包 skill 是否可用</b></td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>覆盖率工具 skill（ap-coverage）：协助代码覆盖率生成、提升缺陷预防质量和效率</td>
+          <td>待实际测试场景验证</td>
+          <td>ap-coverage 框架搭建完成，提供两个参考项目自迭代；<b>本周正着手：结合实际情况整合经验进 skill，找实际测试场景验证整体流程</b></td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>各阶段 commands 产出报告归档，作为度量数据</td>
+          <td>&nbsp;</td>
+          <td>覆盖下半年所有版本需求清单，上 cospower 开发流程</td>
+          <td>&nbsp;</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>每周统计覆盖率（硅含量+AI 生产代码覆盖率）与工时数据，按版本分区展示</td>
+          <td>&nbsp;</td>
+          <td>周报按版本汇总度量数据，根据度量数据迭代升级</td>
+          <td>&nbsp;</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑2：知识库底座建设与效果量化（wns-kbevo）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>完成效果评估（kbevo 评测实测 WITH_KB vs WITHOUT_KB Baseline 对比）</td>
+          <td>&nbsp;</td>
+          <td>使用测试集（32题）对有无知识库实测：准确率 100%、token 消耗降低 33%、耗时降低 5 倍</td>
+          <td class="hd">祝显伟</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>独立成单独仓库（ap/AI-Coding/wns-kbevo），优化目录结构</td>
+          <td>&nbsp;</td>
+          <td>按源码仓库镜像模块结构调整，L2 内容按分层原则存放</td>
+          <td class="hd">祝显伟</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>集成零中断2.0、无线高可用版本对应知识库（P0）</td>
+          <td>&nbsp;</td>
+          <td>补充 AP 零中断相关遗漏知识点合入知识库仓库；<b>本周正着手：补充驱动知识库、补充提交前知识库添加合理性检查 hooks、补充知识库更新 skill（口头描述→按流程补充知识库产物）</b></td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>隐性知识数据挖掘，优化知识库</td>
+          <td>安装率仅 61.9%（部门目标 90%），仅 17% 人员安装，各团队需进一步推动</td>
+          <td>配合 AI 效能部安装工具进行隐性知识数据挖掘，本周目标 90% 人员完成安装；<b>本周正着手：逐一说明推动各团队安装</b></td>
+          <td class="hd">祝显伟</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>知识库迭代优化：补充 cscope、clangd-lsp 语言服务器（索引大，优先级低）</td>
+          <td>&nbsp;</td>
+          <td>cscope 已集成到最新知识库；bug-hunter、wns-code-review 集成 cscope 工具后测评看效果</td>
+          <td class="hd">研发</td>
+          <td class="status-done">完成</td>
+        </tr>
+        <tr>
+          <td>初版知识库落地版本：智恒星-迭代2 版本使用，总结使用反馈</td>
+          <td>&nbsp;</td>
+          <td>补充 AP 零中断遗漏知识点、驱动知识库；落地智恒星-迭代2 场景知识点</td>
+          <td class="hd">研发</td>
+          <td class="status-done">完成</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑3：AI 辅助代码评审（KR3.3）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>代码审查插件+dim 自动推送+度量数据回收（所有版本提交仓库监控）</td>
+          <td>度量数据回收未启动（人员请假一周）</td>
+          <td>代码审查 CI 流程打通+dim 自动推送已完成；<b>本周正着手：落地反馈数据获取方案——提交前执行代码审查输出报告、AI 提交 hooks 拦截，基于数据做准确率分析（人员销假后启动）</b>；P0 基于数据准确率分析、P1 本地轻量版报告推送公共平台、P2 建立测试集（reopen/改动引发）</td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>无线体验版集成阶段缺陷反哺 AI 评审规则库</td>
+          <td>&nbsp;</td>
+          <td>每个可被评审拦截的缺陷分析是否可转化为 AI 评审规则；补充优化知识库（缺陷规则库），规则库迭代 ≥5 条</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>代码审查插件 skill 迭代优化，提升准确率</td>
+          <td>先分析当前准确率情况，制定完整计划</td>
+          <td>准确率提升（8月准确率60%、采用率50%）后落地为门禁；年末覆盖率≥95%、问题占比≥40%、轮次下降≥30%</td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑4：AI 根因分析（KR3.5）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>建立「AI 排查优先」流程：P0/P1 问题先走 AI 辅助根因分析，收集度量数据</td>
+          <td>&nbsp;</td>
+          <td>无线体验提升版本功能类缺陷 100% 覆盖；流程 SOP 发布，无线体验版 P0/P1 缺陷 AI 排查覆盖率 ≥80%</td>
+          <td class="hd">研发</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>根因分析度量数据获取与优化：基于度量数据完成一版优化，优化上下文组装提升准确率</td>
+          <td>反馈/度量数据未获取，无法衡量价值</td>
+          <td>最新准确率：无线体验提升 60%、智恒星_迭代2 40%；RCA 效果周报初步 66% 命中率；度量数据集成到系统平台，定期输出准确率和优化报告</td>
+          <td class="hd">研发</td>
+          <td class="status-done">已完成</td>
+        </tr>
+        <tr>
+          <td>插件 skill 持续迭代优化（bug-hunter 缺陷分析插件）</td>
+          <td>项目版本任务紧未投入</td>
+          <td><b>本周正着手：无线可靠性版本知识库已集成（已提 MR）、优化缺陷分析改动、支持图片转换、集成 chatTD 缺陷检索平台（chattd 检索 TD 准确性待提升）</b>；参考 cospower 5W1H 信息收集、故障分类选策略和 5why 方式迭代；新版本缺陷自动推送根因分析报告到缺陷评论</td>
+          <td class="hd">研发</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>现场环境端到端根因排查、网上问题排查效率优化</td>
+          <td>&nbsp;</td>
+          <td>所有新版本缺陷自动推送根因分析报告到缺陷评论，逐步提升准确率</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>10-11 月插件 skill 持续迭代，准确率提升到 ≥80%</td>
+          <td>&nbsp;</td>
+          <td>根因确认时间缩短 ≥40%、采纳率 ≥70%</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑5：AI 风险识别（KR3.4）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>建立风险模式库（≥15 个风险模式），覆盖新硬件、软件 IPD 完整开发流程</td>
+          <td>&nbsp;</td>
+          <td>基于上一年度项目风险复盘建库；覆盖所有进行中版本</td>
+          <td class="hd">祝显伟</td>
+          <td class="status-done">完成</td>
+        </tr>
+        <tr>
+          <td>已发布风险识别 skill，结合项目信息进行风险识别</td>
+          <td>&nbsp;</td>
+          <td>无线体验提升版本进行验证流程；8月跑通所有流程，识别率 30%</td>
+          <td class="hd">祝显伟</td>
+          <td class="status-doing">进行中</td>
+        </tr>
+        <tr>
+          <td>在质量版立项新版本需求/设计/编码/测试阶段门禁处部署风险识别 Command，强制扫描</td>
+          <td>&nbsp;</td>
+          <td>门禁 SOP 发布，扫描记录可查；每周扫描进度/缺陷数据，识别延期风险和质量风险</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>每周复盘风险识别结果，标注真阳/假阳，迭代风险模式库</td>
+          <td>&nbsp;</td>
+          <td>周复盘记录归档；9月识别率≥50%阶段验证，10月≥60%、11月≥70%，误报率≤30%</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">里程碑6：新硬件适配流程 AI 工具固化（KR3.7）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>梳理完整的适配流程（编译环境、脚本、配置文件、SDK、内核、驱动、设备管理、各模块）</td>
+          <td>优先 DDR4 512M 适配和 9537 版本交付，后再投入（倒推 0810 投入人力）</td>
+          <td>适配流程文档输出并评审对齐；可落地的 AI 计划输出明确范围</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>在适配团队试点 AI Command，选 1 个新平台走 AI 辅助流程，收集单平台工时基线</td>
+          <td>&nbsp;</td>
+          <td>试点完成；人工工时统计完整；基线报告出具，单平台工时下降 ≥25%；≥2 个适配 AI Command</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>落实 AI Coding 适配改动分析&amp;影响场景分析报告输出</td>
+          <td>&nbsp;</td>
+          <td>适配周期缩短；11 月新版本落地，开发阶段人工投入提效 50%</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3 style="padding:0 16px">其余事项（AI 最佳实践沉淀 KR3.6）</h3>
+    <table>
+      <thead><tr><th>关键事项</th><th>风险/障碍</th><th>落地计划</th><th>落地负责人</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>需求开发 AI 最佳实践（≥2000 字，≥4 个案例）：收集管理类/转发类 AI Coding 案例，提炼方法论</td>
+          <td>&nbsp;</td>
+          <td>完成文档输出，AI 分享会中分享归档</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>流程管理 AI 最佳实践（≥2000 字）：IPD 流程-需求跟踪表完整流程门禁最佳实践，含风险模式库与识别流程</td>
+          <td>&nbsp;</td>
+          <td>完成文档输出，AI 分享会中分享归档</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+        <tr>
+          <td>疑难排查 AI 最佳实践（≥2000 字）：集成测试阶段 P0/P1 缺陷 AI 排查案例，含典型故障模式与排查流程</td>
+          <td>&nbsp;</td>
+          <td>完成文档输出，AI 分享会中分享归档</td>
+          <td class="hd">研发</td>
+          <td class="status-pending">待启动</td>
+        </tr>
+      </tbody>
+    </table>
+  </details>
+
+  <h2>附录：团队成熟度评估维度（6 维 × L1~L4）</h2>
+
+  <h3>AI-Native 覆盖度</h3>
+  <table>
+    <thead><tr><th>级别</th><th>特征</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">L1</td><td>团队多数成员已开始使用 AI，但主要集中在编码、单测、文档等单点环节；使用方式以对话式交互为主，依赖个人习惯；AI 输出很少直接进入正式流程和交付物。</td></tr>
+      <tr><td class="hd">L2</td><td>团队核心角色均已常态化使用 AI；AI 已进入需求、设计、开发、测试、发布中的多个正式环节；AI 输出可进入团队流程，但环节之间仍靠人工串接，端到端不稳定。</td></tr>
+      <tr><td class="hd">L3</td><td>AI 已覆盖研发主链路，多数角色默认先用 AI 再人工补充；超过一半的模块或需求链路可在低人工介入下运行；AI 已具备从任务接收、执行到结果回传的自闭环能力。</td></tr>
+      <tr><td class="hd">L4</td><td>AI 成为团队默认工作方式，流程天然围绕 AI 设计；绝大多数标准研发活动由 AI 自动推进，人工主要处理目标设定、关键决策和例外场景；团队已形成稳定的黑灯运行模式。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>AI 在关键环节的提效</h3>
+  <table>
+    <thead><tr><th>级别</th><th>特征</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">L1</td><td>AI 主要用于代码补全、简单代码生成、基础测试案例生成等轻量场景；AI 生成内容主要集中在低风险、非核心部分；提效主要体现在个人层面，对需求开发测试整体周期影响有限。</td></tr>
+      <tr><td class="hd">L2</td><td>在部分场景中，代码和测试资产已可由 AI 大量生成，人负责核心逻辑和关键质量把关；A类场景 AI 生成代码和自动化占比达到一半，B类场景接近 1/3；编码和测试阶段已形成可重复的效率提升，端到端开始可见。</td></tr>
+      <tr><td class="hd">L3</td><td>AI Agent 已在需求拆解、方案生成、编码、测试、修复、回归等环节持续承担主力执行工作；A类场景几乎全部由 AI 生成代码和自动化，B类场景大部分由 AI 生成；AI Coding 与 AI 测试已形成闭环。</td></tr>
+      <tr><td class="hd">L4</td><td>AI 成为编码和测试环节默认执行主体；人主要负责业务约束输入、核心风险判断、场景化验证和 DFX 类测试；常规研发任务形成 10 倍以上效率提升，或形成明显的一人抵多人产出能力。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>AI 工程化建设</h3>
+  <table>
+    <thead><tr><th>级别</th><th>特征</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">L1</td><td>团队对 harness engineering 有认知，但建设薄弱；已有 prompts、skills、经验做法等零散资产，但主要掌握在个人手里；缺少统一沉淀、版本管理、维护和复用机制。</td></tr>
+      <tr><td class="hd">L2</td><td>已建设部分 prompts、skills、knowledge、tools、workflow；团队开始有共享资产、公共方法和固定流程；部分环节已接入工具链，但工程资产仍是局部建设，未形成贯通。</td></tr>
+      <tr><td class="hd">L3</td><td>已具备较完整的 harness engineering，包括 tools 接入、任务编排、状态管理、知识供给、上下文治理、结果校验、质量门禁、观测评估与持续优化；在部门内多个场景稳定复用，并向其他团队输出实践；已有黑灯工厂实践，并在实际模块链路中打通。</td></tr>
+      <tr><td class="hd">L4</td><td>harness engineering 已形成组织级统一底座；AI 能力以平台化、标准化、模块化方式供给，流程、工具、知识、评估、治理全面打通；研发流程已按 AI 友好方式重构，黑灯运行和自闭环 Agent 成为常态能力。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>质量控制能力</h3>
+  <table>
+    <thead><tr><th>级别</th><th>特征</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">L1</td><td>AI 产出主要靠人工 review、人工测试和人工兜底；有基础代码检查、测试验证或经验性筛查；质量控制更多依赖个人经验，而不是系统机制。</td></tr>
+      <tr><td class="hd">L2</td><td>质量控制处于小范围的探索阶段，AI 产出已接入部分 AI review、静态检查、测试门禁或流水线校验；已开始形成发现问题、定位问题、修复问题、回归验证的半闭环；关键场景仍需大量人工介入，稳定性和覆盖率有限。</td></tr>
+      <tr><td class="hd">L3</td><td>AI 产出已纳入较完善的质量控制体系；多个关键链路具备自动校验、自动测试、质量门禁、缺陷定位、修复回归能力；已明确 AI 处理边界，高风险和核心场景可自动转人工审核和放行。</td></tr>
+      <tr><td class="hd">L4</td><td>质量控制成为 AI 研发流程内建能力；风险识别、回归校验、异常拦截、结果追踪已实现全面自动化；已形成面向编码规范、测试设计、缺陷归因、回归验证、发布风控的专业质量 Agent 体系，人工只处理关键审核和例外处置。</td></tr>
+    </tbody>
+  </table>
+
+  <h3>合规与成本治理</h3>
+  <table>
+    <thead><tr><th>级别</th><th>特征</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">L1</td><td>模型使用主要追求效果，缺少成本意识和明确约束；对敏感信息、模型边界、API 使用规范仅有基础认知；缺少成体系的权限、审计、留痕和成本治理机制。</td></tr>
+      <tr><td class="hd">L2</td><td>具备基本成本意识，能够按场景粗粒度区分模型能力与成本；对模型权限、敏感信息、API 使用、日志留痕、成本统计等已有明确规则；整体基本可控，但策略深度、执行一致性和自动化治理仍不足。</td></tr>
+      <tr><td class="hd">L3</td><td>对内部 AI 使用场景有清晰分层，能够在效果、成本、安全之间做平衡；已具备数据分级、模型路由、权限控制、审计追踪、必要沙箱隔离等机制；对语义路由、模型选型和风险边界有持续优化能力。</td></tr>
+      <tr><td class="hd">L4</td><td>N/A</td></tr>
+    </tbody>
+  </table>
+
+  <h3>交付与业务成果</h3>
+  <table>
+    <thead><tr><th>级别</th><th>特征</th></tr></thead>
+    <tbody>
+      <tr><td class="hd">L1</td><td>局部任务提效明显，但端到端整体提效有限；团队交付方式基本未变，业务成果主要体现在个人效率提升；AI 对版本节奏、项目周期、质量指标影响不明显。</td></tr>
+      <tr><td class="hd">L2</td><td>A1 类团队已具备按月稳定交付能力；A2 类和 B 类团队端到端已有一定提效，版本无延期；项目周期开始缩短，但总体仍在 10% 以内。</td></tr>
+      <tr><td class="hd">L3</td><td>A1 类团队已具备按周交付能力，并快速完成客户侧的价值验证和迭代；A2 类团队端到端提效达到 100%，项目周期缩短 40% 左右；B 类团队端到端提效达到 50%，项目周期缩短 25% 左右。</td></tr>
+      <tr><td class="hd">L4</td><td>AI 原生模式下，交付周期、质量控制方式、团队分工和协作模式已发生根本变化；小团队可完成过去大团队才能完成的研发交付；产品能够快速发布、快速验证、快速迭代，业务价值验证周期明显缩短。</td></tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

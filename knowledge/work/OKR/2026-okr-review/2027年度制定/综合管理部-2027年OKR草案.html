@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>综合管理部 2027 年度 OKR 草案</title>
+<style>
+:root{--ink:#1a2233;--ink2:#4a5568;--paper:#f7f4ee;--card:#fffdf8;--green:#1a7f4f;--green-bg:#e6f4ec;--yellow:#b07d10;--yellow-bg:#fdf3dd;--red:#b42318;--red-bg:#fde8e5;--gray:#8a94a6;--blue:#1e5fa8;--accent:#0f4c81}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:14.5px}
+.layout{display:flex;max-width:1360px;margin:0 auto;gap:26px;padding:30px 22px}
+nav{width:240px;flex-shrink:0;position:sticky;top:30px;align-self:flex-start;background:var(--card);border:1px solid #e5e0d5;border-radius:10px;padding:16px 14px;max-height:calc(100vh - 60px);overflow-y:auto}
+nav h3{font-size:11.5px;color:var(--gray);letter-spacing:2px;margin:10px 0 8px}
+nav a{display:block;color:var(--ink2);text-decoration:none;font-size:13px;padding:4px 8px;border-radius:6px}
+nav a:hover{background:#efe9dd;color:var(--accent)}
+nav .nav-sub{margin:2px 0 6px;padding-left:16px;border-left:2px solid #e5e0d5;margin-left:8px}
+nav .nav-sub a{font-size:12px;color:var(--gray);padding:2px 8px}
+nav .nav-sub a:hover{color:var(--accent)}
+h3{scroll-margin-top:16px}
+main{flex:1;min-width:0}
+header.hero{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:30px 34px;margin-bottom:24px}
+.hero h1{font-size:25px;letter-spacing:1px;margin-bottom:8px}
+.hero .sub{color:var(--ink2);font-size:13px}
+section.card{background:var(--card);border:1px solid #e5e0d5;border-radius:12px;padding:28px 32px;margin-bottom:24px}
+h2{font-size:19px;padding-left:12px;border-left:4px solid var(--accent);margin-bottom:14px}
+h3{font-size:15px;margin:18px 0 8px;color:var(--accent)}
+h4{font-size:13.5px;margin:14px 0 6px}
+p{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;margin:10px 0}
+th{background:#efe9dd;text-align:left;padding:7px 9px;border:1px solid #e0dacb;font-weight:600}
+td{padding:7px 9px;border:1px solid #e8e2d4;vertical-align:top}
+tr:nth-child(even) td{background:#fbf8f1}
+blockquote{border-left:4px solid var(--accent);background:#e3edf8;border-radius:0 8px 8px 0;padding:10px 16px;margin:10px 0;font-size:13px;color:var(--ink2)}
+blockquote p{margin:0}
+ul,ol{padding-left:22px}
+li{margin-bottom:6px}
+code{background:#efe9dd;padding:1px 5px;border-radius:4px;font-size:13px}
+footer{color:var(--gray);font-size:12px;text-align:center;padding:10px 0 30px}
+@media(max-width:900px){.layout{flex-direction:column}nav{position:static;width:auto;max-height:none}}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav>
+<div class="nav-title" style="font-weight:700;font-size:13px;margin-bottom:8px">文档导航</div>
+<a href="#sec-1">一、2027 总体策略</a>
+<a href="#sec-2">二、OKR 总览</a>
+<a href="#sec-3">三、O1：AI-Native 成果深化——从能力建设到真实提效（30%，草案）</a>
+<div class="nav-sub"><a href="#sec-3-1">KR 明细</a></div>
+<a href="#sec-4">四、O2：质量运营升级——从兜底闭环到事前预防（20%，草案）</a>
+<div class="nav-sub"><a href="#sec-4-1">KR 明细</a></div>
+<a href="#sec-5">五、O3：IPD 主线——流程-组织-验证一体化（35%，草案）</a>
+<div class="nav-sub"><a href="#sec-5-1">KR 明细</a></div>
+<a href="#sec-6">六、O4：平台组织的文化牵引与人才机制（15%，草案）</a>
+<div class="nav-sub"><a href="#sec-6-1">KR 明细</a></div>
+<a href="#sec-7">七、2026 未闭环项 → 2027 KR 承接映射（20 项全覆盖）</a>
+<a href="#sec-8">八、与集团 OKR 承接关系总表</a>
+<a href="#sec-9">九、与综管部各小组分工映射</a>
+<a href="#sec-10">十、待决策点（请 Boss 批复）</a>
+</nav>
+<main>
+<header class="hero"><h1>综合管理部 2027 年度 OKR 草案</h1><div class="sub">年度 OKR 进展汇总 · 基准：2026 H2 OKR · 数据截至刷新材料</div></header>
+<blockquote><p><strong>文档性质</strong>：草案 v0.93（待 Boss 批复 + 集团战略解码后刷新量化锚点；v0.93 按 IPD流程落地复盘-12月 校准 O3/O4 口径：本地化改造+Beta标准化+硬件质量精细化管理入 O3-KR1、流程改进激励引导机制入 O4-KR1、未闭环清单扩至 20 项；v0.92 按 AI-Native 小组 H2 复盘校准 O1）</p><p><strong>制定依据</strong>：①综管部组织架构定位（年初发文）②2026 年度 OKR 复盘（未闭环项 20 项）③11月例会各组 2027 方向探讨 ④集团/产研变革组 2024→2026 OKR 三年演进及 2027 待解码目标（借鉴对齐，非完整承接）⑤<strong>AI-Native 小组 H2 复盘（2026-12-23，O1 领域校准依据）</strong>⑥<strong>IPD流程落地复盘-12月（2026-12-29，O3/O4 领域校准依据）</strong></p><p><strong>部门定位</strong>：综合管理部作为研发体系的组织能力建设部门，以 IPD 流程为主线，串联 AI-Native、质量运营、项目管理、测试中心四大领域，通过流程落地、工具赋能、文化牵引，推动研发体系从"经验驱动"向"数据驱动+AI 驱动"转型，最终实现质量可控、效率提升、组织能力持续升级</p><p><strong>与集团的关系</strong>：集团变革组 2027 定方向、建能力专项、供资源；综管承接体系级能力在研发体系的<strong>落地运营面</strong>（驻点协同、IPD 流程节点承接、质量运营机制、测试验证组织能力、度量落地测算），结合现状对齐集团目标——<strong>拔高但可达成</strong></p></blockquote>
+<section class="card" id="sec-1"><h2>一、2027 总体策略</h2>
+<p><strong>主线命题：从"建体系"转向"验价值"</strong>（承接 2026 复盘结论）：</p>
+<ol><li><strong>AI-Native（O1）</strong>：从"能力建设"转向"成果度量"——底座已建成、迁移已落地，2027 用集团 E2E 真实提效口径验证成果，度量基建支撑数据可信</li><li><strong>质量运营（O2）</strong>：从"兜底闭环"转向"事前预防"——端到端闭环已通，2027 把防线前移，并完成大客户运营从数量到质量的转折</li><li><strong>IPD 主线（O3）</strong>：从"流程全覆盖"到"流程出价值"——项目管理、测试中心统一并入，OneTrack 与端到端效能度量在此落位；补上 2026 最大断层（价值验证）+ 测试验证组织能力（承接变革组举措④）</li><li><strong>文化牵引与人才机制（O4）</strong>：从"活动组织"到"平台组织治理"——综管作为平台组织对项目主管/测试经理的加签考核权机制化，激励与文化牵引常态化，AI 时代人才结构升级——这是平台组织区别于业务部门的根基，单独立 O 承载</li></ol>
+<p><strong>结构</strong>：4 个 O、13 个 KR（2026 O3+O4 合并为新 O3；2026 O1-KR3 变革运营升级为 O4；度量类内容按属性融入 O1-KR3/O3-KR4，不单独设 O）。</p>
+</section>
+<section class="card" id="sec-2"><h2>二、OKR 总览</h2>
+<table><tr><th>O</th><th>权重*</th><th>主题</th><th>核心意图</th><th>KR 数</th></tr><tr><td><strong>O1</strong></td><td>30%</td><td>AI-Native 成果深化：从能力建设到真实提效</td><td>用 E2E 提效口径验证 2026 底座成果；工程基建收口+度量基建支撑数据驱动</td><td>3</td></tr><tr><td><strong>O2</strong></td><td>20%</td><td>质量运营升级：从兜底闭环到事前预防</td><td>防线前移+质量感知驱动改进+工具产品化运营</td><td>3</td></tr><tr><td><strong>O3</strong></td><td>35%</td><td>IPD 主线：流程-组织-验证一体化（项目管理+测试中心）</td><td>流程深化出价值、铁三角面向客户作战、测试验证组织能力建成、OneTrack+效能度量落位</td><td>4</td></tr><tr><td><strong>O4</strong></td><td>15%</td><td>平台组织的文化牵引与人才机制</td><td>加签考核权机制化、AI 时代人才结构升级、激励与文化牵引常态化</td><td>3</td></tr><tr><td><em>合计</em></td><td>100%</td><td></td><td></td><td><em>13 KR</em></td></tr></table>
+<blockquote><p>*权重为草案建议值，待 Boss 批复。较 2026（30/20/30/20）的变化：O3 因并入测试中心+度量升至 35%，O4 从 O1 拆出（O1 保持 30%），O2 持平 20%。</p></blockquote>
+</section>
+<section class="card" id="sec-3"><h2>三、O1：AI-Native 成果深化——从能力建设到真实提效（30%，草案）</h2>
+<p><strong>O 陈述</strong>：在 2026 底座建成、内网迁移落地、成熟度首升 L3 的基础上，2027 年以"真实端到端提效"为验收标尺，完成工程基建收口（CICD/流水线/插件遗留）、建成可信的效能度量基建，让 AI-Native 从"用起来"走向"出成果"。</p>
+<h3 id="sec-3-1">KR 明细</h3>
+<p><strong>O1-KR1 全产线 AI-Native 成熟度升档与 E2E 真实提效验证（权重 35%）</strong></p>
+<ul><li>衡量口径：①成熟度——<strong>SW 已达 L3（HCI价值联动版本）巩固保持、NMC 复核通过 L3 ✅（W1221，两线达成）保持</strong>，<strong>无线（AP）升 L3</strong>（所有指标达 L2、复核冲刺中，先解环境+AI 基建障碍+架构梳理缺口列计划，以新立项项目为载体全流程接入）；②E2E 提效——按集团口径（<code>明确对齐集团 2027 待解码目标：项目内研发 E2E 提效 35%+、运营型研发 20%+，覆盖定义=真正提升端到端主场景工作效率，非工具使用人数；待集团战略解码后刷新具体数值</code>）在综管覆盖产线完成首批 E2E 提效实测并出具报告；③<strong>提效瓶颈专项：需求设计审核阶段提效攻坚</strong>——<code>2026 小组复盘实锤：各产线 AI-Native 项目提效瓶颈主要在需求设计审核阶段</code>，2027 以需求设计审核环节为靶点落 AI 工作流（需求 AI 辅助设计/评审/审核流转），年内出瓶颈环节提效实测数据</li><li>里程碑：Q1 AP 新立项项目全流程接入方案定稿+需求审核环节 AI 工作流方案 → Q2 首批 E2E 提效实测（试点产线）+需求审核环节试点 → Q3 全覆盖产线出报告 → Q4 年度提效验证报告（含需求审核瓶颈环节前后对比）</li><li>承接 2026：未闭环项 #1（三线 L3）</li><li><strong>🔗 对齐集团</strong>：变革组 2027 目标①（交付速度质量明显变化）的落地面 + 覆盖度口径直接沿用</li></ul>
+<p><strong>O1-KR2 工程基建收口与 Agent 基建产线落地（权重 35%）</strong></p>
+<ul><li>衡量口径：①<strong>CI/CD 从"建成"到"深化"</strong>——2026 已接入率 100% 超额+全流程打通+流水线模板就绪，2027 转入门禁深化：RSI 驱动质量门禁在 ≥2 条产线试点（<code>对齐集团举措⑤：门禁 Benchmark+RSI 自进化，综管承接产线试点运营</code>）、<strong>定制/特殊业务 AI 工作流适配</strong>（<code>2026 复盘实锤：主流业务 AI 工作流已固定，定制/特殊业务仍需开发适配</code>——长尾场景工作流补齐 ≥N 条，数量例会后与各组对齐）；②知识库产线级收口——各产线知识库打磨完成+评测集提高准确率（NMC 前后端融合准确率 88.7% 为基线上探），回写与自修复闭环全产线日常化运转；③<strong>AP 遗留清零</strong>——AP 插件验收交接、用例转换 80% 转换率批量验证（Q1 收口）；④模型/工具变更基线回归规范固化（2026 AP 退化教训机制化）</li><li>里程碑：Q1 AP 遗留清零 → Q2 门禁试点上线+定制工作流首批适配 → Q4 试点产线门禁 RSI 循环运转证据</li><li>承接 2026：未闭环项 #2、#17</li><li><strong>🔗 对齐集团</strong>：举措④（AI 友好架构与测试验证）、举措⑤（基建与业务专属工作流）</li></ul>
+<p><strong>O1-KR3 度量基建：从看板可见到数据可信（权重 30%）</strong></p>
+<ul><li>衡量口径：①<strong>AI-Native 维度度量缺口补齐（2026 遗留三项）</strong>——AI 代码采纳率（硅基含量）计算规则标准化（拉通各产线定义并在看板落地）、测试维度度量建设、质量运营维度度量建设；②度量指标体系全量运转（2026 定版延续），数据准确性纳入产线填报考核；③AI 度量看板从"展示"升级为"应用"——阈值预警+阶段风险提示进入周例会/项目主管会机制（2026 例会定调）；④为 E2E 提效口径提供链路化数据支撑（项目阶段周期→AI 代码采纳率→AI TD→代码质量链路打通收尾）；⑤<code>需要基建支撑的度量集中在此，OneTrack 与端到端效能度量的业务侧落位在 O3-KR4</code></li><li>里程碑：Q1 采纳率计算规则定版+看板落地 → Q2 预警阈值上线 → Q2-Q3 测试/质量运营度量维度建成 → 全年数据链路准确性抽检 ≥1 次/季</li><li>承接 2026：未闭环项 #3（度量体系定版转应用阶段）</li><li><strong>🔗 对齐集团</strong>：集团 O4-KR2「数智化产研主线工作平台+度量体系」的综管落地侧</li></ul>
+</section>
+<section class="card" id="sec-4"><h2>四、O2：质量运营升级——从兜底闭环到事前预防（20%，草案）</h2>
+<p><strong>O 陈述</strong>：在端到端闭环贯通（回访系统）的基础上，2027 年把防线前移：建立事前预防机制、以质量感知数据驱动改进、完成工具运营从零散开发到统一产品视角的转型，并承接集团质量闭环提效目标在体系侧的机制支撑。</p>
+<h3 id="sec-4-1">KR 明细</h3>
+<p><strong>O2-KR1 事前预防机制建设与大客户质量运营升级（权重 35%）</strong></p>
+<ul><li>衡量口径：①<code>承接集团 2027 目标②：P1P2 问题闭环时效缩短 50%、网上问题 DI 降低 50%（数值待集团解码后刷新）</code>——综管承接体系侧机制：AI 排障提效路径在质量运营的落地（排障 agent 推广）、共性高风险问题攻坚（TS 框清零收口）；②大客户运营质量转折——从数量（2→10家）转向质量感知：预防举措清单化（升级保障前置评审机制化，豪迈模式复制）、全年大客户满意度感知报告 ≥4 期；③遗留攻坚清零（NAC KA 修复率刷新复核、华勤遗留 2 问题）</li><li>里程碑：Q1 TS框/NAC 收口 → Q2 预防机制 SOP 发布 → Q4 年度质量感知报告</li><li>承接 2026：未闭环项 #5、#6、#7</li><li><strong>🔗 对齐集团</strong>：目标②（质量闭环关键瓶颈）体系侧承接</li></ul>
+<p><strong>O2-KR2 质量运营会议与工具产品化运营（权重 35%）</strong></p>
+<ul><li>衡量口径：①质量运营会议数据驱动深化（待办闭环率年度 ≥90%，2026 为持续跟进无考核值）；②工具统一产品视角运营——巡检 V2.0.5 试点推广→acheck 平台化（技服使用率+反馈闭环率）、数通排障 agent 发布→试点→推广（<code>承接 2026 例会定调：工具运营统筹整体框架/交互体验/报告形式，站在客户视角</code>）；③典型问题月报对标深信服建立并常态化</li><li>里程碑：Q1 排障 agent 推广定版 → Q2 巡检遗留下版本+推广数据 → 全年月报 12 期</li><li><strong>🔗 对齐集团</strong>：AI 排障工具矩阵（变革组 2026 已梳理四层排障体系能力矩阵）的运营承接</li></ul>
+<p><strong>O2-KR3 外部质量感知驱动改进闭环（权重 30%）</strong></p>
+<ul><li>衡量口径：①回访系统从"上线"到"驱动"——月度报告 12 期不断线，每期 ≥1 条改进举措进入产线跟进并闭环验证（<code>2026 例会定调：数据应用不足→阈值预警、阶段风险提示</code>）；②低分加权算法优化+回访覆盖面扩展（客户画像建设，<code>承接例会待办</code>）；③举措效果与外部感知契合度年度验证报告 ≥1 份</li><li>里程碑：Q1 客户画像初版 → 全年月报+改进闭环 → Q4 契合度年度报告</li><li><strong>🔗 对齐集团</strong>：感知数据反哺产品迭代的"双向赋能"（定位发文：技术支持职能）</li></ul>
+</section>
+<section class="card" id="sec-5"><h2>五、O3：IPD 主线——流程-组织-验证一体化（35%，草案）</h2>
+<p><strong>O 陈述</strong>：项目管理与测试中心统一并入 IPD 主线（Boss 已批复的重组方向）。流程"有没有"已解决，2027 解"好不好"：IPD 流程深化补齐定制/硬件 PCN 空白并<strong>首次开展价值效果验证</strong>；项目管理升级为面向客户作战的铁三角组织；测试验证组织能力按集团口径建设（分层测试/测评集/用例前置/人才分工）；OneTrack 与端到端效能度量在此落位。</p>
+<h3 id="sec-5-1">KR 明细</h3>
+<p><strong>O3-KR1 IPD 流程深化与价值效果验证（权重 25%）</strong></p>
+<ul><li>衡量口径：①流程空白补齐——大定制项目上 IPD 流程、硬件 PCN 流程发布（跨部门推动）并实现<strong>硬件质量问题通过 IPD 流程的精细化管理和识别</strong>（<code>2026 复盘实锤：PCN 未发布导致硬件质量无法精细化管理</code>）；②<strong>流程本地化改造</strong>——<code>2026 复盘实锤：完全照深信服模板运行、机械套用</code>，按本省项目实际完成核心流程本地化改进 ≥N 项；③<strong>Beta 运营标准化</strong>——建立规范化监督决策机制，解决 Beta 运营时间较长、缺决策推动的问题；④<strong>价值效果验证启动（2026 最大断层补课）</strong>——建立"流程执行→项目结果"关联度量：项目提前发布率/交付质量提升/需求阶段作用，年出具 IPD 价值验证报告 ≥1 份；⑤过程精细化可视——评审环节过程记录上系统（<code>承接差距：平台效果不符合管理期待</code>）；⑥流程审计常态化（审计扩容至全部产线，机械套用模板问题纳入审计视角）</li><li>里程碑：Q1 定制上流程+审计计划+本地化改造清单 → Q2 Beta 运营监督机制发布+价值度量口径定版 → Q4 价值验证报告</li><li>承接 2026：未闭环项 #8、#9、#10、#11、#18、#19</li><li><strong>🔗 对齐集团</strong>：集团 O4-KR2 ①IPD 过程质量做扎实 ②端到端数智化主线平台——综管承接落地</li></ul>
+<p><strong>O3-KR2 项目管理赋能升级：面向客户作战的铁三角（权重 25%）</strong></p>
+<ul><li>衡量口径：①<code>承接 2026 例会定调（明年重点方向）</code>——铁三角（项目经理/测试经理/架构师）深入客户现场机制落地：前三单实施由铁三角亲自上阵、综管安排客户现场走访 ≥N 次；②华勤复盘式"大客户定制质量改进"机制复制 ≥1 例；③项目数据统计与过程质量风险管控持续（看板双上线运营延续）</li><li>里程碑：Q1 铁三角客户作战 SOP → 全年客户走访复盘 → Q4 机制运行年度评估</li><li><strong>🔗 对齐集团</strong>：集团 O1（业务成果导向）+O5（面向客户靠前作战）在项目管理域的承接</li></ul>
+<p><strong>O3-KR3 测试验证组织能力：分层测试+测评集+补课收口（权重 30%）</strong></p>
+<ul><li>衡量口径：①<code>承接集团举措④关键突破项（数值待解码后刷新）</code>——分层测试落地：转测前问题发现 70%；测评集建设（功能+效果两类，支撑 AI 自验证可信）；60% 测试用例前置到开发阶段；②测试基建——小时级自动化测试环境部署能力、80% 测试自动化问题由 AI 修复（<code>承接 2026 自愈 35→6 人/天的延伸：从 NMC 单点复制到 ≥2 条产线</code>）；③2026 验收缺口补课——复现率 50% 达标（测试环境/负载基建是根因解）、故障库存量补齐后常态化、无线发布项转换 80% 追赶、AI-agent 25个/天随项目节奏启动；④开发测试分工落地：开发通过 AI 完成大部分功能测试，测试人员聚焦体验、场景、方案级自动化验收（<code>对齐集团举措④测试人才口径</code>），场景化测试案例体系覆盖主力产线（<code>承接 2026 例会：测试基于客户业务制定场景化案例</code>）</li><li>里程碑：Q1 无线追赶方案+复现环境建设 → Q2 分层测试试点产线 → Q3 场景案例库覆盖主力产线 → Q4 分层测试推广+测评集初版</li><li>承接 2026：未闭环项 #13、#14、#15、#16</li><li><strong>🔗 对齐集团</strong>：变革组举措④（AI 友好架构和测试验证的组织能力）——综管/测试中心是落地主体</li></ul>
+<p><strong>O3-KR4 OneTrack 与端到端效能度量落位（权重 20%）</strong></p>
+<ul><li>衡量口径：①OneTrack 从里程碑制定到实质推进——各产线按月更新、达成率纳入项目主管考核（晋升挂钩延续，M6→M7 门槛）；②端到端效能度量业务侧落位——<code>承接 Boss 批复：OneTrack 与端到端效能度量放 O3</code>：以 OneTrack 里程碑为载体度量项目交付周期/新硬件开发周期提效（2026 QCC 新硬件周期课题重塑系统目标，无线统计补齐）；③QCC 重塑：从"常态跟进无系统目标"转为年度 ≥N 个课题、每课题有量化目标（<code>承接 2026 差距：QCC 缺系统目标</code>）</li><li>里程碑：Q1 各线 OneTrack 年度目标解码 → 每月进展更新 → Q4 年度效能对比报告</li><li>承接 2026：未闭环项 #12</li><li><strong>🔗 对齐集团</strong>：集团 O2-KR1「项目交付周期显著缩短 40%+（A2）/25%+（B）」口径在综管度量侧的落位（数值待解码）</li></ul>
+</section>
+<section class="card" id="sec-6"><h2>六、O4：平台组织的文化牵引与人才机制（15%，草案）</h2>
+<p><strong>O 陈述</strong>：综管部是研发体系的平台组织，对项目主管、测试经理拥有加签考核权（组织定位发文赋予）——这一平台治理职能在 2026 年已初步运转（OneTrack 挂钩晋升、双奖评选），2027 年机制化、常态化。同时承接变革组驻点+能力专项运作机制的组织协同面，推动 AI 时代人才结构升级与文化牵引从活动走向制度。</p>
+<h3 id="sec-6-1">KR 明细</h3>
+<p><strong>O4-KR1 平台组织治理：加签考核权机制化与变革协同运作（权重 35%）</strong></p>
+<ul><li>衡量口径：①加签考核权机制化——项目主管/测试经理双线考核制度定版（考核维度、权重、流程），年度实跑 ≥1 轮并出结果（<code>承接定位发文"加考核权/加签考核"职能，2026 OneTrack 挂钩晋升 M6→M7 为雏形</code>）；②<strong>流程改进激励引导机制</strong>——<code>2026 IPD 落地复盘实锤：激励偏端到端结果导向，产品线拿不出优势产出→申请积极性不高，流程改进/质量效能改进方向产出基本没有</code>，2027 建立过程改进类激励引导机制（流程本地化改造/质量效能改进产出纳入奖励申报口径，与双线考核制度一并设计）；③<code>承接集团新运作机制</code>——配合变革组驻点专员制度落地，综管产线接口人+能力专项对接机制运转：AI Native 例会嵌入部门例会、IPD 节点（DCP/TR）AI Native 小复盘承接组织（<code>集团机制：由 PM 承接、驻点专员评审</code>）；④综管五小组协同运转机制年度检视 ≥1 次</li><li>里程碑：Q1 双线考核制度定版+激励引导机制设计+驻点机制对接 → 全年例会+节点复盘运转 → Q4 考核首轮结果输出</li><li>承接 2026：未闭环项 #20</li><li><strong>🔗 对齐集团</strong>：新运作机制（驻点+能力专项铁三角）——综管承接组织协同面</li></ul>
+<p><strong>O4-KR2 AI 时代人才结构升级（权重 35%）</strong></p>
+<ul><li>衡量口径：①高水平 AI 人才识别与卷入——按集团机制识别部门内高水平 AI 变革人才，与能力专项共创（<code>集团驻点专员职责#6：识别高水平AI人才共同卷入变革</code>）；②布道师/骨干梯队升级——布道师从"宣讲角色"升级为"实体产出角色"（工具/插件贡献纳入评价；<code>2026 实证：布道师已完成成熟度全景图/CI-CD全景图/合规与成本治理/复盘/最佳实践等多次赋能，实践落地于 HCI、无损、智恒星等版本——2027 将此产出模式制度化</code>），无线布道师经验不足问题专项补课；③测试人才转型配套——与 O3-KR3 分工调整联动，配套测评集构建/自动化/业务场景能力要求进任职标准，激励与培养路径落地；④干部与关键岗位后备机制延续（关键岗位 1:2 后备延续集团口径）</li><li>里程碑：Q1 人才标准与识别机制定版 → Q2 测试人才任职标准落地 → Q4 梯队评估报告</li><li><strong>🔗 对齐集团</strong>：集团 O5-KR2（人才结构升级）在综管平台的承接 + 举措④测试人才</li></ul>
+<p><strong>O4-KR3 文化牵引与激励常态化（权重 30%）</strong></p>
+<ul><li>衡量口径：①双奖/最佳实践激励常态化运作——申报-评审-晾晒年度闭环 ≥1 轮（2026 限期决策机制固化为年度制度），项目优秀/过程激励按季度申报；②最佳实践<strong>实体化传播</strong>（<code>对齐集团口径：传播物是工具或代码，非经验分享</code>——年度沉淀可复用工包/插件 ≥N 个，数量待解码）；③文化机制建设——红黑事件章程制定并运转（2026 已提取候选待决策）、黑客松 AI 比赛落地（2026 与集团 HR/IT 筹备延续）</li><li>里程碑：Q1 章程+激励制度定版 → 全年季度激励运转 → Q4 实体化传播清单+黑客松复盘</li><li>承接 2026：未闭环项 #4（双奖收口转常态）</li><li><strong>🔗 对齐集团</strong>：集团 O5-KR1（文化与自驱力）+ 举措③（最佳实践传播）承接</li></ul>
+</section>
+<section class="card" id="sec-7"><h2>七、2026 未闭环项 → 2027 KR 承接映射（20 项全覆盖）</h2>
+<table><tr><th>2026 未闭环项</th><th>2027 承接 KR</th><th>承接方式</th></tr><tr><td>#1 三线成熟度 L3</td><td>O1-KR1</td><td><strong>SW+NMC 两线达成（W1221）</strong>巩固；AP以新立项项目为载体升L3（复核冲刺：架构梳理缺口列计划+解环境+AI基建障碍）</td></tr><tr><td>#2 AP 插件验收/转换路径</td><td>O1-KR2</td><td>Q1 清零</td></tr><tr><td>#3 度量缺口（采纳率计算规则+测试/质量运营维度）</td><td>O1-KR3</td><td>计算规则Q1定版，维度Q2-Q3补齐，转入应用阶段</td></tr><tr><td>#4 双奖收口</td><td>O4-KR3</td><td>转常态化激励制度</td></tr><tr><td>#5 NAC KA 修复率</td><td>O2-KR1</td><td>刷新复核后关闭</td></tr><tr><td>#6 TS 框 flash 清零</td><td>O2-KR1</td><td>Q1 收口</td></tr><tr><td>#7 典型问题月报</td><td>O2-KR2</td><td>常态化 12 期</td></tr><tr><td>#8 定制项目上流程</td><td>O3-KR1</td><td>流程空白补齐（大定制）</td></tr><tr><td>#9 硬件 PCN 流程</td><td>O3-KR1</td><td>跨部门推动发布+硬件质量IPD精细化识别</td></tr><tr><td>#10 IPD 价值验证</td><td>O3-KR1</td><td><strong>2027 核心</strong>：价值验证报告</td></tr><tr><td>#11 需求管理深度</td><td>O3-KR1/KR2</td><td>与铁三角客户作战结合</td></tr><tr><td>#12 新硬件周期统计</td><td>O3-KR4</td><td>补齐+QCC 重塑</td></tr><tr><td>#13 复现率 50%</td><td>O3-KR3</td><td>测试基建根因解</td></tr><tr><td>#14 故障库存量</td><td>O3-KR3</td><td>Q1 补齐转常态</td></tr><tr><td>#15 无线发布项转换</td><td>O3-KR3</td><td>追赶方案+工具复制</td></tr><tr><td>#16 AI-agent 25个/天</td><td>O3-KR3</td><td>随项目节奏启动</td></tr><tr><td>#17 质量门禁 50%→1.0</td><td>O1-KR2</td><td>与 RSI 门禁试点合并推进</td></tr><tr><td>#18 Beta 运营标准化监督决策机制</td><td>O3-KR1</td><td>监督决策机制建设</td></tr><tr><td>#19 流程本地化改造</td><td>O3-KR1</td><td>核心流程本地化改进 ≥N 项</td></tr><tr><td>#20 流程改进激励引导机制</td><td>O4-KR1</td><td>过程改进类激励纳入奖励申报口径，与双线考核一并设计</td></tr></table>
+</section>
+<section class="card" id="sec-8"><h2>八、与集团 OKR 承接关系总表</h2>
+<table><tr><th>集团 2027 待解码目标/举措</th><th>综管承接 KR</th><th>承接性质</th></tr><tr><td>目标①复杂工程交付速度质量明显变化</td><td>O1-KR1（E2E 提效验证）、O3-KR4（交付周期度量）</td><td>落地测算面</td></tr><tr><td>目标②P1P2 时效 -50%/DI -50%</td><td>O2-KR1（体系侧机制+AI 排障落地）</td><td>机制承接面</td></tr><tr><td>目标③产品竞争力突破</td><td>O4-KR2（人才识别卷入）+O1-KR2（REA 逆向持续）</td><td>协同参与面</td></tr><tr><td>举措①复杂工程最佳实践阵型</td><td>O3-KR2（铁三角阵型协同）</td><td>借鉴对齐</td></tr><tr><td>举措②AI LOOP/RSI 快速闭环</td><td>O2-KR1（功能类问题闭环机制）+O1-KR2（RSI 门禁试点）</td><td>试点运营面</td></tr><tr><td>举措③AI 完成竞争力突破</td><td>O4-KR3（最佳实践实体化传播）</td><td>协同参与面</td></tr><tr><td>举措④AI 友好架构+测试验证组织能力</td><td>O3-KR3（分层测试/测评集/基建/人才分工）</td><td><strong>落地主体面</strong></td></tr><tr><td>举措⑤基建与业务专属工作流</td><td>O1-KR2（工程基建收口+Agent 基建）+O1-KR3（度量基建）</td><td>落地运营面</td></tr><tr><td>新运作机制（驻点+专项铁三角）</td><td>O4-KR1（驻点协同+节点小复盘承接组织）</td><td>承接组织面</td></tr><tr><td>集团 O5（文化与人才结构升级）</td><td>O4-KR2/KR3（人才梯队+激励文化常态化）</td><td>对齐承接面</td></tr></table>
+</section>
+<section class="card" id="sec-9"><h2>九、与综管部各小组分工映射</h2>
+<table><tr><th>小组</th><th>主攻 O</th><th>参与O</th><th>2027 主线（例会探讨方向承接）</th></tr><tr><td>产研变革组</td><td>O1</td><td>O3/O4</td><td>E2E 提效验证、RSI 门禁试点、驻点协同、最佳实践实体化</td></tr><tr><td>项目管理组</td><td>O3（KR1/KR2/KR4）</td><td>O2/O4-KR1</td><td>IPD 深化+价值验证、铁三角客户作战、OneTrack+效能度量</td></tr><tr><td>测试中心</td><td>O3（KR3）</td><td>O2-KR1/O4-KR2</td><td>分层测试+测评集、场景化案例、人才转型、复现率/无线补课</td></tr><tr><td>AI 效能组</td><td>O1（KR2/KR3）</td><td>O3-KR4</td><td>工程基建收口、Agent 基建、度量基建</td></tr><tr><td>技术支持</td><td>O2</td><td>O3-KR2/O4-KR2</td><td>巡检/排障工具产品化运营、客户感知回传、知识库沉淀</td></tr><tr><td>部门平台职能（部长+各组负责人）</td><td>O4</td><td>全部</td><td>双线考核、人才梯队、激励与文化机制</td></tr></table>
+</section>
+<section class="card" id="sec-10"><h2>十、待决策点（请 Boss 批复）</h2>
+<table><tr><th>#</th><th>决策点</th><th>草案建议</th><th>备选</th></tr><tr><td>1</td><td>O 权重 30/20/35/15</td><td>O3 吸收测试+度量后升至 35%，O4 平台治理 15%</td><td>回到 2026 比例 30/20/30/20</td></tr><tr><td>2</td><td>KR 权重明细</td><td>见各 KR 标注（O1: 35/35/30；O3: 25/25/30/20；O4: 35/35/30）</td><td>可调整</td></tr><tr><td>3</td><td>量化锚点处理</td><td>全部标注"待集团战略解码后刷新"，Q1 解码后刷新定版 v1.0</td><td>内生指标（复现率/TS框等）先定死不等集团</td></tr><tr><td>4</td><td>铁三角客户走访次数、QCC 课题数、工包数量等自定数量型指标</td><td>留 ≥N 占位，例会后与各组对齐再填</td><td>由各组提报后汇总</td></tr><tr><td>5</td><td>AI-Native 小组复盘材料补入</td><td>✅ 已于 2026-12-23 补入并校准（O1 口径更新：需求设计审核提效专项、CI/CD 转门禁深化、度量三项缺口、布道师实证）</td><td>—</td></tr><tr><td>6</td><td>IPD 流程落地复盘材料补入</td><td>✅ 已于 2026-12-29 补入并校准（O3/O4 口径更新：本地化+Beta机制+硬件质量精细化入 O3-KR1、激励引导机制入 O4-KR1、未闭环清单 17→20 项）</td><td>—</td></tr></table>
+<p><em>编制：2026-12-22 ｜ v0.93（2026-12-29 按 IPD流程落地复盘-12月 校准 O3/O4；同日按 W1221 周报轻量同步 O1：NMC复核通过L3两线达成）｜ 依据材料：组织定位发文、2026 复盘、11月例会纪要、集团 2024-2026 OKR、产研变革组 2026-11 进展报告（含 2027 待解码目标）、IPD 复盘 xlsx、AI-Native复盘-H2、IPD流程落地复盘-12月、W1221周报</em></p>
+</section>
+<footer>生成于 Hermes · 数据以各线分册 md 为准</footer>
+</main>
+</div>
+</body>
+</html>

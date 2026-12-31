@@ -1,0 +1,39 @@
+{
+  "name": "cospec",
+  "version": "1.0.20",
+  "description": "AI 原生产品规划工作流：TR1/TR2、Demo、IPD 同步及 Cospec Issue 提交",
+  "author": {
+    "name": "afutemp"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/afutemp/cospec",
+  "repository": "git@github.com:afutemp/cospec.git",
+  "keywords": [
+    "product-planning",
+    "requirements",
+    "user-journey",
+    "tr1",
+    "workflow",
+    "clarification",
+    "demo-generation",
+    "frieren",
+    "issue-reporting",
+    "gitlab",
+    "browser-sso",
+    "dag",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "cospec",
+    "shortDescription": "AI 原生产品规划工作流",
+    "longDescription": "cospec 提供需求澄清、用户旅程设计和 TR1/TR2 文档生成能力，支持 Frieren Demo、IPD 同步，以及通过 Codex 内置浏览器和用户 SSO 提交 Cospec Issue。",
+    "developerName": "afutemp",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/afutemp/cospec"
+  }
+}

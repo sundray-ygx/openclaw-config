@@ -1,0 +1,32 @@
+{
+  "port": 3344,
+  "env": "test",
+  "logEnabled": true,
+  "logDir": "./logs",
+  "logFormat": "plain",
+  "recentPaths": [
+    "C:\\Users\\76238\\Desktop\\NMC_GIF_Records",
+    "D:\\work\\code\\claude_code\\nmc-skill",
+    "D:\\work\\code\\claude_code\\cc_remote_ctrl"
+  ],
+  "maxRecentPaths": 10,
+  "mappedAddress": "myserver.com:443",
+  "notifyType": "wecom",
+  "webhookUrl": "https://qyapi.weixin.qq.com/webhook/legacy",
+  "ccClientApiUrl": null,
+  "ccClientToken": null,
+  "ccClientSessionKey": null,
+  "windowsNotify": {
+    "appID": "CC.RemoteCtrl.Notification",
+    "sound": true
+  },
+  "notifyChannels": [
+    {
+      "type": "windows",
+      "enabled": true,
+      "addressType": "local",
+      "urlTarget": "session"
+    }
+  ],
+  "defaultNotifyOnComplete": true
+}

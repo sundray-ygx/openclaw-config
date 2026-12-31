@@ -1,0 +1,61 @@
+{
+  "property": "13B402",
+  "type": "income",
+  "month": "2026-05",
+  "billing_date": "2026-05-25",
+  "items": {
+    "rent": { "amount": 4300.00, "period": "2026.4.26-5.26", "status": "已收" },
+    "property_mgmt": { "amount": 159.99, "period": "2026.4.26-5.26", "status": "未收" },
+    "water": {
+      "amount": 92.54,
+      "usage": 22,
+      "unit": "m³",
+      "period": "2026.04.01-2026.05.01",
+      "meter_start": 708,
+      "meter_end": 730,
+      "breakdown": {
+        "water_fee": 58.74,
+        "sewage_fee": 22.00,
+        "garbage_fee": 11.80
+      },
+      "tier": "第一阶梯",
+      "paid": true
+    },
+    "electricity": {
+      "amount": 114.01,
+      "usage": 172,
+      "unit": "度",
+      "period": "2026.04.01-2026.04.30",
+      "meter_start": 3716.00,
+      "meter_end": 3888.00,
+      "reading_date": "2026.05.01",
+      "tier": "第一阶梯",
+      "rate": 0.66286875,
+      "paid": false
+    },
+    "gas": {
+      "amount": 68.20,
+      "usage": 20,
+      "unit": "m³",
+      "period": "2026.04.18-2026.05.18",
+      "meter_start": 194,
+      "meter_end": 214,
+      "bill_date": "2026.05.23",
+      "days": 30,
+      "tier": "第一阶梯",
+      "rate": 3.41,
+      "paid": true
+    }
+  },
+  "total_utilities": 274.75,
+  "total_all": 4734.74,
+  "note": "租户应付=水电气¥274.75，租金¥4300+物业¥159.99已预收",
+  "verification": {
+    "water_meter_check": "730-708=22 ✓",
+    "electricity_meter_check": "3888-3716=172 ✓",
+    "gas_meter_check": "214-194=20 ✓",
+    "electricity_calc": "172×0.66286875=114.01 ✓",
+    "gas_calc": "20×3.41=68.20 ✓"
+  },
+  "created_at": "2026-05-25T10:00:00+08:00"
+}

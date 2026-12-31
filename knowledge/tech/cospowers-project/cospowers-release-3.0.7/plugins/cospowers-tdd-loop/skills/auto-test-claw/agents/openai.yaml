@@ -1,0 +1,5 @@
+interface:
+  display_name: "Auto Test Claw"
+  short_description: "Help with Auto Test Claw tasks"
+policy:
+  allow_implicit_invocation: false

@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "PEV stage gate",
+  "description": "人读与编辑器提示用。真正的裁决走内核 bin/pev 的 PRIMITIVES 注册表;新增原语要同时改这里的 type 枚举,tests/kernel.test.js 有一条对齐检查会挡住漏改。",
+  "type": "object",
+  "required": ["required", "max_rounds"],
+  "additionalProperties": false,
+  "properties": {
+    "required": {"type": "array", "items": {"type": "string"}},
+    "max_rounds": {"type": "integer", "minimum": 1},
+    "human_review": {"enum": ["off", "on"]},
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["checker","type"],
+        "additionalProperties": false,
+        "properties": {
+          "checker": {"type": "string"},
+          "type": {"enum": ["pass_true","metric_max","metric_min","metric_true","metric_range"]},
+          "metric": {"type": "string"},
+          "value": {"type": "number"},
+          "lo": {"type": "number"},
+          "hi": {"type": "number"}
+        },
+        "allOf": [
+          {"if": {"properties": {"type": {"enum": ["metric_max","metric_min"]}}},
+           "then": {"required": ["metric","value"]}},
+          {"if": {"properties": {"type": {"const": "metric_true"}}},
+           "then": {"required": ["metric"]}},
+          {"if": {"properties": {"type": {"const": "metric_range"}}},
+           "then": {"required": ["metric","lo","hi"]}}
+        ]
+      }
+    }
+  }
+}

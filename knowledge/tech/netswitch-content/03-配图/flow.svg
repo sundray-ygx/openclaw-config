@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1440" viewBox="0 0 1080 1440" font-family="Microsoft YaHei, PingFang SC, sans-serif">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="0.5" y2="1">
+      <stop offset="0" stop-color="#0B1224"/>
+      <stop offset="1" stop-color="#101A2E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1080" height="1440" fill="url(#bg4)"/>
+
+  <text x="80" y="118" fill="#5B7CFA" font-size="28" letter-spacing="4">03 · 兜底</text>
+  <text x="78" y="206" fill="#FFFFFF" font-size="66" font-weight="700">抖一下不切</text>
+  <text x="78" y="284" fill="#FFFFFF" font-size="66" font-weight="700">真断了才顶上</text>
+
+  <text x="80" y="338" fill="#93A9D2" font-size="26">Wi-Fi 掉线时先自己连回 SSID，连不回来才轮到接管</text>
+
+  <line x1="140" y1="372" x2="140" y2="790" stroke="#2A3752" stroke-width="3"/>
+
+  <circle cx="140" cy="410" r="16" fill="#EF4444"/>
+  <text x="190" y="404" fill="#FF9F9F" font-size="27" font-family="Consolas, Menlo, monospace">T+0s</text>
+  <text x="190" y="446" fill="#EDF2FF" font-size="31">uplink 断了</text>
+  <text x="190" y="484" fill="#7B8FB8" font-size="25">写一个「开始掉线」的时间戳，什么都不改</text>
+
+  <circle cx="140" cy="540" r="16" fill="#F59E0B"/>
+  <text x="190" y="534" fill="#FFCE7A" font-size="27" font-family="Consolas, Menlo, monospace">T+60s</text>
+  <text x="190" y="576" fill="#EDF2FF" font-size="31">还是不通</text>
+  <text x="190" y="614" fill="#7B8FB8" font-size="25">仍在宽限期，继续等 —— Wi-Fi 抖动不该切</text>
+
+  <circle cx="140" cy="670" r="16" fill="#5B7CFA"/>
+  <text x="190" y="664" fill="#9DB4FF" font-size="27" font-family="Consolas, Menlo, monospace">T+180s</text>
+  <text x="190" y="706" fill="#EDF2FF" font-size="31">满 3 分钟，接管</text>
+  <text x="190" y="744" fill="#7B8FB8" font-size="25">先临时放开开关，再装一条高度量默认路由</text>
+
+  <circle cx="140" cy="800" r="16" fill="#22C55E"/>
+  <text x="190" y="794" fill="#9BE7C0" font-size="27" font-family="Consolas, Menlo, monospace">BACK</text>
+  <text x="190" y="836" fill="#EDF2FF" font-size="31">uplink 一恢复，立刻交还</text>
+  <text x="190" y="874" fill="#7B8FB8" font-size="25">删接管路由、开关改回 Enabled、清时间戳</text>
+
+  <line x1="80" y1="930" x2="1000" y2="930" stroke="#24304A" stroke-width="2"/>
+
+  <text x="80" y="996" fill="#DCE6F8" font-size="34" font-weight="700">键鼠为什么要看护两层</text>
+  <text x="80" y="1040" fill="#7B8FB8" font-size="25">它由「一个服务 + 一个桌面进程」组成，两者必须由不同身份看管</text>
+
+  <rect x="80" y="1078" width="920" height="122" rx="18" fill="#151F34" stroke="#2A3752" stroke-width="2"/>
+  <text x="112" y="1128" fill="#7C9BFF" font-size="27" font-family="Consolas, Menlo, monospace">SYSTEM</text>
+  <text x="240" y="1128" fill="#EDF2FF" font-size="30">管服务</text>
+  <text x="112" y="1176" fill="#7B8FB8" font-size="25">服务是全局对象，SYSTEM 有权启停；无活跃会话且过了冷却才拉一次</text>
+
+  <rect x="80" y="1220" width="920" height="122" rx="18" fill="#151F34" stroke="#2A3752" stroke-width="2"/>
+  <text x="112" y="1270" fill="#5FD79E" font-size="27" font-family="Consolas, Menlo, monospace">用户会话</text>
+  <text x="240" y="1270" fill="#EDF2FF" font-size="30">管进程</text>
+  <text x="112" y="1318" fill="#7B8FB8" font-size="25">桌面程序必须在交互会话里启动，SYSTEM 起会跑到 Session 0，看不见也连不上</text>
+
+  <text x="80" y="1400" fill="#4A5C7E" font-size="26">「进程在、连接死了」才是要手动重连的真正原因</text>
+</svg>

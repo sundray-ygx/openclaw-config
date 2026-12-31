@@ -1,0 +1,32 @@
+{
+  "name": "cospowers-decompose",
+  "version": "3.0.6",
+  "description": "Decompose a complete feature-design, module-design, or micro-design run, or a direct user request, into an implementation plan, task graph, and immutable tasks.",
+  "author": {
+    "name": "costrict"
+  },
+  "keywords": [
+    "cospowers",
+    "decompose",
+    "agent-orchestration",
+    "task-dag"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "CoSpowers Decompose",
+    "shortDescription": "Turn designs or requests into executable task graphs",
+    "longDescription": "Decompose a complete feature-design, module-design, or micro-design run, or a direct user request, into implementation-plan.md, task-graph.md, and validated immutable tasks.json artifacts.",
+    "developerName": "costrict",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Decompose the selected feature-design run into an implementation plan and tasks.",
+      "Decompose the selected module-design run into an implementation plan and tasks.",
+      "Decompose the selected micro-design run into an implementation plan and tasks.",
+      "Decompose my request from the repository when no feature-design, module-design, or micro-design output exists."
+    ]
+  }
+}
